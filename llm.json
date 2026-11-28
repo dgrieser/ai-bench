@@ -848,7 +848,7 @@
     },
     "vibe_code_bench_1_1_1": {
       "name": "Vibe Code Bench 1.1.1",
-      "short_name": "Vibe 1.1.1",
+      "short_name": "Vibe1.1.1",
       "category": "Software Engineering",
       "description": "Vals AI's greenfield application benchmark: the model is handed a natural-language specification for a web application and has to build the running product from scratch in an agent harness. Scoring is behavioural — an autonomous browser agent drives the deployed application against the specification's workflows, so a build that does not run scores nothing. The suite is 100 specifications, 50 public and 50 held out, and it is the one coding column here that measures construction rather than maintenance. Revision 1.1.1 (November 2026) superseded 1.1: it upgrades the grader, requires every substep of a workflow to pass rather than crediting partial progress, and fixes ambiguous tests, so the same builds read lower (Fable 5.2: 83.5 against 93.8 on 1.1). The two revisions rank models alike but are not one scale, so 1.1 is kept as a column of its own and a model scored there alone reaches the coding index through a fitted conversion.",
       "settings": [
@@ -869,7 +869,7 @@
     },
     "vibe_code_bench_1_1": {
       "name": "Vibe Code Bench 1.1",
-      "short_name": "Vibe 1.1",
+      "short_name": "Vibe1.1",
       "category": "Software Engineering",
       "description": "Vals AI's greenfield application benchmark: the model is handed a natural-language specification for a web application and has to build the running product from scratch in an agent harness. Scoring is behavioural — an autonomous browser agent drives the deployed application against the specification's workflows, so a build that does not run scores nothing. The suite is 100 specifications, 50 public and 50 held out, and it is the one coding column here that measures construction rather than maintenance. Revision 1.1 replaced 1.0 at the same URL, so 1.0's numbers are not comparable and are not kept as a column. 1.1 was itself superseded by 1.1.1 in November 2026 (upgraded grader, every substep must pass, ambiguous tests fixed) and is archived: it is kept for its field, most of which was never re-graded on 1.1.1.",
       "settings": [
@@ -1002,7 +1002,7 @@
     },
     "swe_bench_pro_public": {
       "name": "SWE-bench Pro (public split)",
-      "short_name": "SWEPro pub",
+      "short_name": "SWEProPub",
       "category": "Software Engineering",
       "description": "SWE-bench Pro's public split: the 731 instances Scale released as ScaleAI/SWE-bench_Pro, from GPL-style copyleft repositories in Python, JavaScript, TypeScript and Go, scored as the share of issues whose hidden tests pass. Only reports that name the split land here -- the dataset id in a card's structured results, or a note saying “public set”; the held-out commercial set (276 instances from startups' private codebases) is Scale's alone and is not this column. Lab self-reports under each lab's own harness.",
       "settings": [
@@ -1064,7 +1064,7 @@
     },
     "swe_atlas_1_1": {
       "name": "SWE Atlas 1.1: Overall",
-      "short_name": "SWE-A 1.1",
+      "short_name": "SWE-A1.1",
       "category": "Software Engineering",
       "description": "Scale AI's SWE Atlas v1.1 Overall table: Task Resolve Rate (% of tasks passing all rubric items) over all 284 tasks of the three tracks — Codebase Q&A (124), Test Writing (90) and Refactoring (70) — each model in its vendor's coding agent. v1.1 (2026-11-06) re-ran every model with a new judge (GPT-6.1 Sol, majority of three), refined grading criteria and restricted network access; v1.0 published no overall score. Not aggregated: the coding index reads the three track columns it is made of.",
       "settings": [
@@ -1085,7 +1085,7 @@
     },
     "swe_atlas_rf_1_1": {
       "name": "SWE Atlas 1.1: Refactoring",
-      "short_name": "SWE-A RF 1.1",
+      "short_name": "SWE-AR1.1",
       "category": "Software Engineering",
       "description": "Refactoring track of Scale AI's SWE Atlas suite: restructure production code to improve readability and maintainability while preserving behavior; 70 tasks graded by programmatic test validation plus rubric assessment. Metric is Task Resolve Rate (% of tasks passing all rubric items). Revision 1.1 (2026-11-06): the same tasks, every model re-run with a new judge (GPT-6.1 Sol, majority of three), refined grading criteria and restricted network access, published on one page with the other tracks. Scale states v1.1 scores are not comparable with v1.0.",
       "settings": [
@@ -1107,7 +1107,7 @@
     },
     "swe_atlas_tw_1_1": {
       "name": "SWE Atlas 1.1: Test Writing",
-      "short_name": "SWE-A TW 1.1",
+      "short_name": "SWE-AT1.1",
       "category": "Software Engineering",
       "description": "Test Writing track of Scale AI's SWE Atlas suite: write meaningful tests that exercise real functionality and raise coverage; 90 tasks graded by manifest check, mutation testing and rubric assessment. Metric is Task Resolve Rate (% of tasks passing all rubric items). Revision 1.1 (2026-11-06): the same tasks, every model re-run with a new judge (GPT-6.1 Sol, majority of three), refined grading criteria and restricted network access, published on one page with the other tracks. Scale states v1.1 scores are not comparable with v1.0.",
       "settings": [
@@ -1129,7 +1129,7 @@
     },
     "swe_atlas_qna_1_1": {
       "name": "SWE Atlas 1.1: Codebase Q&A",
-      "short_name": "SWE-A QnA 1.1",
+      "short_name": "SWE-AQ1.1",
       "category": "Software Engineering",
       "description": "Codebase Q&A track of Scale AI's SWE Atlas suite: deep code-comprehension tasks such as tracing execution paths, multi-file reasoning and answering technical questions, with no code changes required; 124 tasks across 11 open-source repos in Go, Python, C and TypeScript. Metric is Task Resolve Rate (% of tasks passing all rubric items). Revision 1.1 (2026-11-06): the same tasks, every model re-run with a new judge (GPT-6.1 Sol, majority of three), refined grading criteria and restricted network access, published on one page with the other tracks. Scale states v1.1 scores are not comparable with v1.0.",
       "settings": [
@@ -1152,7 +1152,7 @@
     },
     "swe_atlas_rf_1_0": {
       "name": "SWE Atlas 1.0: Refactoring",
-      "short_name": "SWE-A RF 1.0",
+      "short_name": "SWE-AR1.0",
       "category": "Software Engineering",
       "description": "Refactoring track of Scale AI's SWE Atlas suite: restructure production code to improve readability and maintainability while preserving behavior; 70 tasks graded by programmatic test validation plus rubric assessment. Metric is Task Resolve Rate (% of tasks passing all rubric items). Revision 1.0: Scale's original per-track board, judged by Claude Opus 4.5, which Scale keeps as “Legacy” since v1.1 (2026-11-06) and no longer updates. Kept as a separate column because v1.1 re-ran every model with a new judge and its scores are not comparable; not aggregated.",
       "settings": [
@@ -1174,7 +1174,7 @@
     },
     "swe_atlas_tw_1_0": {
       "name": "SWE Atlas 1.0: Test Writing",
-      "short_name": "SWE-A TW 1.0",
+      "short_name": "SWE-AT1.0",
       "category": "Software Engineering",
       "description": "Test Writing track of Scale AI's SWE Atlas suite: write meaningful tests that exercise real functionality and raise coverage; 90 tasks graded by manifest check, mutation testing and rubric assessment. Metric is Task Resolve Rate (% of tasks passing all rubric items). Revision 1.0: Scale's original per-track board, judged by Claude Opus 4.5, which Scale keeps as “Legacy” since v1.1 (2026-11-06) and no longer updates. Kept as a separate column because v1.1 re-ran every model with a new judge and its scores are not comparable; not aggregated.",
       "settings": [
@@ -1196,7 +1196,7 @@
     },
     "swe_atlas_qna_1_0": {
       "name": "SWE Atlas 1.0: Codebase Q&A",
-      "short_name": "SWE-A QnA 1.0",
+      "short_name": "SWE-AQ1.0",
       "category": "Software Engineering",
       "description": "Codebase Q&A track of Scale AI's SWE Atlas suite: deep code-comprehension tasks such as tracing execution paths, multi-file reasoning and answering technical questions, with no code changes required; 124 tasks across 11 open-source repos in Go, Python, C and TypeScript. Metric is Task Resolve Rate (% of tasks passing all rubric items). Revision 1.0: Scale's original per-track board, judged by Claude Opus 4.5, which Scale keeps as “Legacy” since v1.1 (2026-11-06) and no longer updates. Kept as a separate column because v1.1 re-ran every model with a new judge and its scores are not comparable; not aggregated.",
       "settings": [
@@ -1219,7 +1219,7 @@
     },
     "swe_atlas_qna_aa": {
       "name": "SWE-Atlas-QnA-AA",
-      "short_name": "SWE-A QnA AA",
+      "short_name": "SWE-RQ-AA",
       "category": "Software Engineering",
       "description": "Artificial Analysis' own run of SWE Atlas' 124 Codebase Q&A tasks, each model inside its vendor's coding agent, scored by AA's own judge (GPT-6 Luna, 5 votes per criterion) against rubrics whose 127 criteria AA reworded for Coding Agent Index v2.0; one of the three components of AA's Coding Agent Index. Neither Scale's v1.0 nor its v1.1, so kept apart from both. Values AA published before v2.0 (2026-10-22) under its earlier grading are kept here too, as AA's own series. Not aggregated.",
       "settings": [
