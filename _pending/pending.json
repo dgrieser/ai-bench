@@ -1,3 +1,1027 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (adjustments)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (adjustments)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (all_pass)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (all_pass)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (comparables)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (comparables)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (disclosure_analysis)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (disclosure_analysis)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (earnings_analysis)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (earnings_analysis)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (financial_modeling)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (financial_modeling)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (general_qualitative_analysis)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (general_qualitative_analysis)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (general_quantitative_analysis)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (general_quantitative_analysis)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (market_analysis)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (market_analysis)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (overall)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (overall)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "arena_agent",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 3 word(s): exact to agent, substring match"
+        }
+      ],
+      "context": {
+        "known": 1728,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 with web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals.ai Financial Agent 1.1 without web search"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Vals Finance Index"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Finance Agent v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'vals-ai/finance_agent (precedents)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "subject": "vals-ai/finance_agent (precedents)",
+      "universe": "benchmarks"
+    }
+  ]
 }
