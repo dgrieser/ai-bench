@@ -551,6 +551,41 @@ def _parse_params(text: str, slug: str):
     return format_params(total, active)
 
 
+# A JSON string literal as the RSC payload spells it, escapes and all.
+_JSON_STRING = r'"((?:[^"\\]|\\.)*)"'
+
+
+def _parse_license(text: str, slug: str):
+    """{"name", "url"} off the model's own record header, or None.
+
+    The record states ``licenseName`` and ``licenseUrl`` beside
+    ``isOpenWeights``, ahead of its ``microevalsEnabled``; both are null on a
+    closed model. Read only between the record's start and that marker, so a
+    licence is never taken from the comparison model that follows.
+    """
+    start = _current_model_start(text, slug)
+    if start == -1:
+        return None
+    end = text.find('"microevalsEnabled"', start, start + _RECORD_HEADER_MAX)
+    if end == -1:
+        return None
+    header = text[start:end]
+    values = {}
+    for page_key, key in (("licenseName", "name"), ("licenseUrl", "url")):
+        m = re.search(rf'"{page_key}":(?:null|{_JSON_STRING})', header)
+        if m and m.group(1) is not None:
+            try:
+                value = json.loads(f'"{m.group(1)}"')
+            except ValueError:
+                value = None
+            if isinstance(value, str) and value.strip():
+                values[key] = value.strip()
+    if not values.get("name"):
+        return None
+    url = values.get("url")
+    return {"name": values["name"], "url": url if url and re.match(r"^https?://", url) else None}
+
+
 def _canonical_hf_url(url: str) -> str:
     # Reduce to the canonical repo url (https://huggingface.co/<org>/<repo>),
     # dropping trailing paths like /tree/main, /blob/main/LICENSE, query, or
@@ -915,14 +950,14 @@ def _extract_cyber_metric(m: dict, key: str):
 
 def _fetch_page_metrics(slug: str, creator_name: str = ""):
     if not slug:
-        return {"context_window": "", "params": "", "hugging_face_url": "", "creator": {"name": creator_name, "url": ""}, "mmmu_pro": None}
+        return {"context_window": "", "params": "", "hugging_face_url": "", "license": None, "creator": {"name": creator_name, "url": ""}, "mmmu_pro": None}
     if slug in _PAGE_METRICS_CACHE:
         return _PAGE_METRICS_CACHE[slug]
 
     # page_read says whether the page's metrics block was actually read. A
     # model whose page failed to load reports every page field as missing,
     # which update.py must not mistake for AA having no number.
-    result = {"context_window": "", "params": "", "hugging_face_url": "", "creator": {"name": creator_name, "url": ""}, "mmmu_pro": None, "page_read": False}
+    result = {"context_window": "", "params": "", "hugging_face_url": "", "license": None, "creator": {"name": creator_name, "url": ""}, "mmmu_pro": None, "page_read": False}
     text = _fetch_page_text(slug)
     if text is None:
         _PAGE_METRICS_CACHE[slug] = result
@@ -931,6 +966,7 @@ def _fetch_page_metrics(slug: str, creator_name: str = ""):
     result["context_window"] = _parse_context_window(text, slug)
     result["params"] = _parse_params(text, slug)
     result["hugging_face_url"] = _parse_hugging_face_url(text)
+    result["license"] = _parse_license(text, slug)
     result["creator"] = _parse_creator(text, creator_name, slug)
     metrics = _parse_metrics_block(text, slug)
     result.update(metrics)
@@ -1089,6 +1125,21 @@ def _extract_hugging_face_url(m: dict):
     return _fetch_page_metrics(m.get("slug", "")).get("hugging_face_url", "")
 
 
+def _extract_license(m: dict):
+    """The licence the model page states, credited to that page, or None.
+
+    No API tier carries it: Pro's ``licensing`` block holds only
+    ``is_open_weights``, so the page is the one place AA names a licence.
+    """
+    slug = m.get("slug", "")
+    if not slug:
+        return None
+    page_license = _fetch_page_metrics(slug).get("license")
+    if not isinstance(page_license, dict) or not page_license.get("name"):
+        return None
+    return {**page_license, "source": MODEL_PAGE_URL.format(slug)}
+
+
 def _extract_mmmu_pro(m: dict):
     val = _extract_eval_any(m, ["mmmu_pro"])
     if val is not None:
@@ -1237,6 +1288,7 @@ def _enrich_structured_metrics(models):
         context = _extract_context_window(m)
         params = _extract_params(m)
         hugging_face_url = _extract_hugging_face_url(m)
+        model_license = _extract_license(m)
         page_creator = _extract_page_creator(m)
         if isinstance(m.get("model_creator"), dict):
             if page_creator.get("name"):
@@ -1247,13 +1299,14 @@ def _enrich_structured_metrics(models):
         if "evaluations" in m:
             reordered = {}
             for key, value in m.items():
-                if key in {"url", "params", "context"}:
+                if key in {"url", "params", "context", "license"}:
                     continue
                 if key == "evaluations":
                     if model_url:
                         reordered["url"] = model_url
                     reordered["params"] = params
                     reordered["context"] = context
+                    reordered["license"] = model_license
                 reordered[key] = value
             m.clear()
             m.update(reordered)
@@ -1262,6 +1315,7 @@ def _enrich_structured_metrics(models):
                 m["url"] = model_url
             m["params"] = params
             m["context"] = context
+            m["license"] = model_license
 
 
 def _load_cache():

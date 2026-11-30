@@ -18,6 +18,7 @@ import _history
 import _prompts
 import _remap
 from _params import fetch_hf_params, normalize_params
+import _license
 from _selector import (
     clear_selector,
     find_matches,
@@ -142,6 +143,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--context", help="Model context string.")
     parser.add_argument("--creator", help="Creator name.")
     parser.add_argument("--creator-url", help="Creator URL.")
+    parser.add_argument(
+        "--license",
+        help="Licence name, e.g. 'Apache 2.0'. Defaults to what the AA model page, else the "
+        "model's Hugging Face repo, states; the next refresh keeps it current.",
+    )
+    parser.add_argument("--license-url", help="Link to the licence text.")
     parser.add_argument(
         "--skip-aa",
         action="store_true",
@@ -343,6 +350,10 @@ def fetch_aa_model_defaults(model_name: str) -> dict[str, str]:
             defaults["creator"] = creator_name.strip()
         if isinstance(creator_url, str) and creator_url.strip():
             defaults["creator_url"] = creator_url.strip()
+
+    model_license = row.get("license")
+    if isinstance(model_license, dict):
+        defaults["license"] = model_license
 
     return defaults
 
@@ -958,6 +969,8 @@ def build_model(doc: dict[str, Any], args: argparse.Namespace, interactive: bool
     else:
         creator_url = get_value(args.creator_url, "Creator URL", interactive, creator_url_default)
 
+    model_license = resolve_license(args, aa_defaults.get("license"), url)
+
     return {
         "name": name,
         "date_added": date.today().isoformat(),
@@ -969,6 +982,7 @@ def build_model(doc: dict[str, Any], args: argparse.Namespace, interactive: bool
             "name": creator_name,
             "url": creator_url,
         },
+        **({"license": model_license} if model_license else {}),
         "scores": {key: None for key in benchmark_keys},
         # scores_updated mirrors the scores key set; a key's date is stamped
         # when update.py/edit.py write that score. Consumers read by key and
@@ -978,6 +992,40 @@ def build_model(doc: dict[str, Any], args: argparse.Namespace, interactive: bool
         # score was read from, hand edits and derived keys stay null.
         "scores_source": {key: None for key in benchmark_keys},
     }
+
+
+def resolve_license(
+    args: argparse.Namespace, aa_license: Any, url: str | None
+) -> dict[str, Any] | None:
+    """The new entry's licence: the flags, else AA's page, else the repo's.
+
+    Not asked for: it is a fact a source states, and the refresh fills it on
+    the next run anyway. --license / --license-url are for a model neither
+    source covers; typed in, it is credited to nobody (the hand rung).
+    """
+    name = parse_nullable(args.license)
+    link = parse_nullable(args.license_url)
+    if args.license is not None:
+        # Typed by hand: credited to nobody, and an empty --license means none.
+        return _license.make_license(name, link) if name else None
+    found = None
+    if isinstance(aa_license, dict):
+        found = _license.make_license(
+            aa_license.get("name"), aa_license.get("url"), aa_license.get("source")
+        )
+    if found is None and url:
+        found = _license.fetch_hf_license(url)
+    if args.license_url is None:
+        return found
+    # A link on its own corrects the link of the licence a source names; with
+    # nothing named there is no licence to attach it to, and dropping the link
+    # silently would lose what was typed.
+    if found is None:
+        raise ValueError(
+            "--license-url needs --license: neither Artificial Analysis nor the "
+            "model's repo names a licence to attach it to."
+        )
+    return _license.make_license(found["name"], link)
 
 
 def ensure_unique_name(models: list[dict[str, Any]], name: str) -> None:

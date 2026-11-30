@@ -2,7 +2,7 @@
 """Render the llm.html benchmark table in the terminal.
 
 Reads llm.json and prints the same table the web page shows: fixed columns
-(model, creator, params, context, VRAM estimates) followed by one column per
+(model, creator, params, context, license, VRAM estimates) followed by one column per
 benchmark, sorted the same way as the page's default sort (the "defaultSort"
 key from llm.json, today the stored "coding_index" column).
 
@@ -41,8 +41,8 @@ from pathlib import Path
 
 DEFAULT_LLM_JSON = Path(__file__).resolve().parent / "llm.json"
 
-FIXED_COLUMNS = ["name", "creator", "params", "context", "vram_fp16", "vram_int8", "vram_int4"]
-LEFT_ALIGNED = {"name", "creator"}
+FIXED_COLUMNS = ["name", "creator", "params", "context", "license", "vram_fp16", "vram_int8", "vram_int4"]
+LEFT_ALIGNED = {"name", "creator", "license"}
 
 BOLD = "\033[1m"
 DIM = "\033[2m"
@@ -113,6 +113,8 @@ def value_for_sort(model, key):
         return parse_unit_number(model.get("params"))
     if key == "context":
         return parse_unit_number(model.get("context"))
+    if key == "license":
+        return (model.get("license") or {}).get("name") or None
     if key.startswith("vram_"):
         return to_number((model.get("vram") or {}).get(key[len("vram_"):]))
     return to_number((model.get("scores") or {}).get(key))
@@ -134,7 +136,7 @@ def sort_models(models, doc):
     # so the descending default still puts the best value on top.
     flipped = is_lower_better(doc, key)
 
-    ascending = configured in ("name", "creator", "vram_fp16", "vram_int8", "vram_int4")
+    ascending = configured in ("name", "creator", "license", "vram_fp16", "vram_int8", "vram_int4")
     direction = (1 if ascending else -1) * (-1 if flipped else 1)
 
     def sort_key(item):
@@ -195,11 +197,12 @@ def best_scores(models, benchmark_keys, doc):
 def fit_columns(doc, benchmark_keys, widths_by_key, term_width):
     """Pick the columns that fit the terminal. Model and Params always stay;
     everything else competes by importance: creator and context first, then
-    the VRAM estimates, then the benchmarks in llm.json order. Returns
+    the VRAM estimates, then the licence, then the benchmarks in llm.json order. Returns
     (fixed_keys, benchmark_keys) in display order."""
     candidates = (
         ["creator", "context"]
         + ["vram_int4", "vram_int8", "vram_fp16"]
+        + ["license"]
         + list(benchmark_keys)
     )
 
@@ -220,7 +223,7 @@ def fit_columns(doc, benchmark_keys, widths_by_key, term_width):
 # Width caps applied only in fit-to-terminal mode; cells over the cap are
 # truncated with an ellipsis so one long model name can't starve the
 # benchmark columns.
-FIT_CAPS = {"name": 30, "creator": 14}
+FIT_CAPS = {"name": 30, "creator": 14, "license": 18}
 
 
 def truncate(text, cap):
@@ -259,11 +262,15 @@ def render_table(doc, models, sort_label, benchmark_keys, shown_keys, use_color,
         creator = (model.get("creator") or {}).get("name") or ""
         if "creator" in caps:
             creator = truncate(creator, caps["creator"])
+        license_name = (model.get("license") or {}).get("name") or "—"
+        if "license" in caps:
+            license_name = truncate(license_name, caps["license"])
         fixed_cells = {
             "name": name + marker,
             "creator": creator,
             "params": str(model.get("params") or "—"),
             "context": str(model.get("context") or "—"),
+            "license": license_name,
             "vram_fp16": format_vram(vram.get("fp16")),
             "vram_int8": format_vram(vram.get("int8")),
             "vram_int4": format_vram(vram.get("int4")),

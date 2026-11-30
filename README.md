@@ -114,6 +114,10 @@ Each model object contains:
   Added** filter narrows on — its relative windows count calendar days back from
   today, so "Last 7 days" holds exactly the models the table badges as new
 - **`params`** / **`context`** / **`vram`** / **`creator`**: model metadata
+- **`license`**: `{ name, url, source }` — the licence the open weights ship
+  under, a link to its text, and the page it was read from (null for a hand
+  entry). Absent until a source states one, and never set on a closed
+  reference model. See [License Field](#license-field)
 - **`reference`**: present, and `true`, only on the closed frontier models the
   index carries as a yardstick for the open field — see [Closed Reference
   Models](#closed-reference-models). `reference-models.json` is what decides it;
@@ -516,9 +520,12 @@ current address.
 ./add.py --json llm.json
 
 # Edit existing model entries: params, context, url, creator, creator url,
-# date added -- the same fields add.py asks for -- and any non-derived score
+# date added, license, license url -- the same fields add.py takes -- and any
+# non-derived score
 ./edit.py --json llm.json [model-slug]
 ./edit.py -m devstral-2 --creator=Mistral --creator-url=https://mistral.ai/
+./edit.py -m devstral-2 --license="Modified MIT License" \
+          --license-url=https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/blob/main/LICENSE
 
 # ... and a score, which needs the page it was read from; --score-date
 # defaults to today
@@ -4384,6 +4391,31 @@ which reports the same counts. They are handled differently on purpose:
   ("562B") and the `-A…` active half stays a manual edit.
 
 As with scores, neither field is ever overwritten with `null`.
+
+## License Field
+
+The table's **License** column, the model page's **License** row, the CSV
+export and `llm-cli` all read `license` — `{ name, url, source }` — off each
+model. `_license.py` holds the rules and `test_license.py` pins them.
+
+Whose reading lands follows the same idea as [source
+precedence](#source-precedence) for scores, on a ladder of its own, decided by
+the page in `source`:
+
+| Rank | Source | Read from |
+| --- | --- | --- |
+| 0 | **Artificial Analysis** | The model page's own record: `licenseName` and `licenseUrl`, beside `isOpenWeights`. No API tier carries a licence name (Pro's `licensing` block is only `is_open_weights`), so the page is the one place AA states it, and it costs no API request. AA curates the name ("GLM-5.3 License", "Modified MIT License") and links the text, so it leads. |
+| 1 | **The model's own repo** — first-party | The Hugging Face API record of the row's `url`: the card's `license` tag, its `license_name` / `license_link` when the tag is `other`, else the `license:` tag. The link is the card's `license_link`, else the repo's own LICENSE file (LICENSE-MODEL over LICENSE-CODE), else the canonical text of a well-known id. A bare `other` with no file to point at states nothing. |
+| 2 | **By hand** | `edit.py --license / --license-url`, `add.py`'s flags, or the admin page's Models tab. Credited to nobody, so it seeds the field until a source states a licence, like a hand-entered score. |
+
+A source replaces a value from its own rung or below, never one from above, and
+nothing is ever overwritten with null: a page that stops naming a licence leaves
+the last reading. `update.py` writes AA's reading in the AA pass, then
+`fill_license_from_repo()` reads the repo only for models whose licence is
+missing or came from a repo or by hand — an AA reading could not be replaced, so
+asking would cost a request for nothing. Closed reference models are skipped on
+every path. `_pending/mappings.json` lists `license` under the route that
+supplied it in `contributions`, beside the scores and Spheron's VRAM.
 
 ## GPU Fit Filter and Hosting Presets
 

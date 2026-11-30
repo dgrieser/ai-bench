@@ -41,6 +41,8 @@ METADATA_FIELDS = {
     "creator": "Creator",
     "creator_url": "Creator URL",
     "date_added": "Date Added",
+    "license": "License",
+    "license_url": "License URL",
 }
 
 METADATA_HELP = {
@@ -50,11 +52,20 @@ METADATA_HELP = {
     "creator": "Creator name, e.g. Mistral. Use 'null' to clear.",
     "creator_url": "Creator home page. Use 'null' to clear.",
     "date_added": "Date the entry was added, YYYY-MM-DD. Use 'null' to clear.",
+    "license": "Licence the weights ship under, e.g. 'Apache 2.0'. A source that states one "
+    "(Artificial Analysis, the model's own repo) replaces it on the next refresh. "
+    "Use 'null' to clear.",
+    "license_url": "Link to the licence text. Use 'null' to clear.",
 }
 
 # Where a field lives on the entry. Two of them sit inside the creator object,
 # so nothing may assume model[key].
-FIELD_PATHS = {"creator": ("creator", "name"), "creator_url": ("creator", "url")}
+FIELD_PATHS = {
+    "creator": ("creator", "name"),
+    "creator_url": ("creator", "url"),
+    "license": ("license", "name"),
+    "license_url": ("license", "url"),
+}
 
 
 def field_path(key: str) -> tuple[str, ...]:
@@ -80,6 +91,13 @@ def write_field(model: dict[str, Any], key: str, value: str | None) -> None:
             node[part] = child
         node = child
     node[path[-1]] = value
+    if path[0] == "license":
+        # A typed licence is credited to nobody, which is the hand rung of
+        # _license's ladder: whatever page the previous reading came from no
+        # longer stands behind it. Clearing both halves drops the field.
+        node["source"] = None
+        if node.get("name") is None and node.get("url") is None:
+            model.pop("license", None)
 
 
 # The provenance of the scores one run writes: the date they were read and the
@@ -331,6 +349,7 @@ def parse_metadata_value(raw: str) -> str | None:
 FIELD_PARSERS = {
     "url": parse_url_field,
     "creator_url": parse_url_field,
+    "license_url": parse_url_field,
     "date_added": parse_date_field,
 }
 
@@ -525,8 +544,17 @@ def get_missing_score_keys(doc: dict[str, Any], model: dict[str, Any]) -> list[s
     return [key for key in editable_benchmarks(doc) if scores.get(key) is None]
 
 
+# Fields a closed reference model has no value for: its weights ship under no
+# licence, so --missing would otherwise ask for one on every such row.
+OPEN_ONLY_FIELDS = {"license", "license_url"}
+
+
 def get_missing_metadata_keys(model: dict[str, Any]) -> list[str]:
-    return [key for key in METADATA_FIELDS if is_missing_text(read_field(model, key))]
+    return [
+        key for key in METADATA_FIELDS
+        if is_missing_text(read_field(model, key))
+        and not (model.get("reference") and key in OPEN_ONLY_FIELDS)
+    ]
 
 
 def collect_updates(
@@ -856,6 +884,14 @@ def main() -> int:
     vram_updates = parse_vram_updates(args)
 
     model, score_updates, metadata_updates = collect_updates(doc, args, interactive)
+    if model.get("reference") and any(
+        metadata_updates.get(key) is not None for key in OPEN_ONLY_FIELDS
+    ):
+        # Closed weights ship under no licence, and the refresh never touches
+        # these rows, so a typed one would stand for good. Clearing is allowed.
+        raise ValueError(
+            f"'{model['name']}' is a closed reference model; it carries no license."
+        )
     if not score_updates and not metadata_updates and not vram_updates:
         raise ValueError("No score or metadata updates provided.")
     if provenance_flags and not score_updates:

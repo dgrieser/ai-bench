@@ -396,7 +396,8 @@ class TestModelEdits(AnswersTestCase):
         """edit.py has a flag per field; anything else exits 2 from argparse."""
         self.assertEqual(
             set(_answers.METADATA_FIELDS),
-            {"params", "context", "url", "creator", "creator_url", "date_added"},
+            {"params", "context", "url", "creator", "creator_url", "date_added",
+             "license", "license_url"},
         )
         # The name is the model's identity, not a field: renaming it has to move
         # every mapping file with it, which is what a model-rename record is for.

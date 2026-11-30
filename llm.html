@@ -1796,6 +1796,26 @@
       color: var(--text);
     }
 
+    .license {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .license a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .license a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
     .mono,
     .num {
       font-family: var(--font-mono);
@@ -5959,6 +5979,7 @@
         { key: "creator", minWidth: 90, initialWidth: 90 },
         { key: "params", className: "mono head-right", minWidth: 100, initialWidth: 100 },
         { key: "context", className: "mono head-right", minWidth: 100, initialWidth: 100 },
+        { key: "license", minWidth: 90, initialWidth: 120 },
         { key: "vram_fp16", className: "mono head-right", minWidth: 90, initialWidth: 90 },
         { key: "vram_int8", className: "mono head-right", minWidth: 90, initialWidth: 90 },
         { key: "vram_int4", className: "mono head-right", minWidth: 90, initialWidth: 90 }
@@ -7570,6 +7591,9 @@
         if (key === "context") {
           return parseUnitNumber(model.context);
         }
+        if (key === "license") {
+          return licenseName(model) || null;
+        }
         if (key === "vram_fp16") {
           return model.vram?.fp16 ?? NaN;
         }
@@ -7783,7 +7807,7 @@
               // Lower-is-better columns are not listed here: "desc" already
               // sorts them best-first (see sortModels), so the first click
               // behaves like every other benchmark column.
-              state.sort.direction = (key === "name" || key === "creator" ||
+              state.sort.direction = (key === "name" || key === "creator" || key === "license" ||
                 key === "vram_fp16" || key === "vram_int8" || key === "vram_int4") ? "asc" : "desc";
             }
 
@@ -9401,6 +9425,7 @@
             <td class="creator">${creatorUrl ? `<a href="${escapeAttr(creatorUrl)}" target="_blank" rel="noopener noreferrer">${creatorName}</a>` : creatorName}</td>
             <td class="mono">${formatParams(model.params)}</td>
             <td class="mono">${formatContext(model.context)}</td>
+            ${renderLicenseCell(model)}
             ${renderVramCell(model.vram?.fp16)}
             ${renderVramCell(model.vram?.int8)}
             ${renderVramCell(model.vram?.int4)}
@@ -9869,6 +9894,8 @@
               <dd>${formatParams(model.params)}</dd>
               <dt>Context</dt>
               <dd>${formatContext(model.context)}</dd>
+              <dt>License</dt>
+              <dd>${renderLicense(model)}</dd>
               ${vramRows}
               ${aaVariantRow(model)}
               <dt>Added</dt>
@@ -10635,6 +10662,35 @@
         if (!slug) return "";
         const variant = model.aa_variant || {};
         return `Artificial Analysis run: ${variant.slug === slug && variant.name ? variant.name : slug}`;
+      }
+
+      // The licence the weights ship under: { name, url, source } in llm.json,
+      // read off Artificial Analysis' model page, else the model's own repo,
+      // else typed in by hand. Closed reference models carry none.
+      function licenseName(model) {
+        const name = model?.license?.name;
+        return typeof name === "string" ? name.trim() : "";
+      }
+
+      function renderLicense(model) {
+        const name = licenseName(model);
+        const url = recentLinkUrl(model?.license?.url);
+        if (!name) {
+          return url
+            ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">License</a>`
+            : "-";
+        }
+        return url
+          ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
+          : escapeHtml(name);
+      }
+
+      // Long names ("Llama 3.1 Community License") ellipsize in the column;
+      // the title carries the whole name.
+      function renderLicenseCell(model) {
+        const name = licenseName(model);
+        const title = name ? ` title="${escapeAttr(name)}"` : "";
+        return `<td class="license"${title}>${renderLicense(model)}</td>`;
       }
 
       function aaVariantRow(model) {
@@ -12814,6 +12870,8 @@
         ["url", (model) => model.url],
         ["params", (model) => model.params],
         ["context", (model) => model.context],
+        ["license", (model) => model.license?.name],
+        ["license_url", (model) => model.license?.url],
         ["creator_name", (model) => model.creator?.name],
         ["creator_url", (model) => model.creator?.url],
         ["vram_fp16", (model) => model.vram?.fp16],

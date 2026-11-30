@@ -1671,9 +1671,11 @@ const normSlug = (value) => String(value ?? "").toLowerCase()
   .replace(/-+/g, "-")
   .replace(/^-|-$/g, "");
 
-/* The six fields add.py asks for, which are exactly the ones edit.py can change
-   afterwards. Two of them live inside the creator object, so nothing may read
-   model[key] blindly. */
+/* The fields add.py takes, which are exactly the ones edit.py can change
+   afterwards. Four of them live inside the creator and license objects, so
+   nothing may read model[key] blindly. The licence is filled by the refresh
+   (Artificial Analysis, then the model's own repo); a typed one only stands
+   until a source states one. */
 const META_FIELDS = [
   ["params", "text", "123B, or 230B-A10B"],
   ["context", "text", "256k"],
@@ -1681,12 +1683,16 @@ const META_FIELDS = [
   ["creator", "text", "Mistral"],
   ["creator_url", "url", "https://mistral.ai/"],
   ["date_added", "date", ""],
+  ["license", "text", "Apache 2.0"],
+  ["license_url", "url", "https://www.apache.org/licenses/LICENSE-2.0"],
 ];
 
 const readField = (model, key) => (
   key === "creator" ? model?.creator?.name
     : key === "creator_url" ? model?.creator?.url
-      : model?.[key]
+      : key === "license" ? model?.license?.name
+        : key === "license_url" ? model?.license?.url
+          : model?.[key]
 ) ?? "";
 
 /* Three of those fields say the same handful of things over and over -- 44
@@ -4214,7 +4220,7 @@ function renderAddModel(draft, index, flying, { question = null, onCommit = null
      fields per card is a lot of scrolling for what add.py fills from AA. */
   more = el("details", { open: Object.keys(draft.fields).length > 0 });
   more.append(el("summary", { className: "note-text", style: "cursor:pointer" },
-    "Details (optional): params, context, url, creator"));
+    "Details (optional): params, context, url, creator, license"));
   for (const [field, type, placeholder] of META_FIELDS) {
     if (field === "date_added") continue;   // add.py stamps the day it runs
     const input = el("input", { type, placeholder, value: draft.fields[field] ?? "" });
@@ -6226,7 +6232,7 @@ const asValues = (value) => (value === undefined || value === null ? null
   : Array.isArray(value) ? value : [value]);
 const mapFileValue = (rid, subject) => asValues(state.mapIndex.doc?.files?.[rid]?.[subject]);
 const mapRejected = (rid, subject) => state.mapIndex.doc?.rejections?.[rid]?.[subject] || [];
-const benchShort = (key) => (key === "vram" ? "VRAM"
+const benchShort = (key) => (key === "vram" ? "VRAM" : key === "license" ? "License"
   : state.llm?.benchmarks?.[key]?.short_name || state.llm?.benchmarks?.[key]?.name || key);
 
 /* The matcher's exact tier is normalized equality (normSlug above), and

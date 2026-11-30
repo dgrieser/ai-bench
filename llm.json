@@ -21,6 +21,10 @@
       "label": "Context",
       "description": "Largest context window the creator advertises, in tokens (128k, 256k, 1m)."
     },
+    "license": {
+      "label": "License",
+      "description": "The licence the open weights ship under, linked to its text. Read off the Artificial Analysis model page, else the model's own weights repository, else entered by hand. Closed reference models have none."
+    },
     "vram_fp16": {
       "label": "FP16",
       "sortLabel": "VRAM FP16",
