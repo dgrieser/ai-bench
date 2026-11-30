@@ -89,7 +89,8 @@ class TestEditMetadata(ScriptTestCase):
         """The two sets are the same on purpose: nothing is entered once and frozen."""
         self.assertEqual(
             set(edit.METADATA_FIELDS),
-            {"params", "context", "url", "creator", "creator_url", "date_added"},
+            {"params", "context", "url", "creator", "creator_url", "date_added",
+             "license", "license_url"},
         )
         result = self.run_script(
             "edit.py",

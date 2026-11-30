@@ -51,6 +51,7 @@ import fetch_arena
 import fetch_arc_prize
 from _context import format_context_tokens, snap_context_tokens
 from _params import fetch_hf_params, normalize_params
+import _license
 from _precedence import (
     AA_CODING_AGENTS_SOURCE_URL,
     AGENTS_LAST_EXAM_SOURCE_URL,
@@ -1592,6 +1593,19 @@ def update_scores(
                     updated += 1
                     changes.append((slug, "params", old_params, new_params))
 
+            # The licence the model page states, credited to that page. AA
+            # leads the licence ladder (_license.RANK_AA), and a page that
+            # states none leaves whatever is stored.
+            aa_license = aa_model.get("license")
+            if isinstance(aa_license, dict):
+                updated += _license.apply_license(
+                    model,
+                    _license.make_license(
+                        aa_license.get("name"), aa_license.get("url"), aa_license.get("source")
+                    ),
+                    changes,
+                )
+
         if not fill_urls_only:
             variant = aa_variant_record(aa_model)
             if model.get("aa_variant") != variant:
@@ -1978,6 +1992,25 @@ def fill_missing_params_from_huggingface(
         filled += 1
         changes.append((slug, "params", old_params, new_params))
 
+    return filled, changes
+
+
+def fill_license_from_repo(
+    doc: dict[str, Any]
+) -> tuple[int, list[tuple[str, str, Any, Any]]]:
+    """The licence the model's own weights repo states, under AA's.
+
+    Runs after the AA pass, and reads only the repos of models whose licence
+    is missing or was itself read from a repo or typed in by hand: a licence
+    AA stated outranks the repo (_license.RANK_AA), so asking would cost a
+    request for an answer that could not land.
+    """
+    filled = 0
+    changes: list[tuple[str, str, Any, Any]] = []
+    for model in doc.get("models", []):
+        if not isinstance(model.get("name"), str) or not _license.needs_repo_license(model):
+            continue
+        filled += _license.apply_license(model, _license.fetch_hf_license(model.get("url")), changes)
     return filled, changes
 
 
@@ -4183,6 +4216,7 @@ def main() -> int:
     hf_matched = 0
     hf_updated = 0
     hf_params_filled = 0
+    hf_license_filled = 0
     if not args.skip_huggingface:
         huggingface_by_slug = source_data(
             fetch_failures, fetch_huggingface_data, huggingface_path, huggingface_mapping_path
@@ -4204,6 +4238,13 @@ def main() -> int:
                 doc,
             )
             changes.extend(hf_params_changes)
+            hf_license_filled, hf_license_changes = source_update(
+                failed_sources, (0, []),
+                "fill_license_from_repo",
+                fill_license_from_repo,
+                doc,
+            )
+            changes.extend(hf_license_changes)
 
     toolathlon_by_slug: dict[str, dict[str, Any]] = {}
     toolathlon_matched = 0
@@ -4789,6 +4830,7 @@ def main() -> int:
         print(f"{action} from huggingface: {hf_updated}")
         if not args.fill_source_urls:
             print(f"params values filled from huggingface: {hf_params_filled}")
+            print(f"license values filled from huggingface: {hf_license_filled}")
     if not args.skip_toolathlon:
         print(f"{action} from toolathlon: {toolathlon_updated}")
     if not args.skip_programbench:

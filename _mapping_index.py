@@ -85,6 +85,9 @@ OTHER = "other"
 # Not a score: Spheron's mapping supplies the VRAM columns, which the Models
 # tab lists beside the scores so the route does not look idle.
 VRAM = "vram"
+# Not a score either: the model's licence, credited to the page it was read
+# from (an AA model page, the model's own repo, or nobody for a hand entry).
+LICENSE = "license"
 
 
 def route_id(route: str, kind: str) -> str:
@@ -234,6 +237,9 @@ def contributions(doc: dict[str, Any], pages: dict[str, list[str]] | None = None
             by_route.setdefault(attribute(sources.get(key), table), []).append(key)
         if any(v for v in (model.get("vram") or {}).values()):
             by_route.setdefault("update_spheron_mapping.py *", []).append(VRAM)
+        model_license = model.get("license")
+        if isinstance(model_license, dict) and model_license.get("name"):
+            by_route.setdefault(attribute(model_license.get("source"), table), []).append(LICENSE)
         if by_route:
             out[model["name"]] = by_route
     return out
