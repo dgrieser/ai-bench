@@ -1,3 +1,17 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-11-29 - Korea Telecom",
+      "question": "Carry newly released closed model 'midm-k-3-0-pro' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "midm-k-3-0-pro",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    }
+  ]
 }
