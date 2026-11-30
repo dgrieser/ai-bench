@@ -1,3 +1,80 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-1-pro",
+          "reason": "the same name without the vendor prefix: exact to kimi-pro-latest, most components match"
+        }
+      ],
+      "context": {
+        "known": 446,
+        "mapped": {
+          "kimi-k3-1-pro": [
+            "moonshotai/kimi-k3.1-pro"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "~moonshotai/kimi-latest"
+          },
+          {
+            "mapped_to": [
+              "kimi-k3-1-pro"
+            ],
+            "name": "moonshotai/kimi-k3.1-pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "moonshotai/kimi-k2"
+          },
+          {
+            "mapped_to": [
+              "kimi-k3"
+            ],
+            "name": "moonshotai/kimi-k3"
+          },
+          {
+            "mapped_to": [
+              "kimi-k2-5"
+            ],
+            "name": "moonshotai/kimi-k2.5"
+          },
+          {
+            "mapped_to": [
+              "kimi-k2-6"
+            ],
+            "name": "moonshotai/kimi-k2.6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "moonshotai/kimi-k2-0905"
+          },
+          {
+            "mapped_to": [
+              "kimi-k2-thinking"
+            ],
+            "name": "moonshotai/kimi-k2-thinking"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model '~moonshotai/kimi-pro-latest' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/~moonshotai/kimi-pro-latest",
+      "subject": "~moonshotai/kimi-pro-latest",
+      "universe": "models"
+    }
+  ]
 }
