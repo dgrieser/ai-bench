@@ -113513,7 +113513,7 @@
         }
       },
       "aa_variant": {
-        "slug": "step-5",
+        "slug": "step-5-preview",
         "name": "Step 5 Preview"
       },
       "scores_refusal": {
@@ -135129,7 +135129,7 @@
         "simpleqa_verified": null,
         "aa_lcr": 79,
         "critpt": null,
-        "critpt_2_0": null,
+        "critpt_2_0": 57.7,
         "critpt_hard_2_0": 30.5,
         "aime_2026": null,
         "aime_2025": null,
@@ -135257,7 +135257,7 @@
         "simpleqa_verified": null,
         "aa_lcr": "2026-11-27",
         "critpt": null,
-        "critpt_2_0": null,
+        "critpt_2_0": "2026-11-30",
         "critpt_hard_2_0": "2026-11-27",
         "aime_2026": null,
         "aime_2025": null,
@@ -135385,7 +135385,7 @@
         "simpleqa_verified": null,
         "aa_lcr": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
         "critpt": null,
-        "critpt_2_0": null,
+        "critpt_2_0": "https://artificialanalysis.ai/evaluations/critpt-v2",
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/ernie-5-5-flash",
         "aime_2026": null,
         "aime_2025": null,
@@ -135590,6 +135590,13 @@
             "date": "2026-11-27",
             "score": 79,
             "source": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+          }
+        ],
+        "critpt_2_0": [
+          {
+            "date": "2026-11-30",
+            "score": 57.7,
+            "source": "https://artificialanalysis.ai/evaluations/critpt-v2"
           }
         ],
         "critpt_hard_2_0": [
