@@ -17,5 +17,19 @@
       }
     ],
     "date": "2026-11-24"
+  },
+  "step-5-preview": {
+    "all": [
+      {
+        "op": "starts_with",
+        "value": "SHSLab/Step-5"
+      },
+      {
+        "op": "contains",
+        "value": "preview",
+        "not": true
+      }
+    ],
+    "date": "2026-11-30"
   }
 }
