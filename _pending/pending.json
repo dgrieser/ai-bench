@@ -1,21 +1,886 @@
 {
   "questions": [
     {
-      "candidates": [],
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "real_swe_1_1",
+          "reason": "the same name without its first 1 word(s): exact to swe-pass-1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_atlas_1_1",
+          "reason": "the same name without its first 1 word(s): exact to swe-pass-1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_marathon_1_1",
+          "reason": "the same name without its first 1 word(s): exact to swe-pass-1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "real_swe_1_0",
+          "reason": "the same name without its first 1 word(s): exact to swe-pass-1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_atlas_rf_1_1",
+          "reason": "the same name without its first 1 word(s): exact to swe-pass-1, most components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "swe_marathon_1_1": [
+            "SWE Marathon v1.1",
+            "SWE-Marathon (v1.1)",
+            "SWE-Marathon v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "vals-ai/finance_agent (all_pass)"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_public"
+            ],
+            "name": "ScaleAI/SWE-bench_Pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "ScaleAI/SWE-bench_Pro (SWE_Bench_Pro_hard)"
+          }
+        ]
+      },
       "default": null,
       "if_previous": null,
-      "note": "released 2026-12-01 - Amazon - https://huggingface.co/Amazon-FMR/Ergo",
-      "question": "Add newly released model 'amazon-ergo' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
+      "note": null,
+      "question": "Map HF label 'AI SWE pass@1' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
       "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "subject": "amazon-ergo",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
+      "subject": "AI SWE pass@1",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_lcr",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gdpval_aa",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "itbench_aa",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_briefcase",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "cwe_bench_aa",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, all components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "aa_briefcase": [
+            "AA-Briefcase",
+            "AA-Briefcase (Elo)",
+            "AA-Briefcase v1.1",
+            "AA-Briefcase v1.1 (Elo-score)"
+          ],
+          "aa_lcr": [
+            "AA LCR",
+            "AA-LCR",
+            "AA-LCR Long-context reasoning",
+            "AA-LCR v1.1",
+            "AA.LCR"
+          ],
+          "gdpval_aa": [
+            "GDPVal v2",
+            "GDPVal-AA Real-world professional tasks (Elo)",
+            "GDPVal-AA v2",
+            "GDPVal-AA v2.1",
+            "GDPval-AA 2.1",
+            "GDPval-AA v2",
+            "GDPval-AA v2 (Elo)",
+            "GDPval-AA v2.1 (Elo-score)",
+            "GDPval-AA-V2",
+            "GDPval-AA-V2 (Elo)"
+          ],
+          "itbench_aa": [
+            "ITBench"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "AutomationBench-AA"
+          },
+          {
+            "mapped_to": [
+              "automation_bench_aa"
+            ],
+            "name": "AutomationBench-AA v1.0.6"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AutomationBench-AA AA score' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "AutomationBench-AA AA score",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_briefcase",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_1",
+          "reason": "the same name without its first 1 word(s): exact to aa-1-1-elo, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_0",
+          "reason": "the same name without its first 1 word(s): exact to aa-1-1-elo, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_accuracy_1_1",
+          "reason": "the same name without its first 1 word(s): exact to aa-1-1-elo, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_hallucination_1_1",
+          "reason": "the same name without its first 1 word(s): exact to aa-1-1-elo, most components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "aa_briefcase": [
+            "AA-Briefcase",
+            "AA-Briefcase (Elo)",
+            "AA-Briefcase v1.1",
+            "AA-Briefcase v1.1 (Elo-score)"
+          ],
+          "aa_omniscience_1_0": [
+            "AA Omniscience (index)",
+            "AA-Omni-Public Index",
+            "AA-Omni. Index",
+            "AA-Omniscience",
+            "AA-Omniscience (public)",
+            "AA-Omniscience Index",
+            "AA-Omniscience Index (public set)"
+          ],
+          "aa_omniscience_1_1": [
+            "AA-Omniscience v1.1 score"
+          ],
+          "aa_omniscience_accuracy_1_1": [
+            "OmniScience — Accuracy"
+          ],
+          "aa_omniscience_hallucination_1_1": [
+            "AA-Omniscience v1.1 non-hallucination rate",
+            "OmniScience — Non-Hallucination"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase v1.1 (Elo-score)"
+          },
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase (Elo)"
+          },
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase v1.1"
+          },
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Briefcase-AA 1.1 Elo' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "Briefcase-AA 1.1 Elo",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "scicode",
+          "reason": "the first 1 word(s) of the label: exact to code, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "livecodebench",
+          "reason": "the first 1 word(s) of the label: exact to code, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_0",
+          "reason": "the first 1 word(s) of the label: exact to code, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_1",
+          "reason": "the first 1 word(s) of the label: exact to code, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_2_0",
+          "reason": "the first 1 word(s) of the label: exact to code, substring match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "frontiercode_2_0": [
+            "FrontierCode v2.0 stirrup v0.2.1"
+          ],
+          "livecodebench": [
+            "Competitive coding LiveCodeBench v6",
+            "LCB v6",
+            "Live Code Bench v6",
+            "Live-Code-Bench-V6",
+            "LiveCodeBench (Mean@4)",
+            "LiveCodeBench (Pass@1)",
+            "LiveCodeBench (pass@1)",
+            "LiveCodeBench (v1–v6 cumul)",
+            "LiveCodeBench (v6 2025-08–2025-05)",
+            "LiveCodeBench (v6)",
+            "LiveCodeBench v6",
+            "LiveCodeBench v6 (02/2025-05/2025)",
+            "LiveCodeBench v6 (25.02-25.05)",
+            "LiveCodeBench v6 (Feb–May)",
+            "LiveCodeBench v6 Competitive coding",
+            "LiveCodeBench-V6",
+            "LiveCodeBench-v6",
+            "LiveCodeBenchV6",
+            "LiveCodeBenchv6"
+          ],
+          "scicode": [
+            "SciCode",
+            "SciCode (wbg)",
+            "SciCode Scientific coding",
+            "Scicode"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Code Quality Rubric score' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "Code Quality Rubric score",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "deepswe_1_1",
+          "reason": "exact to DeepSWE pass@1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepswe_1_0",
+          "reason": "exact to DeepSWE pass@1, most components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "deepswe_1_1": [
+            "Agentic coding DeepSWE 1.1",
+            "DeepSWE (v1.1)",
+            "DeepSWE 1.1",
+            "DeepSWE v1.1",
+            "DeepSWE v1.1 (Resolved)",
+            "DeepSWE v1.1 mini-swe-agent v2.4.6"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "deepswe_1_1"
+            ],
+            "name": "DeepSWE 1.1"
+          },
+          {
+            "mapped_to": [
+              "deepswe_1_1"
+            ],
+            "name": "DeepSWE v1.1"
+          },
+          {
+            "mapped_to": [
+              "deepswe_1_1"
+            ],
+            "name": "DeepSWE (v1.1)"
+          },
+          {
+            "mapped_to": [
+              "deepswe_1_1"
+            ],
+            "name": "DeepSWE v1.1 (Resolved)"
+          },
+          {
+            "mapped_to": [
+              "deepswe_1_1"
+            ],
+            "name": "Agentic coding DeepSWE 1.1"
+          },
+          {
+            "mapped_to": [
+              "deepswe_1_1"
+            ],
+            "name": "DeepSWE v1.1 mini-swe-agent v2.4.6"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'DeepSWE pass@1' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "DeepSWE pass@1",
+      "universe": "benchmarks"
     },
     {
       "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'FrontierML Score' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "FrontierML Score",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "frontierswe_1_0",
+          "reason": "the first 1 word(s) of the label: exact to frontierswe, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontierswe_2_0",
+          "reason": "the first 1 word(s) of the label: exact to frontierswe, substring match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'FrontierSWE v2 Score' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "FrontierSWE v2 Score",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "gdpval_aa",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_0",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_accuracy_1_0",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_hallucination_1_0",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_1",
+          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "aa_omniscience_1_0": [
+            "AA Omniscience (index)",
+            "AA-Omni-Public Index",
+            "AA-Omni. Index",
+            "AA-Omniscience",
+            "AA-Omniscience (public)",
+            "AA-Omniscience Index",
+            "AA-Omniscience Index (public set)"
+          ],
+          "aa_omniscience_1_1": [
+            "AA-Omniscience v1.1 score"
+          ],
+          "aa_omniscience_accuracy_1_0": [
+            "AA-Omni. Accuracy",
+            "AA-Omniscience (accuracy)",
+            "AA-Omniscience Accuracy",
+            "AA-Omniscience Accuracy (public set)",
+            "AA-Omniscience Accuracy Factual accuracy",
+            "AA-Omniscience accuracy (public)"
+          ],
+          "aa_omniscience_hallucination_1_0": [
+            "AA-Omni. Non-Halluc.",
+            "AA-Omniscience Non-Hallucination Rate",
+            "AA-Omniscience non-hallucination (public)"
+          ],
+          "gdpval_aa": [
+            "GDPVal v2",
+            "GDPVal-AA Real-world professional tasks (Elo)",
+            "GDPVal-AA v2",
+            "GDPVal-AA v2.1",
+            "GDPval-AA 2.1",
+            "GDPval-AA v2",
+            "GDPval-AA v2 (Elo)",
+            "GDPval-AA v2.1 (Elo-score)",
+            "GDPval-AA-V2",
+            "GDPval-AA-V2 (Elo)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gdpval_aa"
+            ],
+            "name": "GDPval-AA 2.1"
+          },
+          {
+            "mapped_to": [
+              "gdpval_aa"
+            ],
+            "name": "GDPVal-AA v2.1"
+          },
+          {
+            "mapped_to": [
+              "gdpval_aa"
+            ],
+            "name": "GDPval-AA v2.1 (Elo-score)"
+          },
+          {
+            "mapped_to": [
+              "gdpval_aa"
+            ],
+            "name": "GDPVal-AA v2"
+          },
+          {
+            "mapped_to": [
+              "gdpval_aa"
+            ],
+            "name": "GDPval-AA v2"
+          },
+          {
+            "mapped_to": [
+              "gdpval_aa"
+            ],
+            "name": "GDPval-AA-V2"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDPval-AA (Elo)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDPval-AA v2 (ELO)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'GDPval-AA 1.0 Weighted score' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "GDPval-AA 1.0 Weighted score",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "programbench_almost",
+          "reason": "the same name spelled without punctuation, as 'ProgramBench: Almost Resolved'"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "programbench_almost": [
+            "ProgramBench (Almost Solved)",
+            "ProgramBench (Almost@1)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "programbench_almost"
+            ],
+            "name": "ProgramBench (Almost@1)"
+          },
+          {
+            "mapped_to": [
+              "programbench_almost"
+            ],
+            "name": "ProgramBench (Almost Solved)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'ProgramBench Almost resolved' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "ProgramBench Almost resolved",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_4_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_2_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_3_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_4_1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_science_0_1",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "terminal_bench_2_0": [
+            "Terminal Bench 2",
+            "Terminal Bench 2.0",
+            "Terminal Bench 2.0 (Acc)",
+            "Terminal Bench Core 2.0",
+            "Terminal-Bench 2.0",
+            "Terminal-Bench 2.0 (Terminus-2)",
+            "TerminalBench(acc)",
+            "harborframework/terminal-bench-2.0 (terminalbench_2)"
+          ],
+          "terminal_bench_3_0": [
+            "Terminal Bench 3.0",
+            "Terminal-Bench 3.0 (Pass@1)",
+            "harborframework/terminal-bench (terminalbench_3)"
+          ],
+          "terminal_bench_4_0": [
+            "Terminal Bench 4",
+            "Terminal Bench 4.0",
+            "Terminal Bench Core 4.0",
+            "Terminal Bench v4.0 mini-swe-agent v2.4.6",
+            "Terminal-Bench 4",
+            "Terminal-Bench 4.0",
+            "Terminal-Bench 4.0 (Pass@1)",
+            "TerminalBench 4.0",
+            "harborframework/terminal-bench (terminalbench_4)",
+            "harborframework/terminal-bench-4.0 (terminalbench_4)"
+          ],
+          "terminal_bench_4_1": [
+            "Terminal Bench 4.1",
+            "Terminal Bench Core 4.1",
+            "Terminal-Bench 4.1",
+            "Terminal-Bench 4.1 (Pass@1)",
+            "harborframework/terminal-bench (terminalbench_4_1)"
+          ],
+          "terminal_bench_science_0_1": [
+            "Terminal-Bench-Science 0.1",
+            "harborframework/terminal-bench-science (terminalbenchscience_0_1)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "terminal_bench_4_0"
+            ],
+            "name": "Terminal-Bench 4.0 (Pass@1)"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_4_1"
+            ],
+            "name": "Terminal-Bench 4.1 (Pass@1)"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_3_0"
+            ],
+            "name": "Terminal-Bench 3.0 (Pass@1)"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_4_0"
+            ],
+            "name": "Terminal Bench 4.0"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_4_0"
+            ],
+            "name": "Terminal-Bench 4.0"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_4_0"
+            ],
+            "name": "Terminal Bench Core 4.0"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Terminal-Bench 4.0 (Terminus-2)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Terminal-Bench 4.0 (Claude Code)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Terminal-Bench 4.0 pass@1' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "Terminal-Bench 4.0 pass@1",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_science_0_1",
+          "reason": "exact to Terminal-Bench Science 0.1 pass@1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_2_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_3_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_4_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "terminal_bench_hard",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 1749,
+        "mapped": {
+          "terminal_bench_2_0": [
+            "Terminal Bench 2",
+            "Terminal Bench 2.0",
+            "Terminal Bench 2.0 (Acc)",
+            "Terminal Bench Core 2.0",
+            "Terminal-Bench 2.0",
+            "Terminal-Bench 2.0 (Terminus-2)",
+            "TerminalBench(acc)",
+            "harborframework/terminal-bench-2.0 (terminalbench_2)"
+          ],
+          "terminal_bench_3_0": [
+            "Terminal Bench 3.0",
+            "Terminal-Bench 3.0 (Pass@1)",
+            "harborframework/terminal-bench (terminalbench_3)"
+          ],
+          "terminal_bench_4_0": [
+            "Terminal Bench 4",
+            "Terminal Bench 4.0",
+            "Terminal Bench Core 4.0",
+            "Terminal Bench v4.0 mini-swe-agent v2.4.6",
+            "Terminal-Bench 4",
+            "Terminal-Bench 4.0",
+            "Terminal-Bench 4.0 (Pass@1)",
+            "TerminalBench 4.0",
+            "harborframework/terminal-bench (terminalbench_4)",
+            "harborframework/terminal-bench-4.0 (terminalbench_4)"
+          ],
+          "terminal_bench_hard": [
+            "Terminal Bench (hard subset)",
+            "Terminal Bench Hard",
+            "Terminal-Bench Hard"
+          ],
+          "terminal_bench_science_0_1": [
+            "Terminal-Bench-Science 0.1",
+            "harborframework/terminal-bench-science (terminalbenchscience_0_1)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "terminal_bench_science_0_1"
+            ],
+            "name": "Terminal-Bench-Science 0.1"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_3_0"
+            ],
+            "name": "Terminal-Bench 3.0 (Pass@1)"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_4_0"
+            ],
+            "name": "Terminal-Bench 4.0 (Pass@1)"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_science_0_1"
+            ],
+            "name": "harborframework/terminal-bench-science (terminalbenchscience_0_1)"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_2_1"
+            ],
+            "name": "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_2_0"
+            ],
+            "name": "Terminal Bench 2.0"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_3_0"
+            ],
+            "name": "Terminal Bench 3.0"
+          },
+          {
+            "mapped_to": [
+              "terminal_bench_4_0"
+            ],
+            "name": "Terminal Bench 4.0"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Terminal-Bench Science 0.1 pass@1' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "Terminal-Bench Science 0.1 pass@1",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Ultra Long Horizon pass@1' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "subject": "Ultra Long Horizon pass@1",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "amazon-ergo",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
       "default": null,
       "if_previous": null,
       "note": null,
@@ -24,6 +889,24 @@
       "route_kind": "mapping",
       "source_url": "https://openrouter.ai/amazon/ergo-1.0",
       "subject": "amazon/ergo-1.0",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "amazon-ergo",
+          "reason": "exact to Ergo, substring match"
+        }
+      ],
+      "default": "amazon-ergo",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'Amazon-FMR/Ergo' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/Amazon-FMR/Ergo/",
+      "subject": "Amazon-FMR/Ergo",
       "universe": "models"
     }
   ]
