@@ -4,98 +4,121 @@
       "candidates": [],
       "default": null,
       "if_previous": null,
-      "note": "released 2026-11-30 - Microsoft",
-      "question": "Carry newly released closed model 'mai-code-2-1' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "mai-code-2-1",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "mai-code-2",
-          "reason": "exact to mai code 2, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mai-code-2-flash",
-          "reason": "exact to mai code 2, substring match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
       "note": null,
-      "question": "Map Coding Agent Index model 'mai code 2' to llm.json model",
-      "route": "update_aa_coding_agents_mapping.py",
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (animation)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-      "subject": "mai code 2",
-      "universe": "models"
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (animation)",
+      "universe": "benchmarks"
     },
     {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "mai-code-2",
-          "reason": "exact to mai code 2.1, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mai-code-2-flash",
-          "reason": "exact to mai code 2.1, most components match"
-        }
-      ],
+      "candidates": [],
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Coding Agent Index model 'mai code 2.1' to llm.json model",
-      "route": "update_aa_coding_agents_mapping.py",
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (camera)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-      "subject": "mai code 2.1",
-      "universe": "models"
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (camera)",
+      "universe": "benchmarks"
     },
     {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "mai-code-2",
-          "reason": "exact to mai-code-2-flash, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mai-code-2-1",
-          "reason": "exact to mai-code-2-flash, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mimo-v2-flash",
-          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mimo-v2-flash-reasoning",
-          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-2-6-flash",
-          "reason": "the same name without its first 2 word(s): exact to 2-flash, all components match"
-        }
-      ],
+      "candidates": [],
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Which Artificial Analysis slug is llm.json model 'mai-code-2-flash'?",
-      "route": "update_artificialanalysis_mapping.py",
-      "route_kind": "aa-mapping",
-      "source_url": "https://microsoft.ai/models/mai-code-2/",
-      "subject": "mai-code-2-flash",
-      "universe": "aa-slugs"
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (first_submission)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (first_submission)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (image_to_mesh)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (image_to_mesh)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (overall)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (overall)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (psd_composition)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (psd_composition)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (rendering)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (rendering)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (retopology)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (retopology)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (scene_layout)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (scene_layout)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AllSpark-Research/GameAtlas (uv_unwrapping)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
+      "subject": "AllSpark-Research/GameAtlas (uv_unwrapping)",
+      "universe": "benchmarks"
     },
     {
       "candidates": [
@@ -200,6 +223,18 @@
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'scaledown/toolcall' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/scaledown/toolcall",
+      "subject": "scaledown/toolcall",
+      "universe": "models"
     },
     {
       "candidates": [
