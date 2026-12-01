@@ -763,10 +763,6 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'stepfun/step-5'"
-        },
-        {
-          "kind": "queue",
-          "text": "openrouter asks about 'stepfun/step-5', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -1642,16 +1638,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_openrouter_mapping.py",
-          "route_kind": "mapping",
-          "subject": "stepfun/step-5",
-          "if_previous": null,
-          "source_url": "https://openrouter.ai/stepfun/step-5",
-          "preview": false
-        }
-      ]
+      "queue": []
     }
   ],
   "done": [
