@@ -761,6 +761,10 @@
           "text": "Artificial Analysis lists step-5 as 'Step 5', released 2026-11-30 -- no 'preview' in the name"
         },
         {
+          "kind": "mapping",
+          "text": "openrouter lists it as 'stepfun/step-5'"
+        },
+        {
           "kind": "queue",
           "text": "openrouter asks about 'stepfun/step-5', with this entry as a candidate"
         }
@@ -823,10 +827,19 @@
           "route": "update_openrouter_mapping.py",
           "route_kind": "*",
           "source": "openrouter",
+          "subject": "stepfun/step-5",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "*",
+          "source": "openrouter",
           "subject": "stepfun/step-5-preview",
           "preview": true,
-          "suggest": "keep",
-          "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+          "suggest": "park",
+          "why": "the release is mapped here too ('stepfun/step-5'); parking the preview row leaves only the release to read"
         },
         {
           "route": "update_spheron_mapping.py",
