@@ -12297,6 +12297,7 @@
    "Computer use OSWorld-Verified": "osworld_verified",
    "Computing Resources": "__unmappable__",
    "Context": "__unmappable__",
+   "Context window": "__unmappable__",
    "CookieBench": "__unmappable__",
    "CorpFin v2": "__unmappable__",
    "CorpusQA 1M (ACC)": "__unmappable__",
@@ -13619,6 +13620,7 @@
    "llamaindex/ParseBench-2 (tables)": "__unmappable__",
    "llamaindex/ParseBench-2 (text)": "__unmappable__",
    "math": "__unmappable__",
+   "max_tokens": "__unmappable__",
    "mercor/APEX-SWE": "__unmappable__",
    "mercor/APEX-v1-extended (apex-v1)": "__unmappable__",
    "mercor/apex-agents": "apex_agents_1_0",
@@ -13637,6 +13639,8 @@
    "sapbot/ask-my-agent-bench-2 (fallback)": "__unmappable__",
    "stem": "__unmappable__",
    "tau3-Banking Agentic tool use": "tau3_bench_banking",
+   "temperature": "__unmappable__",
+   "top_p": "__unmappable__",
    "vals-ai/finance_agent (adjustments)": "__unmappable__",
    "vals-ai/finance_agent (all_pass)": "__unmappable__",
    "vals-ai/finance_agent (comparables)": "__unmappable__",
@@ -14635,6 +14639,7 @@
    "z-ai/glm-5.3-flashx": "__unmappable__",
    "z-ai/glm-5.3-flashx-legal": "__unmappable__",
    "z-ai/glm-5.3-prime": "__unmappable__",
+   "z-ai/glm-5.4": "glm-5-4",
    "z-ai/glm-5v-turbo": "__closed_weights__",
    "~anthropic/claude-fable-latest": "__unmappable__",
    "~anthropic/claude-haiku-latest": "__unmappable__",
@@ -15324,6 +15329,7 @@
    "Opus 5.5": "claude-opus-5-5",
    "Qwen 3 Coder 480B": "qwen3-coder-480b-a35b-instruct",
    "Qwen3.8-Max-0902": "__unmappable__",
+   "Qwen4 Max": "__unmappable__",
    "SWE-1.7 Lightning": "__closed_weights__",
    "Sonnet 5": "claude-sonnet-5",
    "Sonnet 5.5": "claude-sonnet-5-5"
@@ -15989,6 +15995,12 @@
    [
     "update_llmstats_mapping.py llmstats-model",
     "phi-4-mini-reasoning"
+   ]
+  ],
+  "qwen4-max": [
+   [
+    "update_tbench_mapping.py *",
+    "Qwen4 Max"
    ]
   ],
   "qwq-32b": [
@@ -20676,220 +20688,6 @@
      0
     ]
    ],
-   "osworld_2_0": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
-   "osworld_2_1_partial": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
    "scicode": [
     [
      "glm-4-5-air",
@@ -21459,90 +21257,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ]
   }
