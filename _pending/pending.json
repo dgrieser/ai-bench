@@ -1,234 +1,86 @@
 {
   "questions": [
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'Context window' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "subject": "Context window",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'max_tokens' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "subject": "max_tokens",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'temperature' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "subject": "temperature",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "critpt",
-          "reason": "the same name without its first 1 word(s): exact to p, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "nl2repo",
-          "reason": "the same name without its first 1 word(s): exact to p, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mmlu_pro",
-          "reason": "the same name without its first 1 word(s): exact to p, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mmmu_pro",
-          "reason": "the same name without its first 1 word(s): exact to p, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gdpval_aa",
-          "reason": "the same name without its first 1 word(s): exact to p, substring match"
-        }
-      ],
-      "context": {
-        "known": 1761,
-        "mapped": {
-          "critpt": [
-            "CritPt",
-            "CritPt (no tools)",
-            "CritPt Frontier physics reasoning"
-          ],
-          "gdpval_aa": [
-            "GDPVal v2",
-            "GDPVal-AA Real-world professional tasks (Elo)",
-            "GDPVal-AA v2",
-            "GDPVal-AA v2.1",
-            "GDPval-AA 1.0 Weighted score",
-            "GDPval-AA 2.1",
-            "GDPval-AA v2",
-            "GDPval-AA v2 (Elo)",
-            "GDPval-AA v2.1 (Elo-score)",
-            "GDPval-AA-V2",
-            "GDPval-AA-V2 (Elo)"
-          ],
-          "mmlu_pro": [
-            "MMLU Pro",
-            "MMLU-Pro",
-            "MMLU-Pro (acc)",
-            "MMLU-Pro CoT (EN)",
-            "MMLU-Pro(acc)",
-            "MMLUPro",
-            "TIGER-Lab/MMLU-Pro"
-          ],
-          "mmmu_pro": [
-            "MMMU Pro",
-            "MMMU Pro (Standard 10)",
-            "MMMU Pro Standard 10",
-            "MMMU-PRO (10 choice)",
-            "MMMU-Pro",
-            "MMMU-Pro (Standard, 10 opts)",
-            "MMMU/MMMU_Pro",
-            "MMMU/MMMU_Pro (mmmu_pro_standard_10_options)"
-          ],
-          "nl2repo": [
-            "NL2Repo",
-            "NL2Repo-Bench",
-            "NL2Repo-Bench (Score)",
-            "Repo-level code generation NL2Repo-Bench"
-          ]
-        },
-        "siblings": []
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'top_p' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "subject": "top_p",
-      "universe": "benchmarks"
-    },
-    {
       "candidates": [
         {
           "confidence": "weak",
           "option": "glm-4.5",
-          "reason": "the same name without the vendor prefix: exact to glm-5.4, all components match"
+          "reason": "exact to glm-5-4, all components match"
         },
         {
           "confidence": "weak",
           "option": "glm-4-5-air",
-          "reason": "the same name without the vendor prefix: exact to glm-5.4, all components match"
+          "reason": "exact to glm-5-4, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-5",
+          "reason": "exact to glm-5-4, most components match"
         },
         {
           "confidence": "weak",
           "option": "glm-4-6",
-          "reason": "the same name without the vendor prefix: exact to glm-5.4, most components match"
+          "reason": "exact to glm-5-4, most components match"
         },
         {
           "confidence": "weak",
           "option": "glm-4-7",
-          "reason": "the same name without the vendor prefix: exact to glm-5.4, most components match"
-        },
+          "reason": "exact to glm-5-4, most components match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Which Artificial Analysis slug is llm.json model 'glm-5-4'?",
+      "route": "update_artificialanalysis_mapping.py",
+      "route_kind": "aa-mapping",
+      "subject": "glm-5-4",
+      "universe": "aa-slugs"
+    },
+    {
+      "candidates": [
         {
           "confidence": "weak",
-          "option": "glm-5-2",
-          "reason": "the same name without the vendor prefix: exact to glm-5.4, most components match"
+          "option": "gemini-4-carbon",
+          "reason": "exact to Carbon, substring match"
         }
       ],
       "context": {
-        "known": 454,
+        "known": 28,
         "mapped": {
-          "glm-4-5-air": [
-            "z-ai/glm-4.5-air"
-          ],
-          "glm-4-6": [
-            "z-ai/glm-4.6"
-          ],
-          "glm-4-7": [
-            "z-ai/glm-4.7"
-          ],
-          "glm-4.5": [
-            "z-ai/glm-4.5"
-          ],
-          "glm-5-2": [
-            "z-ai/glm-5.2"
+          "gemini-4-carbon": [
+            "Gemini 4 Carbon (High)"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "glm-4.5"
+              "gemini-4-carbon"
             ],
-            "name": "z-ai/glm-4.5"
-          },
-          {
-            "mapped_to": [
-              "glm-4-5-air"
-            ],
-            "name": "z-ai/glm-4.5-air"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "z-ai/glm-5"
-          },
-          {
-            "mapped_to": [
-              "glm-4-6"
-            ],
-            "name": "z-ai/glm-4.6"
-          },
-          {
-            "mapped_to": [
-              "glm-4-7"
-            ],
-            "name": "z-ai/glm-4.7"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "z-ai/glm-5.1"
-          },
-          {
-            "mapped_to": [
-              "glm-5-2"
-            ],
-            "name": "z-ai/glm-5.2"
-          },
-          {
-            "mapped_to": [
-              "glm-5-3"
-            ],
-            "name": "z-ai/glm-5.3"
+            "name": "Gemini 4 Carbon (High)"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map OpenRouter model 'z-ai/glm-5.4' to llm.json model",
-      "route": "update_openrouter_mapping.py",
+      "question": "Map KernelBench model 'Carbon' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/z-ai/glm-5.4",
-      "subject": "z-ai/glm-5.4",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Carbon",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Ergo 1.0' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Ergo 1.0",
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
@@ -236,50 +88,490 @@
     {
       "candidates": [
         {
-          "confidence": "exact",
-          "option": "qwen4-max",
-          "reason": "exact to Qwen4 Max, exact match"
+          "confidence": "weak",
+          "option": "claude-fable-5-1",
+          "reason": "exact to Fable 5, substring match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m3",
-          "reason": "the same name without its first 1 word(s): exact to max, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m2-5",
-          "reason": "the same name without its first 1 word(s): exact to max, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m2-7",
-          "reason": "the same name without its first 1 word(s): exact to max, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m1-80k",
-          "reason": "the same name without its first 1 word(s): exact to max, substring match"
+          "option": "claude-fable-5-2",
+          "reason": "exact to Fable 5, substring match"
         }
       ],
       "context": {
-        "known": 69,
+        "known": 28,
         "mapped": {
-          "minimax-m3": [
-            "MiniMax M3"
+          "claude-fable-5-1": [
+            "Claude Fable 5.1"
+          ],
+          "claude-fable-5-2": [
+            "Claude Fable 5.2"
           ]
         },
-        "siblings": []
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "Claude Fable 5.1"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "Claude Fable 5.2"
+          }
+        ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Terminal-Bench model 'Qwen4 Max' to llm.json model",
-      "route": "update_tbench_mapping.py",
+      "question": "Map KernelBench model 'Fable 5' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
-      "subject": "Qwen4 Max",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Fable 5",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-1",
+          "reason": "exact to Fable 5.1, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-2",
+          "reason": "exact to Fable 5.1, most components match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "claude-fable-5-1": [
+            "Claude Fable 5.1"
+          ],
+          "claude-fable-5-2": [
+            "Claude Fable 5.2"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "Claude Fable 5.1"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "Claude Fable 5.2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Fable 5.1' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Fable 5.1",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-2",
+          "reason": "exact to Fable 5.2, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-1",
+          "reason": "exact to Fable 5.2, most components match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "claude-fable-5-1": [
+            "Claude Fable 5.1"
+          ],
+          "claude-fable-5-2": [
+            "Claude Fable 5.2"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "Claude Fable 5.2"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "Claude Fable 5.1"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Fable 5.2' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Fable 5.2",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-astra",
+          "reason": "exact to GPT-6 Astra, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-astra",
+          "reason": "exact to GPT-6 Astra, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "exact to GPT-6 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-luna",
+          "reason": "exact to GPT-6 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-sol",
+          "reason": "exact to GPT-6 Astra, most components match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "gpt-5-6-sol": [
+            "GPT-5.6 Sol"
+          ],
+          "gpt-6-2-astra": [
+            "GPT-6.2 Astra"
+          ],
+          "gpt-6-luna": [
+            "GPT-6 Luna"
+          ],
+          "gpt-6-sol": [
+            "GPT-6 Sol"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GPT-6 Astra Pro"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-2-astra"
+            ],
+            "name": "GPT-6.2 Astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-sol"
+            ],
+            "name": "GPT-6 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-luna"
+            ],
+            "name": "GPT-6 Luna"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-1-sol"
+            ],
+            "name": "GPT-6.1 Sol"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'GPT-6 Astra' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "GPT-6 Astra",
       "universe": "models",
       "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "kimi-k3",
+          "reason": "exact to Kimi K3, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-1-pro",
+          "reason": "exact to Kimi K3, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k2-5",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k2-6",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k2-7-code",
+          "reason": "drop short code to a variant, substring match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "kimi-k3": [
+            "Kimi K3 (256k)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "kimi-k3"
+            ],
+            "name": "Kimi K3 (256k)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Kimi K3' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Kimi K3",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "gemini-4-neon",
+          "reason": "exact to Neon, substring match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "gemini-4-neon": [
+            "Gemini 4 Neon (XHigh)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gemini-4-neon"
+            ],
+            "name": "Gemini 4 Neon (XHigh)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Neon' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Neon",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to Opus 5, substring match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Opus 5' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/hard",
+      "subject": "Opus 5",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to Opus 5.5, substring match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Opus 5.5' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Opus 5.5",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to Sonnet 5.5, substring match"
+        }
+      ],
+      "context": {
+        "known": 28,
+        "mapped": {
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Claude Sonnet 5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Sonnet 5.5' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Sonnet 5.5",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map SWE Atlas model 'ergo 1.0' to llm.json model",
+      "route": "update_swe_atlas_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://labs.scale.com/leaderboard/swe-atlas",
+      "subject": "ergo 1.0",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Vals AI path 'amazon/ergo-1.0' to llm.json model",
+      "route": "update_vals_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "subject": "amazon/ergo-1.0",
+      "universe": "models",
+      "weights": "open",
       "weights_from": "sources"
     }
   ]
