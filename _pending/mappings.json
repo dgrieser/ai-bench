@@ -52,6 +52,9 @@
     "programbench_almost",
     "gdpval_aa"
    ],
+   "update_arena_mapping.py *": [
+    "arena_webdev"
+   ],
    "update_artificialanalysis_mapping.py *": [
     "aa_intelligence_index_5_0",
     "aa_engineering_index",
@@ -2930,6 +2933,12 @@
     "vibe_code_bench_1_1_1"
    ]
   },
+  "glm-5-4": {
+   "update_arena_mapping.py *": [
+    "arena_webdev",
+    "arena_agent"
+   ]
+  },
   "gpt-5-6-luna": {
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa"
@@ -4500,17 +4509,32 @@
    ]
   },
   "hy4-flash": {
+   "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_0",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_4_0",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "critpt_hard_2_0",
+    "license"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "apex_agents_1_1",
     "mmmu_pro",
     "osworld_2_0_vendor"
    ],
-   "update_tbench_mapping.py *": [
-    "terminal_bench_4_1"
-   ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
-    "terminal_bench_4_0",
     "vibe_code_bench_1_1_1"
    ]
   },
@@ -20589,220 +20613,6 @@
      0
     ]
    ],
-   "osworld_2_0": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
-   "osworld_2_1_partial": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
    "scicode": [
     [
      "glm-4-5-air",
@@ -21372,90 +21182,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ]
   }
