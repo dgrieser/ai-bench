@@ -1,3 +1,572 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-03 - OpenBMB - https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "question": "Add newly released model 'minicpm5-15b-a2-5b' to llm.json?",
+      "route": "check_new.py",
+      "route_kind": "new-model",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "subject": "minicpm5-15b-a2-5b",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-11-16 - Tencent - https://huggingface.co/tencent/Hy4-flash",
+      "question": "Add newly released model 'tencent-hy4-flash' to llm.json?",
+      "route": "check_new.py",
+      "route_kind": "new-model",
+      "source_url": "https://huggingface.co/tencent/Hy4-flash",
+      "subject": "tencent-hy4-flash",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "amazon-ergo",
+          "reason": "exact to ergo, substring match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Arena model 'ergo' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "ergo",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "glm-5-4",
+          "reason": "exact to glm-5.4, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4.5",
+          "reason": "exact to glm-5.4, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-5-air",
+          "reason": "exact to glm-5.4, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-6",
+          "reason": "exact to glm-5.4, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-7",
+          "reason": "exact to glm-5.4, most components match"
+        }
+      ],
+      "context": {
+        "known": 444,
+        "mapped": {
+          "glm-4-5-air": [
+            "glm-4.5-air"
+          ],
+          "glm-4-6": [
+            "glm-4.6"
+          ],
+          "glm-4-7": [
+            "glm-4.7"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "glm-4.5"
+          },
+          {
+            "mapped_to": [
+              "glm-4-5-air"
+            ],
+            "name": "glm-4.5-air"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "glm-5"
+          },
+          {
+            "mapped_to": [
+              "glm-4-6"
+            ],
+            "name": "glm-4.6"
+          },
+          {
+            "mapped_to": [
+              "glm-4-7"
+            ],
+            "name": "glm-4.7"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "glm-5.1"
+          },
+          {
+            "mapped_to": [
+              "glm-5-2"
+            ],
+            "name": "glm-5.2"
+          },
+          {
+            "mapped_to": [
+              "glm-5-3"
+            ],
+            "name": "glm-5.3"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Arena model 'glm-5.4' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "glm-5.4",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "tencent-hy4-flash",
+          "reason": "exact to hy4-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "reka-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "jt-35b-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "reka-flash-3",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-7-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Which Artificial Analysis slug is llm.json model 'hy4-flash'?",
+      "route": "update_artificialanalysis_mapping.py",
+      "route_kind": "aa-mapping",
+      "subject": "hy4-flash",
+      "universe": "aa-slugs"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "bfcl_v4",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_briefcase",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_0",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match, as 'FCo 1.0'"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_1",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match, as 'FCo 1.1'"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_2_0",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match, as 'FCo 2.0'"
+        }
+      ],
+      "context": {
+        "known": 1765,
+        "mapped": {
+          "aa_briefcase": [
+            "AA-Briefcase",
+            "AA-Briefcase (Elo)",
+            "AA-Briefcase v1.1",
+            "AA-Briefcase v1.1 (Elo-score)",
+            "Briefcase-AA 1.1 Elo"
+          ],
+          "bfcl_v4": [
+            "BFCL (v4)",
+            "BFCL V4",
+            "BFCL v4",
+            "BFCL v4 (overall)",
+            "BFCL v4 Function calling",
+            "BFCL-V4",
+            "BFCLv4"
+          ],
+          "frontiercode_2_0": [
+            "FrontierCode v2.0 stirrup v0.2.1"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'LiquidAI/audio-fc (audiofc_v10_continued)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/google/gemma-4-E4B-it",
+      "subject": "LiquidAI/audio-fc (audiofc_v10_continued)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "bfcl_v4",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_briefcase",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_0",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match, as 'FCo 1.0'"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_1",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match, as 'FCo 1.1'"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_2_0",
+          "reason": "the same name without its first 2 word(s): exact to fc, substring match, as 'FCo 2.0'"
+        }
+      ],
+      "context": {
+        "known": 1765,
+        "mapped": {
+          "aa_briefcase": [
+            "AA-Briefcase",
+            "AA-Briefcase (Elo)",
+            "AA-Briefcase v1.1",
+            "AA-Briefcase v1.1 (Elo-score)",
+            "Briefcase-AA 1.1 Elo"
+          ],
+          "bfcl_v4": [
+            "BFCL (v4)",
+            "BFCL V4",
+            "BFCL v4",
+            "BFCL v4 (overall)",
+            "BFCL v4 Function calling",
+            "BFCL-V4",
+            "BFCLv4"
+          ],
+          "frontiercode_2_0": [
+            "FrontierCode v2.0 stirrup v0.2.1"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'LiquidAI/audio-fc (audiofc_v10_limited)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/google/gemma-4-E4B-it",
+      "subject": "LiquidAI/audio-fc (audiofc_v10_limited)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "minimax-m3",
+          "reason": "drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-5",
+          "reason": "drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-7",
+          "reason": "drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m1-80k",
+          "reason": "drop suffix to a variant, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m3-1-flash",
+          "reason": "drop suffix to a variant, all components match"
+        }
+      ],
+      "context": {
+        "known": 455,
+        "mapped": {
+          "minimax-m1-80k": [
+            "minimax/minimax-m1"
+          ],
+          "minimax-m2-5": [
+            "minimax/minimax-m2.5"
+          ],
+          "minimax-m2-7": [
+            "minimax/minimax-m2.7"
+          ],
+          "minimax-m3": [
+            "minimax/minimax-m3"
+          ],
+          "minimax-m3-1-flash": [
+            "minimax/minimax-m3.1-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax/minimax-01"
+          },
+          {
+            "mapped_to": [
+              "minimax-m1-80k"
+            ],
+            "name": "minimax/minimax-m1"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax/minimax-m2"
+          },
+          {
+            "mapped_to": [
+              "minimax-m3"
+            ],
+            "name": "minimax/minimax-m3"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax/minimax-m2.1"
+          },
+          {
+            "mapped_to": [
+              "minimax-m2-5"
+            ],
+            "name": "minimax/minimax-m2.5"
+          },
+          {
+            "mapped_to": [
+              "minimax-m2-7"
+            ],
+            "name": "minimax/minimax-m2.7"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax/minimax-m2-her"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'minimax/minimax-m4' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/minimax/minimax-m4",
+      "subject": "minimax/minimax-m4",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "flint-v1-0",
+          "reason": "the same name without the vendor prefix: exact to flint-v1.1, most components match"
+        }
+      ],
+      "context": {
+        "known": 455,
+        "mapped": {
+          "flint-v1-0": [
+            "recursive/flint-v1.0"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "flint-v1-0"
+            ],
+            "name": "recursive/flint-v1.0"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'recursive/flint-v1.1' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/recursive/flint-v1.1",
+      "subject": "recursive/flint-v1.1",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 455,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "flint-v1-0"
+            ],
+            "name": "recursive/flint-v1.0"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model '~recursive/flint-latest' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/~recursive/flint-latest",
+      "subject": "~recursive/flint-latest",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "minimax-m3",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-5",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-7",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m1-80k",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m3-1-flash",
+          "reason": "drop short code to a variant, substring match"
+        }
+      ],
+      "context": {
+        "known": 226,
+        "mapped": {
+          "minimax-m2-5": [
+            "minimax/MiniMax-M2.5"
+          ],
+          "minimax-m2-7": [
+            "minimax/MiniMax-M2.7"
+          ],
+          "minimax-m3": [
+            "minimax/MiniMax-M3"
+          ],
+          "minimax-m3-1-flash": [
+            "minimax/MiniMax-M3.1-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "minimax-m3"
+            ],
+            "name": "minimax/MiniMax-M3"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax/MiniMax-M2.1"
+          },
+          {
+            "mapped_to": [
+              "minimax-m2-5"
+            ],
+            "name": "minimax/MiniMax-M2.5"
+          },
+          {
+            "mapped_to": [
+              "minimax-m2-7"
+            ],
+            "name": "minimax/MiniMax-M2.7"
+          },
+          {
+            "mapped_to": [
+              "minimax-m3-1-flash"
+            ],
+            "name": "minimax/MiniMax-M3.1-flash"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Vals AI path 'minimax/MiniMax-M4' to llm.json model",
+      "route": "update_vals_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "subject": "minimax/MiniMax-M4",
+      "universe": "models"
+    }
+  ]
 }

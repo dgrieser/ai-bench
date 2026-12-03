@@ -9517,7 +9517,8 @@
    ],
    "update_epoch_mapping.py *": [
     "apex_agents_1_1",
-    "arc_agi_2"
+    "arc_agi_2",
+    "simpleqa_verified"
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_pro",
@@ -15645,7 +15646,7 @@
    "reka edge": "__unmappable__"
   }
  },
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "parked": {
   "claude-fable-5-1": [
    [
@@ -16067,11 +16068,6 @@
    ],
    "AA-LCR": [
     [
-     "kolibri-1",
-     68.3,
-     0
-    ],
-    [
      "lfm3-1-7b",
      52.8,
      0
@@ -16165,13 +16161,6 @@
      0
     ]
    ],
-   "AA-Omniscience Accuracy (public set)": [
-    [
-     "kolibri-1",
-     14.8,
-     0
-    ]
-   ],
    "AA-Omniscience Accuracy Factual accuracy": [
     [
      "k2-horizon-375b-a23b",
@@ -16188,13 +16177,6 @@
     [
      "lfm2-5-8b-a1b",
      -24.7,
-     0
-    ]
-   ],
-   "AA-Omniscience Index (public set)": [
-    [
-     "kolibri-1",
-     -32.8,
      0
     ]
    ],
@@ -16258,13 +16240,6 @@
      0
     ]
    ],
-   "AIME 2025 (EN)": [
-    [
-     "kolibri-1",
-     96.9,
-     0
-    ]
-   ],
    "AIME 2025 Competition mathematics": [
     [
      "k2-horizon-0-9b",
@@ -16316,13 +16291,6 @@
     [
      "ripple-65b-preview",
      95,
-     0
-    ]
-   ],
-   "AIME 2026 (EN)": [
-    [
-     "kolibri-1",
-     96,
      0
     ]
    ],
@@ -16558,13 +16526,6 @@
      0
     ]
    ],
-   "BFCL v4 (overall)": [
-    [
-     "kolibri-1",
-     61.4,
-     0
-    ]
-   ],
    "BFCL v4 Function calling": [
     [
      "k2-horizon-0-9b",
@@ -16657,11 +16618,6 @@
     [
      "kimi-k2-6",
      83.2,
-     0
-    ],
-    [
-     "kolibri-1",
-     29.4,
      0
     ],
     [
@@ -16983,13 +16939,6 @@
      0
     ]
    ],
-   "GPQA Diamond (EN)": [
-    [
-     "kolibri-1",
-     84.3,
-     0
-    ]
-   ],
    "HLE": [
     [
      "lfm-2-5-24b-a2b",
@@ -17056,13 +17005,6 @@
     [
      "solar-open2-250b",
      93.9,
-     0
-    ]
-   ],
-   "Humanity's Last Exam (EN)": [
-    [
-     "kolibri-1",
-     21.5,
      0
     ]
    ],
@@ -17292,11 +17234,6 @@
     [
      "k2-horizon-7b",
      72.7,
-     0
-    ],
-    [
-     "kolibri-1",
-     85.9,
      0
     ],
     [
@@ -17578,13 +17515,6 @@
     [
      "longcat-flash-thinking",
      82.6,
-     0
-    ]
-   ],
-   "MMLU-Pro CoT (EN)": [
-    [
-     "kolibri-1",
-     80,
      0
     ]
    ],
@@ -18224,11 +18154,6 @@
     ]
    ],
    "SWE-Bench Verified": [
-    [
-     "kolibri-1",
-     66.4,
-     0
-    ],
     [
      "motif-3",
      76.2,
@@ -19161,27 +19086,6 @@
      0
     ]
    ],
-   "Tau2-Bench (Airline)": [
-    [
-     "kolibri-1",
-     76.7,
-     0
-    ]
-   ],
-   "Tau2-Bench (Retail)": [
-    [
-     "kolibri-1",
-     69.9,
-     0
-    ]
-   ],
-   "Tau2-Bench (Telecom)": [
-    [
-     "kolibri-1",
-     94.7,
-     0
-    ]
-   ],
    "Tau3-Bench": [
     [
      "nanbeige4-3-33b",
@@ -19191,13 +19095,6 @@
     [
      "xing-4-0-29b-a4b",
      64.6,
-     0
-    ]
-   ],
-   "Tau3-Bench (Banking)": [
-    [
-     "kolibri-1",
-     38.1,
      0
     ]
    ],
@@ -19371,13 +19268,6 @@
     [
      "deepseek-v4-1-flash",
      30,
-     0
-    ]
-   ],
-   "TerminalBench 2.1": [
-    [
-     "kolibri-1",
-     27.7,
      0
     ]
    ],
@@ -20694,220 +20584,6 @@
      0
     ]
    ],
-   "osworld_2_0": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
-   "osworld_2_1_partial": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
    "scicode": [
     [
      "glm-4-5-air",
@@ -21477,90 +21153,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ]
   }
