@@ -3056,6 +3056,23 @@ const batchCreated = () => [...state.answers.values()]
   .filter((record) => ["model-create", "model-add", "reference-add"].includes(record.kind))
   .map((record) => record.name);
 
+/* A name this batch was adding is gone (its card cancelled or discarded) or
+   renamed: the board names mapped onto it elsewhere on the Queue follow it to
+   `to`, or are un-answered -- answer.py would refuse a mapping onto a name
+   nothing creates, and the whole batch with it. Nothing happens while
+   something else in the batch still adds the old name, or llm.json has it. */
+function followCreate(from, to = null) {
+  if (!from || from === to || batchCreated().includes(from)) return;
+  if ((state.llm?.models || []).some((m) => m.name === from)) return;
+  for (const question of state.questions) {
+    if (question.universe !== "models") continue;
+    const record = answerOf(question);
+    if (record?.kind !== "mapping" || record.answer !== from) continue;
+    if (to) state.answers.set(KEY(question), mappingRecord(question, to));
+    else state.answers.delete(KEY(question));
+  }
+}
+
 /* What llm.json records of one score's past, newest first, each entry saying
    what that write did. The kind is derived from the list rather than stored --
    the same rule _history.py writes by and llm.html reads by, so the three
@@ -3294,6 +3311,10 @@ function render() {
   if (locked()) notice.append(inFlightNote());
   else if (state.stale) notice.append(staleQueueNote());
 
+  /* A "New model…" form commits its add while its card is built, so a card
+     drawn before it could not offer the name yet: draw the Queue again when
+     building it changed what the batch adds. */
+  const adding = state.tab === "queue" ? batchCreated().join("\n") : "";
   document.getElementById("view").replaceChildren(
     state.tab === "queue" ? renderQueue()
       : state.tab === "updates" ? renderUpdates()
@@ -3304,6 +3325,9 @@ function render() {
             : state.tab === "tests" ? renderTests()
             : renderRuns()
   );
+  if (state.tab === "queue" && batchCreated().join("\n") !== adding) {
+    document.getElementById("view").replaceChildren(renderQueue());
+  }
 
   refreshFooter();
   syncPolling();
@@ -3584,9 +3608,11 @@ const createDraftFor = (key) => state.newModels.find((d) => d.question === key);
 function dropCreate(question) {
   const draft = createDraftFor(KEY(question));
   if (!draft) return false;
+  const name = draft.key ? state.answers.get(draft.key)?.name : null;
   if (draft.key) state.answers.delete(draft.key);
   state.answers.delete(KEY(question));
   state.newModels = state.newModels.filter((d) => d !== draft);
+  followCreate(name);
   return true;
 }
 
@@ -3767,6 +3793,31 @@ function renderQuestion(question) {
         }));
     }
   }
+  /* The models this batch adds by hand -- "New model…" on another Queue card,
+     the Models tab's "Add a model", the Reference tab -- offered the same way:
+     a second board listing the same release maps onto it in the same batch.
+     answer.py runs the creates first, so the mapping is valid by then. */
+  const known = question.universe === "models"
+    ? new Set((state.llm?.models || []).map((m) => m.name)) : new Set();
+  const addedHere = question.universe === "models"
+    ? [...new Set(batchCreated())].filter((name) => !known.has(name)) : [];
+  {
+    const listed = new Set((question.candidates || []).map((c) => c.option));
+    const own = creating?.name.trim();
+    for (const name of addedHere) {
+      if (listed.has(name) || shownNew.has(name) || name === own) continue;
+      const why = nameLikeness(question.subject, name);
+      if (!why) continue;
+      const pressed = chosen?.kind === "mapping" && chosen.answer === name;
+      shownNew.add(name);
+      options.append(option(name,
+        `${why}, being added in this batch: maps this name to it too`, {
+          pressed,
+          tag: "being added",
+          onclick: () => choose(pressed ? null : mappingRecord(question, name)),
+        }));
+    }
+  }
   if (question.universe === "models") {
     options.append(option("New model…", creating
       ? `adds ${creating.name.trim() || "it"} and maps this name to it, in one batch`
@@ -3874,7 +3925,8 @@ function renderQuestion(question) {
         : question.universe === "benchmarks" ? (key) => {
           const name = state.llm?.benchmarks?.[key]?.name;
           return name && name !== key ? ` (${name})` : "";
-        } : (name) => (isNewRelease(name) ? " (new on AA: picking it adds it)" : ""),
+        } : (name) => (isNewRelease(name) ? " (new on AA: picking it adds it)"
+          : addedHere.includes(name) ? " (being added in this batch)" : ""),
     });
     /* An answer typed here is an answer, and until now it was the only one
        that did not look like one: a button turns solid when it is chosen, and
@@ -4001,8 +4053,10 @@ function renderAddModel(draft, index, flying, { question = null, onCommit = null
     if (question) {
       dropCreate(question);
     } else {
+      const name = draft.key ? state.answers.get(draft.key)?.name : null;
       if (draft.key) state.answers.delete(draft.key);
       state.newModels = state.newModels.filter((d) => d !== draft);
+      followCreate(name);
     }
     render();
   };
@@ -4024,6 +4078,7 @@ function renderAddModel(draft, index, flying, { question = null, onCommit = null
   /* Assigned below, once built; commit() only runs after that. */
   let more = null;
   const commit = () => {
+    const before = draft.key ? state.answers.get(draft.key)?.name : null;
     if (draft.key) state.answers.delete(draft.key);
     draft.key = "";
     const name = draft.name.trim();
@@ -4101,6 +4156,9 @@ function renderAddModel(draft, index, flying, { question = null, onCommit = null
       else state.answers.delete(KEY(question));
       onCommit?.(ok);
     }
+    /* Other Queue cards may have mapped onto the name as it was: renamed, they
+       follow it; no longer added, they are un-answered. */
+    followCreate(before, ok ? name : null);
     card.classList.toggle("answered", ok && !question);
     if (question) {
       tip.hidden = !ok;

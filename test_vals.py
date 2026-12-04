@@ -15,7 +15,7 @@ exams into its "overall" task while llm.json keeps a column per exam year. The
 task override is what stops the pooled number reaching ``aime_2025``.
 
 ``test_a_revised_board_is_not_read_as_the_pinned_revision``: the slug check above
-only catches a revision that moved to a new URL. ``vibe-code`` was revised in
+only catches a revision that moved to a new URL. Vibe Code Bench was revised in
 place once already, and its column is a revision column, so the version stamped
 in the payload is checked against ``VERSIONS`` too. Its successor, v1.1.1, came
 at a slug of its own (``vibe-code-v1-1-1``) and is pinned the same way.
@@ -191,27 +191,28 @@ class TestParseBoard(unittest.TestCase):
 
     def test_a_revised_board_is_not_read_as_the_pinned_revision(self) -> None:
         body = page(
-            "vibe-code", {"overall": {"zai/glm-5.3": cell(80.0)}}, version="1.2"
+            "vibe-code-v1-1", {"overall": {"zai/glm-5.3": cell(80.0)}}, version="1.2"
         )
         with self.assertRaises(ValueError) as caught:
-            fv.parse_board(body, "vibe-code")
+            fv.parse_board(body, "vibe-code-v1-1")
         message = str(caught.exception)
         self.assertIn("1.2", message)
         self.assertIn("vibe_code_bench_1_1", message)
 
     def test_the_pinned_revision_is_read(self) -> None:
         body = page(
-            "vibe-code", {"overall": {"zai/glm-5.3": cell(80.0)}}, version="1.1"
+            "vibe-code-v1-1", {"overall": {"zai/glm-5.3": cell(80.0)}}, version="1.1"
         )
-        metadata, cells = fv.parse_board(body, "vibe-code")
+        metadata, cells = fv.parse_board(body, "vibe-code-v1-1")
         self.assertEqual(metadata["version"], "1.1")
         self.assertEqual(cells["zai/glm-5.3"]["accuracy"], 80.0)
 
     def test_the_current_revision_is_read_into_its_own_column(self) -> None:
-        # v1.1.1 superseded 1.1 at a slug of its own; the archived 1.1 page is
+        # v1.1.1 superseded 1.1 at a slug of its own; the archived 1.1 page (now at
+        # vibe-code-v1-1) is
         # still read, so the two must land in two columns.
         self.assertEqual(fv.BENCHMARKS["vibe-code-v1-1-1"], "vibe_code_bench_1_1_1")
-        self.assertEqual(fv.BENCHMARKS["vibe-code"], "vibe_code_bench_1_1")
+        self.assertEqual(fv.BENCHMARKS["vibe-code-v1-1"], "vibe_code_bench_1_1")
         body = page(
             "vibe-code-v1-1-1", {"overall": {"anthropic/claude-fable-5-2": cell(83.52)}},
             version="1.1.1",
@@ -257,10 +258,10 @@ class TestBoardFile(unittest.TestCase):
         self.assertEqual(cells["zai/glm-5.3"]["accuracy"], 80.0)
 
     def test_the_file_is_held_to_the_same_checks(self) -> None:
-        board = board_json("vibe-code", {"overall": {"zai/glm-5.3": cell(80.0)}}, version="1.2")
+        board = board_json("vibe-code-v1-1", {"overall": {"zai/glm-5.3": cell(80.0)}}, version="1.2")
         with mock.patch.object(fv, "fetch_html", return_value=board):
             with self.assertRaises(ValueError) as caught:
-                fv.parse_board(url_page("vibe-code"), "vibe-code")
+                fv.parse_board(url_page("vibe-code-v1-1"), "vibe-code-v1-1")
         self.assertIn("vibe_code_bench_1_1", str(caught.exception))
 
     def test_a_file_that_is_not_json_is_refused(self) -> None:
