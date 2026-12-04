@@ -15,7 +15,8 @@ from __future__ import annotations
 
 import io
 import unittest
-from contextlib import redirect_stdout
+import urllib.error
+from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
 import fetch_frontiercode as fc
@@ -93,6 +94,37 @@ class TestSplitFiles(unittest.TestCase):
             rows = [r for r in fc.get_scores() if r["revision"] == "2.0"]
         self.assertEqual([(r["model"], r["subset"], r["score"]) for r in rows],
                          [("Alpha", "main", 45.45)])
+
+    def test_the_shared_file_going_404_still_reads_the_live_revision(self) -> None:
+        """Regression, 2026-12-04: Cognition took the 1.x shared data.json down
+        (404) and the whole fetcher failed, so FrontierCode 2.0 -- the revision
+        that is still live -- stopped refreshing too. The frozen 1.x columns keep
+        what earlier runs stored; the per-revision files must still be read."""
+        split = fc.SPLIT_FILE_URL.format(version="2.0")
+
+        def files(url: str) -> dict:
+            if url == fc.URL:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            return {split: self.BLOCK_2_0}[url]
+
+        with mock.patch.object(fc, "split_file_versions", return_value=["2.0"]), \
+                redirect_stderr(io.StringIO()) as err:
+            payload = fc.load_payload(files)
+        self.assertEqual(list(payload), ["v2_0"])
+        self.assertIn("404", err.getvalue())
+        with mock.patch.object(fc, "load_payload", return_value=payload):
+            rows = fc.get_scores()
+        self.assertEqual([(r["model"], r["revision"]) for r in rows], [("Alpha", "2.0")])
+
+    def test_any_other_failure_of_the_shared_file_still_fails_loudly(self) -> None:
+        """Only a 404 means "retired". A 5xx or a timeout is an outage, and
+        reading on would publish a payload with every 1.x revision missing."""
+        def busy(url: str) -> dict:
+            raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, None)
+
+        with mock.patch.object(fc, "split_file_versions", return_value=["2.0"]):
+            with self.assertRaises(urllib.error.HTTPError):
+                fc.load_payload(busy)
 
     def test_a_split_file_without_a_block_is_refused(self) -> None:
         files = {fc.URL: PAYLOAD, fc.SPLIT_FILE_URL.format(version="2.0"): {"models": []}}
