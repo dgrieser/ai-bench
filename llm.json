@@ -129058,9 +129058,9 @@
       "params": "560B-A25B",
       "context": "1m",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 1247,
+        "int8": 624,
+        "int4": 312
       },
       "creator": {
         "name": "InclusionAI",
@@ -129621,6 +129621,11 @@
           "of": 7,
           "share": 0.745
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.1-flash-1019/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.1-flash-1019/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.1-flash-1019/"
       }
     },
     {
@@ -134280,9 +134285,9 @@
       "params": "1.6T-A48B",
       "context": "1m",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 3880,
+        "int8": 1940,
+        "int4": 970
       },
       "creator": {
         "name": "LongCat",
@@ -134732,6 +134737,11 @@
             "source": null
           }
         ]
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/meituan-longcat/LongCat-2.5/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/meituan-longcat/LongCat-2.5/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/meituan-longcat/LongCat-2.5/"
       }
     },
     {
@@ -136669,9 +136679,9 @@
       "params": "594B-A17B",
       "context": "1m",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 1295,
+        "int8": 648,
+        "int4": 324
       },
       "creator": {
         "name": "Thinking Machines",
@@ -137714,6 +137724,11 @@
           "of": 9,
           "share": 0.213
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/thinkingmachines/Inkling-2-Small/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/thinkingmachines/Inkling-2-Small/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/thinkingmachines/Inkling-2-Small/"
       }
     },
     {
@@ -143036,9 +143051,9 @@
       "params": "224B-A12B",
       "context": "1m",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 480,
+        "int8": 240,
+        "int4": 120
       },
       "creator": {
         "name": "Tencent",
@@ -143677,6 +143692,11 @@
       "aa_variant": {
         "slug": "tencent-hy4-flash",
         "name": "Tencent Hy4 Flash"
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/tencent/Hy4-flash/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/tencent/Hy4-flash/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/tencent/Hy4-flash/"
       }
     },
     {
