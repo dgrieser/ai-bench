@@ -215,7 +215,74 @@ class TestLiveVals(unittest.TestCase):
                 self.assertEqual(parked, [], "a Vals codename row is unmapped or parked")
 
 
+def unread_tables(md: str, repo: str, slug: str) -> int:
+    """How many score tables a card has, when none of them yields a row.
+
+    0 when the card has no score-looking table, or when any table is read. A
+    card whose comparison table is skipped entirely -- the parser found no
+    column naming the model, or read the wrong column as the labels -- loses
+    every number on it without a word: that is how Nemotron 3.5 Super VL
+    ('SuperGA BF16'), Nemotron 3.5 Bolt ('(IQ2)'), Gemma 4 12B ('Unified'),
+    Beam ('(BF16)') and Inkling (a blank category column) went unread until
+    the 2026-12-04 audit.
+    """
+    import fetch_huggingface as fh  # noqa: PLC0415
+
+    tables = fh.parse_markdown_tables(md) + fh.parse_html_tables(md)
+    scored = [
+        t for t in tables
+        if len(t.headers) >= 3
+        and sum(1 for r in t.rows for c in r[1:] if fh.parse_score(fh.clean_cell(c)) is not None) >= 6
+    ]
+    if not scored or fh.extract_scores_from_tables(tables, repo, slug):
+        return 0
+    return len(scored)
+
+
+# Tracked cards whose tables are rightly not read, each with the reason.
+UNREAD_CARDS = {
+    "CohereLabs/command-a-plus-05-2026-bf16": "its only table is quantization throughput",
+    "Aleph-Alpha/Kolibri-1": "its tables are training-data mixes",
+    "Qwen/Qwen3.8-2.4T-A95B": "its table's column is Qwen3.8-Max, the hosted product the card says is built on this checkpoint with more features",
+}
+
+
+@unittest.skipUnless(LIVE, "live network test; set AI_BENCH_LIVE_TESTS=1 (the nightly run does)")
+class TestLiveCards(unittest.TestCase):
+    def test_every_card_table_is_read(self) -> None:
+        import urllib.error  # noqa: PLC0415
+
+        import fetch_huggingface as fh  # noqa: PLC0415
+
+        doc = json.loads((HERE / "llm.json").read_text(encoding="utf-8"))
+        unread = []
+        for model in doc["models"]:
+            url = model.get("url") or ""
+            if not url.startswith("https://huggingface.co/"):
+                continue
+            repo = url.split("huggingface.co/", 1)[1].strip("/")
+            if repo in UNREAD_CARDS:
+                continue
+            try:
+                md = fh.fetch_readme(repo)
+            except (urllib.error.HTTPError, FileNotFoundError):
+                continue  # gated (401) or no README: nothing a parser can do
+            count = unread_tables(md, repo, model["name"])
+            if count:
+                unread.append(f"{model['name']} ({repo}): {count} score table(s), no row read")
+        self.assertEqual(unread, [], "a card's score table is skipped -- map its heading in "
+                                     "huggingface-model-column-mapping.json, or list it in UNREAD_CARDS")
+
+
 class TestTriage(unittest.TestCase):
+    def test_a_card_whose_table_matches_no_column_is_reported(self) -> None:
+        table = ("| Benchmark | Nemotron 3.5 SuperGA BF16 | Qwen3.5-122B-A10B |\n"
+                 "| --- | ---: | ---: |\n"
+                 + "".join(f"| Bench {i} | {50 + i} | {40 + i} |\n" for i in range(4)))
+        self.assertEqual(unread_tables(table, "example-org/Example-30B", "example-30b"), 1)
+        named = table.replace("Nemotron 3.5 SuperGA BF16", "Example-30B")
+        self.assertEqual(unread_tables(named, "example-org/Example-30B", "example-30b"), 0)
+
     def test_a_vals_codename_row_is_recognised(self) -> None:
         page = ('<tr><td>3</td> <th scope="row"> <a href="/models/google_gemini-4-neon">Gemini 4 Neon</a> '
                 '</th>  <td>OpenHands</td> <td>80.23%</td> <td>$6.76</td></tr>'

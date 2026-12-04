@@ -60,5 +60,18 @@
   },
   "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
     "GDPval-AA-V2 (Elo)": "card: a 1-loop NVIDIA internal estimate, not Artificial Analysis' own run"
+  },
+  "meituan-longcat/LongCat-2.5": {
+    "Terminal Bench v2.1": "footnote 1: 'Terminal Bench v4.0 / v2.1, Program Bench, NL2Repo: Claude Code harness (v2.1.280)' -- not Terminus-2",
+    "Terminal Bench v4.0": "footnote 1: 'Terminal Bench v4.0 / v2.1, Program Bench, NL2Repo: Claude Code harness (v2.1.280)' -- the column excludes runs named for a harness",
+    "Program Bench (Almost Resolved)": "footnote 1: 'Terminal Bench v4.0 / v2.1, Program Bench, NL2Repo: Claude Code harness (v2.1.280)' -- the board's runs use mini-SWE-agent",
+    "BrowseComp": "footnote 4: 'Custom lightweight harness with Verify and Discard-All modules (Discard-All threshold 256K)' -- context management"
+  },
+  "thinkingmachines/Inkling-2-Small": {
+    "ScaleAI/SWE-bench_Pro": "the structured result names the v1 dataset, but 97.7 is the SWE-Bench Pro V2 figure (swe_bench_pro_2_0 holds the same 97.7); v1 public-split runs top out near 62"
+  },
+  "tencent/Hy4-flash": {
+    "MMLU-Pro": "card section 'Pretrained model capability': few-shot score of the Hy4 flash-base pretrained model, not the instruct model this entry tracks",
+    "MMMU-Pro (Standard, 10 opts)": "card section 'Pretrained model capability': few-shot score of the Hy4 flash-base pretrained model, not the instruct model this entry tracks"
   }
 }

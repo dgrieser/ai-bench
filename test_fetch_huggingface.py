@@ -475,6 +475,54 @@ class TestModelNaming(unittest.TestCase):
         scores = fh.extract_scores_from_tables(fh.parse_markdown_tables(md), repo)
         self.assertEqual(scores, {"tau2-bench retail": 69.24, "CharXiv reasoning": 80.82})
 
+    def test_mapped_headings_on_real_cards(self):
+        """Headings the 2026-12-04 card scan found unread, each resolved by
+        huggingface-model-column-mapping.json: a quantization suffix, a
+        product suffix, a precision. Each card's table yielded nothing before."""
+        cases = [
+            ("nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
+             "Nemotron 3.5 Bolt 74B-A9B-24GB (IQ2)", "Nemotron 3.5 Lightning 30B-A3B-BF16"),
+            ("google/gemma-4-12B-it", "Gemma 4 12B Unified", "Gemma 4 31B"),
+            ("reflection/Beam-1.0-501B-A23B", "Beam (BF16)", "Beam (FP8)"),
+        ]
+        for repo, ours, other in cases:
+            with self.subTest(repo=repo):
+                md = md_table(
+                    f"| Benchmark | {other} | {ours} |",
+                    "| --- | ---: | ---: |",
+                    "| GPQA Diamond | 70.1 | 80.2 |",
+                )
+                scores = fh.extract_scores_from_tables(fh.parse_markdown_tables(md), repo)
+                self.assertEqual(scores, {"GPQA Diamond": 80.2})
+
+
+class TestLabelColumn(unittest.TestCase):
+    def test_an_unheaded_category_column_is_not_the_labels(self):
+        """Inkling's card: a blank-headed category column, blank on every row
+        that carries a value, with the benchmark names beside it. Reading
+        column 0 as the labels lost all 24 rows."""
+        md = md_table(
+            "| | | Example-30B | Rival-27B |",
+            "| --- | --- | ---: | ---: |",
+            "| Reasoning | | | |",
+            "| | HLE (text only) | 29.7% | 26.6% |",
+            "| | AIME 2026 | 97.1% | 94.2% |",
+            "| Coding | | | |",
+            "| | SWEBench Verified | 77.6% | 70.0% |",
+        )
+        scores = fh.extract_scores_from_tables(fh.parse_markdown_tables(md), REPO)
+        self.assertEqual(scores, {"HLE (text only)": 29.7, "AIME 2026": 97.1, "SWEBench Verified": 77.6})
+
+    def test_a_filled_first_column_stays_the_labels(self):
+        md = md_table(
+            "| | Example-30B | Rival-27B |",
+            "| --- | ---: | ---: |",
+            "| GPQA | 70.1 | 60.2 |",
+            "| AIME 2026 | 90.0 | 80.0 |",
+        )
+        scores = fh.extract_scores_from_tables(fh.parse_markdown_tables(md), REPO)
+        self.assertEqual(scores, {"GPQA": 70.1, "AIME 2026": 90.0})
+
 
 class TestLabelNormalisation(unittest.TestCase):
     def test_inline_markup_leaves_the_label(self):

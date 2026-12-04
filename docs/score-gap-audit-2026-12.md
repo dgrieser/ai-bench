@@ -65,8 +65,8 @@ rule (#226) hands them to the next source. Examples:
 - reflection-beam: 39.8 → 43.3
 - gemini-4-argon: 78.8 → 77.9
 
-That follows the rules as written. But it swaps an independent harness for
-self-reports, so it is a policy question (see Flagged).
+That follows the rules as written, though it swaps an independent harness for
+self-reports. It was approved on 2026-12-04 and applied with the refresh below.
 
 ## Hand entries
 
@@ -104,9 +104,6 @@ Each one is also excluded at its source, so it does not come back:
 
 ## Flagged, not changed
 
-- **The DeepSWE takeover** above. If AA's frozen v2.0 numbers should win,
-  `aa-coding-agents` needs to be treated as still reporting deepswe_1_1, or the
-  column made fill-only for llm-stats.
 - **The "DeepSWE pass@1" label** maps to deepswe_1_1 without naming a revision:
   amazon-ergo 74.2, nanbeige 65.5.
 - **Gemini Neon/Carbon/Hydrogen ALE** values are the rubric Score, not the Pass
@@ -138,8 +135,55 @@ Each one is also excluded at its source, so it does not come back:
 | Source | What it would add | Verdict |
 | --- | --- | --- |
 | HF cards whose results are images or inline SVG (MiniCPM5, Ling 3.x, Hy4, Qwen4) | most of this audit's hand entries | No reliable route. OCR of comparison tables gets columns wrong, and a wrong column is worse than no score. Keep these as hand entries |
-| HF cards with a column heading no rule reaches | whole tables, silently | Yes, and it is cheap: one line in `huggingface-model-column-mapping.json`. Worth a check: any card that yields metadata rows but no table rows while it does contain a table |
+| HF cards with a column heading no rule reaches | whole tables, silently | Done; see the follow-up below |
 | Vendor model-card pages (thinkingmachines.ai, research.meta.ai, x.ai, microsoft.ai PDFs) | a handful of scores per launch | No. One-off layouts, and llm-stats already relays most launch tables within days; it is read |
 | llm-stats boards still unread: `agents-last-exam`, `deepswe` (parent), `claw-eval`, `mcp-atlas` | ALE, DeepSWE, Claw-Eval, MCP-Atlas | No, as they stand. ALE mixes tiers (CLI/Claw). The parent DeepSWE board mixes revisions (1.1 is now read separately). Claw-Eval mixes pass^3 and averages. MCP-Atlas is not tracked |
-| Models with `url` = null whose HF card exists (e.g. longcat-2-5) | card scores via the HF fetcher | Yes: setting `url` makes the HF fetcher read the card on the next refresh |
+| Models with `url` = null whose HF card exists (e.g. longcat-2-5) | card scores via the HF fetcher | Done; see the follow-up below |
 | Aggregators (llmreference.com, ai-tldr.dev, benchlm.ai) | closed models' launch numbers | No: no primary source per number, and variants are mislabelled |
+
+## Follow-up: card urls and unread card tables
+
+**Card urls.** Four of the six models without a `url` have a Hugging Face repo:
+
+- ling-3-1-flash-1019
+- longcat-2-5
+- inkling-2-small
+- hy4-flash
+
+Those four now point at their repos. glm-5-4 and minimax-m4 have no official
+repo yet, so they stay without one. Each card was previewed before it was
+linked, and the wrong variants were excluded first:
+
+- **LongCat-2.5:** TB 2.1, TB 4.0 and ProgramBench were Claude Code runs
+  (footnote 1). BrowseComp used Discard-All (footnote 4). SWE Atlas names no
+  revision.
+- **Inkling-2-Small:** the structured "SWE-bench_Pro" 97.7 is the V2 figure.
+- **Hy4-flash:** MMLU-Pro and MMMU-Pro come from the *base* model's few-shot
+  table.
+
+**Unread card tables.** A scan of every tracked card found five whose score
+table yielded no rows:
+
+| Card | Cause | Fix |
+| --- | --- | --- |
+| Nemotron 3.5 Super VL | heading "Nemotron 3.5 SuperGA BF16" | heading mapped |
+| Nemotron 3.5 Bolt 24GB | heading "... 74B-A9B-24GB (IQ2)": the repo is the IQ2 checkpoint | heading mapped |
+| Gemma 4 12B | heading "Gemma 4 12B Unified": the card's own name for it | heading mapped |
+| Reflection Beam | heading "Beam (BF16)": the main repo is BF16; FP8 and NVFP4 are separate repos | heading mapped |
+| Inkling | blank-headed category column read as the labels | `_find_label_column` now steps past a category column that is blank on every valued row; a re-parse of all cards changed only Inkling |
+
+Three cards stay unread on purpose, each recorded with its reason in
+`test_live_sources.UNREAD_CARDS`:
+
+- Command A+: its only table is quantization throughput.
+- Kolibri: its tables are training-data mixes.
+- Qwen3.8-2.4T: its table's column is the hosted Qwen3.8-Max.
+
+The nightly live run now fails when a tracked card has a score table and none
+of it is read (`TestLiveCards`).
+
+Most of these cards confirm values already stored. The new ones are:
+
+- nemotron-3-5-bolt terminal_bench_2_1 50.98. The card names no harness;
+  flagged, like Super VL's.
+- reflection-beam swe_bench_pro 66.1 ("SWE Bench Pro v1", no split named).
