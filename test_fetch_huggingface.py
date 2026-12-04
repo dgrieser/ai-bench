@@ -460,6 +460,21 @@ class TestModelNaming(unittest.TestCase):
                 fh.extract_scores_from_tables(tables, REPO), {"MathVista_MINI": 71.9}
             )
 
+    def test_nemotron_super_vl_reads_its_superga_column(self):
+        """The card heads its column 'Nemotron 3.5 SuperGA BF16' -- 'SuperGA'
+        is no spelling of 'Super-VL-120B-A12B', so without the mapped heading
+        its whole 36-row table (tau2-bench, CharXiv, ...) went unread and only
+        the structured rows came through (2026-12-04 audit)."""
+        repo = "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"
+        md = md_table(
+            "| Benchmark | Nemotron 3.5 SuperGA BF16 | Qwen3.5-122B-A10B | Nemotron 3 Ultra |",
+            "| --- | ---: | ---: | ---: |",
+            "| tau2-bench retail | 69.24 | 55.4 | 73.7 |",
+            "| CharXiv reasoning | 80.82 | 83.5 | N/A |",
+        )
+        scores = fh.extract_scores_from_tables(fh.parse_markdown_tables(md), repo)
+        self.assertEqual(scores, {"tau2-bench retail": 69.24, "CharXiv reasoning": 80.82})
+
 
 class TestLabelNormalisation(unittest.TestCase):
     def test_inline_markup_leaves_the_label(self):

@@ -236,8 +236,8 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     "cybergym_e2e": ("keep", _CYBERGYM_E2E_RE),
     # The SWE-bench sets exclude runs named for a harness the column leaves
     # out, and Multimodal's public dev split is not the 517-task test set.
-    "swe_bench_multilingual": ("drop", re.compile(r"\bOpenHands\b", re.IGNORECASE)),
-    "swe_bench_multimodal": ("drop", re.compile(r"\bdev split\b|\bOpenHands\b", re.IGNORECASE)),
+    "swe_bench_multilingual": ("drop", re.compile(r"\bOpen(?:Hands|Code)\b", re.IGNORECASE)),
+    "swe_bench_multimodal": ("drop", re.compile(r"\bdev split\b|\bOpen(?:Hands|Code)\b", re.IGNORECASE)),
     "swe_bench_pro": ("drop", re.compile(r"\bpublic\b|\brefined\b", re.IGNORECASE)),
     "swe_bench_pro_public": ("keep", re.compile(r"^(?!.*\brefined\b).*\bpublic\b", re.IGNORECASE | re.DOTALL)),
     # LiveCodeBench's column is the no-tool run; a row allowed a code tool
@@ -253,6 +253,11 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
 # (label, llm-stats model_id) -> why. Dropped from the published record
 # whichever endpoint carried them.
 SCORE_EXCLUSIONS: dict[tuple[str, str], str] = {
+    ("browsecomp", "longcat-2.5"): (
+        "LongCat-2.5 card (huggingface.co/meituan-longcat/LongCat-2.5), footnote 4: "
+        "'Custom lightweight harness with Verify and Discard-All modules (Discard-All "
+        "threshold 256K)' -- the discard-all context manager the column refuses"
+    ),
     ("exploitbench", "gpt-6-astra"): (
         "GPT-6 Astra system card, Fig 46: the 'slightly updated scoring metric' "
         "(full credit if any of 5 seeds reaches ACE), not the plain 300-turn arm"

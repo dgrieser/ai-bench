@@ -34,7 +34,10 @@
     "ScaleAI/SWE-bench_Pro": "the card's structured result names the v1 dataset, but the card's prose and chart call the 91.5 'SWE-bench Pro v2' (swe_bench_pro_2_0)"
   },
   "RadixArk/DaisyRose-27B": {
-    "ScaleAI/SWE-bench_Pro": "the card's structured result names the v1 dataset, but its 94.7 is the SWE Bench Pro v2 figure the same card prints (swe_bench_pro_2_0)"
+    "ScaleAI/SWE-bench_Pro": "the card's structured result names the v1 dataset, but its 94.7 is the SWE Bench Pro v2 figure the same card prints (swe_bench_pro_2_0)",
+    "IFBench": "card: 'prompt-level loose accuracy' -- the column excludes labels naming one scoring axis",
+    "harborframework/terminal-bench (terminalbench_4_1)": "card: 'internal mini-swe-agent harness with summarization enabled' -- a named harness the column excludes",
+    "Terminal Bench 4.1": "the same mini-swe-agent run, as the card's table prints it"
   },
   "Qwen/Qwen3.6-27B": {
     "ScaleAI/SWE-bench_Pro": "Qwen's refined SWE-bench Pro public set (problematic tasks corrected), per the Qwen 3.6 release notes llm-stats quotes; neither the public split nor an unrecorded one",
@@ -43,5 +46,19 @@
   "Qwen/Qwen3.6-35B-A3B": {
     "ScaleAI/SWE-bench_Pro": "Qwen's refined SWE-bench Pro public set (problematic tasks corrected), per the Qwen 3.6 release notes llm-stats quotes; neither the public split nor an unrecorded one",
     "SWE-bench Pro": "Qwen's refined SWE-bench Pro public set (problematic tasks corrected), per the Qwen 3.6 release notes llm-stats quotes; neither the public split nor an unrecorded one"
+  },
+  "thinkingmachines/Inkling-2-Mini": {
+    "harborframework/terminal-bench-2.1": "card row 'Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0' -- the pi harness, not Terminus-2",
+    "HLE-Diamond": "the card's own run; the column holds the maintainers' runs, and their board (labs.scale.com/leaderboard/hle-diamond) has no Inkling 2 Mini row"
+  },
+  "LiquidAI/LFM3-1.7B": {
+    "harborframework/terminal-bench-2.1": "card row 'Terminal-Bench 2.1 (OpenCode)', note 'OpenCode agent, up to 100 turns' -- not Terminus-2",
+    "claw-eval/Claw-Eval (general)": "the structured 51.4 is the card's 'Claw-Eval General (EN), pass^3' row; the column excludes pass^3 on its own (the card's average, 68.64, is read instead)"
+  },
+  "Nanbeige/Nanbeige4.3-33B": {
+    "claw-eval/Claw-Eval (general)": "card: 'Claw-Eval pass^3' on a 157-task General subset -- pass^3 on its own, and not the 161-task split"
+  },
+  "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
+    "GDPval-AA-V2 (Elo)": "card: a 1-loop NVIDIA internal estimate, not Artificial Analysis' own run"
   }
 }

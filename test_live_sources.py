@@ -154,7 +154,77 @@ class TestLiveSources(unittest.TestCase):
                 self.assertTrue(payload.get("models"), f"llm-stats board {board!r} has no rows")
 
 
+VALS_ROW_RE = re.compile(
+    r'<th scope="row">\s*<a href="/models/([^"]+)">[^<]*</a>\s*</th>.*?([\d.]+)%</td>',
+    re.DOTALL,
+)
+
+
+def vals_aliases(page_html: str, payload_rows: dict[str, float]) -> list[tuple[str, str, float]]:
+    """(payload key, model the table shows instead, score) for rows Vals keys by a codename.
+
+    The page's table links each row to /models/<provider>_<name>; the JSON the
+    fetcher reads keys the same rows <provider>/<name>. A key the table never
+    shows, scored exactly like a table row the JSON never names, is that row
+    under another name -- Gemini 4 Neon was google/cobalt-c-high-1p00 on every
+    board it was run on (2026-12-04), and the key had been parked as
+    unmappable, so all four of its Vals scores were dropped.
+    """
+    shown: dict[str, float] = {}
+    for href, score in VALS_ROW_RE.findall(page_html):
+        shown.setdefault(href.replace("_", "/", 1), round(float(score), 2))
+    hidden = {k: round(v, 2) for k, v in payload_rows.items() if k not in shown}
+    unnamed = {k: v for k, v in shown.items() if k not in payload_rows}
+    return [(key, model, score) for key, score in hidden.items()
+            for model, shown_score in unnamed.items() if shown_score == score]
+
+
+# Codename rows that stay parked on purpose, each with the reason.
+VALS_PARKED_ALIASES = {
+    # Vals shows it as Qwen3.8 Max 0902, the later closed update of the open
+    # 0803 release that qwen3-8-2-4t-a95b tracks (Arena: "qwen3.8-max (0902)",
+    # closed weights). Another release, so not that row's score.
+    "alibaba/qwen3.8-max-internal",
+}
+
+
+@unittest.skipUnless(LIVE, "live network test; set AI_BENCH_LIVE_TESTS=1 (the nightly run does)")
+class TestLiveVals(unittest.TestCase):
+    def test_no_codename_row_is_parked(self) -> None:
+        import fetch_vals as fv  # noqa: PLC0415
+
+        mapping = json.loads(
+            (HERE / "model-name-mapping-vals-to-artificialanalysis.json").read_text(encoding="utf-8")
+        )
+        for slug in fv.BENCHMARKS:
+            with self.subTest(board=slug):
+                page = fv.fetch_html(fv.benchmark_url(slug))
+                payload = fv.board_payload(fv.island_props(page, fv.BENCHMARK_VIEW_COMPONENT), slug)
+                rows = {
+                    key: row["accuracy"]
+                    for task in payload["tasks"].values() if isinstance(task, dict)
+                    for key, row in task.items()
+                    if isinstance(row, dict) and isinstance(row.get("accuracy"), (int, float))
+                }
+                parked = [
+                    f"{key} is {model} ({score}) but maps to {mapping.get(key)!r}"
+                    for key, model, score in vals_aliases(page, rows)
+                    if mapping.get(key) in (None, "__unmappable__")
+                    and key not in VALS_PARKED_ALIASES
+                ]
+                self.assertEqual(parked, [], "a Vals codename row is unmapped or parked")
+
+
 class TestTriage(unittest.TestCase):
+    def test_a_vals_codename_row_is_recognised(self) -> None:
+        page = ('<tr><td>3</td> <th scope="row"> <a href="/models/google_gemini-4-neon">Gemini 4 Neon</a> '
+                '</th>  <td>OpenHands</td> <td>80.23%</td> <td>$6.76</td></tr>'
+                '<tr><td>4</td> <th scope="row"> <a href="/models/openai_gpt-6.2-sol">GPT-6.2 Sol</a> '
+                '</th>  <td>OpenHands</td> <td>79.10%</td></tr>')
+        rows = {"google/cobalt-c-high-1p00": 80.228, "openai/gpt-6.2-sol": 79.1}
+        self.assertEqual(vals_aliases(page, rows),
+                         [("google/cobalt-c-high-1p00", "google/gemini-4-neon", 80.23)])
+
     """The pass/fail rules themselves, offline."""
 
     def test_a_404_warning_fails_a_run_that_exited_cleanly(self) -> None:
