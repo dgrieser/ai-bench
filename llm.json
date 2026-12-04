@@ -149113,9 +149113,9 @@
       "params": "15B-A2.8B",
       "context": "512k",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 33,
+        "int8": 16,
+        "int4": 8.2
       },
       "creator": {
         "name": "OpenBMB",
@@ -149681,6 +149681,11 @@
           "of": 7,
           "share": 0.236
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/openbmb/MiniCPM5-15B-A2.5B/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/openbmb/MiniCPM5-15B-A2.5B/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/openbmb/MiniCPM5-15B-A2.5B/"
       }
     },
     {
@@ -149690,9 +149695,9 @@
       "params": "57B-A3B",
       "context": "1m",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 124,
+        "int8": 62,
+        "int4": 31
       },
       "creator": {
         "name": "Alibaba",
@@ -150265,6 +150270,11 @@
           "of": 7,
           "share": 0.236
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/Qwen/Qwen4-35B-A3B/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/Qwen/Qwen4-35B-A3B/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/Qwen/Qwen4-35B-A3B/"
       }
     },
     {
@@ -150725,9 +150735,9 @@
       "params": "39.8B",
       "context": null,
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 87,
+        "int8": 43,
+        "int4": 22
       },
       "creator": {
         "name": "Recursive",
@@ -151142,6 +151152,11 @@
         "osworld_verified": null,
         "mathvista_mini": null,
         "charxiv_reasoning": null
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/RecursiveSI/flint-v1.1/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/RecursiveSI/flint-v1.1/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/RecursiveSI/flint-v1.1/"
       }
     }
   ],
