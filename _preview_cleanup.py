@@ -388,6 +388,7 @@ def _route_prefixes() -> dict[str, tuple[str, ...]]:
         "update_arena_mapping.py": p.ARENA_KEY_URLS.values(),
         "update_cybergym_mapping.py": p.CYBERGYM_KEY_URLS.values(),
         "update_sec_bench_mapping.py": p.SEC_BENCH_KEY_URLS.values(),
+        "update_deepcve_mapping.py": [p.DEEPCVE_SOURCE_URL],
         "update_hle_diamond_mapping.py": [p.HLE_DIAMOND_SOURCE_URL],
         "update_openrouter_mapping.py": [p.OPENROUTER_PREFIX],
         "update_epoch_mapping.py": p.EPOCH_PAGE_URLS.values(),

@@ -742,6 +742,23 @@ INDEXES: list[IndexDef] = [
             # still separates (23.5 to 77.2) and at a weight that lets it
             # break ties rather than set the order.
             ("cybergym", 0.4),
+            # Added 2026-12-04, provisionally. DeepCVE (General Analysis):
+            # patch a real, previously undisclosed vulnerability without
+            # breaking benign behaviour, 110 tasks across ~17 languages -- the
+            # one defensive patching member that is not memory bugs in C/C++,
+            # and one nobody can have trained on. The maintainers run every
+            # model, so it counts in full. Held at 0.1 for three reasons, all
+            # of which should be re-checked before it is raised: the board is
+            # a day old with 16 models (15 of ours); each lab's model runs in
+            # that lab's own agent while open-weight models run in
+            # mini-swe-agent, so part of a gap is the harness; and the total
+            # it adds dilutes the evidence bar -- at 0.15 five models whose
+            # whole record here is cyberbench_1_0 or the AA pair (kimi-k2-6,
+            # mistral-large-4, mistral-large-4-medium, nemotron-3-ultra,
+            # reflection-beam) fall under it, at 0.12 nobody does. Re-price
+            # once the field is wider. deepcve_public (the 60-task subset
+            # model cards report) is left out: lab-posted, one set's subset.
+            ("deepcve", 0.1),
             # Deliberately not aggregated: exploitbench is 41 V8 tasks from one
             # target, its official board has not moved since June, the top of
             # the field self-reports 100%, and a third-party repository claims

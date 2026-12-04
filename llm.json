@@ -2235,6 +2235,46 @@
         "https://www.vals.ai/benchmarks/cyber-v1"
       ]
     },
+    "deepcve": {
+      "name": "DeepCVE",
+      "short_name": "DeepCVE",
+      "category": "Cybersecurity",
+      "description": "Patching real, previously undisclosed vulnerabilities, so no fix exists to have been trained on: General Analysis localises each bug and gives reproduction steps, and a patch scores only if it restores the stated security property while keeping every benign behaviour and compatibility guarantee. 110 tasks (60 public, 50 private) across about 17 languages and every common vulnerability class, not just memory bugs. The maintainers run every model themselves, but each lab's model in that lab's own agent (Codex, Claude Code, Antigravity CLI) and open-weight models in mini-swe-agent, so part of a gap can be the harness. Mean reward at each model's best reasoning effort.",
+      "settings": [
+        "mean reward",
+        "110 tasks",
+        "best effort",
+        "maintainer-run"
+      ],
+      "excludes": [
+        "the pass rate (reward above 0.5) on the same runs",
+        "the 60-task public subset alone, reported on model cards",
+        "runs at a reasoning effort below the model's best"
+      ],
+      "urls": [
+        "https://deepcve.generalanalysis.com/",
+        "https://deepcve.generalanalysis.com/blog",
+        "https://huggingface.co/datasets/GeneralAnalysis/deepcve-public"
+      ]
+    },
+    "deepcve_public": {
+      "name": "DeepCVE Public",
+      "short_name": "DeepCVE-P",
+      "category": "Cybersecurity",
+      "description": "The 60 public tasks of DeepCVE alone: the same patch-an-undisclosed-vulnerability task, scored as mean reward, but without the 50 private tasks the leaderboard also counts. This is the number General Analysis posts to Hugging Face model cards from its GeneralAnalysis/deepcve-public dataset, and it reads several points above the full set for the same run (GLM-5.3: 35.2 here against 28.0 on all 110), so it is a column of its own rather than a fill for DeepCVE.",
+      "settings": [
+        "mean reward",
+        "60 public tasks"
+      ],
+      "excludes": [
+        "the full 110-task leaderboard score",
+        "the pass rate (reward above 0.5)"
+      ],
+      "urls": [
+        "https://huggingface.co/datasets/GeneralAnalysis/deepcve-public",
+        "https://deepcve.generalanalysis.com/"
+      ]
+    },
     "aa_omniscience_1_1": {
       "name": "AA-Omniscience v1.1",
       "short_name": "Omni1.1",
@@ -3033,6 +3073,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 32.3,
         "critpt": 0,
         "aime_2025": 36.7,
@@ -3662,6 +3704,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 28,
         "critpt": 0,
         "aime_2025": 34.3,
@@ -4281,6 +4325,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 41.7,
         "critpt": 0.3,
         "aime_2025": 91.6,
@@ -4778,6 +4824,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 63,
         "critpt": 2.3,
         "aime_2025": 97.3,
@@ -5294,6 +5342,8 @@
         "exploitbench": null,
         "sec_bench_pro": 0,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 73.3,
         "critpt": 1.1,
         "aime_2025": 88.3,
@@ -5957,6 +6007,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 32.7,
         "critpt": 0,
         "aime_2025": 29.0,
@@ -6413,6 +6465,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 47,
         "critpt": 0,
         "aime_2025": 80,
@@ -7030,6 +7084,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 61.3,
         "critpt": 0.3,
         "aime_2025": 56.3,
@@ -7664,6 +7720,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 63.7,
         "critpt": 0,
         "aime_2025": 84.3,
@@ -8227,6 +8285,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 77.3,
         "critpt": 1.7,
         "aime_2025": null,
@@ -9063,6 +9123,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 76.3,
         "critpt": 0.6,
         "aime_2025": null,
@@ -9770,6 +9832,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 77.7,
         "critpt": 0.9,
         "aime_2025": null,
@@ -10426,6 +10490,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 72,
         "critpt": 0.9,
         "aime_2025": null,
@@ -11043,6 +11109,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 70,
         "critpt": 0.3,
         "aime_2025": null,
@@ -11700,6 +11768,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 63,
         "critpt": 0,
         "aime_2025": null,
@@ -12240,6 +12310,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 21,
         "critpt": 0,
         "aime_2025": null,
@@ -12817,6 +12889,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 9,
         "critpt": 0,
         "aime_2025": null,
@@ -13374,6 +13448,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 65.7,
         "critpt": 3.1,
         "aime_2025": 90.2,
@@ -14081,6 +14157,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 28.3,
         "critpt": 0,
         "aime_2025": 63.2,
@@ -14557,6 +14635,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 34.7,
         "critpt": 1.4,
         "aime_2025": 89.3,
@@ -15198,6 +15278,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 52,
         "critpt": 1.1,
         "aime_2025": 93.4,
@@ -16078,6 +16160,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 38,
         "critpt": 0.9,
         "aime_2025": 91,
@@ -16713,6 +16797,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 49.7,
         "critpt": 0.3,
         "aime_2025": 83.8,
@@ -17527,6 +17613,8 @@
         "exploitbench": 13.3,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 78.3,
         "critpt": 0.6,
         "aime_2025": 90.4,
@@ -18287,6 +18375,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0.3,
         "aime_2025": null,
@@ -18745,6 +18835,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": null,
@@ -19198,6 +19290,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": null,
@@ -19719,6 +19813,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 69.7,
         "critpt": 1.4,
         "aime_2025": null,
@@ -20593,6 +20689,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 65.7,
         "critpt": 0,
         "aime_2025": null,
@@ -21415,6 +21513,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 32,
         "critpt": 0.6,
         "aime_2025": null,
@@ -22157,6 +22257,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 16.3,
         "critpt": 0,
         "aime_2025": null,
@@ -22702,6 +22804,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 71.7,
         "critpt": 0.3,
         "aime_2025": null,
@@ -23395,6 +23499,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 77.3,
         "critpt": 1.1,
         "aime_2025": null,
@@ -24019,7 +24125,7 @@
         "knowledge_index": 73246,
         "vision_index": null,
         "trust_index": 53155,
-        "security_index": 46635,
+        "security_index": 46581,
         "swe_bench_verified": 88.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -24085,6 +24191,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 77.5,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 24.4,
         "frontiermath_tiers_1_3": 57.5,
         "simpleqa_verified": 33.6,
@@ -24114,7 +24222,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -24944,8 +25052,8 @@
             "cyberbench_1_0",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.467
+          "of": 9,
+          "share": 0.457
         }
       }
     },
@@ -25020,6 +25128,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79,
         "critpt": 4.9,
         "aime_2025": null,
@@ -25882,6 +25992,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 13.3,
         "critpt": 0,
         "aime_2025": null,
@@ -26396,6 +26508,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 6,
         "critpt": 0,
         "aime_2025": null,
@@ -26899,6 +27013,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 23.7,
         "critpt": 0,
         "aime_2025": null,
@@ -27392,6 +27508,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 69.3,
         "critpt": 0,
         "aime_2025": 86.3,
@@ -28377,6 +28495,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 26.3,
         "critpt": 0,
         "aime_2025": 30,
@@ -28969,6 +29089,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 39.7,
         "critpt": 0,
         "aime_2025": 82.1,
@@ -29469,6 +29591,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 7,
         "critpt": 0,
         "aime_2025": null,
@@ -29965,6 +30089,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 52.7,
         "critpt": 0.3,
         "aime_2025": 90,
@@ -30731,6 +30857,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 73.7,
         "critpt": 2.3,
         "aime_2025": null,
@@ -31281,6 +31409,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 8.3,
         "critpt": 0,
         "aime_2025": 18.3,
@@ -31861,6 +31991,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 37.3,
         "critpt": 0.3,
         "aime_2025": null,
@@ -32601,7 +32733,7 @@
         "knowledge_index": 79542,
         "vision_index": null,
         "trust_index": 72152,
-        "security_index": 38436,
+        "security_index": 38169,
         "swe_bench_verified": 82.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 69.7,
@@ -32667,6 +32799,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 77.4,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 29.3,
         "frontiermath_tiers_1_3": 59.2,
         "simpleqa_verified": 34.2,
@@ -32709,7 +32843,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -33743,8 +33877,8 @@
             "cyberbench_1_0",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.489
+          "of": 9,
+          "share": 0.479
         }
       }
     },
@@ -33770,7 +33904,7 @@
         "knowledge_index": 73729,
         "vision_index": 69863,
         "trust_index": 69761,
-        "security_index": 25910,
+        "security_index": 25650,
         "swe_bench_verified": 75,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -33836,6 +33970,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 76.3,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_cyber_index": 22.4,
         "cwe_bench_aa": 41.7,
         "deepsec_bench_aa": 1.1,
@@ -33882,7 +34018,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -34963,8 +35099,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.565
+          "of": 9,
+          "share": 0.553
         }
       },
       "scores_refusal": {
@@ -35044,6 +35180,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 42.5,
@@ -35516,6 +35654,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 31.7,
@@ -35939,6 +36079,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 27.7,
         "critpt": 0,
         "aime_2025": 14,
@@ -36558,6 +36700,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 50,
         "critpt": 0,
         "aime_2025": 19.3,
@@ -37231,6 +37375,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 18,
@@ -37674,6 +37820,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 73.7,
@@ -38117,6 +38265,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 57.9,
@@ -38557,6 +38707,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 70.7,
@@ -38974,6 +39126,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 41.3,
@@ -39391,6 +39545,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 19.3,
         "critpt": 0,
         "aime_2025": 2.3,
@@ -39808,6 +39964,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 16,
         "critpt": 0,
         "aime_2025": 0.3,
@@ -40225,6 +40383,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 38,
         "critpt": 0.9,
         "aime_2025": 96.3,
@@ -40868,6 +41028,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 22.3,
         "critpt": 0.3,
         "aime_2025": 69.7,
@@ -41374,6 +41536,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 9.7,
         "critpt": 0,
         "aime_2025": 68.7,
@@ -41875,6 +42039,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 33.7,
@@ -42292,6 +42458,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 50,
         "critpt": 0.3,
         "aime_2025": 88,
@@ -42792,6 +42960,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 44.7,
         "critpt": 1.4,
         "aime_2025": 57.7,
@@ -43358,6 +43528,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 55.7,
         "critpt": 1.4,
         "aime_2025": 76,
@@ -43861,6 +44033,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 52.7,
         "critpt": 0,
         "aime_2025": 73.7,
@@ -44307,6 +44481,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 46.7,
         "critpt": 0,
         "aime_2025": 80.7,
@@ -44778,6 +44954,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 54,
         "critpt": 1.1,
         "aime_2025": 86,
@@ -45481,6 +45659,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 71,
         "critpt": 1.7,
         "aime_2025": 95,
@@ -46107,6 +46287,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 28,
         "critpt": null,
         "aime_2025": 36.3,
@@ -46505,6 +46687,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 4,
         "critpt": 0,
         "aime_2025": 41.3,
@@ -46922,6 +47106,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 61.3,
         "critpt": 0,
         "aime_2025": 84.7,
@@ -47356,6 +47542,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 17.7,
         "critpt": 0,
         "aime_2025": 65.3,
@@ -47793,6 +47981,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 21,
         "critpt": 0.3,
         "aime_2025": 83.7,
@@ -48230,6 +48420,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 6,
         "critpt": 0,
         "aime_2025": 49.3,
@@ -48647,6 +48839,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 70.7,
         "critpt": 4.3,
         "aime_2025": 96.3,
@@ -49315,6 +49509,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": 61.3,
@@ -49685,6 +49881,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": 90.6,
@@ -50032,6 +50230,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 57.7,
         "critpt": 0,
         "aime_2025": 61,
@@ -50456,6 +50656,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0.3,
         "aime_2025": 73,
@@ -51041,6 +51243,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 55.7,
@@ -51636,6 +51840,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 19,
@@ -52221,6 +52427,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": null,
         "aime_2025": 22.3,
@@ -52649,6 +52857,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 33.9,
         "critpt": 0,
         "aime_2025": 71.7,
@@ -53148,6 +53358,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 72,
         "critpt": 0,
         "aime_2025": 91,
@@ -53758,6 +53970,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 45.7,
         "critpt": 0,
         "aime_2025": 39.3,
@@ -54263,6 +54477,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 26.7,
         "critpt": null,
         "aime_2025": 29,
@@ -54682,6 +54898,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": 0,
         "aime_2025": 80,
@@ -55186,6 +55404,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 50.3,
@@ -55681,6 +55901,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 41,
         "critpt": 0,
         "aime_2025": 84.3,
@@ -56102,6 +56324,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 11,
         "critpt": 0.3,
         "aime_2025": 80,
@@ -56519,6 +56743,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 36,
         "critpt": 0,
         "aime_2025": 38,
@@ -57200,6 +57426,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 25.7,
         "critpt": 0,
         "aime_2025": 31.7,
@@ -57757,6 +57985,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 17,
         "critpt": 0,
         "aime_2025": 22,
@@ -58319,6 +58549,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 13.7,
         "critpt": 0,
         "aime_2025": 59,
@@ -58736,6 +58968,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 7.3,
         "critpt": 0,
         "aime_2025": 20.7,
@@ -59296,6 +59530,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 6.7,
         "critpt": 0,
         "aime_2025": 12.7,
@@ -59780,6 +60016,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 3.3,
@@ -60189,6 +60427,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 0,
         "critpt": 0,
         "aime_2025": 2.3,
@@ -60599,6 +60839,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -60950,6 +61192,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": 10.8,
@@ -61322,6 +61566,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 63.7,
         "critpt": 0,
         "aime_2025": null,
@@ -61970,6 +62216,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -62343,6 +62591,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -62716,6 +62966,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -63039,7 +63291,7 @@
         "knowledge_index": 69101,
         "vision_index": null,
         "trust_index": 74840,
-        "security_index": 4618,
+        "security_index": 4525,
         "swe_bench_verified": 69,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 67.7,
@@ -63088,6 +63340,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79.3,
         "critpt": 3.1,
         "aime_2025": null,
@@ -63143,7 +63397,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -64036,8 +64290,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.185
+          "of": 9,
+          "share": 0.181
         }
       },
       "scores_refusal": {
@@ -64127,6 +64381,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 19.7,
         "critpt": 0.3,
         "aime_2025": null,
@@ -64573,7 +64829,7 @@
         "knowledge_index": 69945,
         "vision_index": 42401,
         "trust_index": 64861,
-        "security_index": 23993,
+        "security_index": 23912,
         "swe_bench_verified": 77.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -64639,6 +64895,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": 78.1,
         "cyberbench_1_0": 64.1,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 4.9,
         "frontiermath_tiers_1_3": 33.3,
         "simpleqa_verified": 40.3,
@@ -64683,7 +64941,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-07-16",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -65682,8 +65940,8 @@
             "cyberbench_1_1",
             "cyberbench_1_0"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.372
         }
       }
     },
@@ -65719,7 +65977,7 @@
         "knowledge_index": 76594,
         "vision_index": null,
         "trust_index": 54980,
-        "security_index": 57984,
+        "security_index": 57929,
         "swe_bench_verified": 96.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 76.2,
@@ -65768,6 +66026,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 72.9,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 80.3,
         "critpt": 18,
         "aime_2025": null,
@@ -65829,7 +66089,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -66881,8 +67141,8 @@
             "cyberbench_1_1",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.283
+          "of": 9,
+          "share": 0.277
         }
       }
     },
@@ -66968,6 +67228,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 65,
         "critpt": 2.6,
         "aime_2025": null,
@@ -67503,6 +67765,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 72,
         "critpt": 2.6,
         "aime_2025": 94.7,
@@ -67919,7 +68183,7 @@
         "knowledge_index": 65778,
         "vision_index": 51370,
         "trust_index": 62649,
-        "security_index": 13086,
+        "security_index": 12554,
         "swe_bench_verified": 70,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 67.3,
@@ -67968,6 +68232,8 @@
         "exploitbench": null,
         "sec_bench_pro": 2.2,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 78,
         "critpt": 3.1,
         "aime_2025": 93.8,
@@ -68012,7 +68278,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -68742,8 +69008,8 @@
             "sec_bench_pro_260617",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.217
+          "of": 9,
+          "share": 0.213
         }
       }
     },
@@ -68779,7 +69045,7 @@
         "knowledge_index": 77463,
         "vision_index": 70441,
         "trust_index": 71473,
-        "security_index": 36058,
+        "security_index": 36095,
         "swe_bench_verified": 76.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 76.7,
@@ -68845,6 +69111,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": 80.4,
         "cyberbench_1_0": 74.4,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 25.6,
         "frontiermath_tiers_1_3": 57.2,
         "simpleqa_verified": 34.9,
@@ -68874,7 +69142,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -69658,8 +69926,8 @@
           "measured": [
             "cyberbench_1_0"
           ],
-          "of": 8,
-          "share": 0.185
+          "of": 9,
+          "share": 0.181
         }
       }
     },
@@ -69744,6 +70012,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79.3,
         "critpt": 10,
         "aime_2025": null,
@@ -70415,7 +70685,7 @@
         "knowledge_index": 87162,
         "vision_index": 84451,
         "trust_index": 76589,
-        "security_index": 57063,
+        "security_index": 57028,
         "swe_bench_verified": 93.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -70481,6 +70751,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": 84.8,
         "cyberbench_1_0": 79,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_cyber_index": 41.3,
         "cwe_bench_aa": 53.3,
         "deepsec_bench_aa": 12.5,
@@ -70524,7 +70796,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-07-20",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -71609,8 +71881,8 @@
             "deepsec_bench_aa",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.652,
+          "of": 9,
+          "share": 0.638,
           "second_hand": [
             "cybergym"
           ]
@@ -71703,6 +71975,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 41.3,
         "critpt": 0,
         "aime_2025": null,
@@ -72111,6 +72385,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 73,
         "critpt": 3.7,
         "aime_2025": null,
@@ -72790,6 +73066,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79.7,
         "critpt": 4,
         "aime_2025": null,
@@ -73485,7 +73763,7 @@
         "knowledge_index": 68066,
         "vision_index": 42673,
         "trust_index": 62034,
-        "security_index": 23554,
+        "security_index": 23474,
         "swe_bench_verified": 82.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -73551,6 +73829,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": 77.4,
         "cyberbench_1_0": 68.8,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 17.1,
         "frontiermath_tiers_1_3": 46.3,
         "simpleqa_verified": 19.1,
@@ -73592,7 +73872,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -74546,8 +74826,8 @@
             "cyberbench_1_1",
             "cyberbench_1_0"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.372
         }
       }
     },
@@ -74632,6 +74912,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 65.3,
         "critpt": 0.3,
         "aime_2025": null,
@@ -75011,7 +75293,7 @@
         "knowledge_index": 84756,
         "vision_index": 90233,
         "trust_index": 74838,
-        "security_index": 6603,
+        "security_index": 6882,
         "swe_bench_verified": 85.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -75060,6 +75342,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 28.6,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 80.3,
         "critpt": 20,
         "aime_2025": null,
@@ -75114,7 +75398,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -75978,8 +76262,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.372
         }
       },
       "scores_refusal": {
@@ -76064,6 +76348,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 73,
         "critpt": 1.7,
         "aime_2025": null,
@@ -76683,6 +76969,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 60.3,
         "critpt": 0,
         "aime_2025": null,
@@ -77211,6 +77499,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 5.7,
         "critpt": 0,
         "aime_2025": 51.9,
@@ -77689,6 +77979,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 83.3,
         "critpt": 2.6,
         "aime_2025": null,
@@ -78527,7 +78819,7 @@
         "knowledge_index": 42928,
         "vision_index": null,
         "trust_index": 55641,
-        "security_index": 9470,
+        "security_index": 10528,
         "swe_bench_verified": 52.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 39.3,
@@ -78576,6 +78868,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 29.5,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 60.3,
         "critpt": 0,
         "aime_2025": null,
@@ -78623,7 +78917,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -79310,8 +79604,8 @@
           "measured": [
             "cyberbench_1_1"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.191
         }
       }
     },
@@ -79342,7 +79636,7 @@
         "knowledge_index": 82736,
         "vision_index": null,
         "trust_index": 73188,
-        "security_index": 50195,
+        "security_index": 49735,
         "swe_bench_verified": 95.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -79391,6 +79685,8 @@
         "exploitbench": 54.4,
         "sec_bench_pro": null,
         "cyberbench_1_1": 72.1,
+        "deepcve": 28,
+        "deepcve_public": 35.2,
         "aa_lcr": 79.7,
         "critpt": 19.1,
         "aime_2025": null,
@@ -79460,7 +79756,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -79569,7 +79865,9 @@
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
         "kernelbench_mega": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04",
+        "deepcve_public": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -79687,7 +79985,9 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/glm-5-3",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "kernelbench_mega": "https://kernelbench.com",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com",
+        "deepcve_public": "https://huggingface.co/zai-org/GLM-5.3"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -80469,6 +80769,20 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 28,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
+        "deepcve_public": [
+          {
+            "date": "2026-12-04",
+            "score": 35.2,
+            "source": "https://huggingface.co/zai-org/GLM-5.3"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -80700,10 +81014,11 @@
             "cyberbench_1_1",
             "cwe_bench_aa",
             "deepsec_bench_aa",
-            "cybergym"
+            "cybergym",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.685
+          "of": 9,
+          "share": 0.691
         }
       },
       "scores_refusal": {
@@ -80739,7 +81054,7 @@
         "knowledge_index": 64536,
         "vision_index": 69679,
         "trust_index": 66628,
-        "security_index": 34105,
+        "security_index": 33988,
         "swe_bench_verified": 86,
         "swe_bench_multimodal": 38.6,
         "swe_bench_multilingual": null,
@@ -80788,6 +81103,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 67.8,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 82,
         "critpt": 5.4,
         "aime_2025": null,
@@ -80850,7 +81167,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": "2026-08-22",
         "swe_bench_multilingual": null,
@@ -81857,8 +82174,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.372
         }
       },
       "scores_refusal": {
@@ -81943,6 +82260,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 71.7,
         "critpt": 5.7,
         "aime_2025": null,
@@ -82455,6 +82774,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 70,
         "critpt": 8.9,
         "aime_2025": null,
@@ -83147,6 +83468,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -83513,6 +83836,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -83879,6 +84204,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -84244,6 +84571,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 81.3,
         "critpt": 10.9,
         "aime_2025": null,
@@ -84781,7 +85110,7 @@
         "knowledge_index": 76610,
         "vision_index": null,
         "trust_index": 72786,
-        "security_index": 33573,
+        "security_index": 33371,
         "swe_bench_verified": 92,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -84847,6 +85176,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": 89.4,
         "cyberbench_1_0": 71.5,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_cyber_index": 49.9,
         "cwe_bench_aa": 55.8,
         "deepsec_bench_aa": 19.9,
@@ -84893,7 +85224,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -85988,8 +86319,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.565
+          "of": 9,
+          "share": 0.553
         }
       },
       "scores_refusal": {
@@ -86074,6 +86405,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79.7,
         "critpt": 11.1,
         "aime_2025": null,
@@ -87046,6 +87379,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 24.3,
         "critpt": 0,
         "aime_2025": 78.3,
@@ -87770,6 +88105,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 45,
         "critpt": 0.3,
         "aime_2025": 86.7,
@@ -88555,6 +88892,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 49,
         "critpt": 0.3,
         "aime_2025": 89.2,
@@ -89255,7 +89594,7 @@
         "knowledge_index": 79427,
         "vision_index": 24718,
         "trust_index": 56539,
-        "security_index": 34853,
+        "security_index": 34622,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 82.9,
@@ -89321,6 +89660,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 57.5,
+        "deepcve": null,
+        "deepcve_public": null,
         "apex_agents_1_0": 37.1,
         "nl2repo": 58.9,
         "arena_webdev": 1657,
@@ -89357,7 +89698,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-29",
@@ -90172,8 +90513,8 @@
             "deepsec_bench_aa",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.652,
+          "of": 9,
+          "share": 0.638,
           "second_hand": [
             "cybergym"
           ]
@@ -90265,6 +90606,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 80,
         "critpt": 4.6,
         "aime_2025": null,
@@ -91046,6 +91389,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 59.3,
         "critpt": 0.3,
         "aime_2025": 86.5,
@@ -91592,7 +91937,7 @@
         "knowledge_index": 75853,
         "vision_index": 64236,
         "trust_index": 53177,
-        "security_index": 68490,
+        "security_index": 68659,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -91658,6 +92003,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 78.8,
+        "deepcve": 31.9,
+        "deepcve_public": null,
         "aa_cyber_index": 40.8,
         "cwe_bench_aa": 68.3,
         "deepsec_bench_aa": 31.2,
@@ -91697,7 +92044,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -91793,7 +92140,8 @@
         "kernelbench_mega": "2026-11-27",
         "vibe_code_bench_1_1_1": "2026-11-27",
         "terminal_bench_4_1": "2026-11-27",
-        "swe_marathon_1_2": "2026-11-28"
+        "swe_marathon_1_2": "2026-11-28",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -91898,7 +92246,8 @@
         "kernelbench_mega": "https://kernelbench.com",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-        "swe_marathon_1_2": "https://www.swe-marathon.org"
+        "swe_marathon_1_2": "https://www.swe-marathon.org",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -92303,6 +92652,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber-v1"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 31.9,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_0": [
           {
             "date": "2026-09-10",
@@ -92549,10 +92905,11 @@
             "sec_bench_pro",
             "cwe_bench_aa",
             "deepsec_bench_aa",
-            "cybergym"
+            "cybergym",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.967,
+          "of": 9,
+          "share": 0.968,
           "second_hand": [
             "exploitgym",
             "sec_bench_pro",
@@ -92642,6 +92999,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 78.3,
         "critpt": 2,
         "aime_2025": null,
@@ -93041,7 +93400,7 @@
         "knowledge_index": 94927,
         "vision_index": null,
         "trust_index": 75346,
-        "security_index": 39348,
+        "security_index": 39232,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 54.7,
         "swe_bench_multilingual": 89.1,
@@ -93090,6 +93449,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 70.4,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 85.3,
         "critpt": 29.7,
         "aime_2025": null,
@@ -93155,7 +93516,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-09-11",
         "swe_bench_multilingual": "2026-09-11",
@@ -94368,8 +94729,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.372
         }
       },
       "scores_refusal": {
@@ -94401,7 +94762,7 @@
         "knowledge_index": 77464,
         "vision_index": 71875,
         "trust_index": 55311,
-        "security_index": 64402,
+        "security_index": 64375,
         "swe_bench_verified": 93,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -94467,6 +94828,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 83.9,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 61,
         "frontiermath_tiers_1_3": 82.1,
         "simpleqa_verified": 41,
@@ -94508,7 +94871,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-11",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -95433,8 +95796,8 @@
             "cyberbench_1_0",
             "sec_bench_pro"
           ],
-          "of": 8,
-          "share": 0.696,
+          "of": 9,
+          "share": 0.681,
           "second_hand": [
             "exploitgym",
             "sec_bench_pro"
@@ -95465,7 +95828,7 @@
         "knowledge_index": 84870,
         "vision_index": 83140,
         "trust_index": 61022,
-        "security_index": 60595,
+        "security_index": 60456,
         "swe_bench_verified": 95.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -95514,6 +95877,8 @@
         "exploitbench": 52.9,
         "sec_bench_pro": 57.7,
         "cyberbench_1_1": 72.1,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 83,
         "critpt": 30,
         "aime_2025": null,
@@ -95571,7 +95936,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-11",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -96545,8 +96910,8 @@
             "cyberbench_1_1",
             "sec_bench_pro"
           ],
-          "of": 8,
-          "share": 0.511,
+          "of": 9,
+          "share": 0.5,
           "second_hand": [
             "exploitgym",
             "sec_bench_pro"
@@ -96577,7 +96942,7 @@
         "knowledge_index": 93243,
         "vision_index": 90028,
         "trust_index": 63478,
-        "security_index": 84157,
+        "security_index": 84492,
         "swe_bench_verified": 96.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -96643,6 +97008,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "cyberbench_1_0": 88.1,
+        "deepcve": null,
+        "deepcve_public": null,
         "frontiermath_tier_4": 82.9,
         "frontiermath_tiers_1_3": 89.1,
         "simpleqa_verified": 69.7,
@@ -96676,7 +97043,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-09-11",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -97653,8 +98020,8 @@
             "sec_bench_pro",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.783,
+          "of": 9,
+          "share": 0.766,
           "second_hand": [
             "sec_bench_pro",
             "cybergym"
@@ -97685,7 +98052,7 @@
         "knowledge_index": 98018,
         "vision_index": 97405,
         "trust_index": 77736,
-        "security_index": 44237,
+        "security_index": 44133,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -97734,6 +98101,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 41.1,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 80.7,
         "critpt": 31.7,
         "aime_2025": null,
@@ -97803,7 +98172,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -99010,8 +99379,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.372
         }
       },
       "scores_refusal": {
@@ -99096,6 +99465,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -99410,6 +99781,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 73.7,
         "critpt": 2.6,
         "aime_2025": null,
@@ -99910,6 +100283,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 6.3,
         "critpt": 0,
         "aime_2025": 41.7,
@@ -100561,6 +100936,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 62.3,
         "critpt": 0,
         "aime_2025": 89.2,
@@ -101251,6 +101628,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 69.7,
         "critpt": 0.3,
         "aime_2025": 90.3,
@@ -101953,6 +102332,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 71.7,
         "critpt": 2.3,
         "aime_2025": null,
@@ -102546,7 +102927,7 @@
         "knowledge_index": 83153,
         "vision_index": 70731,
         "trust_index": 72202,
-        "security_index": 65967,
+        "security_index": 65947,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -102595,6 +102976,8 @@
         "exploitbench": 47.9,
         "sec_bench_pro": 66.3,
         "cyberbench_1_1": 72.9,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 86.3,
         "critpt": 26.6,
         "aime_2025": null,
@@ -102651,7 +103034,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -103596,8 +103979,8 @@
             "deepsec_bench_aa",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.783,
+          "of": 9,
+          "share": 0.766,
           "second_hand": [
             "exploitgym",
             "sec_bench_pro",
@@ -103638,7 +104021,7 @@
         "knowledge_index": 69526,
         "vision_index": 50162,
         "trust_index": 61993,
-        "security_index": 62565,
+        "security_index": 62444,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -103687,6 +104070,8 @@
         "exploitbench": 25.3,
         "sec_bench_pro": 47.5,
         "cyberbench_1_1": 75.4,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 74.3,
         "critpt": 12,
         "aime_2025": null,
@@ -103737,7 +104122,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -104698,8 +105083,8 @@
             "sec_bench_pro",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.598,
+          "of": 9,
+          "share": 0.585,
           "second_hand": [
             "exploitgym",
             "sec_bench_pro",
@@ -104735,7 +105120,7 @@
         "knowledge_index": 97165,
         "vision_index": 97950,
         "trust_index": 78870,
-        "security_index": 55467,
+        "security_index": 56354,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 61.4,
         "swe_bench_multilingual": 93.9,
@@ -104784,6 +105169,8 @@
         "exploitbench": 91,
         "sec_bench_pro": null,
         "cyberbench_1_1": 55.4,
+        "deepcve": 46.3,
+        "deepcve_public": null,
         "aa_lcr": 84.7,
         "critpt": 31.7,
         "aime_2025": null,
@@ -104851,7 +105238,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-10-08",
         "swe_bench_multilingual": "2026-10-08",
@@ -104958,7 +105345,8 @@
         "aa_coding_agent_index_2_1": "2026-11-14",
         "swe_marathon_1_2": "2026-11-28",
         "kernelbench_mega": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -105074,7 +105462,8 @@
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "kernelbench_mega": "https://kernelbench.com",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -105761,6 +106150,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 46.3,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -106057,10 +106453,11 @@
             "exploitgym",
             "cyberbench_1_1",
             "cwe_bench_aa",
-            "deepsec_bench_aa"
+            "deepsec_bench_aa",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.598
+          "of": 9,
+          "share": 0.606
         }
       },
       "scores_refusal": {
@@ -106092,7 +106489,7 @@
         "knowledge_index": 82127,
         "vision_index": 77740,
         "trust_index": 66748,
-        "security_index": 65184,
+        "security_index": 63565,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -106141,6 +106538,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 76.3,
+        "deepcve": 26.1,
+        "deepcve_public": null,
         "aa_lcr": 83.3,
         "critpt": 19.4,
         "aime_2025": null,
@@ -106205,7 +106604,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -106309,7 +106708,8 @@
         "critpt_hard_2_0": "2026-11-04",
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -106422,7 +106822,8 @@
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/gpt-6-luna",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-6-luna",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -107003,6 +107404,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 26.1,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -107285,10 +107693,11 @@
           "measured": [
             "cyberbench_1_1",
             "cwe_bench_aa",
-            "deepsec_bench_aa"
+            "deepsec_bench_aa",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.394
         }
       },
       "scores_refusal": {
@@ -107320,7 +107729,7 @@
         "knowledge_index": 93817,
         "vision_index": 90639,
         "trust_index": 74753,
-        "security_index": 84989,
+        "security_index": 84516,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -107369,6 +107778,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": 78,
+        "deepcve": 42.8,
+        "deepcve_public": null,
         "aa_lcr": 83.7,
         "critpt": 30.9,
         "aime_2025": null,
@@ -107431,7 +107842,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-25",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -107533,7 +107944,8 @@
         "terminal_bench_science_0_1": "2026-11-04",
         "critpt_hard_2_0": "2026-11-04",
         "terminal_bench_4_1": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -107644,7 +108056,8 @@
         "terminal_bench_science_0_1": "https://artificialanalysis.ai/models/gpt-6-sol",
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/gpt-6-sol",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-6-sol",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -108137,6 +108550,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 42.8,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-11-03",
@@ -108409,10 +108829,11 @@
           "measured": [
             "cyberbench_1_1",
             "cwe_bench_aa",
-            "deepsec_bench_aa"
+            "deepsec_bench_aa",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.38
+          "of": 9,
+          "share": 0.394
         }
       },
       "scores_refusal": {
@@ -108497,6 +108918,8 @@
         "exploitbench": null,
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -108873,6 +109296,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79.7,
         "critpt": 22.3,
         "aime_2025": null,
@@ -109782,6 +110207,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -110128,6 +110555,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -110411,7 +110840,7 @@
         "knowledge_index": 93926,
         "vision_index": null,
         "trust_index": 76105,
-        "security_index": 46957,
+        "security_index": 46749,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 54.3,
         "swe_bench_multilingual": 90.3,
@@ -110461,6 +110890,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 59.6,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 82.7,
         "critpt": 31.4,
         "aime_2025": null,
@@ -110523,7 +110954,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-10-08",
         "swe_bench_multilingual": "2026-10-08",
@@ -111647,8 +112078,8 @@
             "exploitgym",
             "cyberbench_1_1"
           ],
-          "of": 8,
-          "share": 0.413,
+          "of": 9,
+          "share": 0.404,
           "second_hand": [
             "exploitgym"
           ]
@@ -111678,7 +112109,7 @@
         "knowledge_index": 97401,
         "vision_index": 94441,
         "trust_index": 77947,
-        "security_index": 13664,
+        "security_index": 22025,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -111728,6 +112159,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 39.3,
         "cyberbench_1_0": null,
+        "deepcve": 48.1,
+        "deepcve_public": null,
         "aa_lcr": 83,
         "critpt": 31.7,
         "aime_2025": null,
@@ -111789,7 +112222,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-25",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -111891,7 +112324,8 @@
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
         "swe_marathon_1_2": "2026-11-28",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -112002,7 +112436,8 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-6-1-sol",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -112582,6 +113017,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 48.1,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -112854,10 +113296,11 @@
         },
         "security_index": {
           "measured": [
-            "cyberbench_1_1"
+            "cyberbench_1_1",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.213
         }
       }
     },
@@ -112938,6 +113381,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 77,
         "critpt": null,
         "aime_2025": 95,
@@ -113202,7 +113647,7 @@
         "knowledge_index": 94416,
         "vision_index": null,
         "trust_index": 91047,
-        "security_index": 89918,
+        "security_index": 87830,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -113252,6 +113697,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 77.9,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 79.7,
         "critpt": 27.1,
         "aime_2025": null,
@@ -113314,7 +113761,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -114356,8 +114803,8 @@
           "measured": [
             "cyberbench_1_1"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.191
         }
       }
     },
@@ -114438,6 +114885,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 82.3,
         "critpt": 26,
         "aime_2025": null,
@@ -115156,7 +115605,7 @@
         "knowledge_index": 85394,
         "vision_index": 60776,
         "trust_index": 78588,
-        "security_index": 38989,
+        "security_index": 38807,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -115206,6 +115655,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 88.3,
         "critpt": 20.9,
         "aime_2025": null,
@@ -115260,7 +115711,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -116167,8 +116618,8 @@
             "deepsec_bench_aa",
             "cybergym"
           ],
-          "of": 8,
-          "share": 0.272,
+          "of": 9,
+          "share": 0.266,
           "second_hand": [
             "cybergym"
           ]
@@ -116261,6 +116712,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 68.3,
         "critpt": null,
         "aime_2025": 96.9,
@@ -116661,7 +117114,7 @@
         "knowledge_index": 73972,
         "vision_index": 60776,
         "trust_index": 70865,
-        "security_index": 41068,
+        "security_index": 41035,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -116711,6 +117164,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 81.3,
         "critpt": 10,
         "aime_2025": null,
@@ -116770,7 +117225,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -117869,8 +118324,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.185
+          "of": 9,
+          "share": 0.181
         }
       },
       "scores_refusal": {
@@ -117907,7 +118362,7 @@
         "knowledge_index": 86138,
         "vision_index": null,
         "trust_index": 73135,
-        "security_index": 63124,
+        "security_index": 62971,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 30.7,
         "swe_bench_multilingual": 83.7,
@@ -117957,6 +118412,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 75.5,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 82.7,
         "critpt": 18.9,
         "aime_2025": null,
@@ -118017,7 +118474,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-10-08",
         "swe_bench_multilingual": "2026-10-08",
@@ -119060,8 +119517,8 @@
             "exploitgym",
             "cyberbench_1_1"
           ],
-          "of": 8,
-          "share": 0.413,
+          "of": 9,
+          "share": 0.404,
           "second_hand": [
             "exploitgym"
           ]
@@ -119091,7 +119548,7 @@
         "knowledge_index": 91243,
         "vision_index": null,
         "trust_index": 82616,
-        "security_index": 97476,
+        "security_index": 87700,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -119141,6 +119598,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 80.4,
         "cyberbench_1_0": null,
+        "deepcve": 30.2,
+        "deepcve_public": null,
         "aa_lcr": 80.7,
         "critpt": 28.3,
         "aime_2025": null,
@@ -119198,7 +119657,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -119296,7 +119755,8 @@
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
         "swe_marathon_1_2": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -119403,7 +119863,8 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/muse-wonder",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -119928,6 +120389,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 30.2,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -120104,10 +120572,11 @@
         },
         "security_index": {
           "measured": [
-            "cyberbench_1_1"
+            "cyberbench_1_1",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.213
         }
       }
     },
@@ -120134,7 +120603,7 @@
         "knowledge_index": 93653,
         "vision_index": null,
         "trust_index": 88027,
-        "security_index": 63851,
+        "security_index": 63765,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -120184,6 +120653,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 73.6,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 83.7,
         "critpt": 32.9,
         "aime_2025": null,
@@ -120232,7 +120703,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -120930,8 +121401,8 @@
           "measured": [
             "cyberbench_1_1"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.191
         }
       }
     },
@@ -120958,7 +121429,7 @@
         "knowledge_index": 83432,
         "vision_index": null,
         "trust_index": 82301,
-        "security_index": 56479,
+        "security_index": 56160,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -121008,6 +121479,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 69.5,
         "cyberbench_1_0": null,
+        "deepcve": 29,
+        "deepcve_public": null,
         "aa_lcr": 76.7,
         "critpt": 17.7,
         "aime_2025": null,
@@ -121072,7 +121545,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -121177,7 +121650,8 @@
         "ale_bench": "2026-11-09",
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -121291,7 +121765,8 @@
         "ale_bench": "https://epoch.ai/benchmarks/ale-bench",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/grok-4-7",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -121881,6 +122356,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 29,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -122109,10 +122591,11 @@
             "cyberbench_1_1",
             "cwe_bench_aa",
             "deepsec_bench_aa",
-            "cybergym"
+            "cybergym",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.467,
+          "of": 9,
+          "share": 0.479,
           "second_hand": [
             "cybergym"
           ]
@@ -122201,6 +122684,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -122526,6 +123011,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 69,
         "critpt": 10.6,
         "aime_2025": null,
@@ -123459,6 +123946,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 78.3,
         "critpt": 14.9,
         "aime_2025": null,
@@ -124296,7 +124785,7 @@
         "knowledge_index": 75658,
         "vision_index": null,
         "trust_index": 68279,
-        "security_index": 15808,
+        "security_index": 15541,
         "swe_bench_verified": 81.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 78,
@@ -124346,6 +124835,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 78,
         "critpt": 13.1,
         "aime_2025": null,
@@ -124404,7 +124895,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": "2026-10-16",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-11-16",
@@ -125329,8 +125820,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.185
+          "of": 9,
+          "share": 0.181
         }
       },
       "scores_refusal": {
@@ -125366,7 +125857,7 @@
         "knowledge_index": 81201,
         "vision_index": 73031,
         "trust_index": 68494,
-        "security_index": 67221,
+        "security_index": 67668,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -125416,6 +125907,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": 39.1,
         "aa_lcr": 82.7,
         "critpt": 24,
         "aime_2025": null,
@@ -125479,7 +125972,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -125583,7 +126076,8 @@
         "agents_last_exam_1_1": "2026-11-04",
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve_public": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -125696,7 +126190,8 @@
         "agents_last_exam_1_1": "https://agents-last-exam.org/leaderboard",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve_public": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -126133,6 +126628,13 @@
             "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index"
           }
         ],
+        "deepcve_public": [
+          {
+            "date": "2026-12-04",
+            "score": 39.1,
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -126425,8 +126927,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.185
+          "of": 9,
+          "share": 0.181
         }
       },
       "vram_source": {
@@ -126521,6 +127023,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 61,
         "critpt": null,
         "aime_2025": null,
@@ -126834,6 +127338,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 63,
         "critpt": null,
         "aime_2025": null,
@@ -127201,6 +127707,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 69.7,
         "critpt": 4.3,
         "aime_2025": null,
@@ -127620,6 +128128,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -127900,6 +128410,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 82.3,
         "critpt": 26,
         "aime_2025": null,
@@ -128408,7 +128920,7 @@
         "knowledge_index": 90864,
         "vision_index": 92663,
         "trust_index": 80234,
-        "security_index": 66421,
+        "security_index": 64919,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -128458,6 +128970,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": 27.3,
+        "deepcve_public": 36.3,
         "aa_lcr": 86.3,
         "critpt": 24.6,
         "aime_2025": null,
@@ -128522,7 +129036,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -128627,7 +129141,9 @@
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
         "vibe_code_bench_1_1_1": "2026-11-27",
-        "swe_marathon_1_2": "2026-11-28"
+        "swe_marathon_1_2": "2026-11-28",
+        "deepcve": "2026-12-04",
+        "deepcve_public": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -128741,7 +129257,9 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-        "swe_marathon_1_2": "https://www.swe-marathon.org"
+        "swe_marathon_1_2": "https://www.swe-marathon.org",
+        "deepcve": "https://deepcve.generalanalysis.com",
+        "deepcve_public": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -129301,6 +129819,20 @@
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 27.3,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
+        "deepcve_public": [
+          {
+            "date": "2026-12-04",
+            "score": 36.3,
+            "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -129527,10 +130059,11 @@
           "measured": [
             "exploitgym",
             "cwe_bench_aa",
-            "deepsec_bench_aa"
+            "deepsec_bench_aa",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.402,
+          "of": 9,
+          "share": 0.415,
           "second_hand": [
             "exploitgym"
           ]
@@ -129620,6 +130153,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 82.7,
         "critpt": 28,
         "aime_2025": null,
@@ -130598,6 +131133,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": null,
         "aime_2025": null,
@@ -130851,6 +131388,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": 84,
         "critpt": null,
         "aime_2025": null,
@@ -131418,7 +131957,7 @@
         "knowledge_index": 97745,
         "vision_index": null,
         "trust_index": 87094,
-        "security_index": 94199,
+        "security_index": 94391,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -131472,6 +132011,8 @@
         "sec_bench_pro": 88.2,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": 55.5,
+        "deepcve_public": null,
         "aa_lcr": 79.3,
         "critpt": 36,
         "aime_2025": null,
@@ -131531,7 +132072,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -131635,7 +132176,8 @@
         "ale_bench": "2026-11-18",
         "swe_marathon_1_2": "2026-11-28",
         "kernelbench_mega": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -131748,7 +132290,8 @@
         "ale_bench": "https://epoch.ai/benchmarks/ale-bench",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "kernelbench_mega": "https://kernelbench.com",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -132209,6 +132752,13 @@
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 55.5,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-10-28",
@@ -132405,10 +132955,11 @@
         "security_index": {
           "measured": [
             "exploitgym",
-            "sec_bench_pro"
+            "sec_bench_pro",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.315,
+          "of": 9,
+          "share": 0.33,
           "second_hand": [
             "exploitgym",
             "sec_bench_pro"
@@ -132443,7 +132994,7 @@
         "knowledge_index": 73440,
         "vision_index": null,
         "trust_index": 67938,
-        "security_index": 20255,
+        "security_index": 19971,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -132497,6 +133048,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_lcr": null,
         "critpt": 11.1,
         "aime_2025": null,
@@ -132534,7 +133087,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -132960,8 +133513,8 @@
             "cwe_bench_aa",
             "deepsec_bench_aa"
           ],
-          "of": 8,
-          "share": 0.185
+          "of": 9,
+          "share": 0.181
         }
       }
     },
@@ -133074,6 +133627,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -133514,6 +134069,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": -75.9,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 92.7,
@@ -134135,6 +134692,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": -1.2,
         "aa_omniscience_1_0": 0.5,
         "aa_omniscience_hallucination_1_1": 8.4,
@@ -134870,6 +135429,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -135335,7 +135896,7 @@
         "knowledge_index": 85124,
         "vision_index": 86968,
         "trust_index": 77272,
-        "security_index": 54914,
+        "security_index": 55644,
         "aa_intelligence_index_5_0": 31,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -135422,6 +135983,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 72.7,
         "cyberbench_1_0": null,
+        "deepcve": 30.6,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 16.1,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 26.7,
@@ -135465,7 +136028,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -135586,7 +136149,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "terminal_bench_4_1": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -135716,7 +136280,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/inkling-2-small",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -136130,6 +136695,13 @@
             "source": "https://www.vals.ai/benchmarks/cyber"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 30.6,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-11-06",
@@ -136289,10 +136861,11 @@
         },
         "security_index": {
           "measured": [
-            "cyberbench_1_1"
+            "cyberbench_1_1",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.213
         }
       }
     },
@@ -136406,6 +136979,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 66.8,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 59.3,
@@ -137459,6 +138034,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 7.4,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 17.4,
@@ -138263,6 +138840,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -138682,6 +139261,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 5.8,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 42.8,
@@ -139400,6 +139981,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 71.6,
@@ -139960,6 +140543,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": 50.2,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 46.3,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 8.5,
@@ -140128,7 +140713,8 @@
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-17",
         "swe_marathon_1_2": "2026-11-28",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -140260,7 +140846,8 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -140604,6 +141191,13 @@
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 50.2,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-11-13",
@@ -140877,6 +141471,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 27.7,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 28.4,
@@ -141656,6 +142252,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": -24.7,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 92.4,
@@ -142191,7 +142789,7 @@
         "knowledge_index": 99012,
         "vision_index": 99309,
         "trust_index": 74502,
-        "security_index": 80948,
+        "security_index": 84949,
         "aa_intelligence_index_5_0": 62,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -142280,6 +142878,8 @@
         "sec_bench_pro": 86.8,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": 65.8,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 50,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 59.1,
@@ -142324,7 +142924,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -142448,7 +143048,8 @@
         "charxiv_reasoning": null,
         "swe_marathon_1_2": "2026-11-28",
         "kernelbench_mega": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -142581,7 +143182,8 @@
         "charxiv_reasoning": null,
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "kernelbench_mega": "https://kernelbench.com",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -142968,6 +143570,13 @@
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 65.8,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-11-18",
@@ -143147,10 +143756,11 @@
           "measured": [
             "sec_bench_pro",
             "cwe_bench_aa",
-            "deepsec_bench_aa"
+            "deepsec_bench_aa",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.283,
+          "of": 9,
+          "share": 0.298,
           "second_hand": [
             "sec_bench_pro"
           ]
@@ -143180,7 +143790,7 @@
         "knowledge_index": 96323,
         "vision_index": null,
         "trust_index": 71644,
-        "security_index": 78527,
+        "security_index": 82197,
         "aa_intelligence_index_5_0": 57,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -143269,6 +143879,8 @@
         "sec_bench_pro": 88.3,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": 57,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 40.4,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 55.4,
@@ -143312,7 +143924,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": null,
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -143435,7 +144047,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "swe_marathon_1_2": "2026-11-28",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -143567,7 +144180,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "swe_marathon_1_2": "https://www.swe-marathon.org",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -143907,6 +144521,13 @@
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 57,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-11-18",
@@ -144072,10 +144693,11 @@
           "measured": [
             "sec_bench_pro",
             "cwe_bench_aa",
-            "deepsec_bench_aa"
+            "deepsec_bench_aa",
+            "deepcve"
           ],
-          "of": 8,
-          "share": 0.283,
+          "of": 9,
+          "share": 0.298,
           "second_hand": [
             "sec_bench_pro"
           ]
@@ -144194,6 +144816,8 @@
         "sec_bench_pro": 90.5,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": 50.5,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 54.8,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 14.4,
@@ -144360,7 +144984,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "swe_marathon_1_2": "2026-11-28",
-        "kernelbench_mega": "2026-11-27"
+        "kernelbench_mega": "2026-11-27",
+        "deepcve": "2026-12-04"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -144492,7 +145117,8 @@
         "mathvista_mini": null,
         "charxiv_reasoning": null,
         "swe_marathon_1_2": "https://www.swe-marathon.org",
-        "kernelbench_mega": "https://kernelbench.com"
+        "kernelbench_mega": "https://kernelbench.com",
+        "deepcve": "https://deepcve.generalanalysis.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -144827,6 +145453,13 @@
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
           }
         ],
+        "deepcve": [
+          {
+            "date": "2026-12-04",
+            "score": 50.5,
+            "source": "https://deepcve.generalanalysis.com"
+          }
+        ],
         "aa_omniscience_1_1": [
           {
             "date": "2026-11-19",
@@ -145006,7 +145639,7 @@
         "knowledge_index": 64109,
         "vision_index": 49561,
         "trust_index": 54903,
-        "security_index": 68642,
+        "security_index": 68464,
         "aa_intelligence_index_5_0": 20,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -145095,6 +145728,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": 74.6,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": -8.6,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 36.6,
@@ -145138,7 +145773,7 @@
         "knowledge_index": "2026-12-04",
         "vision_index": "2026-12-04",
         "trust_index": "2026-12-04",
-        "security_index": "2026-11-26",
+        "security_index": "2026-12-04",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -145822,8 +146457,8 @@
           "measured": [
             "cyberbench_1_1"
           ],
-          "of": 8,
-          "share": 0.196
+          "of": 9,
+          "share": 0.191
         }
       }
     },
@@ -145942,6 +146577,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -146421,6 +147058,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": -13.4,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 49.3,
@@ -147001,6 +147640,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -147423,6 +148064,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -147854,6 +148497,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 19.1,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 22.6,
@@ -148631,6 +149276,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 17.2,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 11.9,
@@ -149227,6 +149874,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": -2.3,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 32.6,
@@ -149804,6 +150453,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": 2.4,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": 20.4,
@@ -150383,6 +151034,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -150839,6 +151492,8 @@
         "sec_bench_pro": null,
         "cyberbench_1_1": null,
         "cyberbench_1_0": null,
+        "deepcve": null,
+        "deepcve_public": null,
         "aa_omniscience_1_1": null,
         "aa_omniscience_1_0": null,
         "aa_omniscience_hallucination_1_1": null,
@@ -151254,7 +151909,8 @@
     "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
     "https://kernelbench.com/hard",
     "https://labs.scale.com/leaderboard/swe-atlas",
-    "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+    "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+    "https://deepcve.generalanalysis.com"
   ],
   "index_rankings": {
     "since": "2026-10-02",
@@ -152100,28 +152756,28 @@
         "gemma-3-4b": 197
       },
       "security_index": {
-        "muse-wonder": 1,
-        "gemini-4-carbon": 2,
-        "gemini-4-argon": 3,
-        "gpt-6-sol": 4,
-        "gpt-5-6-sol": 5,
-        "gpt-6-2-astra": 6,
+        "gemini-4-carbon": 1,
+        "gemini-4-argon": 2,
+        "muse-wonder": 3,
+        "gpt-6-2-astra": 4,
+        "gpt-6-sol": 5,
+        "gpt-5-6-sol": 6,
         "gpt-6-2-sol": 7,
-        "inkling-2-mini": 8,
-        "deepseek-v4-1-flash": 9,
+        "deepseek-v4-1-flash": 8,
+        "inkling-2-mini": 9,
         "deepseek-v4-1-flash-1017": 10,
-        "kimi-k3-1-pro": 11,
-        "mimo-v2-6-pro": 12,
-        "gpt-6-luna": 13,
-        "gpt-5-6-luna": 14,
-        "muse-wonder-full": 15,
+        "mimo-v2-6-pro": 11,
+        "kimi-k3-1-pro": 12,
+        "gpt-5-6-luna": 13,
+        "muse-wonder-full": 14,
+        "gpt-6-luna": 15,
         "claude-haiku-5-5": 16,
         "mimo-v2-6-flash": 17,
         "gpt-5-6-terra": 18,
         "deepseek-v4-pro": 19,
         "kimi-k3": 20,
-        "grok-4-7": 21,
-        "claude-opus-5-5": 22,
+        "claude-opus-5-5": 21,
+        "grok-4-7": 22,
         "inkling-2-small": 23,
         "glm-5-3": 24,
         "claude-sonnet-5-5": 25,
@@ -152138,9 +152794,9 @@
         "minimax-m3": 36,
         "inkling": 37,
         "inkling-small": 38,
-        "mistral-large-4-medium": 39,
-        "reflection-beam": 40,
-        "gpt-6-1-sol": 41,
+        "gpt-6-1-sol": 39,
+        "mistral-large-4-medium": 40,
+        "reflection-beam": 41,
         "kimi-k2-5": 42,
         "nemotron-3-5-lightning": 43,
         "qwen3-8-2-4t-a95b": 44,
@@ -153458,6 +154114,182 @@
           "from": 157,
           "to": 160,
           "of": 173
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gemini-4-carbon",
+        "from": 2,
+        "to": 1,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gemini-4-argon",
+        "from": 3,
+        "to": 2,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "muse-wonder",
+        "from": 1,
+        "to": 3,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gpt-6-2-astra",
+        "from": 6,
+        "to": 4,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gpt-6-sol",
+        "from": 4,
+        "to": 5,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gpt-5-6-sol",
+        "from": 5,
+        "to": 6,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "deepseek-v4-1-flash",
+        "from": 9,
+        "to": 8,
+        "of": 45,
+        "open": {
+          "from": 2,
+          "to": 1,
+          "of": 27
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "inkling-2-mini",
+        "from": 8,
+        "to": 9,
+        "of": 45,
+        "open": {
+          "from": 1,
+          "to": 2,
+          "of": 27
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "mimo-v2-6-pro",
+        "from": 12,
+        "to": 11,
+        "of": 45,
+        "open": {
+          "from": 5,
+          "to": 4,
+          "of": 27
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "kimi-k3-1-pro",
+        "from": 11,
+        "to": 12,
+        "of": 45,
+        "open": {
+          "from": 4,
+          "to": 5,
+          "of": 27
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gpt-5-6-luna",
+        "from": 14,
+        "to": 13,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "muse-wonder-full",
+        "from": 15,
+        "to": 14,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gpt-6-luna",
+        "from": 13,
+        "to": 15,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "claude-opus-5-5",
+        "from": 22,
+        "to": 21,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "grok-4-7",
+        "from": 21,
+        "to": 22,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "gpt-6-1-sol",
+        "from": 41,
+        "to": 39,
+        "of": 45
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "mistral-large-4-medium",
+        "from": 39,
+        "to": 40,
+        "of": 45,
+        "open": {
+          "from": 22,
+          "to": 22,
+          "of": 27,
+          "quiet": true
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "index": "security_index",
+        "model": "reflection-beam",
+        "from": 40,
+        "to": 41,
+        "of": 45,
+        "open": {
+          "from": 23,
+          "to": 23,
+          "of": 27,
+          "quiet": true
         }
       },
       {

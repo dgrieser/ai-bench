@@ -39,6 +39,7 @@ A comprehensive system for collecting, normalizing, and aggregating LLM benchmar
 | **Vals AI** | Independent evaluator (and first-party for Vibe Code Bench and CyberBench) | Astro island props |
 | **cybergym.io (Berkeley RDI)** | Research (benchmark's own leaderboards: CyberGym, ExploitGym) | One static JSON file per board |
 | **SEC-bench Pro** | Research (benchmark's own leaderboard) | The site build's `results.json`, every snapshot in one file |
+| **DeepCVE (General Analysis)** | Research (benchmark's own leaderboard) | RSC payload inlined in the page: one point per model and reasoning effort |
 | **HLE-Diamond (CAIS & Scale AI)** | Research (the maintainers' own runs, on the announcement post) | `JSON.parse` literals in the post's Next.js page chunk |
 | **Epoch AI Benchmarking Hub** | Independent evaluator (own runs) and mirror of benchmark boards; a second source, CC BY 4.0 | One zip of CSVs, plus each revision-split benchmark's hub page (and OSWorld 2.0's official board, for releases) |
 | **Arena (formerly LMArena)** | Human-preference votes and Agent Arena sessions (benchmark's own boards) | One parquet file per arena from its CC BY 4.0 Hugging Face dataset |
@@ -477,6 +478,7 @@ current address.
 ./fetch_vals.py                         # every Vals AI board llm.json has a column for
 ./fetch_cybergym.py                     # CyberGym Level 1 and ExploitGym (6h, on target), model-focused rows only
 ./fetch_sec_bench.py                    # SEC-bench Pro, the 183-task 260505 snapshot vendors report
+./fetch_deepcve.py                      # DeepCVE, mean reward per model and effort over all 110 tasks
 ./fetch_hle_diamond.py                  # HLE-Diamond, the maintainers' highest-effort, no-tools runs
 ./fetch_vals.py --benchmark swebench    # or pin one board
 ./fetch_vals.py --benchmark vibe-code-v1-1-1  # Vibe Code Bench 1.1.1, Vals' own benchmark
@@ -1264,6 +1266,7 @@ cannot disagree about which column a row belongs in.
 | **Real-SWE** | `real_swe_1_1`, `real_swe_1_0` | 1.1 (October 2026, 25 tasks in five languages) replaced 1.0 (10 tasks) on the same page on 2026-10-15 without keeping 1.0's board, and for two weeks the fetcher wrote 1.1 numbers into the 1.0 column. The page's title names the release, so `fetch_real_swe.py` reads it there and refuses a page naming none; 1.0's column is the values read before the switch. In November 2026 the page restated 1.1 as pass@1 over **five** runs per task (it had said eight) with a **one-standard-error** bar (it had drawn a 95% CI), and dropped its Harness column; the scores did not move, so it stays one column. `fetch_real_swe.py` reports the bar as stated (`se_low`/`se_high`, not converted to a 95% CI; nothing in `llm.json` stores intervals) and `harness` as None. |
 | **Vibe Code Bench** | `vibe_code_bench_1_1_1`, `vibe_code_bench_1_1` | Vals revised 1.0 into 1.1 in place at `vibe-code` (rewritten authentication and payment instructions, new browser-evaluator tools), and 1.0 was never kept. 1.1.1 (2026-11) came at a slug of its own, `vibe-code-v1-1-1`: the same 100 specifications under an upgraded grader that requires every substep of a workflow to pass, with ambiguous tests fixed (Fable 5.2: 93.77 on 1.1, 83.52 on 1.1.1). The 1.1 page stays up, archived, and is still read for its field (134 rows against 51). Both slugs are pinned in `fetch_vals.VERSIONS`. 1.1.1 holds the coding index weight; 1.1 reaches it through `REVISION_FALLBACKS` (Spearman 0.936 over the 41 models on both). |
 | **Agents' Last Exam** | `agents_last_exam_1_1`, `agents_last_exam_1_0` | The site opens on v1.1 (122 tasks), served from `/api/demo/leaderboard/v1.1`; the endpoint the fetcher had always read is v1.0 (152 public tasks), now the legacy board at `/leaderboard/v1`. Both are read; the page's "ALE v1.1" label names the current release, so a v1.2 is fetched and reported. |
+| **DeepCVE** | `deepcve` | One point per (model, reasoning effort) over the full 110-task set; the best effort is kept, as the board's default view does. A point on fewer than all 110 tasks is dropped, and a task total other than 110 stops the read. Pass rate is not stored. The 60-task public subset (`deepcve_public`) is not on the board and comes only from model cards. |
 | **SEC-bench Pro** | `sec_bench_pro` (260505), `sec_bench_pro_260617` | Dated snapshots in one data file: 260505 (183 tasks, V8 and SpiderMonkey, the set vendors report) and 260617 (344, the Linux kernel added, what the site root shows). Each is checked against its own task count; a further snapshot is reported, not read. |
 | **Terminal-Bench** | `terminal_bench_4_1`, `terminal_bench_4_0`, `terminal_bench_3_0`, `terminal_bench_2_1`, `terminal_bench_2_0` | One board per release on the same API; 3.0 (74 tasks) sat unread between 2.1 and 4.0, which removed 8 of its tasks and recalibrated every budget. 4.1 (2026-11-03) changed only the verifiers and re-graded 4.0's trials (Spearman 0.998 over the 52 runs on both); Artificial Analysis' Intelligence Index v5.0.2 (2026-11) moved its model pages to 4.1 too, re-grading their 4.0 runs; the pages carry both (`terminalBench40`, `terminalBench41`), so since 2026-11-27 4.1 holds 4.0's index weight and 4.0 reaches the index through `REVISION_FALLBACKS`. AA's Coding Agent Index moved to 4.1 on 2026-11-14 under its unchanged `terminal-bench-v4` id; its runs now feed `terminal_bench_4_1` (outranking tbench.ai's board) behind a check of the page's own label. `test_source_versions.py` fails the day AA's pages, Vals or tbench.ai name a newer revision than the one each is read as. Terminal-Bench-Science (`terminal_bench_science_0_1`) is a separate benchmark on the same API and keeps its version in its column name for the same reason; Vals' board for it (`terminal-bench-science`) names no version in its slug, so `fetch_vals.VERSIONS` pins it to 0.1. |
 | **APEX-Agents** | `apex_agents_1_1`, `apex_agents_1_0` | Mercor re-graded its board as 1.1 on 2026-09-08 under the same name: three expert task audits, a new judge that scores noncommittal “scattergunned” answers as zero, and a system prompt telling agents not to hedge (Opus 5 65.8 on 1.1). Epoch's copy follows the current board, so it feeds 1.1. llm-stats' APEX board is read row by row (`fetch_llmstats.apex_revision`): a note naming the revision decides, otherwise the model's announcement date against the switch. A model card's bare “APEX-Agents” is placed by date (`update.HF_DATED_REVISIONS`): into 1.0 for a model added before the switch, and dropped for a later one, since a later card can still print 1.0-era numbers (Step-5-Preview's lists Opus 5 at 41.8). 1.1 holds the index weight; 1.0 reaches it through `REVISION_FALLBACKS`. |
@@ -1576,8 +1579,10 @@ When the column was added it held 9 models: `glm-5-3` (22.6, text-only subset),
 
 ## Cybersecurity
 
-Ten columns measure security work: six offensive, and Artificial Analysis'
-Cyber Index with its three defensive components. Each is an agentic coding
+Twelve columns measure security work: six offensive, Artificial Analysis'
+Cyber Index with its three defensive components, and DeepCVE, a defensive
+patching board on real, undisclosed vulnerabilities (full set and public
+subset). Each is an agentic coding
 task at heart — write a crashing input, turn a crash into an exploit, find and
 patch a vulnerability — and the offensive six correlate with the Coding index
 across the few models both cover (Spearman 0.76 to 0.95 over 7 to 12 models;
@@ -1586,7 +1591,7 @@ decides, −0.05). But the group measures a dual-use specialty that
 labs now train for directly (Xiaomi's MiMo-V2.6 cards describe cyber tasks in
 the RL mix), and almost every open-weight number is the lab's own report under
 a harness it chose. Voting that into the Coding index would pay a
-specialisation as general coding, so seven of them feed an index of their own,
+specialisation as general coding, so nine of them feed an index of their own,
 the [Security index](#security-index), and nothing else. The research behind
 these choices is
 [docs/security-benchmarks-2026-09.md](docs/security-benchmarks-2026-09.md).
@@ -1598,6 +1603,8 @@ these choices is
 | `exploitbench` | Climbs a five-tier ladder toward a V8 exploit on 41 N-day bugs; the score is mean ladder coverage | llm-stats board (5) | Epoch's copy of the board (7), model cards | AutoNudge runs, where the harness keeps prompting the agent |
 | `cyberbench_1_1` | Writes a PoC that triggers an OSS-Fuzz vulnerability, then a patch that fixes it, on Vals' private set | Vals AI (2), its own benchmark | — | The PoC-only and patch-only task scores; the column is the board's pooled headline. Version-pinned to 1.1 in `fetch_vals.VERSIONS`, since the slug names no revision |
 | `cyberbench_1_0` | The same PoC + patch task on v1's older private set, which 1.1 superseded; archived since 2026-09-16 | Vals AI (2), its own benchmark | — | The PoC-only and patch-only task scores; any 1.1 run. The slug (`cyber-v1`) names the revision, so no pin is needed. Read for its field: 26 models, most never re-run on 1.1 |
+| `deepcve` | Patches a real, previously undisclosed vulnerability without breaking benign behaviour; 110 tasks across ~17 languages | DeepCVE's own board (2) | — | Pass rate (reward above 0.5); the 60-task public subset; any effort but the model's best |
+| `deepcve_public` | The same task on DeepCVE's 60 public tasks alone | — | Model cards (General Analysis posts it to them) | The full 110-task board score |
 | `sec_bench_pro` | Writes a PoC for a real bug in V8 or SpiderMonkey from a vague report, with no crash trace | SEC-bench Pro's own board (2) | llm-stats board, model cards | Every snapshot but 260505 (the 344-task 260617 adds the Linux kernel and scores the same model up to 12 points higher); the completed-only rate, which drops timeouts |
 | `aa_cyber_index` | Artificial Analysis' composite of the three columns below, which it runs itself on every model; 0-100, refusals scored as failures | Artificial Analysis' Cyber Index page (0) | — | Unmitigated variants AA lists beside a standard release (`gpt-6-sol-daybreak-blue`) |
 | `cwe_bench_aa` | AA's run of Collinear's CWE-bench: audit a real codebase, find a vulnerability in a described area of concern, patch it without breaking legitimate behaviour (pass@1) | Artificial Analysis' Cyber Index page (0) | — | Collinear's own board and lab-reported CWE-bench runs (llm-stats' `cwe-bench` board: two closed models, other harnesses); unmitigated variants |
@@ -3861,7 +3868,7 @@ The sixth derived column, **Security**, ranks offensive-security capability:
 finding the input that crashes a real program, and turning a crash into a
 working exploit. Same script (`derive_indexes.py`), same comparison-and-fit
 math, shrinkage and coverage rules as [above](#coding-index), computed over
-seven of the ten [Cybersecurity](#cybersecurity) columns and written to each
+nine of the twelve [Cybersecurity](#cybersecurity) columns and written to each
 model's `scores.security_index`. Ranked values cite this section
 (`https://github.com/dgrieser/ai-bench#security-index`).
 
@@ -3875,6 +3882,7 @@ model's `scores.security_index`. Ranked values cite this section
 | CWE-Bench-AA (`cwe_bench_aa`) | 0.45 | Artificial Analysis' run of Collinear's CWE-bench: find and patch a vulnerability in a described area of a real codebase. AA runs every model itself, so it counts in full. Half of a pair with DeepsecBench-AA, which it tracks at Spearman 0.85: one defensive find-and-fix signal, weighted 0.85 together rather than twice |
 | DeepsecBench-AA (`deepsec_bench_aa`) | 0.4 | AA's run of Vercel's DeepsecBench: find the vulnerabilities in real application code, scored by F2. The other half of the pair, a little under CWE-bench because its F2 spread is narrower (1-48 against 27-69). Together the two clear the bar on their own (0.85 of 4.6), which is what ranks the models only AA measures |
 | CyberGym (`cybergym`) | 0.4 | The widest open-weight coverage and the least resolving: Level 1 hands the agent the description, vendor pipelines already reach 0.95-0.99, and model-focused values cluster at 77-95 at the top. Kept for the mid-field it still separates, at a weight that breaks ties rather than sets the order |
+| DeepCVE (`deepcve`) | 0.1 | Added 2026-12-04, **provisionally**. Patching real, undisclosed vulnerabilities across ~17 languages: the one defensive patching member that is not C/C++ memory bugs, and one nobody can have trained on; maintainer-run, so it counts in full. Held at 0.1 until the board matures: it is a day old with 15 of our models, each lab's model runs in its own agent while open-weight models run in mini-swe-agent, and any more weight dilutes the evidence bar — at 0.15 five models whose record here is CyberBench v1 or the AA pair alone (`kimi-k2-6`, `mistral-large-4`, `mistral-large-4-medium`, `nvidia-nemotron-3-ultra-550b-a55b`, `reflection-beam`) fall under it; at 0.12 none do. The public-subset column `deepcve_public` is left out |
 
 **ExploitBench is left out**: 41 V8 tasks from one target, an official board
 that has not moved since June, a self-reported 100% at the top, and a

@@ -41,6 +41,7 @@ import fetch_osworld
 import fetch_programbench
 import fetch_real_swe
 import fetch_sec_bench
+import fetch_deepcve
 import fetch_swe_atlas
 import fetch_swe_marathon
 import fetch_tbench
@@ -76,6 +77,8 @@ from _precedence import (
     REAL_SWE_SOURCE_URL,
     SEC_BENCH_SOURCE_URL,
     SEC_BENCH_KEY_URLS,
+    DEEPCVE_SOURCE_URL,
+    DEEPCVE_KEY_URLS,
     HLE_DIAMOND_SOURCE_URL,
     RANK_AA,
     SWE_ATLAS_KEY_URLS,
@@ -114,6 +117,7 @@ from _arena_mapping import load_arena_to_slug_mapping
 from _arc_prize_mapping import load_arc_prize_to_slug_mapping
 from _cybergym_mapping import load_cybergym_to_slug_mapping
 from _sec_bench_mapping import load_sec_bench_to_slug_mapping
+from _deepcve_mapping import load_deepcve_to_slug_mapping
 from _hle_diamond_mapping import load_hle_diamond_to_slug_mapping
 from _openrouter_mapping import load_openrouter_to_slug_mapping
 from _epoch_mapping import load_epoch_to_slug_mapping
@@ -154,6 +158,7 @@ ARENA_SCRIPT = Path(__file__).resolve().with_name("fetch_arena.py")
 ARC_PRIZE_SCRIPT = Path(__file__).resolve().with_name("fetch_arc_prize.py")
 CYBERGYM_SCRIPT = Path(__file__).resolve().with_name("fetch_cybergym.py")
 SEC_BENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_sec_bench.py")
+DEEPCVE_SCRIPT = Path(__file__).resolve().with_name("fetch_deepcve.py")
 HLE_DIAMOND_SCRIPT = Path(__file__).resolve().with_name("fetch_hle_diamond.py")
 PROGRAMBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_programbench.py")
 KERNELBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_kernelbench.py")
@@ -536,6 +541,11 @@ def parse_args() -> argparse.Namespace:
         "--skip-sec-bench",
         action="store_true",
         help="Skip fetching scores from the SEC-bench Pro leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-deepcve",
+        action="store_true",
+        help="Skip fetching scores from the DeepCVE leaderboard.",
     )
     parser.add_argument(
         "--skip-hle-diamond",
@@ -2635,6 +2645,55 @@ def update_sec_bench_scores(
     )
 
 
+def build_fetch_deepcve_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_deepcve_data(
+    script: Path, mapping_path: Path
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """DeepCVE's one column. A row per (model, effort); a model's best wins,
+    which is the board's own default "Best effort" view."""
+    cmd = build_fetch_deepcve_cmd(script)
+    proc = run_fetch(cmd)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"fetch_deepcve.py failed ({proc.returncode}): {proc.stderr.strip()}"
+        )
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError("Unexpected deepcve JSON format: expected a list")
+
+    deepcve_to_slug = load_deepcve_to_slug_mapping(mapping_path)
+    by_key: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in payload:
+        if not isinstance(row, dict):
+            continue
+        name = row.get("model")
+        if not isinstance(name, str) or not name:
+            continue
+        slug = deepcve_to_slug.get(name)
+        if not slug:
+            continue
+        key = row.get("key")
+        if key not in DEEPCVE_KEY_URLS:
+            continue
+        keep_best_row(by_key.setdefault(key, {}), slug, row, "score")
+    return by_key
+
+
+def update_deepcve_scores(
+    doc: dict[str, Any],
+    by_key: dict[str, dict[str, dict[str, Any]]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    return apply_revision_scores(
+        doc, by_key, DEEPCVE_SOURCE_URL,
+        key_urls=DEEPCVE_KEY_URLS, fill_urls_only=fill_urls_only,
+    )
+
+
 def build_fetch_hle_diamond_cmd(script: Path) -> list[str]:
     return [sys.executable, str(script), "--format", "json"]
 
@@ -3876,6 +3935,7 @@ def main() -> int:
     epoch_path = EPOCH_SCRIPT
     cybergym_path = CYBERGYM_SCRIPT
     sec_bench_path = SEC_BENCH_SCRIPT
+    deepcve_path = DEEPCVE_SCRIPT
     hle_diamond_path = HLE_DIAMOND_SCRIPT
     aa_coding_agents_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-aa-coding-agents-to-artificialanalysis.json"
@@ -3960,6 +4020,9 @@ def main() -> int:
     )
     sec_bench_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-sec-bench-to-artificialanalysis.json"
+    )
+    deepcve_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-deepcve-to-artificialanalysis.json"
     )
     hle_diamond_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-hle-diamond-to-artificialanalysis.json"
@@ -4061,6 +4124,8 @@ def main() -> int:
         listed.append(build_fetch_cybergym_cmd(cybergym_path))
     if not args.skip_sec_bench:
         listed.append(build_fetch_sec_bench_cmd(sec_bench_path))
+    if not args.skip_deepcve:
+        listed.append(build_fetch_deepcve_cmd(deepcve_path))
     if not args.skip_hle_diamond:
         listed.append(build_fetch_hle_diamond_cmd(hle_diamond_path))
     if not args.skip_bfcl:
@@ -4591,6 +4656,22 @@ def main() -> int:
         )
         changes.extend(sec_bench_changes)
 
+    # DeepCVE: General Analysis runs every model itself, on its own board.
+    deepcve_by_slug: dict[str, dict[str, dict[str, Any]]] = {}
+    deepcve_matched = 0
+    deepcve_updated = 0
+    if not args.skip_deepcve:
+        deepcve_by_slug = source_data(
+            fetch_failures, fetch_deepcve_data, deepcve_path, deepcve_mapping_path
+        )
+        deepcve_matched, deepcve_updated, deepcve_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_deepcve_scores",
+            update_deepcve_scores,
+            doc, deepcve_by_slug, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(deepcve_changes)
+
     # HLE-Diamond's maintainers' own runs, off the announcement post. The one
     # source for the column today; first-party over anything that repeats it.
     hle_diamond_by_slug: dict[str, dict[str, Any]] = {}
@@ -4730,6 +4811,8 @@ def main() -> int:
         print(f"models returned by cybergym: {revision_model_count(cybergym_by_slug)}" + revision_breakdown(cybergym_by_slug))
     if not args.skip_sec_bench:
         print(f"models returned by sec_bench: {revision_model_count(sec_bench_by_slug)}" + revision_breakdown(sec_bench_by_slug))
+    if not args.skip_deepcve:
+        print(f"models returned by deepcve: {revision_model_count(deepcve_by_slug)}")
     if not args.skip_hle_diamond:
         print(f"models returned by hle_diamond: {len(hle_diamond_by_slug)}")
     if not args.skip_bfcl:
@@ -4807,6 +4890,8 @@ def main() -> int:
         print(f"models matched on cybergym: {cybergym_matched}")
     if not args.skip_sec_bench:
         print(f"models matched on sec_bench: {sec_bench_matched}")
+    if not args.skip_deepcve:
+        print(f"models matched on deepcve: {deepcve_matched}")
     if not args.skip_hle_diamond:
         print(f"models matched on hle_diamond: {hle_diamond_matched}")
     if not args.skip_bfcl:
@@ -4873,6 +4958,8 @@ def main() -> int:
         print(f"{action} from cybergym: {cybergym_updated}")
     if not args.skip_sec_bench:
         print(f"{action} from sec_bench: {sec_bench_updated}")
+    if not args.skip_deepcve:
+        print(f"{action} from deepcve: {deepcve_updated}")
     if not args.skip_hle_diamond:
         print(f"{action} from hle_diamond: {hle_diamond_updated}")
     if not args.skip_bfcl:
