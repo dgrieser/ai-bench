@@ -1,38 +1,20 @@
 {
   "questions": [
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-03 - OpenBMB - https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-      "question": "Add newly released model 'minicpm5-15b-a2-5b' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
-      "source_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-      "subject": "minicpm5-15b-a2-5b",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-04 - Alibaba - https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "question": "Add newly released model 'qwen4-35b-a3b' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
-      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "subject": "qwen4-35b-a3b",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
-    },
-    {
       "candidates": [
         {
           "confidence": "weak",
+          "option": "minimax-m2",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
           "option": "minimax-m3",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-1",
           "reason": "drop short code to a variant, substring match"
         },
         {
@@ -44,457 +26,240 @@
           "confidence": "weak",
           "option": "minimax-m2-7",
           "reason": "drop short code to a variant, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m1-80k",
-          "reason": "drop short code to a variant, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m3-1-flash",
-          "reason": "drop short code to a variant, substring match"
         }
       ],
       "context": {
-        "known": 446,
-        "mapped": {
-          "minimax-m2-5": [
-            "minimax-m2.5"
-          ],
-          "minimax-m2-7": [
-            "minimax-m2.7"
-          ],
-          "minimax-m3": [
-            "minimax-m3"
-          ],
-          "minimax-m3-1-flash": [
-            "minimax-m3.1-flash"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax-m1"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax-m2"
-          },
-          {
-            "mapped_to": [
-              "minimax-m3"
-            ],
-            "name": "minimax-m3"
-          },
-          {
-            "mapped_to": [
-              "minimax-m2-5"
-            ],
-            "name": "minimax-m2.5"
-          },
-          {
-            "mapped_to": [
-              "minimax-m2-7"
-            ],
-            "name": "minimax-m2.7"
-          },
-          {
-            "mapped_to": [
-              "minimax-m3-1-flash"
-            ],
-            "name": "minimax-m3.1-flash"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax-m2.1 preview"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Arena model 'minimax-m4' to llm.json model",
-      "route": "update_arena_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://arena.ai/leaderboard/agent",
-      "subject": "minimax-m4",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "amazon-ergo",
-          "reason": "exact to Amazon Ergo, exact match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Epoch AI model 'Amazon Ergo' to llm.json model",
-      "route": "update_epoch_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://epoch.ai/benchmarks",
-      "subject": "Amazon Ergo",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "minimax-m3",
-          "reason": "drop suffix to a variant, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m2-5",
-          "reason": "drop suffix to a variant, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m2-7",
-          "reason": "drop suffix to a variant, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m1-80k",
-          "reason": "drop suffix to a variant, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m3-1-flash",
-          "reason": "drop suffix to a variant, all components match"
-        }
-      ],
-      "context": {
-        "known": 455,
-        "mapped": {
-          "minimax-m1-80k": [
-            "minimax/minimax-m1"
-          ],
-          "minimax-m2-5": [
-            "minimax/minimax-m2.5"
-          ],
-          "minimax-m2-7": [
-            "minimax/minimax-m2.7"
-          ],
-          "minimax-m3": [
-            "minimax/minimax-m3"
-          ],
-          "minimax-m3-1-flash": [
-            "minimax/minimax-m3.1-flash"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax/minimax-01"
-          },
-          {
-            "mapped_to": [
-              "minimax-m1-80k"
-            ],
-            "name": "minimax/minimax-m1"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax/minimax-m2"
-          },
-          {
-            "mapped_to": [
-              "minimax-m3"
-            ],
-            "name": "minimax/minimax-m3"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax/minimax-m2.1"
-          },
-          {
-            "mapped_to": [
-              "minimax-m2-5"
-            ],
-            "name": "minimax/minimax-m2.5"
-          },
-          {
-            "mapped_to": [
-              "minimax-m2-7"
-            ],
-            "name": "minimax/minimax-m2.7"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax/minimax-m2-her"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'minimax/minimax-m4' to llm.json model",
-      "route": "update_openrouter_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/minimax/minimax-m4",
-      "subject": "minimax/minimax-m4",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "flint-v1-0",
-          "reason": "the same name without the vendor prefix: exact to flint-v1.1, most components match"
-        }
-      ],
-      "context": {
-        "known": 455,
-        "mapped": {
-          "flint-v1-0": [
-            "recursive/flint-v1.0"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "flint-v1-0"
-            ],
-            "name": "recursive/flint-v1.0"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'recursive/flint-v1.1' to llm.json model",
-      "route": "update_openrouter_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/recursive/flint-v1.1",
-      "subject": "recursive/flint-v1.1",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [],
-      "context": {
-        "known": 455,
+        "known": 12,
         "mapped": {},
         "siblings": [
           {
             "mapped_to": [
-              "flint-v1-0"
+              "minimax-m3-1-flash"
             ],
-            "name": "recursive/flint-v1.0"
+            "name": "minimax-m3-1-flash"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map OpenRouter model '~recursive/flint-latest' to llm.json model",
-      "route": "update_openrouter_mapping.py",
+      "question": "Which Artificial Analysis slug is llm.json model 'minimax-m4'?",
+      "route": "update_artificialanalysis_mapping.py",
+      "route_kind": "aa-mapping",
+      "subject": "minimax-m4",
+      "universe": "aa-slugs"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_public",
+          "reason": "the same name without its first 2 word(s): exact to public, substring match"
+        }
+      ],
+      "context": {
+        "known": 1767,
+        "mapped": {
+          "swe_bench_pro_public": [
+            "SWE-Bench Pro (Public)",
+            "SWE-Bench Pro v1 public set",
+            "SWE-bench Pro (Public Dataset)",
+            "SWE-bench Pro (Public)",
+            "SWE-bench Pro (public)",
+            "SWE-bench Pro public set",
+            "SWEBench Pro (public)",
+            "ScaleAI/SWE-bench_Pro"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'GeneralAnalysis/deepcve-public (public_average_reward)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/~recursive/flint-latest",
-      "subject": "~recursive/flint-latest",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+      "subject": "GeneralAnalysis/deepcve-public (public_average_reward)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_public",
+          "reason": "the same name without its first 2 word(s): exact to public, substring match"
+        }
+      ],
+      "context": {
+        "known": 1767,
+        "mapped": {
+          "swe_bench_pro_public": [
+            "SWE-Bench Pro (Public)",
+            "SWE-Bench Pro v1 public set",
+            "SWE-bench Pro (Public Dataset)",
+            "SWE-bench Pro (Public)",
+            "SWE-bench Pro (public)",
+            "SWE-bench Pro public set",
+            "SWEBench Pro (public)",
+            "ScaleAI/SWE-bench_Pro"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'GeneralAnalysis/deepcve-public (public_pass_rate)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+      "subject": "GeneralAnalysis/deepcve-public (public_pass_rate)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "qwen4-35b-a3b",
+          "reason": "exact to Qwen4-35B-A3B, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen4-max",
+          "reason": "drop size to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-5-35b-a3b",
+          "reason": "the same name without its first 1 word(s): exact to 35b-a3b, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-6-35b-a3b",
+          "reason": "the same name without its first 1 word(s): exact to 35b-a3b, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ornith-1-5-35b-a3b",
+          "reason": "the same name without its first 1 word(s): exact to 35b-a3b, substring match"
+        }
+      ],
+      "context": {
+        "known": 236,
+        "mapped": {
+          "ornith-1-5-35b-a3b": [
+            "ornith-ai/Ornith-1.5-35B-A3B"
+          ],
+          "qwen3-5-35b-a3b": [
+            "Qwen/Qwen3.5-35B-A3B"
+          ],
+          "qwen3-6-35b-a3b": [
+            "Qwen/Qwen3.6-35B-A3B"
+          ]
+        },
+        "siblings": []
+      },
+      "default": "qwen4-35b-a3b",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'Qwen/Qwen4-35B-A3B' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/Qwen/Qwen4-35B-A3B/",
+      "subject": "Qwen/Qwen4-35B-A3B",
       "universe": "models"
     },
     {
       "candidates": [
         {
           "confidence": "exact",
-          "option": "glm-5-4",
-          "reason": "exact to GLM 5.4, exact match"
+          "option": "flint-v1-1",
+          "reason": "exact to flint-v1.1, exact match"
         },
         {
           "confidence": "weak",
-          "option": "glm-4.5",
-          "reason": "exact to GLM 5.4, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-4-5-air",
-          "reason": "exact to GLM 5.4, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-4-6",
-          "reason": "exact to GLM 5.4, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-4-7",
-          "reason": "exact to GLM 5.4, most components match"
+          "option": "flint-v1-0",
+          "reason": "exact to flint-v1.1, most components match"
         }
       ],
       "context": {
-        "known": 70,
+        "known": 236,
         "mapped": {
-          "glm-4-6": [
-            "GLM 4.6"
-          ],
-          "glm-4-7": [
-            "GLM 4.7"
+          "flint-v1-0": [
+            "RecursiveSI/flint"
           ]
         },
-        "siblings": [
-          {
-            "mapped_to": [
-              "glm-4-6"
-            ],
-            "name": "GLM 4.6"
-          },
-          {
-            "mapped_to": [
-              "glm-4-7"
-            ],
-            "name": "GLM 4.7"
-          },
-          {
-            "mapped_to": [
-              "glm-5-2"
-            ],
-            "name": "GLM 5.2"
-          },
-          {
-            "mapped_to": [
-              "glm-5-3"
-            ],
-            "name": "GLM 5.3"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "GLM-5.1"
-          },
-          {
-            "mapped_to": [
-              "glm-5-3"
-            ],
-            "name": "GLM-5.3"
-          },
-          {
-            "mapped_to": [
-              "glm-5-3-flash"
-            ],
-            "name": "GLM-5.3-Flash"
-          }
-        ]
+        "siblings": []
       },
-      "default": null,
+      "default": "flint-v1-1",
       "if_previous": null,
       "note": null,
-      "question": "Map Terminal-Bench model 'GLM 5.4' to llm.json model",
-      "route": "update_tbench_mapping.py",
+      "question": "Map Spheron path 'RecursiveSI/flint-v1.1' to llm.json model",
+      "route": "update_spheron_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
-      "subject": "GLM 5.4",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/RecursiveSI/flint-v1.1/",
+      "subject": "RecursiveSI/flint-v1.1",
+      "universe": "models"
     },
     {
       "candidates": [
         {
-          "confidence": "weak",
-          "option": "minimax-m3",
-          "reason": "drop short code to a variant, substring match"
+          "confidence": "exact",
+          "option": "minicpm5-15b-a2-5b",
+          "reason": "exact to MiniCPM5-15B-A2.5B, exact match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m2-5",
-          "reason": "drop short code to a variant, substring match"
+          "option": "minicpm5-2b",
+          "reason": "drop size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m2-7",
-          "reason": "drop short code to a variant, substring match"
+          "option": "g9v3-39a5b",
+          "reason": "the same name without its first 3 word(s): exact to 5b, substring match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m1-80k",
-          "reason": "drop short code to a variant, substring match"
+          "option": "sarvam-105b",
+          "reason": "the same name without its first 3 word(s): exact to 5b, substring match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m3-1-flash",
-          "reason": "drop short code to a variant, substring match"
+          "option": "qwen4-35b-a3b",
+          "reason": "the same name without its first 3 word(s): exact to 5b, substring match"
         }
       ],
       "context": {
-        "known": 226,
+        "known": 236,
         "mapped": {
-          "minimax-m2-5": [
-            "minimax/MiniMax-M2.5"
+          "g9v3-39a5b": [
+            "ai9stars/G9v3-39A5B"
           ],
-          "minimax-m2-7": [
-            "minimax/MiniMax-M2.7"
+          "minicpm5-2b": [
+            "openbmb/MiniCPM5-2B"
           ],
-          "minimax-m3": [
-            "minimax/MiniMax-M3"
-          ],
-          "minimax-m3-1-flash": [
-            "minimax/MiniMax-M3.1-flash"
+          "sarvam-105b": [
+            "sarvamai/sarvam-105b"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "minimax-m3"
+              "minicpm5-2b"
             ],
-            "name": "minimax/MiniMax-M3"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "minimax/MiniMax-M2.1"
-          },
-          {
-            "mapped_to": [
-              "minimax-m2-5"
-            ],
-            "name": "minimax/MiniMax-M2.5"
-          },
-          {
-            "mapped_to": [
-              "minimax-m2-7"
-            ],
-            "name": "minimax/MiniMax-M2.7"
-          },
-          {
-            "mapped_to": [
-              "minimax-m3-1-flash"
-            ],
-            "name": "minimax/MiniMax-M3.1-flash"
+            "name": "openbmb/MiniCPM5-2B"
           }
         ]
       },
-      "default": null,
+      "default": "minicpm5-15b-a2-5b",
       "if_previous": null,
       "note": null,
-      "question": "Map Vals AI path 'minimax/MiniMax-M4' to llm.json model",
-      "route": "update_vals_mapping.py",
+      "question": "Map Spheron path 'openbmb/MiniCPM5-15B-A2.5B' to llm.json model",
+      "route": "update_spheron_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
-      "subject": "minimax/MiniMax-M4",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/openbmb/MiniCPM5-15B-A2.5B/",
+      "subject": "openbmb/MiniCPM5-15B-A2.5B",
       "universe": "models"
     }
   ]

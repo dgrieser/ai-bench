@@ -76,6 +76,12 @@
     "critpt_hard_2_0",
     "license"
    ],
+   "update_epoch_mapping.py *": [
+    "simpleqa_verified",
+    "frontiermath_tier_4",
+    "frontiermath_tiers_1_3",
+    "gpqa_diamond"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
    ],
@@ -6763,6 +6769,23 @@
   },
   "minicpm5-15b-a2-5b": {
    "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_0",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_healthcare_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_4_0",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "critpt_hard_2_0",
     "license"
    ]
   },
@@ -7140,6 +7163,16 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
     "vibe_code_bench_1_1_1"
+   ]
+  },
+  "minimax-m4": {
+   "update_arena_mapping.py *": [
+    "arena_agent"
+   ],
+   "update_vals_mapping.py *": [
+    "vibe_code_bench_1_1_1",
+    "terminal_bench_4_0",
+    "terminal_bench_science_0_1"
    ]
   },
   "ministral-3-14b": {
@@ -9836,6 +9869,23 @@
   },
   "qwen4-35b-a3b": {
    "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_0",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "critpt_2_0",
+    "critpt_hard_2_0",
+    "mmmu_pro",
     "license"
    ]
   },
@@ -16128,11 +16178,6 @@
      "apriel-v1-6-15b-thinker",
      50,
      0
-    ],
-    [
-     "kolibri-1",
-     68.3,
-     5
     ]
    ],
    "AA Omniscience (index)": [
@@ -16140,19 +16185,9 @@
      "inkling-small",
      -9,
      0
-    ],
-    [
-     "kolibri-1",
-     -32.8,
-     7
     ]
    ],
    "AA-LCR": [
-    [
-     "kolibri-1",
-     68.3,
-     5
-    ],
     [
      "lfm3-1-7b",
      52.8,
@@ -16174,31 +16209,14 @@
      0
     ]
    ],
-   "AA-LCR Long-context reasoning": [
-    [
-     "kolibri-1",
-     68.3,
-     5
-    ]
-   ],
    "AA-LCR v1.1": [
     [
      "ernie-5-5-flash-preview",
      79,
      0
-    ],
-    [
-     "kolibri-1",
-     68.3,
-     5
     ]
    ],
    "AA-Omni-Public Index": [
-    [
-     "kolibri-1",
-     -32.8,
-     7
-    ],
     [
      "lfm2-5-2-6b",
      -29.5,
@@ -16207,11 +16225,6 @@
    ],
    "AA-Omni. Accuracy": [
     [
-     "kolibri-1",
-     14.8,
-     6
-    ],
-    [
      "lfm2-5-8b-a1b",
      8.7,
      0
@@ -16219,22 +16232,12 @@
    ],
    "AA-Omni. Index": [
     [
-     "kolibri-1",
-     -32.8,
-     7
-    ],
-    [
      "lfm2-5-8b-a1b",
      -24.7,
      0
     ]
    ],
    "AA-Omni. Non-Halluc.": [
-    [
-     "kolibri-1",
-     56,
-     3
-    ],
     [
      "lfm2-5-8b-a1b",
      63.5,
@@ -16246,11 +16249,6 @@
      "a-x-k2",
      39.6,
      0
-    ],
-    [
-     "kolibri-1",
-     -32.8,
-     7
     ],
     [
      "lfm-2-5-24b-a2b",
@@ -16265,22 +16263,12 @@
    ],
    "AA-Omniscience (accuracy)": [
     [
-     "kolibri-1",
-     14.8,
-     6
-    ],
-    [
      "nemotron-labs-dory-1-0",
      10,
      0
     ]
    ],
    "AA-Omniscience (public)": [
-    [
-     "kolibri-1",
-     -32.8,
-     7
-    ],
     [
      "lfm3-1-7b",
      0.5,
@@ -16289,21 +16277,9 @@
    ],
    "AA-Omniscience Accuracy": [
     [
-     "kolibri-1",
-     14.8,
-     6
-    ],
-    [
      "lfm2-5-8b-a1b",
      8.7,
      0
-    ]
-   ],
-   "AA-Omniscience Accuracy (public set)": [
-    [
-     "kolibri-1",
-     14.8,
-     6
     ]
    ],
    "AA-Omniscience Accuracy Factual accuracy": [
@@ -16316,38 +16292,16 @@
      "k2-horizon-mova-36b-a4b",
      18.8,
      0
-    ],
-    [
-     "kolibri-1",
-     14.8,
-     6
     ]
    ],
    "AA-Omniscience Index": [
-    [
-     "kolibri-1",
-     -32.8,
-     7
-    ],
     [
      "lfm2-5-8b-a1b",
      -24.7,
      0
     ]
    ],
-   "AA-Omniscience Index (public set)": [
-    [
-     "kolibri-1",
-     -32.8,
-     7
-    ]
-   ],
    "AA-Omniscience Non-Hallucination Rate": [
-    [
-     "kolibri-1",
-     56,
-     3
-    ],
     [
      "lfm2-5-8b-a1b",
      63.5,
@@ -16356,11 +16310,6 @@
    ],
    "AA-Omniscience accuracy (public)": [
     [
-     "kolibri-1",
-     14.8,
-     6
-    ],
-    [
      "lfm3-1-7b",
      7.1,
      0
@@ -16368,22 +16317,12 @@
    ],
    "AA-Omniscience non-hallucination (public)": [
     [
-     "kolibri-1",
-     56,
-     3
-    ],
-    [
      "lfm3-1-7b",
      92.9,
      0
     ]
    ],
    "AA.LCR": [
-    [
-     "kolibri-1",
-     68.3,
-     5
-    ],
     [
      "xing-4-0-29b-a4b",
      61,
@@ -16400,11 +16339,6 @@
      "k2-horizon-7b",
      90.3,
      0
-    ],
-    [
-     "kolibri-1",
-     96.9,
-     13
     ],
     [
      "minicpm5-2b",
@@ -16427,30 +16361,11 @@
      0
     ]
    ],
-   "AIME 2025 (EN)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
-   "AIME 2025 (Pass@1)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
    "AIME 2025 Competition mathematics": [
     [
      "k2-horizon-0-9b",
      41.7,
      0
-    ],
-    [
-     "kolibri-1",
-     96.9,
-     13
     ]
    ],
    "AIME 2026": [
@@ -16534,27 +16449,6 @@
      0
     ]
    ],
-   "AIME 25": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
-   "AIME-25": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
-   "AIME2025": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
    "AIME2026": [
     [
      "solar-open2-250b",
@@ -16589,11 +16483,6 @@
      0
     ],
     [
-     "kolibri-1",
-     96.9,
-     13
-    ],
-    [
      "lfm2-5-1-2b-thinking",
      31.7,
      0
@@ -16609,38 +16498,14 @@
      0
     ]
    ],
-   "AIME25 (Avg@32)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
    "AIME25 (Mean@32)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ],
     [
      "longcat-flash-thinking",
      90.6,
      0
     ]
    ],
-   "AIME25 (avg@10)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ]
-   ],
    "AIME25 (no tools)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ],
     [
      "nvidia-nemotron-3-super-120b-a12b",
      90.2,
@@ -16648,11 +16513,6 @@
     ]
    ],
    "AIME25(avg@32)": [
-    [
-     "kolibri-1",
-     96.9,
-     13
-    ],
     [
      "longcat-flash-lite",
      63.2,
@@ -16688,19 +16548,7 @@
      0
     ]
    ],
-   "Agent's Last Exam (Pass@1)": [
-    [
-     "hy4",
-     41,
-     6
-    ]
-   ],
    "Agentic coding DeepSWE 1.1": [
-    [
-     "nanbeige4-3-33b",
-     65.5,
-     7
-    ],
     [
      "qwen3-8-27b",
      42.2,
@@ -16710,20 +16558,6 @@
      "qwen3-8-flash-next",
      58.7,
      0
-    ]
-   ],
-   "Agentic coding SWE-bench Pro": [
-    [
-     "k2-horizon-375b-a23b",
-     42.6,
-     6
-    ]
-   ],
-   "Agentic terminal coding Terminal Bench 2.1 (Terminus)": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
     ]
    ],
    "Agents' Last Exam": [
@@ -16736,19 +16570,9 @@
      "deepseek-v4-flash-vision",
      27.3,
      0
-    ],
-    [
-     "hy4",
-     41,
-     6
     ]
    ],
    "Agents' Last Exam (ALL)": [
-    [
-     "hy4",
-     41,
-     6
-    ],
     [
      "kimi-k3-1-pro",
      43.2,
@@ -16760,11 +16584,6 @@
      "deepseek-v4-1-flash-1017",
      35.4,
      0
-    ],
-    [
-     "hy4",
-     41,
-     6
     ],
     [
      "mimo-v2-6-flash",
@@ -16792,19 +16611,9 @@
      "granite-4-2-8b",
      52.4,
      0
-    ],
-    [
-     "kolibri-1",
-     61.4,
-     7
     ]
    ],
    "BFCL V4": [
-    [
-     "kolibri-1",
-     61.4,
-     7
-    ],
     [
      "lfm3-1-7b",
      71.4,
@@ -16828,11 +16637,6 @@
      0
     ],
     [
-     "kolibri-1",
-     61.4,
-     7
-    ],
-    [
      "minicpm5-2b",
      66.6,
      0
@@ -16841,13 +16645,6 @@
      "nvidia-nemotron-3-nano-30b-a3b-reasoning",
      53.8,
      0
-    ]
-   ],
-   "BFCL v4 (overall)": [
-    [
-     "kolibri-1",
-     61.4,
-     7
     ]
    ],
    "BFCL v4 Function calling": [
@@ -16860,19 +16657,9 @@
      "k2-horizon-3-7b",
      64.6,
      0
-    ],
-    [
-     "kolibri-1",
-     61.4,
-     7
     ]
    ],
    "BFCL-V4": [
-    [
-     "kolibri-1",
-     61.4,
-     7
-    ],
     [
      "nanbeige4-1-3b",
      56.5,
@@ -16921,11 +16708,6 @@
    ],
    "BFCLv4": [
     [
-     "kolibri-1",
-     61.4,
-     7
-    ],
-    [
      "lfm-2-5-24b-a2b",
      65,
      0
@@ -16943,11 +16725,6 @@
    ],
    "Browse-Comp": [
     [
-     "kolibri-1",
-     29.4,
-     7
-    ],
-    [
      "nanbeige4-1-3b",
      19.1,
      0
@@ -16963,11 +16740,6 @@
      "kimi-k2-6",
      83.2,
      0
-    ],
-    [
-     "kolibri-1",
-     29.4,
-     7
     ],
     [
      "longcat-2-0",
@@ -17010,52 +16782,7 @@
      0
     ]
    ],
-   "BrowseComp (Pass@1)": [
-    [
-     "kolibri-1",
-     29.4,
-     7
-    ]
-   ],
-   "BrowseComp Inkling 2 Mini with compaction": [
-    [
-     "kolibri-1",
-     29.4,
-     7
-    ]
-   ],
-   "BrowseComp Web browsing": [
-    [
-     "kolibri-1",
-     29.4,
-     7
-    ]
-   ],
-   "BrowseComp with Search": [
-    [
-     "kolibri-1",
-     29.4,
-     7
-    ]
-   ],
-   "Browsecomp": [
-    [
-     "kolibri-1",
-     29.4,
-     7
-    ]
-   ],
    "CharXiv (RQ)": [
-    [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
-    ],
     [
      "kimi-k2-5",
      77.5,
@@ -17082,29 +16809,9 @@
      "apriel-v1-6-15b-thinker",
      56,
      0
-    ],
-    [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
     ]
    ],
    "CharXiv (reasoning, val)": [
-    [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
-    ],
     [
      "lfm3-vl-2b",
      70.2,
@@ -17112,16 +16819,6 @@
     ]
    ],
    "CharXiv RQ": [
-    [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
-    ],
     [
      "minimax-m3-1-flash",
      82.5,
@@ -17134,16 +16831,6 @@
     ]
    ],
    "CharXiv(RQ)": [
-    [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
-    ],
     [
      "qwen3-5-0-8b",
      41.3,
@@ -17192,16 +16879,6 @@
    ],
    "Charxiv Reasoning": [
     [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
-    ],
-    [
      "muse-glimmer",
      78.8,
      0
@@ -17214,41 +16891,9 @@
    ],
    "Competitive coding LiveCodeBench v6": [
     [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
-    [
      "qwen3-8-flash-next",
      91.9,
      0
-    ]
-   ],
-   "Computer use OSWorld 2.0": [
-    [
-     "qwen3-8-27b",
-     19.4,
-     3
     ]
    ],
    "Computer use OSWorld-Verified": [
@@ -17272,19 +16917,7 @@
      0
     ]
    ],
-   "DeepSWE (v1.1)": [
-    [
-     "nanbeige4-3-33b",
-     65.5,
-     7
-    ]
-   ],
    "DeepSWE 1.1": [
-    [
-     "nanbeige4-3-33b",
-     65.5,
-     7
-    ],
     [
      "ripple-65b-preview",
      44.3,
@@ -17296,11 +16929,6 @@
      "amazon-ergo",
      74.2,
      0
-    ],
-    [
-     "nanbeige4-3-33b",
-     65.5,
-     7
     ]
    ],
    "DeepSWE v1.1": [
@@ -17340,11 +16968,6 @@
      0
     ],
     [
-     "nanbeige4-3-33b",
-     65.5,
-     7
-    ],
-    [
      "nex-n2-5-mini",
      36.1,
      0
@@ -17365,11 +16988,6 @@
      "deepseek-v4-1-flash",
      74.2,
      0
-    ],
-    [
-     "nanbeige4-3-33b",
-     65.5,
-     7
     ]
    ],
    "DeepSWE v1.1 mini-swe-agent v2.4.6": [
@@ -17377,19 +16995,9 @@
      "inkling-2-mini",
      48.2,
      0
-    ],
-    [
-     "nanbeige4-3-33b",
-     65.5,
-     7
     ]
    ],
    "Frontier agentic tasks Agents' Last Exam": [
-    [
-     "hy4",
-     41,
-     6
-    ],
     [
      "qwen3-8-flash-next",
      24.3,
@@ -17403,196 +17011,11 @@
      0
     ]
    ],
-   "GDPVal v2": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPVal-AA Real-world professional tasks (Elo)": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPVal-AA v2": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPVal-AA v2.1": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPval-AA 1.0 Weighted score": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPval-AA 2.1": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPval-AA v2": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPval-AA v2 (Elo)": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPval-AA v2.1 (Elo-score)": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
-   "GDPval-AA-V2": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
-    ]
-   ],
    "GDPval-AA-V2 (Elo)": [
-    [
-     "amazon-ergo",
-     85,
-     11
-    ],
     [
      "nemotron-labs-dory-1-0",
      815,
      0
-    ],
-    [
-     "nex-n2-5-mini",
-     1445,
-     11
-    ],
-    [
-     "nex-n2-5-pro",
-     1630,
-     11
     ]
    ],
    "GPQA Diamond": [
@@ -17639,36 +17062,12 @@
    ],
    "HLE": [
     [
-     "hy4",
-     43.4,
-     24
-    ],
-    [
      "lfm-2-5-24b-a2b",
      7.4,
      0
     ]
    ],
-   "HLE (Pass@1)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE (Text-only)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
    "HLE (no tools)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ],
     [
      "ornith-1-5-35b-a3b",
      25.6,
@@ -17690,67 +17089,6 @@
      "daisyrose-27b",
      34.3,
      0
-    ],
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE (text)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE (text-only, no tools)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE (w/o tools)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE (without tools)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE *(no tools)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE Text (AA)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE no tools": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "HLE w/o tools": [
-    [
-     "hy4",
-     43.4,
-     24
     ]
    ],
    "HLE-Diamond": [
@@ -17791,55 +17129,6 @@
      0
     ]
    ],
-   "Humanity's Last Exam": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "Humanity's Last Exam (EN)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "Humanity's Last Exam (HLE)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "Humanity's Last Exam (Pass@1)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "Humanity's Last Exam (no tools)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "Humanity’s Last Exam": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
-   "IF Bench": [
-    [
-     "flint-v1-0",
-     89.2,
-     3
-    ]
-   ],
    "IFBench": [
     [
      "a-x-k2",
@@ -17850,11 +17139,6 @@
      "daisyrose-27b",
      82.4,
      0
-    ],
-    [
-     "flint-v1-0",
-     89.2,
-     3
     ],
     [
      "inkling-small",
@@ -17958,11 +17242,6 @@
    ],
    "Instruction following IFBench": [
     [
-     "flint-v1-0",
-     89.2,
-     3
-    ],
-    [
      "qwen3-8-27b",
      79.5,
      0
@@ -17975,62 +17254,12 @@
    ],
    "LCB v6": [
     [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
      "glm-4-7-flash",
      64.0,
      0
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
     ]
    ],
    "Live Code Bench v6": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
     [
      "sarvam-105b",
      71.7,
@@ -18044,31 +17273,6 @@
    ],
    "Live-Code-Bench-V6": [
     [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
-    [
      "nanbeige4-1-3b",
      76.9,
      0
@@ -18076,89 +17280,12 @@
    ],
    "LiveCodeBench (Mean@4)": [
     [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
-    [
      "longcat-flash-thinking",
      79.4,
      0
     ]
    ],
-   "LiveCodeBench (Pass@1)": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ]
-   ],
    "LiveCodeBench (pass@1)": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
     [
      "longcat-flash-chat",
      48,
@@ -18167,89 +17294,12 @@
    ],
    "LiveCodeBench (v1–v6 cumul)": [
     [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
-    [
      "solar-open-100b-reasoning",
      74.2,
      0
     ]
    ],
-   "LiveCodeBench (v6 2025-08–2025-05)": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ]
-   ],
    "LiveCodeBench (v6)": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
     [
      "solar-open2-250b",
      92.4,
@@ -18261,21 +17311,6 @@
      "diffusiongemma-26b-a4b",
      69.1,
      0
-    ],
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
     ],
     [
      "gemma-4-26b-a4b",
@@ -18313,11 +17348,6 @@
      0
     ],
     [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
      "k2-horizon-3-7b",
      64.5,
      0
@@ -18326,11 +17356,6 @@
      "k2-horizon-7b",
      72.7,
      0
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
     ],
     [
      "lfm3-1-7b",
@@ -18383,236 +17408,28 @@
      0
     ]
    ],
-   "LiveCodeBench v6 (02/2025-05/2025)": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ]
-   ],
-   "LiveCodeBench v6 (25.02-25.05)": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ]
-   ],
    "LiveCodeBench v6 (Feb–May)": [
     [
      "a-x-k2",
      84,
      0
-    ],
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
     ]
    ],
    "LiveCodeBench v6 Competitive coding": [
     [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
      "k2-horizon-0-9b",
      37.4,
      0
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
     ]
    ],
    "LiveCodeBench-V6": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
     [
      "step-3-5-flash",
      86.4,
      0
     ]
    ],
-   "LiveCodeBench-v6": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ]
-   ],
-   "LiveCodeBenchV6": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ]
-   ],
    "LiveCodeBenchv6": [
-    [
-     "dots3-note-prev",
-     91.5,
-     19
-    ],
-    [
-     "flint-v1-0",
-     80.3,
-     19
-    ],
-    [
-     "gemma-4-12b",
-     72.0,
-     19
-    ],
-    [
-     "hy3",
-     34.9,
-     19
-    ],
-    [
-     "kolibri-1",
-     85.9,
-     19
-    ],
     [
      "lfm2-5-2-6b",
      59.4,
@@ -18620,11 +17437,6 @@
     ]
    ],
    "MMLU (MC acc)": [
-    [
-     "hy3",
-     80.2,
-     3
-    ],
     [
      "ripple-65b-preview",
      83.7,
@@ -18661,11 +17473,6 @@
      "gemma-4-e4b",
      69.4,
      0
-    ],
-    [
-     "hy3",
-     65.8,
-     7
     ],
     [
      "nemotron-3-5-lightning",
@@ -18723,11 +17530,6 @@
      "granite-4-2-8b",
      74,
      0
-    ],
-    [
-     "hy3",
-     65.8,
-     7
     ],
     [
      "hy4",
@@ -18827,11 +17629,6 @@
    ],
    "MMLU-Pro (acc)": [
     [
-     "hy3",
-     65.8,
-     7
-    ],
-    [
      "longcat-flash-chat",
      82.7,
      0
@@ -18842,30 +17639,11 @@
      0
     ]
    ],
-   "MMLU-Pro CoT (EN)": [
-    [
-     "hy3",
-     65.8,
-     7
-    ]
-   ],
    "MMLU-Pro(acc)": [
-    [
-     "hy3",
-     65.8,
-     7
-    ],
     [
      "longcat-flash-lite",
      78.3,
      0
-    ]
-   ],
-   "MMLUPro": [
-    [
-     "hy3",
-     65.8,
-     7
     ]
    ],
    "MMMLU": [
@@ -18885,11 +17663,6 @@
      0
     ],
     [
-     "hy3",
-     80.2,
-     3
-    ],
-    [
      "seed-oss-36b-instruct",
      78.4,
      0
@@ -18900,11 +17673,6 @@
      "deepseek-v4-pro",
      90.3,
      0
-    ],
-    [
-     "hy3",
-     80.2,
-     3
     ]
    ],
    "MMMU-PRO (10 choice)": [
@@ -19204,19 +17972,7 @@
      0
     ]
    ],
-   "Multidisciplinary reasoning HLE": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
    "Multilingual software engineering SWE-bench Multilingual": [
-    [
-     "hy4",
-     82.9,
-     9
-    ],
     [
      "qwen3-8-flash-next",
      81,
@@ -19224,11 +17980,6 @@
     ]
    ],
    "Multimodal software engineering SWE-MM": [
-    [
-     "qwen3-6-27b",
-     25.7,
-     2
-    ],
     [
      "qwen3-8-27b",
      38.6,
@@ -19289,11 +18040,6 @@
      "kimi-k3",
      58.3,
      0
-    ],
-    [
-     "qwen3-8-27b",
-     19.4,
-     3
     ]
    ],
    "OSWorld V2.1": [
@@ -19313,11 +18059,6 @@
      "nex-n2-5-pro",
      56.4,
      0
-    ],
-    [
-     "qwen3-8-27b",
-     19.4,
-     3
     ]
    ],
    "OSWorld-Verified": [
@@ -19410,28 +18151,6 @@
      0
     ]
    ],
-   "Real-world tool use Toolathlon Verified (Pass@1)": [
-    [
-     "hy4",
-     74.1,
-     6
-    ],
-    [
-     "ornith-1-0-35b",
-     42.4,
-     6
-    ],
-    [
-     "ornith-1-0-397b",
-     43.2,
-     6
-    ],
-    [
-     "ornith-1-0-9b",
-     33.4,
-     6
-    ]
-   ],
    "SWE Bench Multilingual": [
     [
      "devstral-2",
@@ -19452,11 +18171,6 @@
      "granite-4-2-8b",
      30.8,
      0
-    ],
-    [
-     "hy4",
-     82.9,
-     9
     ]
    ],
    "SWE Bench Pro": [
@@ -19469,18 +18183,6 @@
      "granite-4-2-8b",
      19.1,
      0
-    ],
-    [
-     "k2-horizon-375b-a23b",
-     42.6,
-     6
-    ]
-   ],
-   "SWE Bench Pro V2": [
-    [
-     "flint-v1-0",
-     89.7,
-     6
     ]
    ],
    "SWE Bench Pro v2": [
@@ -19488,11 +18190,6 @@
      "daisyrose-27b",
      94.7,
      0
-    ],
-    [
-     "flint-v1-0",
-     89.7,
-     6
     ]
    ],
    "SWE Bench Verified": [
@@ -19529,26 +18226,9 @@
      "deepseek-v4-pro",
      76.2,
      0
-    ],
-    [
-     "hy4",
-     82.9,
-     9
-    ]
-   ],
-   "SWE Pro (Resolved)": [
-    [
-     "k2-horizon-375b-a23b",
-     42.6,
-     6
     ]
    ],
    "SWE-Bench Multiligual": [
-    [
-     "hy4",
-     82.9,
-     9
-    ],
     [
      "longcat-flash-lite",
      38.1,
@@ -19556,11 +18236,6 @@
     ]
    ],
    "SWE-Bench Multilingual": [
-    [
-     "hy4",
-     82.9,
-     9
-    ],
     [
      "kimi-k2-6",
      76.7,
@@ -19578,11 +18253,6 @@
     ]
    ],
    "SWE-Bench Pro": [
-    [
-     "k2-horizon-375b-a23b",
-     42.6,
-     6
-    ],
     [
      "muse-glimmer",
      51.2,
@@ -19602,34 +18272,6 @@
      "nex-n2-5-pro",
      61.2,
      0
-    ]
-   ],
-   "SWE-Bench Pro (Public)": [
-    [
-     "hy4",
-     65.7,
-     8
-    ]
-   ],
-   "SWE-Bench Pro V2": [
-    [
-     "flint-v1-0",
-     89.7,
-     6
-    ]
-   ],
-   "SWE-Bench Pro v1 public set": [
-    [
-     "hy4",
-     65.7,
-     8
-    ]
-   ],
-   "SWE-Bench Pro v2": [
-    [
-     "flint-v1-0",
-     89.7,
-     6
     ]
    ],
    "SWE-Bench Verified": [
@@ -19673,11 +18315,6 @@
      "nex-n2-5-pro",
      38.2,
      0
-    ],
-    [
-     "qwen3-6-27b",
-     25.7,
-     2
     ]
    ],
    "SWE-bench Multilingual": [
@@ -19685,11 +18322,6 @@
      "glm-4-7",
      66.7,
      0
-    ],
-    [
-     "hy4",
-     82.9,
-     9
     ],
     [
      "kimi-k2-thinking",
@@ -19757,19 +18389,7 @@
      0
     ]
    ],
-   "SWE-bench Multilingual (OpenCode)": [
-    [
-     "hy4",
-     82.9,
-     9
-    ]
-   ],
    "SWE-bench Pro": [
-    [
-     "k2-horizon-375b-a23b",
-     42.6,
-     6
-    ],
     [
      "longcat-2-0",
      59.5,
@@ -19811,58 +18431,11 @@
      0
     ]
    ],
-   "SWE-bench Pro (Public Dataset)": [
-    [
-     "hy4",
-     65.7,
-     8
-    ]
-   ],
-   "SWE-bench Pro (Public)": [
-    [
-     "hy4",
-     65.7,
-     8
-    ]
-   ],
-   "SWE-bench Pro (public)": [
-    [
-     "hy4",
-     65.7,
-     8
-    ]
-   ],
-   "SWE-bench Pro V2": [
-    [
-     "flint-v1-0",
-     89.7,
-     6
-    ]
-   ],
-   "SWE-bench Pro public set": [
-    [
-     "hy4",
-     65.7,
-     8
-    ]
-   ],
    "SWE-bench Pro v1.0": [
-    [
-     "k2-horizon-375b-a23b",
-     42.6,
-     6
-    ],
     [
      "ripple-65b-preview",
      61.4,
      0
-    ]
-   ],
-   "SWE-bench Pro v2": [
-    [
-     "flint-v1-0",
-     89.7,
-     6
     ]
    ],
    "SWE-bench Pro v2.0 Hard": [
@@ -19966,11 +18539,6 @@
      "granite-4-2-8b",
      30.8,
      0
-    ],
-    [
-     "hy4",
-     82.9,
-     9
     ],
     [
      "kimi-k2-6",
@@ -20180,19 +18748,7 @@
      0
     ]
    ],
-   "SWEBench Multilingual Inkling 2 Mini with bash only": [
-    [
-     "hy4",
-     82.9,
-     9
-    ]
-   ],
    "SWEBench Pro (public)": [
-    [
-     "hy4",
-     65.7,
-     8
-    ],
     [
      "inkling-small",
      55.9,
@@ -20251,11 +18807,6 @@
      "hy3",
      57.9,
      0
-    ],
-    [
-     "hy4",
-     65.7,
-     8
     ],
     [
      "inkling",
@@ -20434,16 +18985,6 @@
    ],
    "Scientific chart analysis CharXiv (RQ)": [
     [
-     "dots3-note-prev",
-     83.1,
-     7
-    ],
-    [
-     "inkling-small",
-     77.4,
-     7
-    ],
-    [
      "qwen3-8-27b",
      83.7,
      0
@@ -20456,11 +18997,6 @@
    ],
    "TAU2-Airline": [
     [
-     "kolibri-1",
-     76.7,
-     7
-    ],
-    [
      "qwen3-30b-a3b-2507-reasoning",
      58,
      0
@@ -20468,21 +19004,9 @@
    ],
    "TAU2-Retail": [
     [
-     "kolibri-1",
-     69.9,
-     6
-    ],
-    [
      "qwen3-30b-a3b-2507-reasoning",
      58.8,
      0
-    ]
-   ],
-   "TAU2-Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
     ]
    ],
    "TIGER-Lab/MMLU-Pro": [
@@ -20545,11 +19069,6 @@
      "granite-4-2-8b",
      74,
      0
-    ],
-    [
-     "hy3",
-     65.8,
-     7
     ],
     [
      "kolibri-1",
@@ -20667,23 +19186,11 @@
      0
     ]
    ],
-   "Tau 3 Banking": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
    "Tau2 bench Airline": [
     [
      "apriel-v1-6-15b-thinker",
      58,
      0
-    ],
-    [
-     "kolibri-1",
-     76.7,
-     7
     ]
    ],
    "Tau2 bench Retail": [
@@ -20691,87 +19198,16 @@
      "apriel-v1-6-15b-thinker",
      66.7,
      0
-    ],
-    [
-     "kolibri-1",
-     69.9,
-     6
-    ]
-   ],
-   "Tau2 bench Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
     ]
    ],
    "Tau2-Airline": [
-    [
-     "kolibri-1",
-     76.7,
-     7
-    ],
     [
      "trinity-large-thinking",
      88,
      0
     ]
    ],
-   "Tau2-Airline(avg@8)": [
-    [
-     "kolibri-1",
-     76.7,
-     7
-    ]
-   ],
-   "Tau2-Bench (Airline)": [
-    [
-     "kolibri-1",
-     76.7,
-     7
-    ]
-   ],
-   "Tau2-Bench (Retail)": [
-    [
-     "kolibri-1",
-     69.9,
-     6
-    ]
-   ],
-   "Tau2-Bench (Telecom)": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
-   "Tau2-Retail(avg@8)": [
-    [
-     "kolibri-1",
-     69.9,
-     6
-    ]
-   ],
-   "Tau2-Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
-   "Tau2-Telecom(avg@8)": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
    "Tau3-Bench": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ],
     [
      "nanbeige4-3-33b",
      48.8,
@@ -20781,41 +19217,6 @@
      "xing-4-0-29b-a4b",
      64.6,
      0
-    ]
-   ],
-   "Tau3-Bench (Banking)": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
-   "TauBench V2 (Telecom)": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
-   "TauBench V2 Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
-   "TauBench V3 Banking": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
-   "Tau² Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
     ]
    ],
    "Terminal Bench 2": [
@@ -20828,11 +19229,6 @@
      "devstral-small-2",
      22.5,
      0
-    ],
-    [
-     "hy3",
-     54.4,
-     8
     ],
     [
      "qwen3-5-122b-a10b",
@@ -20855,23 +19251,11 @@
      0
     ]
    ],
-   "Terminal Bench 2.0": [
-    [
-     "hy3",
-     54.4,
-     8
-    ]
-   ],
    "Terminal Bench 2.0 (Acc)": [
     [
      "deepseek-v4-pro",
      67.9,
      0
-    ],
-    [
-     "hy3",
-     54.4,
-     8
     ]
    ],
    "Terminal Bench 2.1": [
@@ -20879,18 +19263,6 @@
      "daisyrose-27b",
      75.5,
      0
-    ],
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ]
-   ],
-   "Terminal Bench 2.1 (Terminus-2)": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
     ]
    ],
    "Terminal Bench 4.1": [
@@ -20901,11 +19273,6 @@
     ]
    ],
    "Terminal Bench Core 2.0": [
-    [
-     "hy3",
-     54.4,
-     8
-    ],
     [
      "nvidia-nemotron-3-super-120b-a12b",
      31,
@@ -20919,31 +19286,14 @@
      0
     ]
    ],
-   "Terminal Bench v2.1": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ]
-   ],
    "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0": [
     [
      "inkling-2-mini",
      71.6,
      0
-    ],
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
     ]
    ],
    "Terminal-Bench 2.0": [
-    [
-     "hy3",
-     54.4,
-     8
-    ],
     [
      "mimo-v2-flash",
      38.5,
@@ -20953,13 +19303,6 @@
      "step-3-5-flash",
      51.0,
      0
-    ]
-   ],
-   "Terminal-Bench 2.0 (Terminus-2)": [
-    [
-     "hy3",
-     54.4,
-     8
     ]
    ],
    "Terminal-Bench 2.1": [
@@ -20984,11 +19327,6 @@
      0
     ],
     [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ],
-    [
      "step-5-preview",
      85,
      0
@@ -21004,26 +19342,9 @@
      "lfm3-1-7b",
      12.9,
      0
-    ],
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ]
-   ],
-   "Terminal-Bench 2.1 (Pass@1)": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
     ]
    ],
    "Terminal-Bench 2.1 (Terminus 2)": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ],
     [
      "ripple-65b-preview",
      80.5,
@@ -21052,11 +19373,6 @@
      0
     ],
     [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ],
-    [
      "ornith-1-5-9b",
      46.2,
      0
@@ -21064,21 +19380,9 @@
    ],
    "Terminal-Bench 2.1 (self-reported)": [
     [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ],
-    [
      "ripple-65b-preview",
      80.5,
      0
-    ]
-   ],
-   "Terminal-Bench 2.1 Agentic terminal use": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
     ]
    ],
    "Terminal-Bench 3.0 (Pass@1)": [
@@ -21088,67 +19392,14 @@
      0
     ]
    ],
-   "Terminal-Bench v2.1": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ]
-   ],
-   "TerminalBench 2.1": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ]
-   ],
-   "TerminalBench 2.1 (with terminus2)": [
-    [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ]
-   ],
    "TerminalBench(acc)": [
-    [
-     "hy3",
-     54.4,
-     8
-    ],
     [
      "longcat-flash-lite",
      33.8,
      0
     ]
    ],
-   "Toolathlon (Pass@1)": [
-    [
-     "hy4",
-     74.1,
-     6
-    ],
-    [
-     "ornith-1-0-35b",
-     42.4,
-     6
-    ],
-    [
-     "ornith-1-0-397b",
-     43.2,
-     6
-    ],
-    [
-     "ornith-1-0-9b",
-     33.4,
-     6
-    ]
-   ],
    "Toolathlon Verified": [
-    [
-     "hy4",
-     74.1,
-     6
-    ],
     [
      "nex-n2-5-mini",
      54.6,
@@ -21158,48 +19409,13 @@
      "nex-n2-5-pro",
      68.5,
      0
-    ],
-    [
-     "ornith-1-0-35b",
-     42.4,
-     6
-    ],
-    [
-     "ornith-1-0-397b",
-     43.2,
-     6
-    ],
-    [
-     "ornith-1-0-9b",
-     33.4,
-     6
     ]
    ],
    "Toolathlon Verified Agentic tool use": [
     [
-     "hy4",
-     74.1,
-     6
-    ],
-    [
      "k2-horizon-375b-a23b",
      65.3,
      0
-    ],
-    [
-     "ornith-1-0-35b",
-     42.4,
-     6
-    ],
-    [
-     "ornith-1-0-397b",
-     43.2,
-     6
-    ],
-    [
-     "ornith-1-0-9b",
-     33.4,
-     6
     ]
    ],
    "Toolathlon-Verified": [
@@ -21212,11 +19428,6 @@
      "ernie-5-5-flash-preview",
      75,
      0
-    ],
-    [
-     "hy4",
-     74.1,
-     6
     ],
     [
      "kimi-k3",
@@ -21237,21 +19448,6 @@
      "nanbeige4-3-33b",
      70.4,
      0
-    ],
-    [
-     "ornith-1-0-35b",
-     42.4,
-     6
-    ],
-    [
-     "ornith-1-0-397b",
-     43.2,
-     6
-    ],
-    [
-     "ornith-1-0-9b",
-     33.4,
-     6
     ],
     [
      "ornith-1-5-35b-a3b",
@@ -21332,11 +19528,6 @@
    ],
    "agents-last-exam/agents-last-exam (overall-pass-rate)": [
     [
-     "hy4",
-     41,
-     6
-    ],
-    [
      "kimi-k3-1-pro",
      43.2,
      0
@@ -21359,11 +19550,6 @@
    ],
    "cais/hle": [
     [
-     "hy4",
-     43.4,
-     24
-    ],
-    [
      "kolibri-1",
      21.5,
      0
@@ -21374,23 +19560,11 @@
      0
     ]
    ],
-   "cais/hle (default)": [
-    [
-     "hy4",
-     43.4,
-     24
-    ]
-   ],
    "cais/hle (no tools)": [
     [
      "daisyrose-27b",
      34.3,
      0
-    ],
-    [
-     "hy4",
-     43.4,
-     24
     ],
     [
      "ornith-1-5-35b-a3b",
@@ -21406,13 +19580,6 @@
      "ornith-1-5-9b",
      20.2,
      0
-    ]
-   ],
-   "cais/hle (none)": [
-    [
-     "hy4",
-     43.4,
-     24
     ]
    ],
    "claw-eval/Claw-Eval (general)": [
@@ -21528,11 +19695,6 @@
      0
     ],
     [
-     "hy3",
-     54.4,
-     8
-    ],
-    [
      "mimo-v2-5-0424",
      65.8,
      0
@@ -21640,11 +19802,6 @@
      0
     ],
     [
-     "ornith-1-5-397b",
-     86.1,
-     16
-    ],
-    [
      "reflection-beam",
      80.1,
      0
@@ -21665,11 +19822,6 @@
      "ernie-5-5-flash-preview",
      75,
      0
-    ],
-    [
-     "hy4",
-     74.1,
-     6
     ],
     [
      "kimi-k3",
@@ -21695,21 +19847,6 @@
      "nex-n2-5-pro",
      68.5,
      0
-    ],
-    [
-     "ornith-1-0-35b",
-     42.4,
-     6
-    ],
-    [
-     "ornith-1-0-397b",
-     43.2,
-     6
-    ],
-    [
-     "ornith-1-0-9b",
-     33.4,
-     6
     ],
     [
      "ornith-1-5-35b-a3b",
@@ -21764,40 +19901,7 @@
      0
     ]
    ],
-   "open-agent-leaderboard/results (taubench_telecom)": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
-   "tau3-Banking Agentic tool use": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
-   "τ²-Bench (airline) (avg@4)": [
-    [
-     "kolibri-1",
-     76.7,
-     7
-    ]
-   ],
-   "τ²-Bench (retail) (avg@4)": [
-    [
-     "kolibri-1",
-     69.9,
-     6
-    ]
-   ],
    "τ²-Bench (telecom) (avg@4)": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ],
     [
      "longcat-flash-chat",
      73.7,
@@ -21805,11 +19909,6 @@
     ]
    ],
    "τ²-Bench Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ],
     [
      "minicpm5-2b",
      97.1,
@@ -21826,52 +19925,16 @@
      "a-x-k2",
      98,
      0
-    ],
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ]
-   ],
-   "τ²-Bench-Airline (Mean@4)": [
-    [
-     "kolibri-1",
-     76.7,
-     7
-    ]
-   ],
-   "τ²-Bench-Retail (Mean@4)": [
-    [
-     "kolibri-1",
-     69.9,
-     6
     ]
    ],
    "τ²-Bench-Telecom (Mean@4)": [
-    [
-     "kolibri-1",
-     94.7,
-     14
-    ],
     [
      "longcat-flash-thinking",
      83.1,
      0
     ]
    ],
-   "τ³ (banking)": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
    "τ³-Banking": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ],
     [
      "step-5-preview",
      42.5,
@@ -21885,29 +19948,12 @@
      0
     ],
     [
-     "kolibri-1",
-     38.1,
-     12
-    ],
-    [
      "lfm-2-5-24b-a2b",
      8,
      0
     ]
    ],
-   "τ³-Bench* (Banking)": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
    "τ³-bench (Banking)": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ],
     [
      "nemotron-labs-dory-1-0",
      11.6,
@@ -21916,28 +19962,9 @@
    ],
    "τ³-bench banking": [
     [
-     "kolibri-1",
-     38.1,
-     12
-    ],
-    [
      "ripple-65b-preview",
      31.3,
      0
-    ]
-   ],
-   "𝛕3-Banking": [
-    [
-     "kolibri-1",
-     38.1,
-     12
-    ]
-   ],
-   "𝜏²-Bench Telecom": [
-    [
-     "kolibri-1",
-     94.7,
-     14
     ]
    ]
   },
@@ -22678,6 +20705,220 @@
      0
     ]
    ],
+   "osworld_2_0": [
+    [
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
+     2
+    ]
+   ],
+   "osworld_2_1_partial": [
+    [
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
+     2
+    ]
+   ],
    "scicode": [
     [
      "glm-4-5-air",
@@ -23247,6 +21488,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ]
   }
