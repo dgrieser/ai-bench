@@ -1,16 +1,3 @@
 {
-  "questions": [
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map DeepCVE model 'mythos-5.2' to llm.json model",
-      "route": "update_deepcve_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://deepcve.generalanalysis.com/",
-      "subject": "mythos-5.2",
-      "universe": "models"
-    }
-  ]
+  "questions": []
 }
