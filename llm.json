@@ -133791,7 +133791,7 @@
       "name": "longcat-2-5",
       "date_added": "2026-11-04",
       "url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
-      "params": "1.6B-A48B",
+      "params": "1.6T-A48B",
       "context": "1m",
       "vram": {
         "fp16": null,
@@ -139101,7 +139101,7 @@
       "date_added": "2026-11-10",
       "url": "https://huggingface.co/nex-agi/Nex-N2.6",
       "params": "321B",
-      "context": null,
+      "context": "256k",
       "vram": {
         "fp16": 700,
         "int8": 350,
@@ -151621,8 +151621,8 @@
       "name": "minimax-m4",
       "date_added": "2026-12-04",
       "url": null,
-      "params": null,
-      "context": null,
+      "params": "2.74T-A66B",
+      "context": "1m",
       "vram": {
         "fp16": null,
         "int8": null,
@@ -152075,7 +152075,7 @@
       "date_added": "2026-12-04",
       "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
       "params": "39.8B",
-      "context": null,
+      "context": "256k",
       "vram": {
         "fp16": 87,
         "int8": 43,
