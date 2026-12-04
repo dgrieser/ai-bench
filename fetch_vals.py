@@ -132,13 +132,15 @@ BENCHMARKS: dict[str, str] = {
     # anyway: a v1.1.2 re-grade is the kind of fix Vals has already shipped in
     # place once.
     "vibe-code-v1-1-1": "vibe_code_bench_1_1_1",
-    # v1.1, which 1.1.1 superseded. The page stays up, archived, at the slug
-    # 1.1 always had, and is still read: it scores 134 models against 1.1.1's
-    # 51, most of them never re-graded, and derive_indexes carries those onto
+    # v1.1, which 1.1.1 superseded. The page stays up, archived, and is still
+    # read. It lived at the bare "vibe-code" until 2026-12, when Vals moved it
+    # to "vibe-code-v1-1" and pointed "vibe-code" at 1.1.1 with a redirect --
+    # which check_metadata catches as a slug mismatch, so a later move fails
+    # loudly the same way. It is still read because it scores 134 models
+    # against 1.1.1's 51, most of them never re-graded, and derive_indexes carries those onto
     # 1.1.1's scale through REVISION_FALLBACKS. ARCHIVED below records that
-    # its banner is expected. Pinned through VERSIONS, because the slug names
-    # no revision.
-    "vibe-code": "vibe_code_bench_1_1",
+    # its banner is expected. Still pinned through VERSIONS, as 1.1.1 is.
+    "vibe-code-v1-1": "vibe_code_bench_1_1",
     # Meta's ProgramBench, which Vals re-runs over its own field: 47 rows
     # against the 21 the benchmark's own board publishes, which is the whole
     # reason to read it. Read through TASKS at the "almost" task, which is the
@@ -168,7 +170,7 @@ BENCHMARKS: dict[str, str] = {
 # the table above, so a board added to BENCHMARKS is classified in the same
 # place it is ingested.
 VALS_OWN_BENCHMARKS: frozenset[str] = frozenset(
-    {"vibe-code-v1-1-1", "vibe-code", "cyber", "cyber-v1"}
+    {"vibe-code-v1-1-1", "vibe-code-v1-1", "cyber", "cyber-v1"}
 )
 
 # Boards read although Vals has archived them in favour of a newer revision at
@@ -177,7 +179,7 @@ VALS_OWN_BENCHMARKS: frozenset[str] = frozenset(
 # one is in BENCHMARKS rather than that the page is current. A pinned board
 # that is archived and *not* listed here is a column that silently stopped
 # tracking its benchmark.
-ARCHIVED: frozenset[str] = frozenset({"vibe-code", "cyber-v1"})
+ARCHIVED: frozenset[str] = frozenset({"vibe-code-v1-1", "cyber-v1"})
 
 # The version a board's column measures, for the boards whose slug does not
 # carry one. Vals stamps a version into every board's metadata but names only
@@ -203,7 +205,7 @@ VERSIONS: dict[str, str] = {
     "terminal-bench-4": "4.0",
     "terminal-bench-science": "0.1",
     "vibe-code-v1-1-1": "1.1.1",
-    "vibe-code": "1.1",
+    "vibe-code-v1-1": "1.1",
     "cyber": "1.1",
 }
 

@@ -545,7 +545,7 @@ class TestValsSuperseded(ScaleTestCase):
         Give it a column (vibe_code_bench_1_1_1, say), add that slug to
         fetch_vals.BENCHMARKS (and VERSIONS if its slug names no revision
         either), and keep the old slug only if its column should keep filling
-        -- as cyber-v1 does for CyberBench 1.0 and vibe-code for Vibe Code
+        -- as cyber-v1 does for CyberBench 1.0 and vibe-code-v1-1 for Vibe Code
         Bench 1.1. A board kept that way goes in fetch_vals.ARCHIVED: its
         banner is then expected, and what is checked instead is that the
         revision superseding it is read too, under the version it is labelled
