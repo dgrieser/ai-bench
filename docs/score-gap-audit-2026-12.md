@@ -187,3 +187,10 @@ Most of these cards confirm values already stored. The new ones are:
 - nemotron-3-5-bolt terminal_bench_2_1 50.98. The card names no harness;
   flagged, like Super VL's.
 - reflection-beam swe_bench_pro 66.1 ("SWE Bench Pro v1", no split named).
+
+The refresh (`update.py --skip-aa -w`) wrote all of the above, with the
+DeepSWE handover. Its dry run caught one value coming back: lfm3-1-7b
+swe_bench_multilingual 23, the OpenCode run cleared earlier. It returned
+through the card's structured row and its "SWE-bench Multilingual (OpenCode)"
+label. Both are now excluded. The column's excludes now name OpenCode
+alongside OpenHands, matching the llm-stats filter.

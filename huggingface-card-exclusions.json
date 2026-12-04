@@ -53,7 +53,8 @@
   },
   "LiquidAI/LFM3-1.7B": {
     "harborframework/terminal-bench-2.1": "card row 'Terminal-Bench 2.1 (OpenCode)', note 'OpenCode agent, up to 100 turns' -- not Terminus-2",
-    "claw-eval/Claw-Eval (general)": "the structured 51.4 is the card's 'Claw-Eval General (EN), pass^3' row; the column excludes pass^3 on its own (the card's average, 68.64, is read instead)"
+    "claw-eval/Claw-Eval (general)": "the structured 51.4 is the card's 'Claw-Eval General (EN), pass^3' row; the column excludes pass^3 on its own (the card's average, 68.64, is read instead)",
+    "SWE-bench/SWE-bench_Multilingual (swe_bench_multilingual_%_resolved)": "the same 23.0 as the card's 'SWE-bench Multilingual (OpenCode)' row ('OpenCode agent, up to 250 turns'); the column excludes runs named for a harness"
   },
   "Nanbeige/Nanbeige4.3-33B": {
     "claw-eval/Claw-Eval (general)": "card: 'Claw-Eval pass^3' on a 157-task General subset -- pass^3 on its own, and not the 161-task split"
