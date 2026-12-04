@@ -142,6 +142,7 @@ import fetch_kernelbench
 import fetch_programbench
 import fetch_real_swe
 import fetch_sec_bench
+import fetch_deepcve
 import fetch_swe_atlas
 import fetch_swe_bench_pro_v2
 import fetch_swe_marathon
@@ -214,6 +215,9 @@ SEC_BENCH_SOURCE_URL = canonical(fetch_sec_bench.URL)
 # /260617/ for 260617. As a prefix the root also covers /260617/, at the same
 # rank.
 SEC_BENCH_KEY_URLS = {key: canonical(fetch_sec_bench.source_url(key)) for key in fetch_sec_bench.KEYS}
+# DeepCVE's one board page; the data is inlined in it.
+DEEPCVE_SOURCE_URL = canonical(fetch_deepcve.URL)
+DEEPCVE_KEY_URLS = {fetch_deepcve.KEY: DEEPCVE_SOURCE_URL}
 # The announcement post, which is the maintainers' only public board; the chart
 # reads its data from the post's JS chunk, whose name changes every build.
 HLE_DIAMOND_SOURCE_URL = canonical(fetch_hle_diamond.URL)
@@ -333,6 +337,7 @@ def _ranked_prefixes() -> tuple[tuple[str, int], ...]:
         *((url, RANK_BENCHMARK_SITE) for url in set(ARC_PRIZE_KEY_URLS.values())),
         *((url, RANK_BENCHMARK_SITE) for url in CYBERGYM_KEY_URLS.values()),
         *((url, RANK_BENCHMARK_SITE) for url in set(SEC_BENCH_KEY_URLS.values())),
+        (DEEPCVE_SOURCE_URL, RANK_BENCHMARK_SITE),
         (HLE_DIAMOND_SOURCE_URL, RANK_BENCHMARK_SITE),
         *((url, RANK_BENCHMARK_SITE) for url in SWE_ATLAS_KEY_URLS.values()),
         *((url, RANK_CURATED) for url in EVALS_REPORT_KEY_URLS.values()),

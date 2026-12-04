@@ -136,6 +136,7 @@ def route_pages() -> dict[str, list[str]]:
         "update_arena_mapping.py *": _values(P.ARENA_KEY_URLS),
         "update_cybergym_mapping.py *": _values(P.CYBERGYM_KEY_URLS),
         "update_sec_bench_mapping.py *": [P.SEC_BENCH_SOURCE_URL, *_values(P.SEC_BENCH_KEY_URLS)],
+        "update_deepcve_mapping.py *": [P.DEEPCVE_SOURCE_URL],
         "update_hle_diamond_mapping.py *": [P.HLE_DIAMOND_SOURCE_URL],
         "update_openrouter_mapping.py *": [P.OPENROUTER_PREFIX],
         "update_epoch_mapping.py *": _values(P.EPOCH_PAGE_URLS),

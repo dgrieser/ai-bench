@@ -50,6 +50,7 @@ import fetch_kernelbench
 import fetch_programbench
 import fetch_real_swe
 import fetch_sec_bench
+import fetch_deepcve
 import fetch_spheron
 import fetch_swe_atlas
 import fetch_swe_bench_pro_v2
@@ -214,6 +215,7 @@ def build_inventory() -> list[tuple[str, tuple[str, ...]]]:
         *((fetch_cybergym.source_url(key), (key,)) for key in fetch_cybergym.KEYS),
         # The snapshot the column is pinned to, not the site root (the newer one).
         *((fetch_sec_bench.source_url(key), (key,)) for key in fetch_sec_bench.KEYS),
+        (fetch_deepcve.URL, (fetch_deepcve.KEY,)),
         # ARC Prize's one leaderboard, ranking all three ARC-AGI versions.
         (fetch_arc_prize.LEADERBOARD_URL, fetch_arc_prize.KEYS),
         # arena.ai's board pages, which the scores cite; the dataset they are
