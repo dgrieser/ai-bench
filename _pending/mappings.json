@@ -49,8 +49,7 @@
    "card": [
     "deepswe_1_1",
     "frontierswe_2_0",
-    "programbench_almost",
-    "gdpval_aa"
+    "programbench_almost"
    ],
    "update_arena_mapping.py *": [
     "arena_webdev",
@@ -355,6 +354,7 @@
     "kernelbench_mega"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "swe_bench_pro",
     "swe_bench_multimodal",
     "swe_bench_multilingual",
@@ -478,7 +478,6 @@
    ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_agents_last_exam_mapping.py *": [
@@ -563,6 +562,7 @@
     "swe_bench_multimodal",
     "swe_bench_multilingual",
     "swe_bench_pro",
+    "deepswe_1_1",
     "toolathlon",
     "osworld_2_0_vendor"
    ],
@@ -599,7 +599,6 @@
    ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_arc_prize_mapping.py *": [
@@ -667,6 +666,7 @@
     "swe_bench_multimodal",
     "swe_bench_multilingual",
     "swe_bench_pro",
+    "deepswe_1_1",
     "toolathlon",
     "osworld_2_0_vendor"
    ],
@@ -749,9 +749,7 @@
    "card": [
     "deepswe_1_1",
     "swe_bench_pro_2_0",
-    "terminal_bench_4_1",
     "terminal_bench_2_1",
-    "ifbench",
     "gpqa_diamond",
     "hle",
     "license"
@@ -1576,6 +1574,9 @@
   },
   "flint-v1-1": {
    "card": [
+    "swe_bench_pro_2_0",
+    "swe_bench_verified",
+    "terminal_bench_2_1",
     "license"
    ],
    "update_spheron_mapping.py *": [
@@ -1634,7 +1635,6 @@
    ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_agents_last_exam_mapping.py *": [
@@ -1700,6 +1700,7 @@
     "hle_diamond"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
    "update_mcp_atlas_mapping.py *": [
@@ -1962,6 +1963,10 @@
    ],
    "update_swe_marathon_mapping.py *": [
     "swe_marathon_1_2"
+   ],
+   "update_vals_mapping.py *": [
+    "vibe_code_bench_1_1",
+    "vibe_code_bench_1_1_1"
    ]
   },
   "gemma-3-12b": {
@@ -2990,8 +2995,15 @@
     "aa_omniscience_1_1",
     "aa_omniscience_hallucination_1_1",
     "aa_omniscience_accuracy_1_1",
+    "critpt_2_0",
     "critpt_hard_2_0",
     "mmmu_pro"
+   ],
+   "update_epoch_mapping.py *": [
+    "simpleqa_verified",
+    "frontiermath_tier_4",
+    "frontiermath_tiers_1_3",
+    "gpqa_diamond"
    ]
   },
   "gpt-5-6-luna": {
@@ -3306,7 +3318,6 @@
   "gpt-6-1-sol": {
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_arc_prize_mapping.py *": [
@@ -3371,6 +3382,7 @@
     "hle_diamond"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
    "update_real_swe_mapping.py *": [
@@ -3743,7 +3755,6 @@
   "gpt-6-luna": {
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_agents_last_exam_mapping.py *": [
@@ -3811,6 +3822,7 @@
     "frontiercode_extended_1_1"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
    "update_real_swe_mapping.py *": [
@@ -3838,8 +3850,7 @@
   },
   "gpt-6-sol": {
    "update_aa_coding_agents_mapping.py *": [
-    "swe_atlas_qna_aa",
-    "deepswe_1_1"
+    "swe_atlas_qna_aa"
    ],
    "update_agents_last_exam_mapping.py *": [
     "agents_last_exam_1_0"
@@ -3910,6 +3921,7 @@
     "hle_diamond"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
    "update_swe_marathon_mapping.py *": [
@@ -4396,6 +4408,7 @@
     "hle_diamond"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "cybergym"
    ],
    "update_real_swe_mapping.py *": [
@@ -4585,6 +4598,9 @@
    ]
   },
   "hy4-flash": {
+   "card": [
+    "programbench_almost"
+   ],
    "update_artificialanalysis_mapping.py *": [
     "aa_intelligence_index_5_0",
     "aa_engineering_index",
@@ -4605,6 +4621,7 @@
     "license"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "apex_agents_1_1",
     "mmmu_pro",
     "osworld_2_0_vendor"
@@ -4741,9 +4758,7 @@
    "card": [
     "deepswe_1_1",
     "vibe_code_bench_1_1",
-    "swe_bench_pro_hard_2_0",
-    "terminal_bench_2_1",
-    "hle_diamond"
+    "swe_bench_pro_hard_2_0"
    ],
    "update_arc_prize_mapping.py *": [
     "arc_agi_2",
@@ -4799,6 +4814,16 @@
    ]
   },
   "inkling-2-small": {
+   "card": [
+    "swe_bench_multimodal",
+    "swe_bench_multilingual",
+    "deepcve_public",
+    "hmmt_feb_2026"
+   ],
+   "other": [
+    "deepswe_1_1",
+    "charxiv_reasoning"
+   ],
    "update_arc_prize_mapping.py *": [
     "arc_agi_3",
     "arc_agi_2",
@@ -5645,9 +5670,9 @@
     "deepswe_1_1",
     "swe_marathon_1_1",
     "deepcve_public",
+    "osworld_2_0_vendor",
     "charxiv_reasoning",
-    "agents_last_exam_1_0",
-    "osworld_2_1"
+    "agents_last_exam_1_0"
    ],
    "other": [
     "programbench_almost"
@@ -5892,7 +5917,6 @@
   "lfm3-1-7b": {
    "card": [
     "livecodebench",
-    "terminal_bench_2_1",
     "claw_eval",
     "bfcl_v4",
     "ifbench",
@@ -5922,7 +5946,6 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_verified",
-    "swe_bench_multilingual",
     "scicode",
     "gpqa_diamond",
     "hle"
@@ -6030,6 +6053,10 @@
    ],
    "update_spheron_mapping.py *": [
     "vram"
+   ],
+   "update_vals_mapping.py *": [
+    "vibe_code_bench_1_1",
+    "cyberbench_1_1"
    ]
   },
   "ling-3-0-flash-vl": {
@@ -6139,6 +6166,10 @@
    ]
   },
   "ling-3-1-flash-1019": {
+   "card": [
+    "swe_bench_pro",
+    "license"
+   ],
    "update_artificialanalysis_mapping.py *": [
     "scicode",
     "terminal_bench_4_0",
@@ -6169,6 +6200,11 @@
    ]
   },
   "ling-3-2-air": {
+   "card": [
+    "nl2repo",
+    "swe_bench_pro",
+    "scicode"
+   ],
    "update_artificialanalysis_mapping.py *": [
     "aa_intelligence_index_5_0",
     "aa_engineering_index",
@@ -6388,10 +6424,14 @@
    ]
   },
   "longcat-2-5": {
+   "card": [
+    "agents_last_exam_1_1",
+    "license"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "nl2repo",
-    "swe_atlas_qna_1_0",
-    "browsecomp"
+    "swe_atlas_qna_1_0"
    ]
   },
   "longcat-flash-chat": {
@@ -6476,7 +6516,6 @@
     "deepswe_1_1",
     "frontiercode_1_1",
     "terminal_bench_4_0",
-    "terminal_bench_2_1",
     "cybergym",
     "gpqa_diamond"
    ]
@@ -6485,7 +6524,6 @@
    "other": [
     "deepswe_1_1",
     "terminal_bench_4_0",
-    "terminal_bench_2_1",
     "cybergym",
     "gpqa_diamond"
    ]
@@ -6820,6 +6858,17 @@
    ]
   },
   "minicpm5-15b-a2-5b": {
+   "card": [
+    "nl2repo",
+    "swe_bench_verified",
+    "livecodebench",
+    "bfcl_v4",
+    "aime_2026",
+    "aime_2025",
+    "hmmt_feb_2026",
+    "gpqa_diamond",
+    "mmlu_pro"
+   ],
    "update_artificialanalysis_mapping.py *": [
     "aa_intelligence_index_5_0",
     "aa_engineering_index",
@@ -7224,10 +7273,28 @@
    "update_arena_mapping.py *": [
     "arena_agent"
    ],
+   "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_0",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "critpt_2_0",
+    "critpt_hard_2_0",
+    "mmmu_pro"
+   ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1_1",
-    "terminal_bench_4_0",
-    "terminal_bench_science_0_1"
+    "terminal_bench_4_0"
    ]
   },
   "ministral-3-14b": {
@@ -7384,9 +7451,6 @@
    ]
   },
   "mistral-large-4": {
-   "other": [
-    "deepswe_1_1"
-   ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
     "aa_coding_agent_index_2_1"
@@ -7443,6 +7507,7 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_atlas_qna_1_0",
+    "deepswe_1_1",
     "browsecomp"
    ],
    "update_spheron_mapping.py *": [
@@ -7617,7 +7682,6 @@
     "swe_bench_verified",
     "tau2_bench_telecom",
     "ifbench",
-    "itbench_aa",
     "aa_omniscience_hallucination_1_1",
     "aa_omniscience_accuracy_1_1"
    ],
@@ -7747,8 +7811,7 @@
   },
   "muse-spark-open": {
    "update_aa_coding_agents_mapping.py *": [
-    "swe_atlas_qna_aa",
-    "deepswe_1_1"
+    "swe_atlas_qna_aa"
    ],
    "update_arc_prize_mapping.py *": [
     "arc_agi_1",
@@ -7804,7 +7867,9 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_atlas_qna_1_0",
-    "toolathlon"
+    "deepswe_1_1",
+    "toolathlon",
+    "osworld_verified"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -7825,9 +7890,11 @@
    ]
   },
   "muse-wonder": {
+   "other": [
+    "programbench_almost"
+   ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_agents_last_exam_mapping.py *": [
@@ -7886,6 +7953,7 @@
     "hle_diamond"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
    "update_real_swe_mapping.py *": [
@@ -7914,7 +7982,6 @@
   "muse-wonder-full": {
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_arena_mapping.py *": [
@@ -7953,6 +8020,7 @@
     "terminal_bench_4_1"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
    "update_programbench_mapping.py *": [
@@ -8008,11 +8076,9 @@
     "scicode",
     "terminal_bench_2_1",
     "toolathlon",
-    "tau3_bench_banking",
     "aa_lcr",
     "aime_2026",
     "gpqa_diamond",
-    "claw_eval",
     "nl2repo"
    ],
    "update_artificialanalysis_mapping.py *": [
@@ -8039,6 +8105,11 @@
    ]
   },
   "nemotron-3-5-bolt": {
+   "card": [
+    "terminal_bench_2_1",
+    "aa_omniscience_accuracy_1_0",
+    "aa_omniscience_hallucination_1_0"
+   ],
    "update_artificialanalysis_mapping.py *": [
     "scicode",
     "terminal_bench_4_0",
@@ -8049,8 +8120,6 @@
     "critpt",
     "hle",
     "aa_omniscience_1_0",
-    "aa_omniscience_accuracy_1_0",
-    "aa_omniscience_hallucination_1_0",
     "aa_intelligence_index_4_3",
     "terminal_bench_4_1",
     "license"
@@ -8126,7 +8195,14 @@
   "nemotron-3-5-super-vl": {
    "card": [
     "terminal_bench_2_1",
-    "swe_bench_pro_public"
+    "tau2_bench_telecom",
+    "ifbench",
+    "charxiv_reasoning",
+    "aa_omniscience_1_0",
+    "aa_omniscience_accuracy_1_0",
+    "swe_bench_pro_public",
+    "tau2_bench_retail",
+    "tau2_bench_airline"
    ],
    "update_arc_prize_mapping.py *": [
     "arc_agi_1",
@@ -8150,9 +8226,7 @@
     "critpt",
     "hle",
     "aa_intelligence_index_5_0",
-    "aa_omniscience_1_0",
     "aa_omniscience_1_1",
-    "aa_omniscience_accuracy_1_0",
     "aa_omniscience_accuracy_1_1",
     "aa_omniscience_hallucination_1_0",
     "aa_omniscience_hallucination_1_1",
@@ -8174,8 +8248,10 @@
     "swe_bench_verified",
     "swe_bench_multilingual",
     "swe_bench_pro",
+    "livecodebench",
     "browsecomp",
-    "gpqa_diamond"
+    "gpqa_diamond",
+    "osworld_verified"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -8229,7 +8305,6 @@
     "terminal_bench_2_1",
     "tau3_bench_banking",
     "ifbench",
-    "gdpval_aa",
     "aa_lcr",
     "aa_omniscience_accuracy_1_0",
     "license"
@@ -9930,6 +10005,7 @@
     "aa_intelligence_index_5_0",
     "aa_engineering_index",
     "aa_strategy_ops_index",
+    "aa_healthcare_index",
     "aa_legal_index",
     "aa_finance_index",
     "aa_economics_index",
@@ -9945,6 +10021,12 @@
     "critpt_hard_2_0",
     "mmmu_pro",
     "license"
+   ],
+   "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
+    "nl2repo",
+    "apex_agents_1_1",
+    "gpqa_diamond"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -9991,6 +10073,7 @@
     "kernelbench_mega"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "apex_agents_1_1"
    ],
    "update_vals_mapping.py *": [
@@ -10027,12 +10110,13 @@
    "card": [
     "swe_bench_verified",
     "swe_bench_pro_public",
+    "swe_bench_pro_hard_2_0",
     "terminal_bench_2_1",
-    "aime_2026"
+    "aime_2026",
+    "swe_bench_pro"
    ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
-    "deepswe_1_1",
     "aa_coding_agent_index_2_1"
    ],
    "update_arc_prize_mapping.py *": [
@@ -10090,6 +10174,7 @@
     "ifbench"
    ],
    "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
     "gpqa_diamond"
    ],
    "update_spheron_mapping.py *": [
@@ -10533,7 +10618,6 @@
     "swe_bench_verified",
     "swe_bench_multilingual",
     "terminal_bench_2_1",
-    "tau3_bench_banking",
     "ifbench",
     "aa_lcr",
     "aime_2026",
@@ -11607,6 +11691,7 @@
    "GLM-5.2": "glm-5-2",
    "GLM-5.3": "glm-5-3",
    "GLM-5.3-Flash": "glm-5-3-flash",
+   "GLM-5.4": "glm-5-4",
    "GPT-3.5 Turbo (Jan 2024)": "__closed_weights__",
    "GPT-3.5 Turbo (Nov 2023)": "__closed_weights__",
    "GPT-4 (Jun 2023)": "__closed_weights__",
@@ -12137,17 +12222,21 @@
    "1 loop": "__unmappable__",
    "16 x 80G GPUs (GBS=256)": "__unmappable__",
    "32 x 80G GPUs (GBS=512)": "__unmappable__",
+   "3DCodeBench (Text→3D)": "__unmappable__",
    "8 x 80G GPUs (GBS=128)": "__unmappable__",
    "A100(GPUs)": "__unmappable__",
    "AA Index (v4.1)": "aa_intelligence_index_4_1",
    "AA Index (v5.0)": "__unmappable__",
    "AA LCR": "aa_lcr",
+   "AA Omniscience": "__unmappable__",
    "AA Omniscience (index)": "aa_omniscience_1_0",
+   "AA Omniscience (index) - public split only": "__unmappable__",
    "AA-AnalystAgent": "__unmappable__",
    "AA-Briefcase": "aa_briefcase",
    "AA-Briefcase (Elo)": "aa_briefcase",
    "AA-Briefcase v1.1": "aa_briefcase",
    "AA-Briefcase v1.1 (Elo-score)": "aa_briefcase",
+   "AA-Briefcase-Lite [offline]": "__unmappable__",
    "AA-LCR": "aa_lcr",
    "AA-LCR Long-context reasoning": "aa_lcr",
    "AA-LCR v1.1": "aa_lcr",
@@ -12168,7 +12257,11 @@
    "AA-Omniscience Non-Hallucination Non-hallucination rate": "__unmappable__",
    "AA-Omniscience Non-Hallucination Rate": "aa_omniscience_hallucination_1_0",
    "AA-Omniscience Non-Hallucination Rate (1 − Hallucination Rate, public set)": "__unmappable__",
+   "AA-Omniscience accuracy": "aa_omniscience_accuracy_1_0",
    "AA-Omniscience accuracy (public)": "aa_omniscience_accuracy_1_0",
+   "AA-Omniscience hallucination rate": "__unmappable__",
+   "AA-Omniscience index": "aa_omniscience_1_0",
+   "AA-Omniscience non-hallucination": "aa_omniscience_hallucination_1_0",
    "AA-Omniscience non-hallucination (public)": "aa_omniscience_hallucination_1_0",
    "AA-Omniscience v1.1 non-hallucination rate": "aa_omniscience_hallucination_1_1",
    "AA-Omniscience v1.1 score": "aa_omniscience_1_1",
@@ -12222,9 +12315,11 @@
    "AIME25(avg@32)": "aime_2025",
    "AIME26": "aime_2026",
    "AIR-Bench": "__unmappable__",
+   "ALE (v1.1)": "__unmappable__",
    "AMC-23": "__unmappable__",
    "AMO-BENCH": "__unmappable__",
    "AMO-Bench": "__unmappable__",
+   "APEX shortlist": "__unmappable__",
    "APEX-Agents": "apex_agents_1_0",
    "APEX-Agents 1.0": "apex_agents_1_0",
    "APEX-Agents 1.1": "apex_agents_1_1",
@@ -12323,10 +12418,12 @@
    "AutomationBench (Public)": "__unmappable__",
    "AutomationBench (public)": "__unmappable__",
    "AutomationBench (v1.0.6)": "__unmappable__",
+   "AutomationBench - public split only": "__unmappable__",
    "AutomationBench Public": "__unmappable__",
    "AutomationBench v1.0.6": "__unmappable__",
    "AutomationBench-AA": "__unmappable__",
    "AutomationBench-AA AA score": "__unmappable__",
+   "AutomationBench-AA [offline]": "__unmappable__",
    "AutomationBench-AA v1.0.6": "automation_bench_aa",
    "Automotive Supplier": "__unmappable__",
    "Average": "__unmappable__",
@@ -12401,6 +12498,7 @@
    "BrowseComp (Pass@1)": "browsecomp",
    "BrowseComp (w/ Context Manage)": "__unmappable__",
    "BrowseComp (w/ Context Manager)": "__unmappable__",
+   "BrowseComp (w/ Ctx)": "__unmappable__",
    "BrowseComp (w/ctx manage)": "__unmappable__",
    "BrowseComp (with context management)": "__unmappable__",
    "BrowseComp (≤10 searches)": "__unmappable__",
@@ -12408,6 +12506,8 @@
    "BrowseComp Inkling 2 Mini with compaction": "browsecomp",
    "BrowseComp Top100": "__unmappable__",
    "BrowseComp Web browsing": "browsecomp",
+   "BrowseComp [offline]": "__unmappable__",
+   "BrowseComp w/ context management": "__unmappable__",
    "BrowseComp with Search": "browsecomp",
    "BrowseComp+ (OpenClaw)": "__unmappable__",
    "BrowseComp-Plus (OpenClaw subset)": "__unmappable__",
@@ -12458,7 +12558,9 @@
    "CharXiv (reasoning)": "charxiv_reasoning",
    "CharXiv (reasoning, val)": "charxiv_reasoning",
    "CharXiv RQ": "charxiv_reasoning",
+   "CharXiv reasoning": "charxiv_reasoning",
    "CharXiv(RQ)": "charxiv_reasoning",
+   "CharXiv-RQ (w/ tools)": "__unmappable__",
    "Chart Reasoning": "__unmappable__",
    "ChartQA (test)": "__unmappable__",
    "ChartQA_TEST": "__unmappable__",
@@ -12467,7 +12569,9 @@
    "Chartography (w/tools)": "__unmappable__",
    "Chartography original / with Python": "__unmappable__",
    "Chartography w/ tools (Pass@1)": "__unmappable__",
+   "Charxiv RQ": "charxiv_reasoning",
    "Charxiv RQ (original / with python)": "__unmappable__",
+   "Charxiv RQ (with python)": "__unmappable__",
    "Charxiv Reasoning": "charxiv_reasoning",
    "Chat": "__unmappable__",
    "ChemBench": "__unmappable__",
@@ -12479,6 +12583,7 @@
    "Claw Eval (pass@3)": "__unmappable__",
    "Claw Eval (pass^3)": "__unmappable__",
    "Claw-Eval": "__unmappable__",
+   "Claw-Eval (Pass^3)": "__unmappable__",
    "Claw-Eval Avg": "__unmappable__",
    "Claw-Eval General (EN), average": "claw_eval",
    "Claw-Eval General (EN), pass^3": "__unmappable__",
@@ -12488,6 +12593,7 @@
    "Claw-Gym": "__unmappable__",
    "Claw-eval Avg": "__unmappable__",
    "ClawEval": "__unmappable__",
+   "Closed Weights Flash": "__unmappable__",
    "CoVoST": "__unmappable__",
    "Code": "__unmappable__",
    "Code Generation": "__unmappable__",
@@ -12515,6 +12621,7 @@
    "Creative Writing": "__unmappable__",
    "Creative Writing v3": "__unmappable__",
    "Creative writing v3 / EQ Bench": "__unmappable__",
+   "CriPT AA": "__unmappable__",
    "Criminal": "__unmappable__",
    "CritPt": "critpt",
    "CritPt (no tools)": "critpt",
@@ -12539,6 +12646,7 @@
    "DeepSWE": "__unmappable__",
    "DeepSWE (v1.1)": "deepswe_1_1",
    "DeepSWE 1.1": "deepswe_1_1",
+   "DeepSWE [offline]": "__unmappable__",
    "DeepSWE pass@1": "deepswe_1_1",
    "DeepSWE v1.1": "deepswe_1_1",
    "DeepSWE v1.1 (Resolved)": "deepswe_1_1",
@@ -12549,6 +12657,7 @@
    "DeepSearchQA (accuracy)": "__unmappable__",
    "DeepSearchQA (f1-score)": "__unmappable__",
    "DeepSearchQA Inkling 2 Mini with compaction": "__unmappable__",
+   "DeepSearchQA w/ context management": "__unmappable__",
    "DeepresearchBII": "__unmappable__",
    "DeepresearchBench": "__unmappable__",
    "Delores-Lin/MDPBench (ar)": "__unmappable__",
@@ -12607,6 +12716,8 @@
    "FACTS Parametric (EM)": "__unmappable__",
    "FLEURS (lower is better)": "__unmappable__",
    "FORTE ↗": "__unmappable__",
+   "FORTRESS (Adversarial)": "__unmappable__",
+   "FORTRESS (Benign)": "__unmappable__",
    "FORTRESS (adversarial)": "__unmappable__",
    "FORTRESS (adversarial) Public": "__unmappable__",
    "FORTRESS (benign)": "__unmappable__",
@@ -12618,6 +12729,7 @@
    "FRAMES (Acc.)": "__unmappable__",
    "Factual Knowledge": "__unmappable__",
    "Factuality": "__unmappable__",
+   "FinSearchComp (T3)": "__unmappable__",
    "FinSearchComp-T3": "__unmappable__",
    "FinSearchCompT2&T3": "__unmappable__",
    "FinStepBench-CorporateValuation": "__unmappable__",
@@ -12637,6 +12749,7 @@
    "FrontierSWE": "__unmappable__",
    "FrontierSWE (Dominance)": "__unmappable__",
    "FrontierSWE v2 Score": "frontierswe_2_0",
+   "FrontierScience": "__unmappable__",
    "FrontierScience-Olympiad": "__unmappable__",
    "FrontierScience-Research": "__unmappable__",
    "FullStackBench": "__unmappable__",
@@ -12652,16 +12765,19 @@
    "GAIA Text-103": "__unmappable__",
    "GDP.pdf": "__unmappable__",
    "GDP.pdf AA": "__unmappable__",
+   "GDP.pdf [offline]": "__unmappable__",
    "GDP.pdf w/ python": "__unmappable__",
    "GDPVal": "__unmappable__",
    "GDPVal v2": "gdpval_aa",
    "GDPVal-AA Real-world professional tasks (Elo)": "gdpval_aa",
+   "GDPVal-AA rubrics": "__unmappable__",
    "GDPVal-AA v2": "gdpval_aa",
    "GDPVal-AA v2.1": "gdpval_aa",
+   "GDPVal-AA-V2": "__unmappable__",
    "GDPval": "__unmappable__",
    "GDPval* (Elo)": "__unmappable__",
    "GDPval-AA (Elo)": "__unmappable__",
-   "GDPval-AA 1.0 Weighted score": "gdpval_aa",
+   "GDPval-AA 1.0 Weighted score": "__unmappable__",
    "GDPval-AA 2.1": "gdpval_aa",
    "GDPval-AA v2": "gdpval_aa",
    "GDPval-AA v2 (ELO)": "__unmappable__",
@@ -12714,6 +12830,7 @@
    "Global PIQA": "__unmappable__",
    "Global-MMLU-Lite": "__unmappable__",
    "GlobalMMLU": "__unmappable__",
+   "GraphWalks": "__unmappable__",
    "GraphWalks BFS 256K": "__unmappable__",
    "GraphWalks-128k (precision)": "__unmappable__",
    "Grounding": "__unmappable__",
@@ -12734,6 +12851,7 @@
    "HLE (text)": "hle",
    "HLE (text-only, no tools)": "hle",
    "HLE (w/ Tools)": "__unmappable__",
+   "HLE (w/ tools)": "__unmappable__",
    "HLE (w/o tools)": "hle",
    "HLE (with tools)": "__unmappable__",
    "HLE (without tools)": "hle",
@@ -12749,6 +12867,8 @@
    "HLE w/ tools (Pass@1)": "__unmappable__",
    "HLE w/o tools": "hle",
    "HLE with search": "__unmappable__",
+   "HLE, full set": "__unmappable__",
+   "HLE, text-only": "hle",
    "HLE-Diamond": "hle_diamond",
    "HLE-Diamond (no tools)": "hle_diamond",
    "HLE-Diamond (w/ tools)": "__unmappable__",
@@ -12793,6 +12913,8 @@
    "Hardware requirements": "__unmappable__",
    "HarmBench (↓)": "__unmappable__",
    "Harmful": "__unmappable__",
+   "Harmful Requests: Refusal/Pivot Rate": "__unmappable__",
+   "Harmless Requests: Compliance Rate": "__unmappable__",
    "Harvey Lab-AA": "__unmappable__",
    "Harvey Legal Agent": "__unmappable__",
    "Head Dim (QK / V)": "__unmappable__",
@@ -12854,7 +12976,7 @@
    "INCLUDE": "__unmappable__",
    "INCLUDE-lite (EM)": "__unmappable__",
    "IOI 2025": "__unmappable__",
-   "ITBench": "itbench_aa",
+   "ITBench": "__unmappable__",
    "Idavidrein/gpqa (diamond)": "gpqa_diamond",
    "Idavidrein/gpqa (gpqa_diamond)": "gpqa_diamond",
    "Idavidrein/gpqa (main)": "__unmappable__",
@@ -12912,6 +13034,7 @@
    "LEXam-Benchmark/LEXam (mcq_4_choices)": "__unmappable__",
    "LEXam-Benchmark/LEXam (open_question)": "__unmappable__",
    "LFM2.5-2.6B": "__unmappable__",
+   "LMArena v3 proxy": "__unmappable__",
    "LOCA-Bench 256K": "__unmappable__",
    "LVBench": "__unmappable__",
    "Lab Bench (ProtocolQA)": "__unmappable__",
@@ -12966,6 +13089,9 @@
    "LongBench-v2": "__unmappable__",
    "LongBench-v2 (EM)": "__unmappable__",
    "LongBenchPro": "__unmappable__",
+   "LongCat AppDev (Internal)": "__unmappable__",
+   "LongCatClawBench (FORTE)": "__unmappable__",
+   "LongCatClawBench-MM (FORTE-MM)": "__unmappable__",
    "LongVideoBench": "__unmappable__",
    "Longbench v2": "__unmappable__",
    "Longbench v2 (≤ 1M)": "__unmappable__",
@@ -13111,6 +13237,7 @@
    "MathVerse_MINI": "__unmappable__",
    "MathVision": "__unmappable__",
    "MathVision (w/ python)": "__unmappable__",
+   "MathVision (w/ tools)": "__unmappable__",
    "MathVision_MINI": "__unmappable__",
    "MathVista": "mathvista_mini",
    "MathVista (mini)": "mathvista_mini",
@@ -13177,9 +13304,12 @@
    "OBQA": "__unmappable__",
    "OCR Bench v2": "__unmappable__",
    "OCR Reasoning": "__unmappable__",
+   "OCR-Reasoning": "__unmappable__",
    "OCRBench": "__unmappable__",
    "OCRBench v1": "__unmappable__",
    "OCRBench v2 (En)": "__unmappable__",
+   "OCRBench v2, EN": "__unmappable__",
+   "OCRBench v2, ZH": "__unmappable__",
    "OCRBenchV2 (EN)": "__unmappable__",
    "OCW Courses": "__unmappable__",
    "ODInW13": "__unmappable__",
@@ -13192,7 +13322,7 @@
    "OS World Small": "__unmappable__",
    "OSWorld": "__unmappable__",
    "OSWorld 2.0": "osworld_2_0_vendor",
-   "OSWorld V2.1": "osworld_2_1",
+   "OSWorld V2.1": "osworld_2_0_vendor",
    "OSWorld-2": "osworld_2_0_vendor",
    "OSWorld-G": "__unmappable__",
    "OSWorld-Verified": "osworld_verified",
@@ -13212,6 +13342,8 @@
    "OmniScience Non-Hallucination": "__unmappable__",
    "OmniScience — Accuracy": "aa_omniscience_accuracy_1_1",
    "OmniScience — Non-Hallucination": "aa_omniscience_hallucination_1_1",
+   "Open Weights Flash": "__unmappable__",
+   "Open Weights Pro": "__unmappable__",
    "OpenAI-MRCR *(128k)": "__unmappable__",
    "OpenAI-MRCR *(1M)": "__unmappable__",
    "OpenBookQA (acc_norm)": "__unmappable__",
@@ -13251,6 +13383,7 @@
    "PostTrain Bench v1.1": "__unmappable__",
    "PostTrain Bench v1.2": "__unmappable__",
    "PostTrainBench": "__unmappable__",
+   "PosterBench": "__unmappable__",
    "PreciseWikiQA (LLM-Judge)": "__unmappable__",
    "PresentBench": "__unmappable__",
    "Privacy": "__unmappable__",
@@ -13258,6 +13391,7 @@
    "ProfBench (Search)": "__unmappable__",
    "Professional job tasks JobBench": "__unmappable__",
    "Program Bench": "__unmappable__",
+   "Program Bench (Almost Resolved)": "programbench_almost",
    "ProgramBench": "__unmappable__",
    "ProgramBench (Almost Solved)": "programbench_almost",
    "ProgramBench (Almost@1)": "programbench_almost",
@@ -13318,14 +13452,20 @@
    "SUNRGBD": "__unmappable__",
    "SWA Heads (Q/KV)": "__unmappable__",
    "SWA Window Size": "__unmappable__",
+   "SWE Atlas - Codebase QnA": "__unmappable__",
    "SWE Atlas - QnA": "__unmappable__",
    "SWE Atlas - RF": "__unmappable__",
+   "SWE Atlas - Refactoring": "__unmappable__",
    "SWE Atlas - TW": "__unmappable__",
+   "SWE Atlas - Test Writing": "__unmappable__",
+   "SWE Atlas Codebase QnA": "__unmappable__",
    "SWE Bench Multilingual": "swe_bench_multilingual",
    "SWE Bench Pro": "swe_bench_pro",
    "SWE Bench Pro (strict) Software engineering": "__unmappable__",
    "SWE Bench Pro V2": "swe_bench_pro_2_0",
+   "SWE Bench Pro v1": "swe_bench_pro",
    "SWE Bench Pro v2": "swe_bench_pro_2_0",
+   "SWE Bench Pro v2-Hard": "swe_bench_pro_hard_2_0",
    "SWE Bench Verified": "swe_bench_verified",
    "SWE Bench Verified (SWE-Agent Harness)": "swe_bench_verified",
    "SWE Marathon v1.1": "swe_marathon_1_1",
@@ -13366,7 +13506,7 @@
    "SWE-Marathon v1.1": "swe_marathon_1_1",
    "SWE-Marathon v1.2": "swe_marathon_1_2",
    "SWE-bench Multilingual": "swe_bench_multilingual",
-   "SWE-bench Multilingual (OpenCode)": "swe_bench_multilingual",
+   "SWE-bench Multilingual (OpenCode)": "__unmappable__",
    "SWE-bench Pro": "swe_bench_pro",
    "SWE-bench Pro (Public Dataset)": "swe_bench_pro_public",
    "SWE-bench Pro (Public)": "swe_bench_pro_public",
@@ -13381,8 +13521,11 @@
    "SWE-bench Verified (OpenCode)": "swe_bench_verified",
    "SWE-bench Verified Software engineering": "swe_bench_verified",
    "SWE-bench/SWE-bench_Multilingual (swe_bench_multilingual_%_resolved)": "swe_bench_multilingual",
+   "SWE-bench/SWE-bench_Multimodal (swe_bench_multimodal_%_resolved)": "swe_bench_multimodal",
    "SWE-bench/SWE-bench_Verified (swe_bench_%_resolved)": "swe_bench_verified",
+   "SWEBench Multilingual": "swe_bench_multilingual",
    "SWEBench Multilingual Inkling 2 Mini with bash only": "swe_bench_multilingual",
+   "SWEBench Pro (Public)": "swe_bench_pro_public",
    "SWEBench Pro (public)": "swe_bench_pro_public",
    "SWEBench Pro v2 (Hard) mini-swe-agent v2.4.6": "swe_bench_pro_hard_2_0",
    "SWEBench Verified": "swe_bench_verified",
@@ -13399,6 +13542,7 @@
    "SciCode (subtask)": "__unmappable__",
    "SciCode (wbg)": "scicode",
    "SciCode Scientific coding": "scicode",
+   "SciCode, subtask": "__unmappable__",
    "Scicode": "scicode",
    "Science": "__unmappable__",
    "Scientific chart analysis CharXiv (RQ)": "charxiv_reasoning",
@@ -13430,6 +13574,7 @@
    "SkillsBench (with skills)": "__unmappable__",
    "SkillsBench 1.1 (text-only)": "__unmappable__",
    "SkillsBench Avg5": "__unmappable__",
+   "Sliding Window": "__unmappable__",
    "Sliding Window Size": "__unmappable__",
    "Sliding window": "__unmappable__",
    "SmolInstruct": "__unmappable__",
@@ -13478,7 +13623,8 @@
    "Tau2-Retail(avg@8)": "tau2_bench_retail",
    "Tau2-Telecom": "tau2_bench_telecom",
    "Tau2-Telecom(avg@8)": "tau2_bench_telecom",
-   "Tau3-Bench": "tau3_bench_banking",
+   "Tau3 Banking": "__unmappable__",
+   "Tau3-Bench": "__unmappable__",
    "Tau3-Bench (Banking)": "tau3_bench_banking",
    "TauBench V2 (Airline)": "__unmappable__",
    "TauBench V2 (Average)": "__unmappable__",
@@ -13503,11 +13649,13 @@
    "Terminal Bench 2.0": "terminal_bench_2_0",
    "Terminal Bench 2.0 (Acc)": "terminal_bench_2_0",
    "Terminal Bench 2.1": "terminal_bench_2_1",
+   "Terminal Bench 2.1 (Best Harness)": "__unmappable__",
    "Terminal Bench 2.1 (Best Reported Harness)": "__unmappable__",
    "Terminal Bench 2.1 (Terminus-2)": "terminal_bench_2_1",
    "Terminal Bench 2.1 (best harness)": "__unmappable__",
    "Terminal Bench 3.0": "terminal_bench_3_0",
    "Terminal Bench 4": "terminal_bench_4_0",
+   "Terminal Bench 4 [offline]": "__unmappable__",
    "Terminal Bench 4.0": "terminal_bench_4_0",
    "Terminal Bench 4.1": "terminal_bench_4_1",
    "Terminal Bench Core 2.0": "terminal_bench_2_0",
@@ -13515,14 +13663,15 @@
    "Terminal Bench Core 4.1": "terminal_bench_4_1",
    "Terminal Bench Hard": "terminal_bench_hard",
    "Terminal Bench v2.1": "terminal_bench_2_1",
-   "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0": "terminal_bench_2_1",
+   "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0": "__unmappable__",
+   "Terminal Bench v4.0": "terminal_bench_4_0",
    "Terminal Bench v4.0 mini-swe-agent v2.4.6": "terminal_bench_4_0",
    "Terminal-Bench": "__unmappable__",
    "Terminal-Bench 2.0": "terminal_bench_2_0",
    "Terminal-Bench 2.0 (Terminus-2)": "terminal_bench_2_0",
    "Terminal-Bench 2.1": "terminal_bench_2_1",
    "Terminal-Bench 2.1 (Claude Code)": "__unmappable__",
-   "Terminal-Bench 2.1 (OpenCode)": "terminal_bench_2_1",
+   "Terminal-Bench 2.1 (OpenCode)": "__unmappable__",
    "Terminal-Bench 2.1 (Pass@1)": "terminal_bench_2_1",
    "Terminal-Bench 2.1 (Terminus 2)": "terminal_bench_2_1",
    "Terminal-Bench 2.1 (Terminus-2)": "terminal_bench_2_1",
@@ -13596,6 +13745,7 @@
    "Video-MME (v1, no subtitles)": "__unmappable__",
    "Video-MME (v1, subtitles)": "__unmappable__",
    "Video-MME (w. sub)": "__unmappable__",
+   "Video-MME v2": "__unmappable__",
    "Video-MMMU": "__unmappable__",
    "VideoMME": "__unmappable__",
    "VideoMME (w sub.)": "__unmappable__",
@@ -13617,9 +13767,11 @@
    "WMT24++ (en→xx)": "__unmappable__",
    "We-Math": "__unmappable__",
    "We-Math (testmini, strict)": "__unmappable__",
+   "WebArena (vision)": "__unmappable__",
    "WebArena Verified": "__unmappable__",
    "WebArena-Verified": "__unmappable__",
    "WebTest": "__unmappable__",
+   "WebVoyager [offline]": "__unmappable__",
    "Where2Place": "__unmappable__",
    "WideSearch": "__unmappable__",
    "WideSearch (item-f1 Agent Swarm)": "__unmappable__",
@@ -13851,7 +14003,11 @@
    "roleplay": "__unmappable__",
    "sapbot/ask-my-agent-bench-2 (fallback)": "__unmappable__",
    "stem": "__unmappable__",
+   "tau2-bench airline": "tau2_bench_airline",
+   "tau2-bench retail": "tau2_bench_retail",
+   "tau2-bench telecom": "tau2_bench_telecom",
    "tau3-Banking Agentic tool use": "tau3_bench_banking",
+   "tau3-bench banking": "__unmappable__",
    "temperature": "__unmappable__",
    "top_p": "__unmappable__",
    "vals-ai/finance_agent (adjustments)": "__unmappable__",
@@ -13947,6 +14103,7 @@
    "charxiv_r": "__unmappable__",
    "cybergym": "cybergym",
    "cybergym_e2e": "cybergym_e2e_aa",
+   "deepswe_1_1": "deepswe_1_1",
    "exploitbench": "exploitbench",
    "exploitgym": "exploitgym",
    "frontiermath": "__unmappable__",
@@ -13954,6 +14111,7 @@
    "hle": "__unmappable__",
    "hle (no tools)": "hle",
    "hmmt_feb_2026": "hmmt_feb_2026",
+   "livecodebench_v6": "livecodebench",
    "mcp_atlas": "__unmappable__",
    "mmmlu": "mmmlu",
    "mmmu": "__unmappable__",
@@ -13963,6 +14121,7 @@
    "osworld": "__unmappable__",
    "osworld_2_0": "osworld_2_0_vendor",
    "osworld_2_1_partial": "osworld_2_0_vendor",
+   "osworld_verified": "osworld_verified",
    "scicode": "scicode",
    "screenspot_pro": "__unmappable__",
    "sec_bench_pro": "sec_bench_pro",
@@ -14339,6 +14498,7 @@
    "qwen3.8-flash": "qwen3-8-flash-next",
    "qwen3.8-flash-next": "qwen3-8-flash-next",
    "qwen3.8-max": "qwen3-8-2-4t-a95b",
+   "qwen4-35b-a3b": "qwen4-35b-a3b",
    "qwen4-max": "qwen4-max",
    "qwq-32b": "qwq-32b",
    "qwq-32b-preview": "__unmappable__",
@@ -14716,6 +14876,7 @@
    "openrouter/free": "__unmappable__",
    "openrouter/fusion": "__unmappable__",
    "openrouter/pareto-code": "__unmappable__",
+   "particle-ai/particle-1": "__unmappable__",
    "perceptron/perceptron-mk1": "__unmappable__",
    "perceptron/perceptron-mk1.5": "__unmappable__",
    "perplexity/sonar": "__unmappable__",
@@ -14780,6 +14941,7 @@
    "qwen/qwen3.8-max-0902": "__unmappable__",
    "qwen/qwen3.8-max-prime": "__unmappable__",
    "qwen/qwen3.8-omni-flash": "__unmappable__",
+   "qwen/qwen4-35b-a3b": "qwen4-35b-a3b",
    "qwen/qwen4-max": "qwen4-max",
    "radixark/daisyrose-27b": "daisyrose-27b",
    "recursive/flint-v1.0": "flint-v1-0",
@@ -14994,7 +15156,9 @@
    "Muse Wonder 1.0": "muse-wonder",
    "Nemotron 3 Ultra": "nvidia-nemotron-3-ultra-550b-a55b",
    "Opus 5.5": "claude-opus-5-5",
+   "Particle-1": "__unmappable__",
    "Qwen3.8-Max prime": "__unmappable__",
+   "Seed 2.1 Turbo": "__unmappable__",
    "Sonnet 5.5": "claude-sonnet-5-5"
   },
   "update_rebench_mapping.py *": {
@@ -15500,6 +15664,7 @@
    "DeepSeek V4 Pro 0813": "deepseek-v4-pro",
    "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
    "DeepSeek V4.1 Flash 1017": "deepseek-v4-1-flash-1017",
+   "Ember-1": "__unmappable__",
    "Fable 5": "__unmappable__",
    "Fable 5.1": "claude-fable-5-1",
    "Fable 5.2": "claude-fable-5-2",
@@ -15534,6 +15699,7 @@
    "Grok 4.5": "__closed_weights__",
    "Grok 4.6": "__closed_weights__",
    "Grok 4.7": "grok-4-7",
+   "Grok Code Fast 1": "__unmappable__",
    "Haiku 5.5": "claude-haiku-5-5",
    "Hy4": "hy4",
    "Hy4 Flash": "hy4-flash",
@@ -15612,7 +15778,7 @@
    "alibaba/qwen4-max": "qwen4-max",
    "amazon/ergo-1.0": "amazon-ergo",
    "ant/ling-3.0-flash-2607": "ling-3-0-flash",
-   "ant/ling-3.0-flash-af-rc3": "__unmappable__",
+   "ant/ling-3.0-flash-af-rc3": "ling-3-0-flash-fin",
    "anthropic/claude-3-5-haiku-20241022": "__closed_weights__",
    "anthropic/claude-3-5-sonnet-20241022": "__closed_weights__",
    "anthropic/claude-3-7-sonnet-20250219": "__closed_weights__",
@@ -15670,7 +15836,7 @@
    "fireworks/nemotron-lightning-3p5-30b-a3b": "nemotron-3-5-lightning",
    "fireworks/qwen3-235b-a22b": "qwen3-235b-a22b-instruct-2507-reasoning",
    "google/barium-bb": "__unmappable__",
-   "google/cobalt-c-high-1p00": "__unmappable__",
+   "google/cobalt-c-high-1p00": "gemini-4-neon",
    "google/gemini-1.5-flash-002": "__unmappable__",
    "google/gemini-1.5-pro-002": "__unmappable__",
    "google/gemini-2.0-flash-001": "__unmappable__",
@@ -16179,10 +16345,6 @@
    [
     "update_openrouter_mapping.py *",
     "inclusionai/ling-3.0-flash-sante"
-   ],
-   [
-    "update_vals_mapping.py *",
-    "ant/ling-3.0-flash-af-rc3"
    ]
   ],
   "longcat-flash-chat": [
@@ -16392,10 +16554,36 @@
      0
     ]
    ],
+   "AA-Omniscience accuracy": [
+    [
+     "nemotron-3-5-bolt",
+     16.9,
+     0
+    ],
+    [
+     "nemotron-3-5-super-vl",
+     26.2,
+     0
+    ]
+   ],
    "AA-Omniscience accuracy (public)": [
     [
      "lfm3-1-7b",
      7.1,
+     0
+    ]
+   ],
+   "AA-Omniscience index": [
+    [
+     "nemotron-3-5-super-vl",
+     4,
+     0
+    ]
+   ],
+   "AA-Omniscience non-hallucination": [
+    [
+     "nemotron-3-5-bolt",
+     61.3,
      0
     ]
    ],
@@ -16459,6 +16647,11 @@
      0
     ],
     [
+     "inkling",
+     97.1,
+     0
+    ],
+    [
      "inkling-small",
      95.5,
      0
@@ -16494,6 +16687,11 @@
      0
     ],
     [
+     "reflection-beam",
+     97.7,
+     0
+    ],
+    [
      "ripple-65b-preview",
      95,
      0
@@ -16510,6 +16708,11 @@
     [
      "diffusiongemma-26b-a4b",
      69.1,
+     0
+    ],
+    [
+     "gemma-4-12b",
+     77.5,
      0
     ],
     [
@@ -16914,6 +17117,13 @@
      0
     ]
    ],
+   "CharXiv reasoning": [
+    [
+     "nemotron-3-5-super-vl",
+     80.8,
+     0
+    ]
+   ],
    "CharXiv(RQ)": [
     [
      "qwen3-5-0-8b",
@@ -16970,6 +17180,13 @@
     [
      "nemotron-3-nano-omni-30b-a3b",
      49.1,
+     0
+    ]
+   ],
+   "Claw-Eval General (EN), average": [
+    [
+     "lfm3-1-7b",
+     68.6,
      0
     ]
    ],
@@ -17095,13 +17312,6 @@
      0
     ]
    ],
-   "GDPval-AA-V2 (Elo)": [
-    [
-     "nemotron-labs-dory-1-0",
-     815,
-     0
-    ]
-   ],
    "GPQA Diamond": [
     [
      "daisyrose-27b",
@@ -17156,6 +17366,11 @@
      0
     ],
     [
+     "inkling-2-small",
+     41,
+     0
+    ],
+    [
      "kimi-k3-1-pro",
      36.3,
      0
@@ -17189,13 +17404,6 @@
     [
      "daisyrose-27b",
      34.3,
-     0
-    ]
-   ],
-   "HLE-Diamond": [
-    [
-     "inkling-2-mini",
-     15.2,
      0
     ]
    ],
@@ -17237,11 +17445,6 @@
      0
     ],
     [
-     "daisyrose-27b",
-     82.4,
-     0
-    ],
-    [
      "inkling-small",
      82.2,
      0
@@ -17277,6 +17480,11 @@
      0
     ],
     [
+     "nemotron-3-5-super-vl",
+     70.9,
+     0
+    ],
+    [
      "nemotron-labs-dory-1-0",
      74.3,
      0
@@ -17294,13 +17502,6 @@
     [
      "xing-4-0-29b-a4b",
      69.7,
-     0
-    ]
-   ],
-   "ITBench": [
-    [
-     "motif-3",
-     51.5,
      0
     ]
    ],
@@ -17411,6 +17612,11 @@
     [
      "diffusiongemma-26b-a4b",
      69.1,
+     0
+    ],
+    [
+     "gemma-4-12b",
+     72.0,
      0
     ],
     [
@@ -17553,6 +17759,11 @@
     [
      "diffusiongemma-26b-a4b",
      77.6,
+     0
+    ],
+    [
+     "gemma-4-12b",
+     77.2,
      0
     ],
     [
@@ -17943,6 +18154,11 @@
    ],
    "MathArena/hmmt_feb_2026": [
     [
+     "inkling-2-small",
+     95.8,
+     0
+    ],
+    [
      "inkling-small",
      90.2,
      0
@@ -18286,10 +18502,24 @@
      0
     ]
    ],
+   "SWE Bench Pro v1": [
+    [
+     "reflection-beam",
+     66.1,
+     0
+    ]
+   ],
    "SWE Bench Pro v2": [
     [
      "daisyrose-27b",
      94.7,
+     0
+    ]
+   ],
+   "SWE Bench Pro v2-Hard": [
+    [
+     "reflection-beam",
+     76.5,
      0
     ]
    ],
@@ -18642,6 +18872,11 @@
      0
     ],
     [
+     "inkling-2-small",
+     81.2,
+     0
+    ],
+    [
      "kimi-k2-6",
      76.7,
      0
@@ -18742,6 +18977,13 @@
      0
     ]
    ],
+   "SWE-bench/SWE-bench_Multimodal (swe_bench_multimodal_%_resolved)": [
+    [
+     "inkling-2-small",
+     43.1,
+     0
+    ]
+   ],
    "SWE-bench/SWE-bench_Verified (swe_bench_%_resolved)": [
     [
      "dots3-note-prev",
@@ -18751,6 +18993,11 @@
     [
      "flint-v1-0",
      74.2,
+     0
+    ],
+    [
+     "flint-v1-1",
+     76.6,
      0
     ],
     [
@@ -18849,6 +19096,13 @@
      0
     ]
    ],
+   "SWEBench Pro (Public)": [
+    [
+     "inkling",
+     54.3,
+     0
+    ]
+   ],
    "SWEBench Pro (public)": [
     [
      "inkling-small",
@@ -18860,6 +19114,18 @@
     [
      "inkling-2-mini",
      77.9,
+     0
+    ]
+   ],
+   "SWEBench Verified": [
+    [
+     "inkling",
+     77.6,
+     0
+    ],
+    [
+     "reflection-beam",
+     81.6,
      0
     ]
    ],
@@ -19308,18 +19574,6 @@
      0
     ]
    ],
-   "Tau3-Bench": [
-    [
-     "nanbeige4-3-33b",
-     48.8,
-     0
-    ],
-    [
-     "xing-4-0-29b-a4b",
-     64.6,
-     0
-    ]
-   ],
    "Terminal Bench 2": [
     [
      "devstral-2",
@@ -19366,13 +19620,6 @@
      0
     ]
    ],
-   "Terminal Bench 4.1": [
-    [
-     "daisyrose-27b",
-     12,
-     0
-    ]
-   ],
    "Terminal Bench Core 2.0": [
     [
      "nvidia-nemotron-3-super-120b-a12b",
@@ -19387,10 +19634,10 @@
      0
     ]
    ],
-   "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0": [
+   "Terminal Bench v2.1": [
     [
-     "inkling-2-mini",
-     71.6,
+     "reflection-beam",
+     80.1,
      0
     ]
    ],
@@ -19418,6 +19665,16 @@
      0
     ],
     [
+     "nemotron-3-5-bolt",
+     51,
+     0
+    ],
+    [
+     "nemotron-3-5-super-vl",
+     60.7,
+     0
+    ],
+    [
      "nemotron-labs-dory-1-0",
      12.5,
      0
@@ -19435,13 +19692,6 @@
     [
      "xing-4-0-29b-a4b",
      57.5,
-     0
-    ]
-   ],
-   "Terminal-Bench 2.1 (OpenCode)": [
-    [
-     "lfm3-1-7b",
-     12.9,
      0
     ]
    ],
@@ -19705,11 +19955,6 @@
      0
     ],
     [
-     "lfm3-1-7b",
-     51.4,
-     0
-    ],
-    [
      "mimo-v2-5-0424",
      62.1,
      0
@@ -19727,11 +19972,6 @@
     [
      "minimax-m3",
      74.5,
-     0
-    ],
-    [
-     "nanbeige4-3-33b",
-     78.3,
      0
     ],
     [
@@ -19779,13 +20019,6 @@
     [
      "deepseek-v4-1-flash",
      30,
-     0
-    ]
-   ],
-   "harborframework/terminal-bench (terminalbench_4_1)": [
-    [
-     "daisyrose-27b",
-     12,
      0
     ]
    ],
@@ -19873,18 +20106,13 @@
      0
     ],
     [
-     "inkling-2-mini",
-     71.6,
+     "flint-v1-1",
+     64.5,
      0
     ],
     [
      "kolibri-1",
      27.7,
-     0
-    ],
-    [
-     "lfm3-1-7b",
-     12.9,
      0
     ],
     [
@@ -19999,6 +20227,27 @@
     [
      "solar-open2-250b",
      16.6,
+     0
+    ]
+   ],
+   "tau2-bench airline": [
+    [
+     "nemotron-3-5-super-vl",
+     76.5,
+     0
+    ]
+   ],
+   "tau2-bench retail": [
+    [
+     "nemotron-3-5-super-vl",
+     69.2,
+     0
+    ]
+   ],
+   "tau2-bench telecom": [
+    [
+     "nemotron-3-5-super-vl",
+     73.2,
      0
     ]
    ],
@@ -20156,6 +20405,11 @@
      0
     ],
     [
+     "qwen4-35b-a3b",
+     59,
+     0
+    ],
+    [
      "qwen4-max",
      72.1,
      0
@@ -20278,11 +20532,6 @@
      0
     ],
     [
-     "longcat-2-5",
-     91.9,
-     0
-    ],
-    [
      "longcat-flash-thinking",
      56.6,
      0
@@ -20397,6 +20646,93 @@
     [
      "minimax-m3-1-flash",
      82.2,
+     0
+    ]
+   ],
+   "deepswe_1_1": [
+    [
+     "claude-fable-5-2",
+     74.3,
+     0
+    ],
+    [
+     "claude-opus-5-5",
+     74.2,
+     0
+    ],
+    [
+     "claude-sonnet-5-5",
+     71,
+     0
+    ],
+    [
+     "gemini-4-argon",
+     77.9,
+     0
+    ],
+    [
+     "gpt-6-1-sol",
+     75.2,
+     0
+    ],
+    [
+     "gpt-6-luna",
+     66.6,
+     0
+    ],
+    [
+     "gpt-6-sol",
+     68.8,
+     0
+    ],
+    [
+     "grok-4-7",
+     71,
+     0
+    ],
+    [
+     "hy4-flash",
+     64.6,
+     0
+    ],
+    [
+     "longcat-2-5",
+     64.6,
+     0
+    ],
+    [
+     "mistral-large-4",
+     61.7,
+     0
+    ],
+    [
+     "muse-spark-open",
+     60,
+     0
+    ],
+    [
+     "muse-wonder",
+     78.8,
+     0
+    ],
+    [
+     "muse-wonder-full",
+     79,
+     0
+    ],
+    [
+     "qwen4-35b-a3b",
+     61.8,
+     0
+    ],
+    [
+     "qwen4-max",
+     75.7,
+     0
+    ],
+    [
+     "reflection-beam",
+     43.3,
      0
     ]
    ],
@@ -20546,6 +20882,11 @@
      0
     ],
     [
+     "qwen4-35b-a3b",
+     86.9,
+     0
+    ],
+    [
      "reflection-beam",
      90.6,
      0
@@ -20612,6 +20953,13 @@
     [
      "qwen3-6-35b-a3b",
      83.6,
+     0
+    ]
+   ],
+   "livecodebench_v6": [
+    [
+     "nemotron-3-5-super-vl",
+     88.2,
      0
     ]
    ],
@@ -20804,220 +21152,23 @@
      "qwen3-8-flash-next",
      48.1,
      0
+    ],
+    [
+     "qwen4-35b-a3b",
+     51.7,
+     0
     ]
    ],
-   "osworld_2_0": [
+   "osworld_verified": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
+     "muse-spark-open",
+     80.4,
+     0
     ],
     [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
-    ]
-   ],
-   "osworld_2_1_partial": [
-    [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
-     2
+     "nemotron-3-5-super-vl",
+     51.1,
+     0
     ]
    ],
    "scicode": [
@@ -21138,11 +21289,6 @@
     [
      "inkling-2-mini",
      73.7,
-     0
-    ],
-    [
-     "lfm3-1-7b",
-     23,
      0
     ],
     [
@@ -21589,90 +21735,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ]
   }

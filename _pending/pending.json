@@ -1,3 +1,739 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "nemotron-labs-dory-1-0",
+          "reason": "the same name without its first 1 word(s): exact to labs, substring match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ARC Prize model 'tufa labs' to llm.json model",
+      "route": "update_arc_prize_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arcprize.org/leaderboard",
+      "subject": "tufa labs",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ARC Prize model 'yi-chia chen @ fields model' to llm.json model",
+      "route": "update_arc_prize_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arcprize.org/leaderboard",
+      "subject": "yi-chia chen @ fields model",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-1",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-2",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5, most components match"
+        }
+      ],
+      "context": {
+        "known": 460,
+        "mapped": {
+          "claude-fable-5-1": [
+            "anthropic/claude-fable-5.1"
+          ],
+          "claude-fable-5-2": [
+            "anthropic/claude-fable-5.2"
+          ],
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5.5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "anthropic/claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-fable-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "anthropic/claude-opus-5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "anthropic/claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "anthropic/claude-sonnet-5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4.5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "anthropic/claude-fable-5.1"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'anthropic/claude-mythos-5' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/anthropic/claude-mythos-5",
+      "subject": "anthropic/claude-mythos-5",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-1",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5.1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-2",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 460,
+        "mapped": {
+          "claude-fable-5-1": [
+            "anthropic/claude-fable-5.1"
+          ],
+          "claude-fable-5-2": [
+            "anthropic/claude-fable-5.2"
+          ],
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5.5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "anthropic/claude-fable-5.1"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "anthropic/claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-fable-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "anthropic/claude-opus-5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "anthropic/claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "anthropic/claude-sonnet-5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'anthropic/claude-mythos-5.1' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/anthropic/claude-mythos-5.1",
+      "subject": "anthropic/claude-mythos-5.1",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-2",
+          "reason": "the same name without the vendor prefix: exact to claude-mythos-5.2, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-fable-5-1",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 460,
+        "mapped": {
+          "claude-fable-5-1": [
+            "anthropic/claude-fable-5.1"
+          ],
+          "claude-fable-5-2": [
+            "anthropic/claude-fable-5.2"
+          ],
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5.5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "anthropic/claude-fable-5.2"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "anthropic/claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-fable-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "anthropic/claude-opus-5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "anthropic/claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "anthropic/claude-haiku-5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "anthropic/claude-sonnet-5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'anthropic/claude-mythos-5.2' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/anthropic/claude-mythos-5.2",
+      "subject": "anthropic/claude-mythos-5.2",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-sol",
+          "reason": "the same name without the vendor prefix: exact to gpt-5.6-cyber, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-luna",
+          "reason": "the same name without the vendor prefix: exact to gpt-5.6-cyber, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-terra",
+          "reason": "the same name without the vendor prefix: exact to gpt-5.6-cyber, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-luna",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 460,
+        "mapped": {
+          "gpt-5-6-luna": [
+            "openai/gpt-5.6-luna"
+          ],
+          "gpt-5-6-sol": [
+            "openai/gpt-5.6-sol"
+          ],
+          "gpt-5-6-terra": [
+            "openai/gpt-5.6-terra"
+          ],
+          "gpt-6-luna": [
+            "openai/gpt-6-luna"
+          ],
+          "gpt-6-sol": [
+            "openai/gpt-6-sol"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "openai/gpt-5.6-sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-luna"
+            ],
+            "name": "openai/gpt-5.6-luna"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-terra"
+            ],
+            "name": "openai/gpt-5.6-terra"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "openai/gpt-5.6-sol-pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "openai/gpt-5.6-luna-pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "openai/gpt-5.6-terra-pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "openai/gpt-5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "openai/gpt-5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'openai/gpt-5.6-cyber' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/openai/gpt-5.6-cyber",
+      "subject": "openai/gpt-5.6-cyber",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "ling-3-1-flash-1019",
+          "reason": "exact to Ling-3.1-flash-1019, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-1-flash",
+          "reason": "exact to Ling-3.1-flash-1019, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-0-flash",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-0-flash-vl",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-0-flash-fin",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 239,
+        "mapped": {
+          "ling-3-0-flash": [
+            "inclusionAI/Ling-3.0-flash"
+          ],
+          "ling-3-0-flash-fin": [
+            "inclusionAI/Ling-3.0-flash-Fin"
+          ],
+          "ling-3-0-flash-vl": [
+            "inclusionAI/Ling-3.0-flash-VL"
+          ],
+          "ling-3-1-flash": [
+            "inclusionAI/Ling-3.1-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "ling-3-1-flash"
+            ],
+            "name": "inclusionAI/Ling-3.1-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-flash"
+            ],
+            "name": "inclusionAI/Ling-3.0-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-2-flash"
+            ],
+            "name": "inclusionAI/Ling-3.2-flash"
+          },
+          {
+            "mapped_to": [
+              "lingsante-3-1-flash"
+            ],
+            "name": "inclusionAI/LingSante-3.1-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-flash-vl"
+            ],
+            "name": "inclusionAI/Ling-3.0-flash-VL"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-flash-fin"
+            ],
+            "name": "inclusionAI/Ling-3.0-flash-Fin"
+          },
+          {
+            "mapped_to": [
+              "ling-3-2-air"
+            ],
+            "name": "inclusionAI/Ling-3.2-air"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-tiny"
+            ],
+            "name": "inclusionAI/Ling-3.0-tiny"
+          }
+        ]
+      },
+      "default": "ling-3-1-flash-1019",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'inclusionAI/Ling-3.1-flash-1019' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.1-flash-1019/",
+      "subject": "inclusionAI/Ling-3.1-flash-1019",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "longcat-2-5",
+          "reason": "exact to LongCat-2.5, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "longcat-2-0",
+          "reason": "exact to LongCat-2.5, most components match"
+        }
+      ],
+      "context": {
+        "known": 239,
+        "mapped": {
+          "longcat-2-0": [
+            "meituan-longcat/LongCat-2.0"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "longcat-2-0"
+            ],
+            "name": "meituan-longcat/LongCat-2.0"
+          }
+        ]
+      },
+      "default": "longcat-2-5",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'meituan-longcat/LongCat-2.5' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/meituan-longcat/LongCat-2.5/",
+      "subject": "meituan-longcat/LongCat-2.5",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "hy4-flash",
+          "reason": "exact to Hy4-flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "reka-flash-3",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-7-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-5-3-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 239,
+        "mapped": {
+          "glm-4-7-flash": [
+            "zai-org/GLM-4.7-Flash"
+          ],
+          "glm-5-3-flash": [
+            "zai-org/GLM-5.3-Flash"
+          ],
+          "mimo-v2-flash": [
+            "XiaomiMiMo/MiMo-V2-Flash"
+          ],
+          "reka-flash-3": [
+            "RekaAI/reka-flash-3"
+          ]
+        },
+        "siblings": []
+      },
+      "default": "hy4-flash",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'tencent/Hy4-flash' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/tencent/Hy4-flash/",
+      "subject": "tencent/Hy4-flash",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "inkling-2-small",
+          "reason": "exact to Inkling-2-Small, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "inkling-small",
+          "reason": "exact to Inkling-2-Small, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "inkling-2-mini",
+          "reason": "exact to Inkling-2-Small, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "devstral-small-2",
+          "reason": "the same name without its first 1 word(s): exact to 2-small, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "a-x-k2",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix to a variant, substring match"
+        }
+      ],
+      "context": {
+        "known": 239,
+        "mapped": {
+          "a-x-k2": [
+            "skt/A.X-K2"
+          ],
+          "devstral-small-2": [
+            "mistralai/Devstral-Small-2-24B-Instruct-2512"
+          ],
+          "inkling-2-mini": [
+            "thinkingmachines/Inkling-2-Mini"
+          ],
+          "inkling-small": [
+            "thinkingmachines/Inkling-Small"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "inkling-small"
+            ],
+            "name": "thinkingmachines/Inkling-Small"
+          },
+          {
+            "mapped_to": [
+              "inkling-2-mini"
+            ],
+            "name": "thinkingmachines/Inkling-2-Mini"
+          }
+        ]
+      },
+      "default": "inkling-2-small",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'thinkingmachines/Inkling-2-Small' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/thinkingmachines/Inkling-2-Small/",
+      "subject": "thinkingmachines/Inkling-2-Small",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    }
+  ]
 }
