@@ -1,72 +1,16 @@
 {
   "questions": [
     {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_bench_pro_public",
-          "reason": "the same name without its first 2 word(s): exact to public, substring match"
-        }
-      ],
-      "context": {
-        "known": 1767,
-        "mapped": {
-          "swe_bench_pro_public": [
-            "SWE-Bench Pro (Public)",
-            "SWE-Bench Pro v1 public set",
-            "SWE-bench Pro (Public Dataset)",
-            "SWE-bench Pro (Public)",
-            "SWE-bench Pro (public)",
-            "SWE-bench Pro public set",
-            "SWEBench Pro (public)",
-            "ScaleAI/SWE-bench_Pro"
-          ]
-        },
-        "siblings": []
-      },
+      "candidates": [],
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map HF label 'GeneralAnalysis/deepcve-public (public_average_reward)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
+      "question": "Map DeepCVE model 'mythos-5.2' to llm.json model",
+      "route": "update_deepcve_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
-      "subject": "GeneralAnalysis/deepcve-public (public_average_reward)",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_bench_pro_public",
-          "reason": "the same name without its first 2 word(s): exact to public, substring match"
-        }
-      ],
-      "context": {
-        "known": 1767,
-        "mapped": {
-          "swe_bench_pro_public": [
-            "SWE-Bench Pro (Public)",
-            "SWE-Bench Pro v1 public set",
-            "SWE-bench Pro (Public Dataset)",
-            "SWE-bench Pro (Public)",
-            "SWE-bench Pro (public)",
-            "SWE-bench Pro public set",
-            "SWEBench Pro (public)",
-            "ScaleAI/SWE-bench_Pro"
-          ]
-        },
-        "siblings": []
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'GeneralAnalysis/deepcve-public (public_pass_rate)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
-      "subject": "GeneralAnalysis/deepcve-public (public_pass_rate)",
-      "universe": "benchmarks"
+      "source_url": "https://deepcve.generalanalysis.com/",
+      "subject": "mythos-5.2",
+      "universe": "models"
     }
   ]
 }
