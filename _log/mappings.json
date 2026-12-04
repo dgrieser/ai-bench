@@ -1,14 +1,4 @@
 {"entries": [
-{"at": "2026-08-04T17:09:15Z", "by": "proposal", "commit": "50a371d", "previous": null, "route": "update_swe_atlas_mapping.py", "subject": "opus 5", "value": "__unmappable__"},
-{"at": "2026-08-04T17:29:41Z", "by": "hand", "commit": "a839754", "previous": "deepseek-v4-flash", "route": "update_spheron_mapping.py", "subject": "deepseek-ai/DeepSeek-V4-Flash-0731", "value": null},
-{"at": "2026-08-04T17:32:56Z", "by": "proposal", "commit": "f71f3fc", "previous": null, "route": "update_spheron_mapping.py", "subject": "deepseek-ai/DeepSeek-V4-Flash-0731", "value": "__unmappable__"},
-{"at": "2026-08-06T10:55:37Z", "by": "hand", "commit": "f97b4ca", "previous": null, "route": "update_llmstats_mapping.py", "subject": "qwen3.8-max", "value": "qwen3-8-max"},
-{"at": "2026-08-06T10:55:37Z", "by": "hand", "commit": "f97b4ca", "previous": null, "route": "update_spheron_mapping.py", "subject": "Qwen/Qwen3.8-max", "value": "qwen3-8-max"},
-{"at": "2026-08-06T10:55:37Z", "by": "hand", "commit": "f97b4ca", "previous": null, "route": "update_toolathlon_mapping.py", "subject": "Muse Spark 1.2 (xhigh)", "value": "__closed_weights__"},
-{"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-fable-5[high]", "value": "__closed_weights__"},
-{"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-fable-5[low]", "value": "__closed_weights__"},
-{"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-fable-5[medium]", "value": "__closed_weights__"},
-{"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-4-8[high]", "value": "__closed_weights__"},
 {"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-4-8[low]", "value": "__closed_weights__"},
 {"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-4-8[medium]", "value": "__closed_weights__"},
 {"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-4-8[xhigh]", "value": "__closed_weights__"},
@@ -3998,5 +3988,15 @@
 {"at": "2026-12-04T20:04:40Z", "by": "hand", "commit": "a29a443", "previous": null, "route": "update_tbench_mapping.py", "subject": "Ember-1", "value": "__unmappable__"},
 {"at": "2026-12-04T20:04:40Z", "by": "hand", "commit": "a29a443", "previous": null, "route": "update_tbench_mapping.py", "subject": "Grok Code Fast 1", "value": "__unmappable__"},
 {"at": "2026-12-04T20:04:40Z", "by": "hand", "commit": "a29a443", "previous": "__unmappable__", "route": "update_vals_mapping.py", "subject": "ant/ling-3.0-flash-af-rc3", "value": "ling-3-0-flash-fin"},
-{"at": "2026-12-04T20:04:40Z", "by": "hand", "commit": "a29a443", "previous": "__unmappable__", "route": "update_vals_mapping.py", "subject": "google/cobalt-c-high-1p00", "value": "gemini-4-neon"}
+{"at": "2026-12-04T20:04:40Z", "by": "hand", "commit": "a29a443", "previous": "__unmappable__", "route": "update_vals_mapping.py", "subject": "google/cobalt-c-high-1p00", "value": "gemini-4-neon"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_arc_prize_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "tufa labs", "value": "__unmappable__"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_arc_prize_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "yi-chia chen @ fields model", "value": "__unmappable__"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "anthropic/claude-mythos-5", "value": "__unmappable__"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "anthropic/claude-mythos-5.1", "value": "__unmappable__"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "anthropic/claude-mythos-5.2", "value": "__unmappable__"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "openai/gpt-5.6-cyber", "value": "__unmappable__"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "inclusionAI/Ling-3.1-flash-1019", "value": "ling-3-1-flash-1019"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "meituan-longcat/LongCat-2.5", "value": "longcat-2-5"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "tencent/Hy4-flash", "value": "hy4-flash"},
+{"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "thinkingmachines/Inkling-2-Small", "value": "inkling-2-small"}
 ]}
