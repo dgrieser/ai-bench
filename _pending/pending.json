@@ -15,6 +15,119 @@
       "weights_from": "source"
     },
     {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-04 - Alibaba - https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "question": "Add newly released model 'qwen4-35b-a3b' to llm.json?",
+      "route": "check_new.py",
+      "route_kind": "new-model",
+      "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "subject": "qwen4-35b-a3b",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "minimax-m3",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-5",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-7",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m1-80k",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m3-1-flash",
+          "reason": "drop short code to a variant, substring match"
+        }
+      ],
+      "context": {
+        "known": 446,
+        "mapped": {
+          "minimax-m2-5": [
+            "minimax-m2.5"
+          ],
+          "minimax-m2-7": [
+            "minimax-m2.7"
+          ],
+          "minimax-m3": [
+            "minimax-m3"
+          ],
+          "minimax-m3-1-flash": [
+            "minimax-m3.1-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax-m1"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax-m2"
+          },
+          {
+            "mapped_to": [
+              "minimax-m3"
+            ],
+            "name": "minimax-m3"
+          },
+          {
+            "mapped_to": [
+              "minimax-m2-5"
+            ],
+            "name": "minimax-m2.5"
+          },
+          {
+            "mapped_to": [
+              "minimax-m2-7"
+            ],
+            "name": "minimax-m2.7"
+          },
+          {
+            "mapped_to": [
+              "minimax-m3-1-flash"
+            ],
+            "name": "minimax-m3.1-flash"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "minimax-m2.1 preview"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Arena model 'minimax-m4' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/agent",
+      "subject": "minimax-m4",
+      "universe": "models"
+    },
+    {
       "candidates": [
         {
           "confidence": "exact",
@@ -30,7 +143,9 @@
       "route_kind": "mapping",
       "source_url": "https://epoch.ai/benchmarks",
       "subject": "Amazon Ergo",
-      "universe": "models"
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     },
     {
       "candidates": [
