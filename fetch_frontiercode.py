@@ -57,6 +57,7 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from urllib.parse import urljoin
 
@@ -138,7 +139,18 @@ def load_payload(fetch_payload=None, fetch_page=fetch_text) -> dict:
     """Every revision block: the shared file's, plus one per split file."""
     fetch_payload = fetch_payload or fetch_json
     print(f"Fetching {URL} ...", file=sys.stderr)
-    payload = dict(fetch_payload(URL))
+    try:
+        payload = dict(fetch_payload(URL))
+    except urllib.error.HTTPError as exc:
+        # The shared file held the 1.x revisions, frozen since 2.0 replaced
+        # them; Cognition took it down in 2026-12 (404) and the page now loads
+        # only the 2.0 file. Those columns keep what earlier runs stored, so
+        # its absence is not a reason to drop the live revision as well.
+        if exc.code != 404:
+            raise
+        print(f"  warning: {URL} is gone (404); reading the per-revision "
+              f"files only", file=sys.stderr)
+        payload = {}
     for version in split_file_versions(fetch_page):
         url = SPLIT_FILE_URL.format(version=version)
         print(f"Fetching {url} ...", file=sys.stderr)
