@@ -39,6 +39,7 @@ GPQA, MMMU-Pro, SciCode -- to a no-tools run, dropping only the entries whose
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import re
 import sys
@@ -175,6 +176,16 @@ BOARD_FIELDS = {
     "swe_bench_pro_public": "swe-bench-pro",
     "apex_agents_1_0": "apex-agents",
     "apex_agents_1_1": "apex-agents",
+    # Boards whose id names the revision the column holds, so a row needs no
+    # note to be placed (score-gap audit, 2026-12): DeepSWE 1.1 -- the
+    # parent "deepswe" board mixes 1.0 and 1.1 and stays unread -- the v6
+    # release of LiveCodeBench, and OSWorld-Verified, whose column takes a
+    # lab's own report for a model the benchmark's board has not run. All
+    # three yield to the benchmark's own board (Datacurve, os-world.github.io)
+    # under _precedence, and llm-stats is fill-only besides.
+    "deepswe_1_1": "deepswe-1.1",
+    "livecodebench_v6": "livecodebench-v6",
+    "osworld_verified": "osworld-verified",
 }
 
 # Flat fields that must not be ingested as-is because the board labels above
@@ -225,10 +236,15 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     "cybergym_e2e": ("keep", _CYBERGYM_E2E_RE),
     # The SWE-bench sets exclude runs named for a harness the column leaves
     # out, and Multimodal's public dev split is not the 517-task test set.
-    "swe_bench_multilingual": ("drop", re.compile(r"\bOpenHands\b", re.IGNORECASE)),
-    "swe_bench_multimodal": ("drop", re.compile(r"\bdev split\b|\bOpenHands\b", re.IGNORECASE)),
+    "swe_bench_multilingual": ("drop", re.compile(r"\bOpen(?:Hands|Code)\b", re.IGNORECASE)),
+    "swe_bench_multimodal": ("drop", re.compile(r"\bdev split\b|\bOpen(?:Hands|Code)\b", re.IGNORECASE)),
     "swe_bench_pro": ("drop", re.compile(r"\bpublic\b|\brefined\b", re.IGNORECASE)),
     "swe_bench_pro_public": ("keep", re.compile(r"^(?!.*\brefined\b).*\bpublic\b", re.IGNORECASE | re.DOTALL)),
+    # LiveCodeBench's column is the no-tool run; a row allowed a code tool
+    # (or reporting best-of-k) is a different measurement.
+    "livecodebench_v6": ("drop", re.compile(r"\bwith tools?\b|\bw/ ?tools?\b|\bpass@(?:[2-9]|\d{2,})\b", re.IGNORECASE)),
+    # OSWorld 2.x is its own column family, should a 2.0 note stray here.
+    "osworld_verified": ("drop", re.compile(r"\bOSWorld[- ]?2\b", re.IGNORECASE)),
 }
 
 
@@ -237,6 +253,11 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
 # (label, llm-stats model_id) -> why. Dropped from the published record
 # whichever endpoint carried them.
 SCORE_EXCLUSIONS: dict[tuple[str, str], str] = {
+    ("browsecomp", "longcat-2.5"): (
+        "LongCat-2.5 card (huggingface.co/meituan-longcat/LongCat-2.5), footnote 4: "
+        "'Custom lightweight harness with Verify and Discard-All modules (Discard-All "
+        "threshold 256K)' -- the discard-all context manager the column refuses"
+    ),
     ("exploitbench", "gpt-6-astra"): (
         "GPT-6 Astra system card, Fig 46: the 'slightly updated scoring metric' "
         "(full credit if any of 5 seeds reaches ACE), not the plain 300-turn arm"
@@ -398,7 +419,7 @@ def _benchmark_entries(model_id: str, timeout: int = 30) -> dict[str, dict]:
     url = MODEL_URL.format(model_id=urllib.parse.quote(model_id, safe=""))
     try:
         payload = fetch_json(url, timeout=timeout)
-    except (urllib.error.URLError, OSError, ValueError) as exc:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:
         print(f"warning: {model_id}: detail fetch failed: {exc}", file=sys.stderr)
         return {}
     if not isinstance(payload, dict):
@@ -528,7 +549,7 @@ def board_entries(benchmark_id: str, timeout: int = 60) -> list:
     url = BOARD_URL.format(benchmark_id=urllib.parse.quote(benchmark_id, safe=""))
     try:
         payload = fetch_json(url, timeout=timeout)
-    except (urllib.error.URLError, OSError, ValueError) as exc:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as exc:
         print(f"warning: board {benchmark_id}: fetch failed: {exc}", file=sys.stderr)
         return []
     models = payload.get("models") if isinstance(payload, dict) else None

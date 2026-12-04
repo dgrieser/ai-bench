@@ -595,6 +595,12 @@ current address.
 ./run_tests.py
 ./run_tests.py test_vals.py test_epoch.py
 
+# The one suite that goes online: every fetcher update.py drives, run against
+# its real source, failing on a non-zero exit, no rows, or a page reported gone
+# (404, "fetch failed"). Skipped unless AI_BENCH_LIVE_TESTS=1, which the
+# nightly run sets -- offline tests cannot see a source disappear.
+AI_BENCH_LIVE_TESTS=1 ./run_tests.py test_live_sources.py
+
 # Fill in missing source URLs for benchmark records
 ./fill_source_urls.py llm.json
 

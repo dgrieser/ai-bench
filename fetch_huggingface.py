@@ -882,6 +882,25 @@ def _find_label_column(table: Table) -> int:
     for idx, header in enumerate(table.headers):
         if _LABEL_COLUMN_RE.match(clean_cell(header)):
             return idx
+    # No header says so, but the grouping column can still be told apart by
+    # its cells: it names a category once and is blank on the rows under it,
+    # while the benchmark names sit next to it on every row that carries a
+    # value (Thinking Machines' Inkling card: '| Reasoning | | | ...' then
+    # '| | HLE (text only) | 29.7% | ...'). Read as labels, column 0 lost
+    # the whole table.
+    if len(table.headers) > 2 and not clean_cell(table.headers[0]):
+        valued = [
+            row for row in table.rows
+            if len(row) > 2 and any(parse_score(clean_cell(c)) is not None for c in row[2:])
+        ]
+        if valued:
+            blank_first = sum(1 for row in valued if not clean_cell(row[0]))
+            text_second = sum(
+                1 for row in valued
+                if clean_cell(row[1]) and parse_score(clean_cell(row[1])) is None
+            )
+            if blank_first * 2 > len(valued) and text_second * 2 > len(valued):
+                return 1
     return 0
 
 

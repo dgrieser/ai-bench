@@ -39,6 +39,10 @@ jobs:
     timeout-minutes: 60
     env:
       PYTHONUNBUFFERED: "1"
+      # test_live_sources.py runs every fetcher against its real source and
+      # fails on a page that is gone or broken (about a minute). Offline
+      # tests cannot see a source disappearing; this is the one that does.
+      AI_BENCH_LIVE_TESTS: "1"
     steps:
       # The deploy key is what the main ruleset lets push; see the checkout
       # step in update-benchmarks.yml.
