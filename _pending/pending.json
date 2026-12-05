@@ -1,3 +1,141 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "minimax-m4",
+          "reason": "exact to MiniMax M4, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m3",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-5",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m2-7",
+          "reason": "drop short code to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m1-80k",
+          "reason": "drop short code to a variant, substring match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'MiniMax M4' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "MiniMax M4",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "qwen4-35b-a3b",
+          "reason": "exact to Qwen4 35B-A3B, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen4-max",
+          "reason": "drop size to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-5-35b-a3b",
+          "reason": "the same name without its first 1 word(s): exact to 35b-a3b, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-6-35b-a3b",
+          "reason": "the same name without its first 1 word(s): exact to 35b-a3b, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ornith-1-5-35b-a3b",
+          "reason": "the same name without its first 1 word(s): exact to 35b-a3b, substring match"
+        }
+      ],
+      "context": {
+        "known": 39,
+        "mapped": {
+          "qwen4-max": [
+            "Qwen 4 Max"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Qwen4 35B-A3B' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Qwen4 35B-A3B",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 464,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "stealth/crouton-alpha"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "stealth/space-bunny-alpha"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'stealth/tinsel-alpha' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/stealth/tinsel-alpha",
+      "subject": "stealth/tinsel-alpha",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "amazon-ergo",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Terminal-Bench model 'Amazon Ergo 1.0' to llm.json model",
+      "route": "update_tbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "subject": "Amazon Ergo 1.0",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    }
+  ]
 }
