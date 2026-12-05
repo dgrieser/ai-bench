@@ -1,46 +1,17 @@
 {
  "version": 1,
- "checked_at": "2026-12-04T05:29:37Z",
- "commit": "9f1c33bf6c3373bb9f453e23a4889a883772002e",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/47273906583",
+ "checked_at": "2026-12-05T13:39:39Z",
+ "commit": "6a160d381bb2ab4237cd3a8deccc00e526b64829",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/47525942771",
  "python": "3.13.18",
- "duration_s": 163.9,
+ "duration_s": 163.3,
  "totals": {
-  "files": 73,
+  "files": 77,
   "files_broken": 0,
-  "tests": 1799,
-  "failed": 2,
+  "tests": 1837,
+  "failed": 0,
   "skipped": 2,
-  "passed": 1795
+  "passed": 1835
  },
- "failures": [
-  {
-   "test": "test_source_versions.TestVals.test_every_pinned_board_still_carries_its_pinned_version (slug='vibe-code')",
-   "kind": "failure",
-   "message": "AssertionError: vibe-code (pinned 1.1): asked for vibe-code but the page reports 'vibe-code-v1-1-1'",
-   "traceback": "Traceback (most recent call last):\n  File \"test_source_versions.py\", line 294, in test_every_pinned_board_still_carries_its_pinned_version\n    fetch_vals.parse_board(page, slug)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"fetch_vals.py\", line 386, in parse_board\n    check_metadata(metadata, slug)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"fetch_vals.py\", line 338, in check_metadata\n    raise ValueError(\n        f\"asked for {slug} but the page reports {metadata.get('slug')!r}\"\n    )\nValueError: asked for vibe-code but the page reports 'vibe-code-v1-1-1'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"test_source_versions.py\", line 296, in test_every_pinned_board_still_carries_its_pinned_version\n    self.fail(f\"{slug} (pinned {pinned}): {exc}\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: vibe-code (pinned 1.1): asked for vibe-code but the page reports 'vibe-code-v1-1-1'\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 1.039,
-   "doc": "fetch_vals.VERSIONS pins the boards whose slug names no revision\n(terminal-bench-4 -> 4.0, terminal-bench-science -> 0.1, vibe-code,\ncyber) and vibe-code-v1-1-1, which does name one but is pinned against\na re-grade in place. The fetcher refuses a mismatch at refresh time, which surfaces\nas a fetcher warning; this puts the same check on the Tests tab. Read\npast the board cache, so it is today's page.",
-   "line": 277,
-   "file": "test_source_versions.py",
-   "since": "2026-12-04T05:29:37Z",
-   "since_commit": "9f1c33bf6c3373bb9f453e23a4889a883772002e"
-  },
-  {
-   "test": "test_versions_scale_vals.TestValsSuperseded.test_no_pinned_board_is_superseded (slug='vibe-code')",
-   "kind": "failure",
-   "message": "AssertionError: None != '1.1' : https://www.vals.ai/benchmarks/vibe-code: the version selector labels 'vibe-code' None; fetch_vals.VERSIONS pins '1.1'",
-   "traceback": "Traceback (most recent call last):\n  File \"test_versions_scale_vals.py\", line 574, in test_no_pinned_board_is_superseded\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        versions.get(slug), pinned,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"{url}: the version selector labels {slug!r} {versions.get(slug)!r}; \"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"fetch_vals.VERSIONS pins {pinned!r}\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: None != '1.1' : https://www.vals.ai/benchmarks/vibe-code: the version selector labels 'vibe-code' None; fetch_vals.VERSIONS pins '1.1'\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 0.419,
-   "doc": "fetch_vals.VERSIONS pins boards whose slug names no revision, and\ntest_source_versions checks the stamped version still matches. That\npasses on a board Vals has *archived* in favour of a newer revision at\nanother slug: the old page keeps its stamp, so the pin holds while the\ncolumn stops tracking the current benchmark. Vals says so on the page\n-- an \"Archived Benchmark\" banner, and a version selector whose\nnewest entry is another slug. Fails on either.\n\nWhen it fails: the new revision lives at the slug the selector names.\nGive it a column (vibe_code_bench_1_1_1, say), add that slug to\nfetch_vals.BENCHMARKS (and VERSIONS if its slug names no revision\neither), and keep the old slug only if its column should keep filling\n-- as cyber-v1 does for CyberBench 1.0 and vibe-code for Vibe Code\nBench 1.1. A board kept that way goes in fetch_vals.ARCHIVED: its\nbanner is then expected, and what is checked instead is that the\nrevision superseding it is read too, under the version it is labelled\nwith.",
-   "line": 535,
-   "file": "test_versions_scale_vals.py",
-   "since": "2026-12-04T05:29:37Z",
-   "since_commit": "9f1c33bf6c3373bb9f453e23a4889a883772002e"
-  }
- ]
+ "failures": []
 }
