@@ -1,34 +1,3 @@
 {
-  "questions": [
-    {
-      "candidates": [],
-      "context": {
-        "known": 464,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "stealth/crouton-alpha"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "stealth/space-bunny-alpha"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'stealth/tinsel-alpha' to llm.json model",
-      "route": "update_openrouter_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/stealth/tinsel-alpha",
-      "subject": "stealth/tinsel-alpha",
-      "universe": "models"
-    }
-  ]
+  "questions": []
 }
