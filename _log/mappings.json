@@ -1,6 +1,4 @@
 {"entries": [
-{"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-5[high]", "value": "__closed_weights__"},
-{"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-5[low]", "value": "__closed_weights__"},
 {"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-5[medium]", "value": "__closed_weights__"},
 {"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-opus-5[xhigh]", "value": "__closed_weights__"},
 {"at": "2026-08-06T12:37:11Z", "by": "hand", "commit": "aa4e743", "previous": null, "route": "update_deepswe_mapping.py", "subject": "claude-sonnet-5[high]", "value": "__closed_weights__"},
@@ -3998,5 +3996,7 @@
 {"at": "2026-12-04T20:09:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47415687835", "subject": "thinkingmachines/Inkling-2-Small", "value": "inkling-2-small"},
 {"at": "2026-12-05T08:30:46Z", "by": "admin", "previous": null, "route": "update_kernelbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47499448145", "subject": "MiniMax M4", "value": "minimax-m4"},
 {"at": "2026-12-05T08:30:46Z", "by": "admin", "previous": null, "route": "update_kernelbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47499448145", "subject": "Qwen4 35B-A3B", "value": "qwen4-35b-a3b"},
-{"at": "2026-12-05T08:30:46Z", "by": "admin", "previous": null, "route": "update_tbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47499448145", "subject": "Amazon Ergo 1.0", "value": "amazon-ergo"}
+{"at": "2026-12-05T08:30:46Z", "by": "admin", "previous": null, "route": "update_tbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47499448145", "subject": "Amazon Ergo 1.0", "value": "amazon-ergo"},
+{"at": "2026-12-05T10:26:24Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47509350975", "subject": "ernie 5.5 flash preview", "value": "ernie-5-5-flash-preview"},
+{"at": "2026-12-05T10:26:24Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/47509350975", "subject": "qwen4-35b-a3b", "value": "qwen4-35b-a3b"}
 ]}
