@@ -140374,7 +140374,7 @@
         "browsecomp": 87.4,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": null,
+        "arena_webdev": 1613,
         "arena_agent": null,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -140504,7 +140504,7 @@
         "browsecomp": "2026-11-12",
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": null,
+        "arena_webdev": "2026-12-05",
         "arena_agent": null,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -140632,7 +140632,7 @@
         "browsecomp": "https://llm-stats.com/leaderboards/open-llm-leaderboard",
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": null,
+        "arena_webdev": "https://arena.ai/leaderboard/webdev",
         "arena_agent": null,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -140878,6 +140878,13 @@
             "date": "2026-11-12",
             "score": 87.4,
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+          }
+        ],
+        "arena_webdev": [
+          {
+            "date": "2026-12-05",
+            "score": 1613,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "aa_omniscience_1_1": [
@@ -151927,8 +151934,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": null,
-        "arena_agent": null,
+        "arena_webdev": 1563,
+        "arena_agent": -1.4,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -152064,8 +152071,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": null,
-        "arena_agent": null,
+        "arena_webdev": "2026-12-05",
+        "arena_agent": "2026-12-05",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -152199,8 +152206,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": null,
-        "arena_agent": null,
+        "arena_webdev": "https://arena.ai/leaderboard/webdev",
+        "arena_agent": "https://arena.ai/leaderboard/agent",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -152357,6 +152364,20 @@
             "date": "2026-12-04",
             "score": 1485,
             "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+          }
+        ],
+        "arena_webdev": [
+          {
+            "date": "2026-12-05",
+            "score": 1563,
+            "source": "https://arena.ai/leaderboard/webdev"
+          }
+        ],
+        "arena_agent": [
+          {
+            "date": "2026-12-05",
+            "score": -1.4,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "aa_omniscience_1_1": [

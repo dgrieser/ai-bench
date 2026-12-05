@@ -381,6 +381,21 @@
           "follows_url": false
         },
         {
+          "key": "arena_webdev",
+          "value": 1613,
+          "date": "2026-12-05",
+          "source": "https://arena.ai/leaderboard/webdev",
+          "rank": 2,
+          "rank_label": "the benchmark's own board",
+          "route": "update_arena_mapping.py",
+          "era": "unknown",
+          "why": "no release date to compare against",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
           "key": "aa_omniscience_1_1",
           "value": 5.8,
           "date": "2026-11-27",
@@ -501,16 +516,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_arena_mapping.py",
-          "route_kind": "mapping",
-          "subject": "ernie 5.5 flash preview",
-          "if_previous": null,
-          "source_url": "https://arena.ai/leaderboard/webdev",
-          "preview": true
-        }
-      ]
+      "queue": []
     },
     {
       "name": "ripple-65b-preview",
@@ -1656,16 +1662,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_arena_mapping.py",
-          "route_kind": "mapping",
-          "subject": "ernie 5.5 flash preview",
-          "if_previous": null,
-          "source_url": "https://arena.ai/leaderboard/webdev",
-          "preview": true
-        }
-      ]
+      "queue": []
     }
   ],
   "done": [
