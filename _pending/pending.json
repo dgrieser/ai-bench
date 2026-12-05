@@ -4,46 +4,88 @@
       "candidates": [
         {
           "confidence": "exact",
-          "option": "minimax-m4",
-          "reason": "exact to MiniMax M4, exact match"
+          "option": "ernie-5-5-flash-preview",
+          "reason": "exact to ernie 5.5 flash preview, exact match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m3",
-          "reason": "drop short code to a variant, substring match"
+          "option": "ernie-4-5-300b-a47b",
+          "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m2-5",
-          "reason": "drop short code to a variant, substring match"
+          "option": "step-5-preview",
+          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m2-7",
-          "reason": "drop short code to a variant, substring match"
+          "option": "glm-5-3-flash",
+          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m1-80k",
-          "reason": "drop short code to a variant, substring match"
+          "option": "step-3-5-flash",
+          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
         }
       ],
+      "context": {
+        "known": 447,
+        "mapped": {
+          "glm-5-3-flash": [
+            "glm-5.3-flash"
+          ],
+          "step-3-5-flash": [
+            "step-3.5-flash"
+          ],
+          "step-5-preview": [
+            "step 5 preview"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "ernie-5.0-preview (1022)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "ernie-5.0-preview (1203)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "ernie 5.1"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "ernie 5.0 (0110)"
+          }
+        ]
+      },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map KernelBench model 'MiniMax M4' to llm.json model",
-      "route": "update_kernelbench_mapping.py",
+      "question": "Map Arena model 'ernie 5.5 flash preview' to llm.json model",
+      "route": "update_arena_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://kernelbench.com/",
-      "subject": "MiniMax M4",
-      "universe": "models"
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "ernie 5.5 flash preview",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     },
     {
       "candidates": [
         {
           "confidence": "exact",
           "option": "qwen4-35b-a3b",
-          "reason": "exact to Qwen4 35B-A3B, exact match"
+          "reason": "exact to qwen4-35b-a3b, exact match"
         },
         {
           "confidence": "weak",
@@ -67,22 +109,32 @@
         }
       ],
       "context": {
-        "known": 39,
+        "known": 447,
         "mapped": {
+          "qwen3-5-35b-a3b": [
+            "qwen3.5-35b-a3b"
+          ],
           "qwen4-max": [
-            "Qwen 4 Max"
+            "qwen4-max"
           ]
         },
-        "siblings": []
+        "siblings": [
+          {
+            "mapped_to": [
+              "qwen4-max"
+            ],
+            "name": "qwen4-max"
+          }
+        ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map KernelBench model 'Qwen4 35B-A3B' to llm.json model",
-      "route": "update_kernelbench_mapping.py",
+      "question": "Map Arena model 'qwen4-35b-a3b' to llm.json model",
+      "route": "update_arena_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://kernelbench.com/",
-      "subject": "Qwen4 35B-A3B",
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "qwen4-35b-a3b",
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
@@ -116,26 +168,6 @@
       "source_url": "https://openrouter.ai/stealth/tinsel-alpha",
       "subject": "stealth/tinsel-alpha",
       "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "amazon-ergo",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Terminal-Bench model 'Amazon Ergo 1.0' to llm.json model",
-      "route": "update_tbench_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
-      "subject": "Amazon Ergo 1.0",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
     }
   ]
 }
