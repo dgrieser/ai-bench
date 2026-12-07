@@ -1,3 +1,16 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'KeepaceAI/MoveBench (overall)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "subject": "KeepaceAI/MoveBench (overall)",
+      "universe": "benchmarks"
+    }
+  ]
 }
