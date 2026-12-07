@@ -101,6 +101,11 @@ BENCHMARKS: dict[str, str] = {
     # never an OSWorld 2.0 column. The benchmark's own workbook outranks it,
     # so it only fills models the board does not list.
     "osworld": "osworld_verified",
+    # ScreenSpot-Pro (added 2026-12-07): its Official/Verified rows are the
+    # no-tools grounding score the column holds (GPT-6 Astra 92.7, the "no
+    # tools" figure of its launch table; Muse Glimmer 30B 75.4, its card's),
+    # so it overwrites a card or llm-stats self-report the way charxiv does.
+    "screenspot-pro": "screenspot_pro",
 }
 
 TRUSTED_STATUSES = {"official", "verified"}

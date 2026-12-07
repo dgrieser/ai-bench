@@ -149,6 +149,27 @@ class Readers(unittest.TestCase):
         )
 
 
+class VisionIndexBar(unittest.TestCase):
+    def test_vision_uses_its_own_bar_and_the_rest_the_shared_one(self) -> None:
+        import derive_indexes as di
+
+        bars = {index.key: di.evidence_bar(index) for index in di.INDEXES}
+        self.assertEqual(bars.pop("vision_index"), 0.10)
+        self.assertTrue(all(bar == di.MIN_SCORED_FRACTION for bar in bars.values()), bars)
+
+    def test_mmmu_pro_alone_clears_the_vision_bar(self) -> None:
+        """The bar exists so the MMMU Pro-only block stays ranked; it must sit
+        below that block's share and above a single minor member's."""
+        import derive_indexes as di
+
+        index = next(i for i in di.INDEXES if i.key == "vision_index")
+        weights = dict(index.contributing)
+        total = sum(weights.values())
+        self.assertGreater(weights["mmmu_pro"] / total, di.evidence_bar(index))
+        self.assertGreater(weights["osworld_verified"] / total, di.evidence_bar(index))
+        self.assertLess(weights["babyvision"] / total, di.evidence_bar(index))
+
+
 class EditFlag(unittest.TestCase):
     def run_edit(self, doc: dict, *args: str) -> tuple[int, dict, str]:
         with tempfile.TemporaryDirectory() as tmp:

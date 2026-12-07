@@ -60,6 +60,13 @@ class TestEveryBoardIsAnswered(unittest.TestCase):
             "livecodebench_v6": ("livecodebench-v6", "livecodebench"),
             "osworld_verified": ("osworld-verified", "osworld_verified"),
             "zerobench_tools": ("zerobench", "zerobench_tools"),
+            "babyvision": ("babyvision", "babyvision"),
+            "babyvision_tools": ("babyvision", "babyvision_tools"),
+            "charxiv_r_tools": ("charxiv-r", "charxiv_reasoning_tools"),
+            "mathvision": ("mathvision", "mathvision"),
+            "screenspot_pro": ("screenspot-pro", "screenspot_pro"),
+            "simplevqa": ("simplevqa", "simplevqa"),
+            "omnidocbench_1_5": ("omnidocbench-1.5", "omnidocbench_1_5"),
         }
         for label, (board, column) in expected.items():
             with self.subTest(label=label):
@@ -130,6 +137,70 @@ class TestZeroBenchToolsBoard(unittest.TestCase):
             self.assertEqual(
                 ls.board_scores("zerobench", label="zerobench_tools"), {"a": 0.458, "b": 0.51}
             )
+
+
+class TestVisionToolSplit(unittest.TestCase):
+    """The vision boards file plain and tool-assisted runs side by side; every
+    pair of columns splits them by one shared reading of the note. The notes
+    below are the boards' own (2026-12-07)."""
+
+    TOOL_NOTES = (
+        "With Python; average of 4 runs; Max reasoning effort",
+        "With tools. Self-reported on Hugging Face model card",
+        "BabyVision (w/ tools); Claude Code 2.1.285 harness",
+        "Pass@1; with tools; Claude Code harness",
+        "With code interpreter",
+        "w/ python",
+        "With CI (highest reported variant)",
+        "Thinking mode, with Python (cropping tool)",
+        "CharXiv Reasoning w/ Tools; temp=1.0 top_p=0.95",
+        "CharXiv Reasoning (1,000 validation questions). With Python tools: 88.3%. Without",
+        "GUI grounding. Adaptive thinking at max effort with Python tools: 87.9%. Without tools: 82.3%.",
+        "With search",
+    )
+    PLAIN_NOTES = (
+        None,
+        "",
+        "Official Table 2; think-high; Pass@1",
+        "ScreenSpot Pro (no tools). Official GPT-6 Astra launch table.",
+        "ScreenSpot Pro original (without Python). Vendor model card (original/with Python 76.5/87.7).",
+        "Charxiv RQ original (without Python). Vendor model card (original/with Python 85.6/89.1).",
+        "Vendor model card; Inkling effort=0.99; reasoning questions without Python.",
+        "No tools unless specified",
+        "temp=1.0 top_p=0.95; 164K context; shorter side >=1.5K px",
+    )
+
+    def test_tool_columns_keep_only_tool_runs(self) -> None:
+        for label in ("babyvision_tools", "charxiv_r_tools"):
+            for note in self.TOOL_NOTES:
+                with self.subTest(label=label, note=note):
+                    self.assertTrue(ls.board_row_kept(label, note))
+            for note in self.PLAIN_NOTES:
+                with self.subTest(label=label, note=note):
+                    self.assertFalse(ls.board_row_kept(label, note))
+
+    def test_plain_columns_drop_tool_runs(self) -> None:
+        for label in ("babyvision", "mathvision", "screenspot_pro", "simplevqa"):
+            for note in self.TOOL_NOTES:
+                with self.subTest(label=label, note=note):
+                    self.assertFalse(ls.board_row_kept(label, note))
+            for note in self.PLAIN_NOTES:
+                with self.subTest(label=label, note=note):
+                    self.assertTrue(ls.board_row_kept(label, note))
+
+    def test_omnidocbench_drops_edit_distance_and_other_releases(self) -> None:
+        for note in (
+            "Model Card Table 8; OmniDocBench 1.5 overall edit distance.",
+            "OmniDocBench. Average normalized edit distance 0.109 (inverted to 1-0.109=0.891 for score).",
+            "OmniDocBench document parsing average error rate 0.125 inverted to normalized score 0.875",
+            "Average edit distance",
+            "OmniDocBench v1.6 overall",
+        ):
+            with self.subTest(note=note):
+                self.assertFalse(ls.board_row_kept("omnidocbench_1_5", note))
+        for note in (None, "", "Image", "High reasoning."):
+            with self.subTest(note=note):
+                self.assertTrue(ls.board_row_kept("omnidocbench_1_5", note))
 
 
 class TestTruncatedResponses(unittest.TestCase):
