@@ -20,10 +20,25 @@ carries three tables and only the first is the maintainers' own run:
                                board has since moved off. Its models all appear
                                on the official board too.
 
-Reading the provider table would be the same mistake ``update.py`` already
-makes nowhere else: the Hugging Face ingest is fill-only precisely because
-model cards report the flattered variant, and this table *is* those cards. The
-table is therefore selected by id and everything else on the page ignored.
+Reading the provider table into ``zerobench`` would be the same mistake
+``update.py`` already makes nowhere else: the Hugging Face ingest is fill-only
+precisely because model cards report the flattered variant, and this table
+*is* those cards. The official table is therefore selected by id for that
+column and everything else on the page ignored.
+
+The provider table does feed one column of its own, ``zerobench_tools``
+(``--table tools``): the **pass@5 with-tools** run on the 100 main questions,
+which no official board publishes and which is what labs lead with today --
+Kimi, DeepSeek, Qwen, Tencent and Meta all print it, every one of them as
+pass@5. Only rows whose label says ``w/ tools`` and whose pass@5 cell holds a
+number are read; a with-tools pass@1 (Seed2.1's, Kimi K2.5's) is a different
+budget and stays out, and so does every no-tools row. The tool harness is each
+publisher's own -- a Python sandbox, Claude Code, a containerised coding+GUI
+environment -- so the column compares models under "tools allowed", not under
+one harness. Several publishers report the same model (GPT-5.6 Sol reads 35.0
+in Kimi K3's report and 54.6 in Meta's post); the best of them is kept, the
+rule OSWorld 2.0 already applies to a model's published settings. Each row
+keeps the page it links as ``source`` so a reader can find the original.
 
 The column is **pass@1 on the 100 main questions**. The 334 subquestions are a
 different, three-to-four-times-easier question set; the official board does not
@@ -66,6 +81,22 @@ OFFICIAL_TABLE_ID = "sortableTable"
 # assumed: the provider table starts "Model | pass@1 | pass@5" too, so a page
 # that renamed its ids would otherwise be read straight into the column.
 EXPECTED_HEADER = ("model", "pass@1", "pass@5", "pass^5")
+
+# The maintainers' table of externally reported numbers, read for the
+# with-tools column only (--table tools). Its first three columns are the main
+# questions' pass@1 and pass@5; the fourth is the subquestions' pass@1.
+PROVIDER_TABLE_ID = "sortableTableProvider"
+PROVIDER_EXPECTED_HEADER = ("model", "pass@1", "pass@5", "pass@1", "source", "notes")
+
+# What each --table reads, and the column it feeds in llm.json.
+TABLES = {"official": "zerobench", "tools": "zerobench_tools"}
+
+# "w/ tools", "with tools", "w/ python": the run allowed tools. A bare "w/
+# fallback" (Kimi's note that the comparison model fell back to another
+# setting) is not a tool and is dropped from the key the same way.
+_WITH_TOOLS_RE = re.compile(r"\b(?:w/|with)\s*(?:tools?|python)\b", re.IGNORECASE)
+_RUN_NOTE_RE = re.compile(r"\b(?:w/|with)\s*(?:tools?|python|fallback)\b", re.IGNORECASE)
+_HREF_RE = re.compile(r"""href\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 
 HEADERS = {
     "User-Agent": (
@@ -168,22 +199,27 @@ def normalize_model(raw: str) -> str:
     return re.sub(r"\s+", " ", without).strip().lower()
 
 
-def select_official_table(page_html: str) -> str:
-    """Body of the maintainers' own leaderboard.
+def select_table(page_html: str, table_id: str) -> str:
+    """Body of the table with this id.
 
-    Raises if the id is gone rather than falling back to another table: the two
-    it would fall back to are externally reported numbers and a retired
-    protocol, and either would look like a routine refresh.
+    Raises if the id is gone rather than falling back to another table: every
+    table on the page opens with the same "Model | pass@1 | pass@5" header, so
+    a neighbour would look like a routine refresh.
     """
     stripped = _SCRIPT_RE.sub(" ", page_html)
     for match in _TABLE_RE.finditer(stripped):
         opening = stripped[match.start() : match.start(1)]
-        if re.search(rf'id\s*=\s*["\']{re.escape(OFFICIAL_TABLE_ID)}["\']', opening):
+        if re.search(rf'id\s*=\s*["\']{re.escape(table_id)}["\']', opening):
             return match.group(1)
     raise ValueError(
-        f"No <table id={OFFICIAL_TABLE_ID!r}> on {URL} — the page layout changed; "
-        "refusing to guess which of its tables is the maintainers' own run."
+        f"No <table id={table_id!r}> on {URL} — the page layout changed; "
+        "refusing to guess which of its tables is which."
     )
+
+
+def select_official_table(page_html: str) -> str:
+    """Body of the maintainers' own leaderboard."""
+    return select_table(page_html, OFFICIAL_TABLE_ID)
 
 
 def parse_rows(table_body: str) -> list[dict]:
@@ -216,6 +252,117 @@ def parse_rows(table_body: str) -> list[dict]:
             "the columns changed; refusing to read a column whose metric is unknown."
         )
     return rows
+
+
+def is_with_tools(raw: str) -> bool:
+    """Whether a provider-table label says the run allowed tools."""
+    return bool(_WITH_TOOLS_RE.search(raw))
+
+
+def normalize_provider_model(raw: str) -> str:
+    """Mapping key of a provider-table label: the run notes dropped first.
+
+    "Kimi K3.1 Pro (max, w/ tools)" -> "kimi k3.1 pro",
+    "Claude Opus 5.5 (max, w/ fallback, w/ tools)" -> "claude opus 5.5",
+    "DeepSeek-V4.1-Flash-1017 (w/ tools)" -> "deepseek v4.1 flash 1017".
+    """
+    cleaned = _RUN_NOTE_RE.sub(" ", raw)
+    # Separators left stranded by the notes: "(max, , )" -> "(max)", "( )" -> "".
+    cleaned = re.sub(r"\(\s*[,\s]*\)", " ", cleaned)
+    cleaned = re.sub(r"\(\s*[,\s]+", "(", cleaned)
+    cleaned = re.sub(r"[,\s]+\)", ")", cleaned)
+    # This table puts the effort in a parenthetical every time, so -- unlike
+    # normalize_model() -- nothing outside one is taken for an effort: "Max"
+    # in "Qwen3.8-Max" is the model's name, not a reasoning setting.
+    without, setting = split_effort(re.sub(r"\s+", " ", cleaned).strip())
+    if setting is not None and not is_run_setting(setting):
+        without = f"{without} {setting}"
+    without = re.sub(r"[-_,/]", " ", without)
+    return re.sub(r"\s+", " ", without).strip().lower()
+
+
+def parse_provider_rows(table_body: str) -> list[dict]:
+    """Rows of the externally-reported table: label, both main-set cells, source.
+
+    The header is checked like the official one's: the table carries two
+    pass@1 columns (main and subquestions), so a reordered header would put
+    the subquestion score where the main one is read.
+    """
+    header: list[str] = []
+    rows: list[dict] = []
+    for tr in _TR_RE.findall(table_body):
+        raw_cells = _CELL_RE.findall(tr)
+        cells = [_text(cell) for cell in raw_cells]
+        if not cells:
+            continue
+        if not header:
+            candidate = tuple(cell.lower() for cell in cells)
+            if candidate[: len(PROVIDER_EXPECTED_HEADER)] == PROVIDER_EXPECTED_HEADER:
+                header = list(candidate)
+            continue
+        if len(cells) < len(PROVIDER_EXPECTED_HEADER) or not cells[0]:
+            continue
+        href = _HREF_RE.search(raw_cells[4])
+        rows.append(
+            {
+                "raw": cells[0],
+                "pass_1": cells[1],
+                "pass_5": cells[2],
+                "source": html.unescape(href.group(1)) if href else None,
+                "source_label": cells[4],
+                "notes": cells[5],
+            }
+        )
+    if not header:
+        raise ValueError(
+            f"No header row {PROVIDER_EXPECTED_HEADER} in the {PROVIDER_TABLE_ID!r} table "
+            f"on {URL} — the columns changed; refusing to read a column whose metric is unknown."
+        )
+    return rows
+
+
+def get_tools_scores() -> list[dict]:
+    """Return one dict per pass@5 with-tools row of the externally-reported table.
+
+    Keys: model (normalized base), raw, score (pass@5 % on the 100 main
+    questions), metric ("pass@5"), source (the page the row links),
+    source_label, notes, rank. A model reported by several publishers keeps
+    one row per publisher; update.py keeps the best.
+    """
+    print(f"Fetching {URL} (externally reported, with tools) ...", file=sys.stderr)
+    rows = parse_provider_rows(select_table(fetch_html(), PROVIDER_TABLE_ID))
+
+    kept: list[dict] = []
+    for row in rows:
+        if not is_with_tools(row["raw"]):
+            continue
+        match = _SCORE_RE.match(row["pass_5"].strip())
+        if not match:
+            continue
+        kept.append(
+            {
+                "model": normalize_provider_model(row["raw"]),
+                "raw": row["raw"],
+                "score": round(float(match.group(1)), 2),
+                "metric": "pass@5",
+                "source": row["source"],
+                "source_label": row["source_label"],
+                "notes": row["notes"],
+            }
+        )
+
+    if not kept:
+        raise ValueError(
+            f"No pass@5 with-tools rows in the {PROVIDER_TABLE_ID!r} table on {URL} — "
+            "the page layout changed; refusing to report an empty table."
+        )
+    print(f"  parsed {len(kept)} with-tools rows", file=sys.stderr)
+    check_percentages(kept, URL)
+
+    kept.sort(key=lambda r: -r["score"])
+    for i, entry in enumerate(kept, 1):
+        entry["rank"] = i
+    return kept
 
 
 def get_scores() -> list[dict]:
@@ -266,20 +413,33 @@ def parse_args() -> argparse.Namespace:
         "--format",
         choices=["table", "json", "names"],
         default="table",
-        help="Output format (default: table).",
+        help="Output format (default: table). names lists both tables' model "
+        "names: the two share one name mapping.",
+    )
+    parser.add_argument(
+        "--table",
+        choices=sorted(TABLES),
+        default="official",
+        help="official: the maintainers' own board, pass@1, no tools (zerobench). "
+        "tools: the externally-reported table's pass@5 with-tools rows (zerobench_tools).",
     )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    scores = get_scores()
+    if args.format == "names":
+        # One name mapping serves both columns, so the mapping updater has to
+        # be offered every name either table can feed.
+        names = {entry["model"] for entry in get_scores()}
+        names.update(entry["model"] for entry in get_tools_scores())
+        for name in sorted(names):
+            print(name)
+        return 0
 
+    scores = get_tools_scores() if args.table == "tools" else get_scores()
     if args.format == "json":
         print(json.dumps(scores, ensure_ascii=False))
-    elif args.format == "names":
-        for name in sorted({entry["model"] for entry in scores}):
-            print(name)
     else:
         col_widths = [
             max(len("MODEL"), max((len(e["model"]) for e in scores), default=0)),
@@ -294,7 +454,7 @@ def main() -> int:
                     entry["model"],
                     str(entry["score"]),
                     entry["raw"],
-                    entry["sampling"] or "",
+                    entry.get("sampling") or entry.get("source_label") or "",
                 )
             )
     return 0

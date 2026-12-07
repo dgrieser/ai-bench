@@ -534,6 +534,11 @@ current address.
 ./edit.py -m devstral-2 --swe-bench-verified=72.2 \
           --score-date=2026-08-06 --score-url=https://example.com/leaderboard
 
+# ... and whether it takes images, where no source says so or one has it
+# wrong (--pin keeps the answer through every refresh; see Vision Field)
+./edit.py -m mai-code-2 --vision=no
+./edit.py -m bonsai-2-27b --vision=yes --pin
+
 # ... and a VRAM figure, where Spheron's is plainly wrong. The Spheron reading
 # it replaces is pinned in spheron-vram-overrides.json and ignored until
 # Spheron reports another (see GPU Fit Filter and Hosting Presets)
@@ -1431,12 +1436,13 @@ already get, applied consistently:
 
 ### Vision
 
-Four columns are multimodal: **MMMU Pro** (`mmmu_pro`), which Artificial
-Analysis runs itself, plus three assembled the same way the tool-use columns are.
+Five columns are multimodal: **MMMU Pro** (`mmmu_pro`), which Artificial
+Analysis runs itself, plus four assembled the same way the tool-use columns are.
 
 | Column | Leading source | Gap fillers |
 | --- | --- | --- |
 | **ZeroBench** (`zerobench`) | `fetch_zerobench.py`, the maintainers' own board | evals.report's `zerobench` table, then Hugging Face model cards |
+| **ZeroBench (tools)** (`zerobench_tools`) | `fetch_zerobench.py --table tools`, the maintainers' externally-reported table | llm-stats' `zerobench` board (pass@5 with-tools notes only), then Hugging Face model cards |
 | **MathVista-mini** (`mathvista_mini`) | evals.report's `mathvista` table | Hugging Face model cards |
 | **CharXiv Reasoning** (`charxiv_reasoning`) | Hugging Face model cards | evals.report's `charxiv` table, where it also overwrites |
 
@@ -1467,6 +1473,27 @@ rows it does not reach. It paid off immediately on the rows it does: the board
 has Maverick at 0.4 and Scout at 1.6 where evals.report reports 0.0 for both,
 and it is the only source that carries the 2026-H2 frontier field at all.
 
+The externally reported table does have one use, and since 2026-12 it is read
+for it: the **with-tools** run. Labs no longer lead with ZeroBench's no-tools
+pass@1. Kimi, DeepSeek, Qwen, Tencent and Meta all print the 100 main questions
+**with tools at pass@5**, and that run has no official board at all. So it gets
+its own column, `zerobench_tools`, fed by `fetch_zerobench.py --table tools`.
+That reads the same page's `sortableTableProvider` by id, and only the rows whose
+label says `w/ tools` and whose pass@5 cell holds a number. A with-tools pass@1
+(Seed2.1, Kimi K2.5) is a different budget and stays out, and so does every
+no-tools row. The table lists a model once per publisher, and the harnesses
+differ: Claude Opus 5.5 reads 63.5 in Tencent's Jupyter sandbox and 61.0 under
+Kimi's Python tools, and GPT-5.6 Sol 35.0 in Kimi K3's report but 54.6 in Meta's
+coding-and-GUI container. The best row is kept, the rule OSWorld 2.0 applies to a
+model's published settings. That makes the column "tools allowed", not one
+harness, and its description says so. The page still ranks as the benchmark's
+own site for it. The maintainers annotate every row's harness, sampling and
+provenance, which the raw cards feeding the same column never do. llm-stats'
+`zerobench` board fills behind it, but only rows whose note states both `pass@5`
+and tools or Python (`BOARD_METHOD_FILTERS`). That board mixes pass@1 and pass@5,
+tools and none, and two scales: Seed 1.8 is stored as 11.0 beside DeepSeek's
+0.51, so such rows are read through `normalized_score`.
+
 CharXiv is the far end of the same problem, and the reason its order is
 inverted. Its board is a plain CSV
 (`charxiv.github.io/data/val_result.csv`, 96 rows, 68 of them open-weight) and
@@ -1483,13 +1510,21 @@ labels agree, and all of them are sharper than the tool-use pair above, because
 `update.py`'s Hugging Face ingest keeps the **best** value when several labels
 alias one key:
 
-- **ZeroBench is pass@1 on the 100 main questions.** `ZEROBench` and
-  `ZeroBench` map onto `zerobench`. `ZEROBench_sub` (the 334 subquestions) is a
-  different question set, three to four times higher on the same card;
-  `ZeroBench (pass@5)` and `ZeroBench (w/ tools)` are the same questions on a
-  larger budget, which on a near-zero benchmark roughly doubles the number —
-  kimi-k2-5 reports 9.0 plain against 11.0 with tools. All three stay unmapped,
-  or best-wins would hand the column the flattered variant.
+- **ZeroBench is pass@1 on the 100 main questions, and its tools run is
+  pass@5.** `ZEROBench`, `ZeroBench` and Kimi's `ZeroBench_main (avg@5 /
+  pass@5)` map onto `zerobench`. Kimi's cell reads "29.8 / 39.0", and its first
+  number is the mean pass@1 over five samplings, the official board's own
+  protocol. `ZeroBench-main w/ tools (Pass@5)`, `ZeroBench-main (w/tools)` and
+  `ZeroBench_main w/ python (pass@5)` map onto `zerobench_tools`. Some labels
+  stay unmapped, or best-wins would hand a column the flattered variant:
+  - `ZEROBench_sub` (the 334 subquestions) is a different question set, three
+    to four times higher on the same card.
+  - `ZeroBench (pass@5)` is pass@5 *without* tools, a budget neither column
+    holds.
+  - `ZeroBench (w/ tools)` is Kimi K2.5's with-tools *pass@1*, 9.0 plain
+    against 11.0.
+  - Inkling's `ZeroBench (main) original / with Python` packs two runs into one
+    cell and names no pass@k.
 - **MathVista is always testmini.** Every card reporting it reports the
   1,000-example split whether or not the label says so, so `MathVista`,
   `MathVista (mini)`, `MathVista mini`, `MathVista_MINI` and `Mathvista(mini)`
@@ -3576,7 +3611,7 @@ the two thirds of the table it leaves blank, and by separating the frontier once
 general capability stops explaining the ranking.
 
 Contributing benchmarks and why they carry the weight they do (total group
-weight **3.20**):
+weight **3.75**):
 
 | Benchmark | Weight | Rationale |
 | --- | --- | --- |
@@ -3584,6 +3619,7 @@ weight **3.20**):
 | OSWorld-Verified | 0.7 | The highest-value *measurement* here and the least redundant member: mean Spearman **0.86** against the other four, including the group's weakest link at 0.80 with ZeroBench. A GUI agent driving a real Ubuntu desktop from screenshots is the only visual **agency** in the table, the Verified revision exists to repair task graders that were mis-scoring the original, and and its head is live — 4.9 points between first and fifth against a 65.9 median, where ZeroBench's 10.0 sits on a benchmark whose entire observed range is 20 points. On design it would earn 0.85-0.90. It is discounted a full tier for two things it cannot currently do: **15 scored models from 5 creators**, the second-thinnest coverage of the five; and provenance no better than the coverage — only 4 of those 15 values come from the official board, 9 are card self-reports, and on a benchmark whose score moves with the step budget (this column takes the Foundation E2E GUI subset at a 100-step cap) mixing harnesses inside one comparison-ranked column is the trust hazard the weight scale exists to price. The weight is not load-bearing: moving it between 0.6 and 0.8 shifts the ranked field a mean of under one place and never touches the top three. |
 | MathVista-mini | 0.35 | The saturated member, and the most redundant. Median **86.0**, p75 87.4, best 90.3 — the entire top of the field is packed inside three points, and **2.9 points** separate first from fifth, the flattest head anywhere in this index. It is also mean Spearman **0.94** against the other four, including **0.96 with MMMU Pro** and 0.97 with ZeroBench, so most of its vote is already cast by members that measure more. Public since 2023, so it carries the contamination profile three years of exposure buys, and 12 of its 14 values are card self-reports. Kept because the mid-field is where it still separates models — the coverage-backbone role GPQA Diamond plays at 0.30 in the [Knowledge index](#knowledge-index). |
 | ZeroBench | 0.35 | The opposite failure mode, which is why it lands on the same rung rather than above it. Its *design* is the best in the group: 100 hand-crafted multi-step questions built so that nothing solves them, which makes it the one member structurally immune to the saturation MathVista is already suffering. Its *measurement* is the weakest. Median **3.0**, best 12.0, three models tied at 0.0 — and at 100 questions the binomial standard error near p = 0.1 is about 3 points, so the whole observed 0-12 range is a few standard errors wide and a single question moves a rank. 11 scored models from 3 creators, 9 of them card self-reports. It is a headroom sentinel that will earn weight as models climb, not a discriminator today. Its exposure to a flattered variant slipping in through `update.py`'s best-value-wins Hugging Face ingest is handled in the benchmark-name mapping — see [Vision](#vision) above. |
+| ZeroBench (tools) | 0.35 | Added 2026-12-07. The same 100 questions at **pass@5 with a code tool**, which is the figure labs actually publish. It sits on pass@1's rung for the opposite trade. Its range is live: **14.0-65.3** across 14 tracked models, against 0-43 for pass@1. Nine of the 14 have no pass@1 score, so it carries ZeroBench's design to models the pass@1 column never reaches. Most values come from the maintainers' own externally-reported table, which links each source, and the rest from llm-stats' with-tools rows. Against that, the tool harness is each lab's own, and pass@5 rewards sampling as much as sight. Both keep it off the 0.7 rung. Adding it moves the ranked field a mean of about one place: `gpt-6-1-sol` rises 5→3, `deepseek-v4-1-flash-1017` 21→16 and `qwen3-8-2-4t-a95b` falls 7→11. |
 | CharXiv Reasoning | 0.35 | The same rung as the two small members, for the opposite reason to either: the *column* is the second best in the group and the *provenance* the weakest. It is the *second-widest* member — **21 scored models across 7 creators**, against ZeroBench's 16, OSWorld's 15 and MathVista's 14 — and the only one that is neither saturated nor at the floor: median **78.1**, best 89.4, worst 41.3, and **8.6 points** between first and fifth, a head as live as ZeroBench's on a scale that actually resolves. Mean Spearman **0.89** against the other four, below MathVista's 0.94 and ZeroBench's 0.92, and **0.88 with MMMU Pro** where MathVista is 0.96 — so it re-votes less of the anchor than either. It also measures something no other member does: reading quantities off the figures of a real paper, which is the one visual task the models in this table are actually pointed at for work. What holds it to 0.35 is everything about where the numbers come from. **18 of the 21 are lab self-reports** and only one is a vetted run (an evals.report Verified row); **12 of the 21 are one creator's** release family, so the column ranks Qwen against Qwen over two thirds of its field; the benchmark's own leaderboard is frozen at the 2024-25 field and cannot check any of it; and the same question set is published in two other forms — a descriptive split and a code-interpreter run — that a card may report under a near-identical label, worth 6 to 34 points, which is why one aggregator that carries it is deliberately not read (see [Vision](#vision) above). |
 | OSWorld 2.0 2026.06.24 | 0.15 | The floor, as a sentinel rather than a discriminator. On design it is the strongest agency measurement in the table: 108 long-horizon workflows, each taking a skilled human a median of about 1.6 hours, graded on full completion at a 500-step budget, where the best official run finishes about a fifth of the tasks and open-weight models a twentieth. That makes it the one member with real headroom at the top. Today it measures almost nothing here. Only release 2026.06.24 (`osworld_2_0_2026_06_24`) is aggregated (see [the revision table](#benchmarks-that-publish-more-than-one-revision)): 2026.08.08 scores two closed models, and the vendor column mixes binary and partial scores. 2026.06.24 scores **2 tracked models, tied at 4.6** (`minimax-m3` and `kimi-k2-6`). That is one comparison, a tie, between two models MMMU Pro and OSWorld-Verified already compare, and all it does is pull their values together. It moves nobody a rank at 0.15, or at anything up to 0.7, so the weight is not load-bearing. What the floor buys is that the release keeps counting as its field grows. Re-price it then; on design it would sit next to OSWorld-Verified. |
 | OSWorld 2.0 2026.08.08 | 0.15 | The same official cell — binary accuracy, full set, 500 steps — on the first re-release, at the floor for the same reason. It scores **2 tracked models** (`claude-opus-5` 31.4 over `gpt-5-6-sol` 27.3), both closed and both already ranked through MMMU Pro, so it is one comparison. Re-price it with 2026.06.24 once either release has a field. |
@@ -4430,6 +4466,46 @@ missing or came from a repo or by hand — an AA reading could not be replaced, 
 asking would cost a request for nothing. Closed reference models are skipped on
 every path. `_pending/mappings.json` lists `license` under the route that
 supplied it in `contributions`, beside the scores and Spheron's VRAM.
+
+## Vision Field
+
+The table's **Vision** column (next to Params and Context), the model page's
+and comparison view's **Vision** row and the CSV export read `vision`
+(`true` / `false` / `null`) and `vision_source` off each model: whether the
+model takes **images as input** at all. Only input counts. A model that only
+generates images, or reads audio but no stills, is a `false`. `_vision.py`
+holds the rules, and `test_vision.py` pins them.
+
+The ladder works like the [licence's](#license-field), decided by the page in
+`vision_source`:
+
+| Rank | Source | Read from |
+| --- | --- | --- |
+| pinned | **By hand, pinned** | `edit.py --vision yes\|no --pin`. Stored as `vision_source: "pinned"` and never replaced by a refresh. This is for a source that has it wrong. |
+| 0 | **Artificial Analysis** | The model page's `inputModalityImage`, read in the AA pass beside the licence. AA serves each model through the vendor's API and states the modalities that API accepts. |
+| 1 | **OpenRouter** | The catalogue's `architecture.input_modalities` (`/api/v1/models`). A model counts as vision-capable when any of its catalogue variants takes an `image`. |
+| 2 | **llm-stats** | The leaderboard record's `multimodal` flag. |
+| 3 | **The weights repo** | The Hugging Face API record of the row's `url`. `image-text-to-text`, `any-to-any`, `video-text-to-text` and their kin as pipeline tag or tag mean yes. So does an `mmproj` file, which is a GGUF repo's vision projector: such repos are usually tagged `text-generation` even though llama.cpp reads images with them. A plain `text-generation` repo with neither means no. |
+| 4 | **By hand** | `edit.py --vision yes\|no` or `add.py --vision`. Credited to nobody, so it only seeds the field until a source answers. `add.py` reads the repo when no flag is given. |
+
+A source replaces a value from its own rung or below, never one from above.
+Nothing is overwritten with null. `update.py` writes AA's answer in the AA pass
+and then runs `fill_vision()` for the other three; `--skip-vision` skips that
+fill. The result does not depend on the order the sources run in.
+
+On the first fill (2026-12-07), 217 of 220 models got an answer: 193 from AA,
+5 from OpenRouter, 4 from llm-stats and 15 from the weights repo. Three
+remain blank because no source lists them: `atria-dawn-preview`,
+`mai-code-2` and `mai-code-2-flash`. The cross-check is worth knowing:
+
+- Where sources disagree, the higher rung is usually right. llm-stats flags
+  `glm-4-6`, `glm-4-7` and `grok-2-1212` as multimodal, but they are text-only
+  (their vision siblings are separate models).
+- Three models carry a vision score with `vision: false`: `glm-4-7-flash` and
+  `mimo-v2-5-pro` (AA's own MMMU Pro runs) and `qwen3-8-2-4t-a95b` (Qwen3.8
+  Max's MMMU Pro and OSWorld, filed here by the mappings' convention). AA, the
+  repo's `*ForCausalLM` architecture and OpenRouter all agree the weights are
+  text-only. The flag follows the weights, so these stay `false` unless pinned.
 
 ## GPU Fit Filter and Hosting Presets
 

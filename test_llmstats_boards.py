@@ -59,6 +59,7 @@ class TestEveryBoardIsAnswered(unittest.TestCase):
             "deepswe_1_1": ("deepswe-1.1", "deepswe_1_1"),
             "livecodebench_v6": ("livecodebench-v6", "livecodebench"),
             "osworld_verified": ("osworld-verified", "osworld_verified"),
+            "zerobench_tools": ("zerobench", "zerobench_tools"),
         }
         for label, (board, column) in expected.items():
             with self.subTest(label=label):
@@ -92,6 +93,43 @@ class TestAuditBoardFilters(unittest.TestCase):
         for note in (None, "Claude Code harness", "Best of Claude Code and mini-SWE-agent"):
             with self.subTest(note=note):
                 self.assertTrue(ls.board_row_kept("deepswe_1_1", note))
+
+
+class TestZeroBenchToolsBoard(unittest.TestCase):
+    """ZeroBench's llm-stats board mixes four runs; the column is one of them."""
+
+    def test_keeps_pass5_with_tools_notes(self) -> None:
+        for note in (
+            "Pass@5; ZeroBench-main with tools. Self-reported on Hugging Face model card",
+            "Main split with Python; pass@5; 5 runs",
+            "Thinking mode, with Python, pass@5",
+            "ZeroBench-main (with tools, pass@5)",
+        ):
+            with self.subTest(note=note):
+                self.assertTrue(ls.board_row_kept("zerobench_tools", note))
+
+    def test_drops_pass1_no_tools_and_unstated_budget(self) -> None:
+        for note in (
+            None,
+            "",
+            "Official Table 2; think-high; Pass@1",   # pass@1, no tools
+            "Main split; pass@5; 5 runs",              # pass@5, no tools
+            "HF model card; xhigh. ZeroBench (w/ tools) 50.0.",  # tools, no budget
+        ):
+            with self.subTest(note=note):
+                self.assertFalse(ls.board_row_kept("zerobench_tools", note))
+
+    def test_a_percentage_scale_row_is_read_through_normalized_score(self) -> None:
+        rows = {"models": [
+            {"model_id": "a", "score": 45.8, "normalized_score": 0.458,
+             "analysis_method": "with tools, pass@5"},
+            {"model_id": "b", "score": 0.51, "normalized_score": 0.51,
+             "analysis_method": "Pass@5; with tools"},
+        ]}
+        with mock.patch.object(ls, "fetch_json", return_value=rows):
+            self.assertEqual(
+                ls.board_scores("zerobench", label="zerobench_tools"), {"a": 0.458, "b": 0.51}
+            )
 
 
 class TestTruncatedResponses(unittest.TestCase):

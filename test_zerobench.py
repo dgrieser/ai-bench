@@ -158,5 +158,85 @@ class ReadsTheMetric(unittest.TestCase):
         )
 
 
+def provider_row(model: str, pass_1: str, pass_5: str, source: str = "Kimi K3.1 Pro model card") -> str:
+    return (
+        f"<tr><td>{model}</td><td>{pass_1}</td><td>{pass_5}</td><td>-</td>"
+        f'<td class="lb-source"><a href="https://example.org/{len(model)}">{source}</a></td>'
+        "<td>Python tools; averaged over 5 runs.</td></tr>"
+    )
+
+
+PROVIDER_HEADER = (
+    "<tr><th></th><th>Main questions (100)</th><th>Subquestions (334)</th></tr>"
+    "<tr><th>Model</th><th>pass@1</th><th>pass@5</th><th>pass@1</th>"
+    "<th>Source</th><th>Notes</th></tr>"
+)
+
+TOOLS_TABLE = (
+    f'<table id="{zb.PROVIDER_TABLE_ID}">'
+    + PROVIDER_HEADER
+    + provider_row("Kimi K3.1 Pro (max, w/ tools)", "-", "63.0")
+    + provider_row("Claude Opus 5.5 (max, w/ fallback, w/ tools)", "-", "61.0")
+    + provider_row("Qwen3.8-Max (w/ tools)", "-", "49.0", "Qwen3.8 release")
+    # No tools: pass@5 without tools is neither column's.
+    + provider_row("Kimi K3.1 Pro (max)", "29.8 †", "39.0")
+    # With tools but pass@1 only: a different budget.
+    + provider_row("Seed2.1 Pro (w/ tools)", "22.0", "-", "Seed2.1 model card")
+    + "</table>"
+)
+
+TOOLS_PAGE = f"<html><body>{OFFICIAL}{TOOLS_TABLE}{RELEASE}</body></html>"
+
+
+def tools_scores(page: str) -> list[dict]:
+    with mock.patch.object(zb, "fetch_html", return_value=page):
+        return zb.get_tools_scores()
+
+
+class ReadsTheWithToolsTable(unittest.TestCase):
+    def test_only_pass5_with_tools_rows_are_read(self):
+        by_model = {e["model"]: e["score"] for e in tools_scores(TOOLS_PAGE)}
+        self.assertEqual(
+            by_model, {"kimi k3.1 pro": 63.0, "claude opus 5.5": 61.0, "qwen3.8 max": 49.0}
+        )
+
+    def test_every_row_is_pass5_and_keeps_its_source(self):
+        rows = tools_scores(TOOLS_PAGE)
+        self.assertEqual({e["metric"] for e in rows}, {"pass@5"})
+        kimi = next(e for e in rows if e["model"] == "kimi k3.1 pro")
+        self.assertTrue(kimi["source"].startswith("https://example.org/"))
+        self.assertEqual(kimi["source_label"], "Kimi K3.1 Pro model card")
+
+    def test_the_official_board_never_reads_the_tools_table(self):
+        self.assertNotIn(63.0, [e["score"] for e in scores(TOOLS_PAGE)])
+
+    def test_a_model_named_max_keeps_its_name(self):
+        # "Max" is Qwen3.8-Max's name here, not an effort: the provider table
+        # puts every effort in a parenthetical.
+        self.assertEqual(zb.normalize_provider_model("Qwen3.8-Max (w/ tools)"), "qwen3.8 max")
+        self.assertEqual(
+            zb.normalize_provider_model("Claude Opus 5.5 (max, w/ fallback, w/ tools)"),
+            "claude opus 5.5",
+        )
+        self.assertEqual(
+            zb.normalize_provider_model("DeepSeek-V4.1-Flash-1017 (w/ tools)"),
+            "deepseek v4.1 flash 1017",
+        )
+
+    def test_a_reordered_header_stops_the_read(self):
+        # Swapping the main and subquestion pass@1 columns would put the
+        # subquestion score where the main one is read.
+        changed = TOOLS_TABLE.replace(
+            "<th>pass@1</th><th>pass@5</th><th>pass@1</th>",
+            "<th>pass@5</th><th>pass@1</th><th>pass@1</th>",
+        )
+        with self.assertRaises(ValueError):
+            tools_scores(f"<html><body>{changed}</body></html>")
+
+    def test_a_missing_table_stops_the_read(self):
+        with self.assertRaises(ValueError):
+            tools_scores(f"<html><body>{OFFICIAL}{RELEASE}</body></html>")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

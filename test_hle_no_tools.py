@@ -617,6 +617,10 @@ class TestLlmStatsResolution(unittest.TestCase):
         # SWE-bench Pro's board serves the public split and reports naming no
         # split: a "public set" row scores the second label.
         boards["swe-bench-pro"].append({"model_id": "b", "score": 0.4, "analysis_method": "Public set"})
+        # ZeroBench's board feeds only its with-tools pass@5 rows.
+        boards["zerobench"] = [
+            {"model_id": "a", "score": 0.5, "analysis_method": "Pass@5; main split with tools"},
+        ]
         resolved = self._run(payload, lambda _mid: detail, boards)
         expected = sorted({label for scores in resolved.values() for label in scores})
 

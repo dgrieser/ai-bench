@@ -186,6 +186,12 @@ BOARD_FIELDS = {
     "deepswe_1_1": "deepswe-1.1",
     "livecodebench_v6": "livecodebench-v6",
     "osworld_verified": "osworld-verified",
+    # ZeroBench with tools, at pass@5 -- the run labs lead with. The board
+    # mixes it with pass@1 and no-tools rows (and with scores on two scales:
+    # Seed 1.8's 11.0 beside DeepSeek's 0.51), so the note decides which rows
+    # are this column's; see BOARD_METHOD_FILTERS. The no-tools zerobench
+    # column is not read from here: the maintainers' own board covers it.
+    "zerobench_tools": "zerobench",
 }
 
 # Flat fields that must not be ingested as-is because the board labels above
@@ -243,6 +249,16 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     # LiveCodeBench's column is the no-tool run; a row allowed a code tool
     # (or reporting best-of-k) is a different measurement.
     "livecodebench_v6": ("drop", re.compile(r"\bwith tools?\b|\bw/ ?tools?\b|\bpass@(?:[2-9]|\d{2,})\b", re.IGNORECASE)),
+    # ZeroBench with tools: a note has to say both pass@5 and that tools (or
+    # Python) were allowed. "Main split; pass@5" is Kimi K3.1 Pro's no-tools
+    # pass@5 and stays out, as does a with-tools note naming no budget.
+    "zerobench_tools": (
+        "keep",
+        re.compile(
+            r"^(?=.*\bpass@5\b)(?=.*(?:\bwith(?:\s+|-)(?:tools?|python)\b|\bw/\s*(?:tools?|python)\b))",
+            re.IGNORECASE | re.DOTALL,
+        ),
+    ),
     # OSWorld 2.x is its own column family, should a 2.0 note stray here.
     "osworld_verified": ("drop", re.compile(r"\bOSWorld[- ]?2\b", re.IGNORECASE)),
 }
@@ -362,6 +378,24 @@ def fetch_leaderboard() -> list:
         raise ValueError("Unexpected response: expected a JSON list")
     _cache.store("llmstats-leaderboard", URL, payload, ttl)
     return payload
+
+
+def model_vision() -> dict[str, bool]:
+    """llm-stats model_id -> its record's ``multimodal`` flag, where it states one.
+
+    Not a score: update.py files it as the model's `vision` field (_vision.py,
+    rank llm-stats). Read off the same cached flat leaderboard as the scores,
+    so it costs no request of its own.
+    """
+    out: dict[str, bool] = {}
+    for item in fetch_leaderboard():
+        if not isinstance(item, dict):
+            continue
+        model_id = item.get("model_id")
+        flag = item.get("multimodal")
+        if isinstance(model_id, str) and model_id and isinstance(flag, bool):
+            out.setdefault(model_id, flag)
+    return out
 
 
 def _flat_scores(item: dict) -> dict[str, float]:
@@ -582,6 +616,17 @@ def board_scores(
             continue
         if label is not None and not board_row_kept(label, entry.get("analysis_method"), entry):
             continue
+        # A board's own rows can disagree on scale (ZeroBench: 11.0 beside
+        # 0.51). normalized_score is always 0-1, so a percentage-scale row is
+        # read through it -- only when it says the same thing as the score.
+        normalized = entry.get("normalized_score")
+        if (
+            score > 1
+            and isinstance(normalized, (int, float))
+            and not isinstance(normalized, bool)
+            and abs(score / 100 - normalized) < 1e-6
+        ):
+            score = normalized
         out.setdefault(model_id, float(score))
     return out
 

@@ -200,8 +200,11 @@ KERNELBENCH_SOURCE_URL = canonical(fetch_kernelbench.SITE_URL)
 KERNELBENCH_KEY_URLS = {
     key: canonical(fetch_kernelbench.source_url(key)) for key in fetch_kernelbench.KEYS
 }
-# The board's own run only. The same page's externally-reported table is model
-# cards under another roof, which is RANK_MODEL_CARD; fetch_zerobench.py never reads it.
+# The board's own run for zerobench. The same page's externally-reported table
+# is model cards under another roof and never reaches that column; it feeds only
+# zerobench_tools (pass@5 with tools), which no board runs. There the page still
+# ranks as the benchmark's site: its maintainers vet each row's harness,
+# sampling and provenance, which the raw cards feeding the same column do not.
 ZEROBENCH_SOURCE_URL = canonical(fetch_zerobench.URL)
 # cybergym.io publishes CyberGym and ExploitGym from one JSON file each; a
 # score cites the board's page, one per column, not the file.

@@ -1796,6 +1796,29 @@
       color: var(--text);
     }
 
+    .vision {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .vision.vision-yes,
+    .vision.vision-yes a {
+      color: var(--text);
+    }
+
+    .vision a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .vision a:hover {
+      text-decoration: underline;
+    }
+
     .license {
       font-family: var(--font-mono);
       font-size: 0.82rem;
@@ -5979,6 +6002,7 @@
         { key: "creator", minWidth: 90, initialWidth: 90 },
         { key: "params", className: "mono head-right", minWidth: 100, initialWidth: 100 },
         { key: "context", className: "mono head-right", minWidth: 100, initialWidth: 100 },
+        { key: "vision", minWidth: 70, initialWidth: 70 },
         { key: "license", minWidth: 90, initialWidth: 120 },
         { key: "vram_fp16", className: "mono head-right", minWidth: 90, initialWidth: 90 },
         { key: "vram_int8", className: "mono head-right", minWidth: 90, initialWidth: 90 },
@@ -7590,6 +7614,9 @@
         }
         if (key === "context") {
           return parseUnitNumber(model.context);
+        }
+        if (key === "vision") {
+          return typeof model.vision === "boolean" ? Number(model.vision) : NaN;
         }
         if (key === "license") {
           return licenseName(model) || null;
@@ -9425,6 +9452,7 @@
             <td class="creator">${creatorUrl ? `<a href="${escapeAttr(creatorUrl)}" target="_blank" rel="noopener noreferrer">${creatorName}</a>` : creatorName}</td>
             <td class="mono">${formatParams(model.params)}</td>
             <td class="mono">${formatContext(model.context)}</td>
+            ${renderVisionCell(model)}
             ${renderLicenseCell(model)}
             ${renderVramCell(model.vram?.fp16)}
             ${renderVramCell(model.vram?.int8)}
@@ -9894,6 +9922,8 @@
               <dd>${formatParams(model.params)}</dd>
               <dt>Context</dt>
               <dd>${formatContext(model.context)}</dd>
+              <dt>Vision</dt>
+              <dd>${renderVision(model)}</dd>
               <dt>License</dt>
               <dd>${renderLicense(model)}</dd>
               ${vramRows}
@@ -9975,7 +10005,7 @@
         {
           id: "vision",
           label: "Vision",
-          axes: ["mmmu_pro", "osworld_verified", "mathvista_mini", "zerobench", "charxiv_reasoning",
+          axes: ["mmmu_pro", "osworld_verified", "mathvista_mini", "zerobench", "zerobench_tools", "charxiv_reasoning",
             "osworld_2_0_2026_06_24", "osworld_2_0_2026_08_08", "osworld_2_0_vendor", "osworld_2_1"]
         },
         {
@@ -10685,6 +10715,33 @@
           : escapeHtml(name);
       }
 
+      // Whether the model takes images as input: { vision, vision_source } in
+      // llm.json, read off Artificial Analysis, OpenRouter, llm-stats or the
+      // weights repo (in that order of trust), else typed in by hand.
+      function visionLabel(model) {
+        if (model?.vision === true) return "Yes";
+        if (model?.vision === false) return "No";
+        return "";
+      }
+
+      function renderVision(model) {
+        const label = visionLabel(model);
+        if (!label) return "-";
+        const url = recentLinkUrl(model?.vision_source);
+        return url
+          ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+          : label;
+      }
+
+      function renderVisionCell(model) {
+        const label = visionLabel(model);
+        const url = recentLinkUrl(model?.vision_source);
+        const title = label
+          ? ` title="${escapeAttr(label === "Yes" ? "Takes image input" : "Text only")}${url ? ` (read from ${escapeAttr(url)})` : model?.vision_source === "pinned" ? " (pinned by hand)" : " (entered by hand)"}"`
+          : "";
+        return `<td class="vision${model?.vision === true ? " vision-yes" : ""}"${title}>${renderVision(model)}</td>`;
+      }
+
       // Long names ("Llama 3.1 Community License") ellipsize in the column;
       // the title carries the whole name.
       function renderLicenseCell(model) {
@@ -11259,6 +11316,7 @@
           row("Creator", creators),
           row("Parameters", models.map((model) => `<td class="compare-spec-value">${formatParams(model.params)}</td>`).join("")),
           row("Context", models.map((model, i) => `<td class="compare-spec-value${contexts.has(i) ? " is-best" : ""}">${formatContext(model.context)}</td>`).join("")),
+          row("Vision", models.map((model) => `<td class="compare-spec-value">${renderVision(model)}</td>`).join("")),
           vramRows,
           row("Added", models.map((model) => `<td class="compare-spec-value">${model.date_added ? escapeHtml(model.date_added) : "-"}</td>`).join("")),
           row("Coverage", models.map((model, i) => `<td class="compare-spec-value${coverages.has(i) ? " is-best" : ""}">${modelCoverage(model)} / ${state.benchmarkKeys.length}</td>`).join("")),
@@ -12870,6 +12928,7 @@
         ["url", (model) => model.url],
         ["params", (model) => model.params],
         ["context", (model) => model.context],
+        ["vision", (model) => model.vision],
         ["license", (model) => model.license?.name],
         ["license_url", (model) => model.license?.url],
         ["creator_name", (model) => model.creator?.name],

@@ -590,6 +590,14 @@ INDEXES: list[IndexDef] = [
             ("osworld_verified", 0.7),
             ("mathvista_mini", 0.35),
             ("zerobench", 0.35),
+            # The same 100 questions at pass@5 with a code tool, the figure
+            # labs publish. The rung ZeroBench pass@1 sits on, for the opposite
+            # trade: its range is live (14-65 where pass@1 is 0-43) and it
+            # reaches nine tracked models pass@1 never scored, but the tool
+            # harness is each lab's own and pass@5 rewards sampling as much as
+            # sight. 14 models, mostly via the maintainers' vetted provider
+            # table -- see README, "Vision Index".
+            ("zerobench_tools", 0.35),
             ("charxiv_reasoning", 0.35),
             # 0.15, the floor, and a sentinel rather than a discriminator today.
             # OSWorld 2.0 is the one long-horizon computer-use run in the table

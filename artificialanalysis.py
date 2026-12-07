@@ -739,6 +739,10 @@ _PAGE_FLOAT_FIELDS = [
 
 _PAGE_BOOL_FIELDS = [
     ("microevalsEnabled", "microevals_enabled"),
+    # Whether the model takes images, near the end of its own record (after its
+    # providers list, still before the next record's "microevalsEnabled"):
+    # update.py files it as the model's `vision` field (_vision.py).
+    ("inputModalityImage", "input_modality_image"),
 ]
 
 _PAGE_OBJECT_FIELDS = {
@@ -1187,6 +1191,7 @@ _PAGE_EVALS = [
 
 _PAGE_META_KEYS = [
     "microevals_enabled",
+    "input_modality_image",
     "openness_index",
     "openness_model_availability",
     "openness_transparency_methodology",

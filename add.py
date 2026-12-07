@@ -19,6 +19,7 @@ import _prompts
 import _remap
 from _params import fetch_hf_params, normalize_params
 import _license
+import _vision
 from _selector import (
     clear_selector,
     find_matches,
@@ -141,6 +142,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--url", help="Model URL.")
     parser.add_argument("--params", help="Model params string.")
     parser.add_argument("--context", help="Model context string.")
+    parser.add_argument(
+        "--vision",
+        choices=("yes", "no"),
+        help="Whether the model takes images as input. Defaults to what the model's Hugging "
+        "Face repo states; the next refresh replaces it with what AA, OpenRouter or "
+        "llm-stats report.",
+    )
     parser.add_argument("--creator", help="Creator name.")
     parser.add_argument("--creator-url", help="Creator URL.")
     parser.add_argument(
@@ -970,6 +978,7 @@ def build_model(doc: dict[str, Any], args: argparse.Namespace, interactive: bool
         creator_url = get_value(args.creator_url, "Creator URL", interactive, creator_url_default)
 
     model_license = resolve_license(args, aa_defaults.get("license"), url)
+    vision, vision_source = resolve_vision(args, url)
 
     return {
         "name": name,
@@ -977,6 +986,8 @@ def build_model(doc: dict[str, Any], args: argparse.Namespace, interactive: bool
         "url": url,
         "params": params,
         "context": context,
+        "vision": vision,
+        "vision_source": vision_source,
         "vram": {"fp16": None, "int8": None, "int4": None},
         "creator": {
             "name": creator_name,
@@ -992,6 +1003,14 @@ def build_model(doc: dict[str, Any], args: argparse.Namespace, interactive: bool
         # score was read from, hand edits and derived keys stay null.
         "scores_source": {key: None for key in benchmark_keys},
     }
+
+
+def resolve_vision(args: argparse.Namespace, url: str | None) -> tuple[bool | None, str | None]:
+    """The new entry's vision answer: the flag (credited to nobody), else the repo's."""
+    if getattr(args, "vision", None) is not None:
+        return args.vision == "yes", None
+    value, source = _vision.fetch_hf_vision(url)
+    return (value, source) if value is not None else (None, None)
 
 
 def resolve_license(

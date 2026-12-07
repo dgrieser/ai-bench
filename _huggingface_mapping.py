@@ -74,15 +74,25 @@ HF_CARD_EXCLUSIONS = Path(__file__).resolve().with_name("huggingface-card-exclus
 # not all report the same *run*, so only the plain label is mapped.
 #
 #   * ZeroBench. "ZEROBench" and "ZeroBench" are pass@1 over the 100 main
-#     questions, which is what zerobench tracks. "ZEROBench_sub" is the 334
-#     subquestions -- a different question set, scoring three to four times
-#     higher on the same card. "ZeroBench (pass@5)" and "ZeroBench (w/ tools)"
-#     are the same questions under a different budget, and on a near-zero
-#     benchmark that roughly doubles the number: kimi-k2-5 reports 9.0 plain
-#     against 11.0 with tools. All three stay parked, and parking them matters
-#     more here than elsewhere, because update.py's HF ingest keeps the *best*
-#     value when several labels alias one key -- mapping them would hand the
-#     column the flattered variant on every card carrying both.
+#     questions, which is what zerobench tracks, and so is Kimi's
+#     "ZeroBench_main (avg@5 / pass@5)": its cell prints "29.8 / 39.0", and the
+#     first number is the mean pass@1 over five samplings -- the official
+#     board's own protocol -- which is what the parser reads. "ZEROBench_sub"
+#     is the 334 subquestions -- a different question set, scoring three to
+#     four times higher on the same card -- and stays parked.
+#     The with-tools run has a column of its own, zerobench_tools, which is
+#     pass@5: every lab that prints a with-tools number prints that one.
+#     "ZeroBench-main w/ tools (Pass@5)" (DeepSeek-V4.1-Flash), its 1017
+#     card's "ZeroBench-main (w/tools)" (pass@5 by its changelog) and
+#     "ZeroBench_main w/ python (pass@5)" (Kimi K3.1 Pro) map there. Parked:
+#     "ZeroBench (pass@5)" / "(Pass@5)" (pass@5 *without* tools, a budget
+#     neither column holds), "ZeroBench (w/ tools)" (Kimi K2.5's, a pass@1
+#     with tools: 9.0 plain against 11.0) and Inkling's "ZeroBench (main)
+#     original / with Python", whose cell is two runs and names no pass@k.
+#     Parking matters more here than elsewhere, because update.py's HF ingest
+#     keeps the *best* value when several labels alias one key -- mapping a
+#     variant would hand the column the flattered number on every card
+#     carrying both.
 #   * MathVista. Every card reporting it reports the 1,000-example testmini
 #     split, whether or not the label says so ("MathVista", "MathVista (mini)",
 #     "MathVista mini", "MathVista_MINI", "Mathvista(mini)"), so all five map

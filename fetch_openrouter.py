@@ -205,6 +205,32 @@ def fetch_model_weights() -> dict[str, str | None]:
     return weights
 
 
+def fetch_model_vision() -> dict[str, bool | None]:
+    """Model id (variants folded) -> whether it takes images, from the catalogue.
+
+    Read off ``architecture.input_modalities``; a model is vision-capable when
+    any of its variants is. Not a benchmark, so it is read whether or not the
+    GPQA source is retired: update.py files it as the model's `vision` field
+    (_vision.py, rank OpenRouter).
+    """
+    from _vision import openrouter_vision
+
+    payload = json.loads(fetch_text(MODELS_API_URL))
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(data, list):
+        raise ValueError(f"{MODELS_API_URL} did not return a data list -- the API changed.")
+    vision: dict[str, bool | None] = {}
+    for entry in data:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            continue
+        model = base_id(entry["id"])
+        answer = openrouter_vision(entry)
+        current = vision.get(model)
+        if answer is True or current is None:
+            vision[model] = True if current is True else answer
+    return vision
+
+
 def flight_text(page_html: str) -> str:
     """The page's React flight payload, decoded and joined."""
     return "".join(json.loads(chunk) for chunk in _FLIGHT_RE.findall(page_html))
