@@ -1,32 +1,17 @@
 {
  "version": 1,
- "checked_at": "2026-12-07T15:59:00Z",
- "commit": "3ac2eae3609e8e8f72a9136ffac38e3a58a1f095",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/47860127010",
+ "checked_at": "2026-12-08T15:49:04Z",
+ "commit": "f29140be07db97f50e7f6f3f8fa2b6fef691edd4",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/48097582509",
  "python": "3.13.18",
- "duration_s": 164.6,
+ "duration_s": 171.1,
  "totals": {
   "files": 77,
   "files_broken": 0,
   "tests": 1837,
-  "failed": 1,
+  "failed": 0,
   "skipped": 2,
-  "passed": 1834
+  "passed": 1835
  },
- "failures": [
-  {
-   "test": "test_live_sources.TestLiveSources.test_every_fetcher_reads_its_source (fetcher='fetch_llmstats.py')",
-   "kind": "failure",
-   "message": "AssertionError: Lists differ: ['stderr: warning: board swe-bench-multimo[41 chars]den'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'stderr: warning: board swe-bench-multimodal: fetch failed: HTTP Error 403: Forbidden'\n\n+ []\n- ['stderr: warning: board swe-bench-multimodal: fetch failed: HTTP Error 403: '\n-  'Forbidden'] : fetch_llmstats.py is broken",
-   "traceback": "Traceback (most recent call last):\n  File \"test_live_sources.py\", line 143, in test_every_fetcher_reads_its_source\n    self.assertEqual(found, [], f\"{script.name} is broken\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['stderr: warning: board swe-bench-multimo[41 chars]den'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'stderr: warning: board swe-bench-multimodal: fetch failed: HTTP Error 403: Forbidden'\n\n+ []\n- ['stderr: warning: board swe-bench-multimodal: fetch failed: HTTP Error 403: '\n-  'Forbidden'] : fetch_llmstats.py is broken\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 38.757,
-   "doc": "",
-   "line": 131,
-   "file": "test_live_sources.py",
-   "since": "2026-12-07T15:59:00Z",
-   "since_commit": "3ac2eae3609e8e8f72a9136ffac38e3a58a1f095"
-  }
- ]
+ "failures": []
 }
