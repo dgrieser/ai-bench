@@ -1,3 +1,30 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-02 - Z AI - weights open per other sources, AA says closed",
+      "question": "Carry newly released closed model 'glm-5-4-high' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "glm-5-4-high",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-02 - Z AI - weights open per other sources, AA says closed",
+      "question": "Carry newly released closed model 'glm-5-4-low' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "glm-5-4-low",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    }
+  ]
 }
