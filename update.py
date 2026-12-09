@@ -53,6 +53,7 @@ import fetch_arc_prize
 from _context import format_context_tokens, snap_context_tokens
 from _params import fetch_hf_params, normalize_params
 import _license
+import _vision
 from _precedence import (
     AA_CODING_AGENTS_SOURCE_URL,
     AGENTS_LAST_EXAM_SOURCE_URL,
@@ -154,6 +155,8 @@ TOOLATHLON_SCRIPT = Path(__file__).resolve().with_name("fetch_toolathlon.py")
 MCP_ATLAS_SCRIPT = Path(__file__).resolve().with_name("fetch_mcp_atlas.py")
 SWE_BENCH_PRO_V2_SCRIPT = Path(__file__).resolve().with_name("fetch_swe_bench_pro_v2.py")
 ZEROBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_zerobench.py")
+# The with-tools column fetch_zerobench.py --table tools feeds.
+ZEROBENCH_TOOLS_KEY = fetch_zerobench.TABLES["tools"]
 ARENA_SCRIPT = Path(__file__).resolve().with_name("fetch_arena.py")
 ARC_PRIZE_SCRIPT = Path(__file__).resolve().with_name("fetch_arc_prize.py")
 CYBERGYM_SCRIPT = Path(__file__).resolve().with_name("fetch_cybergym.py")
@@ -516,6 +519,12 @@ def parse_args() -> argparse.Namespace:
         "--skip-swe-bench-pro-v2",
         action="store_true",
         help="Skip fetching scores from the Scale Labs SWE-Bench Pro V2 leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-vision",
+        action="store_true",
+        help="Skip filling the models' vision field from OpenRouter, llm-stats "
+        "and the weights repos (Artificial Analysis' answer still lands with its pass).",
     )
     parser.add_argument(
         "--skip-zerobench",
@@ -1603,6 +1612,18 @@ def update_scores(
                     updated += 1
                     changes.append((slug, "params", old_params, new_params))
 
+            # Whether the model takes images, as the model page states it.
+            # AA leads the vision ladder (_vision.RANK_AA); a page that was
+            # not read says nothing and leaves whatever is stored.
+            aa_page_slug = aa_model.get("slug")
+            if isinstance(aa_page_slug, str) and aa_page_slug:
+                updated += _vision.apply_vision(
+                    model,
+                    aa_model.get("input_modality_image"),
+                    aa_model_page_url(aa_page_slug),
+                    changes,
+                )
+
             # The licence the model page states, credited to that page. AA
             # leads the licence ladder (_license.RANK_AA), and a page that
             # states none leaves whatever is stored.
@@ -2024,6 +2045,90 @@ def fill_license_from_repo(
     return filled, changes
 
 
+def fold_vision(answers: dict[str, bool | None], to_slug: dict[str, str]) -> dict[str, tuple[bool, str]]:
+    """slug -> (answer, source id) from one source's per-id answers.
+
+    Several ids fold onto one slug (a base id and its thinking sibling, a
+    dated re-release). Any of them taking images makes the model vision-capable;
+    the id cited is the first, in sorted order, that gave the winning answer, so
+    the payload's ordering cannot decide the source.
+    """
+    folded: dict[str, tuple[bool, str]] = {}
+    for source_id in sorted(answers):
+        answer = answers[source_id]
+        slug = to_slug.get(source_id)
+        if not slug or not isinstance(answer, bool):
+            continue
+        current = folded.get(slug)
+        if current is None or (answer and not current[0]):
+            folded[slug] = (answer, source_id)
+    return folded
+
+
+def fill_vision(
+    doc: dict[str, Any],
+    openrouter_mapping_path: Path,
+    llmstats_mapping_path: Path,
+    read_repos: bool = True,
+) -> tuple[int, list[tuple[str, str, Any, Any]]]:
+    """The `vision` field from every source below Artificial Analysis.
+
+    AA's page answer lands in the AA pass (update_scores). This reads the rest
+    of the ladder in _vision.py -- OpenRouter's catalogue, llm-stats'
+    leaderboard, the weights repo -- and each lands only where its rank lets it,
+    so the result does not depend on which ran first. A source that cannot be
+    read is reported and skipped; the others still land.
+    """
+    filled = 0
+    changes: list[tuple[str, str, Any, Any]] = []
+    models = [m for m in doc.get("models", []) if isinstance(m.get("name"), str)]
+
+    def apply_source(label: str, read: Callable[[], dict[str, tuple[bool, str]]]) -> None:
+        nonlocal filled
+        try:
+            by_slug = read()
+        except Exception as exc:  # noqa: BLE001 - one source, not the pass
+            print(f"warning: vision from {label} skipped: {exc}", file=sys.stderr)
+            _fetch_warnings.record("update.py", f"vision from {label}: {exc}", source=label)
+            return
+        for model in models:
+            hit = by_slug.get(model["name"])
+            if hit is not None:
+                filled += _vision.apply_vision(model, hit[0], hit[1], changes)
+
+    def openrouter() -> dict[str, tuple[bool, str]]:
+        folded = fold_vision(
+            fetch_openrouter.fetch_model_vision(),
+            load_openrouter_to_slug_mapping(openrouter_mapping_path),
+        )
+        return {
+            slug: (answer, fetch_openrouter.MODEL_PAGE_URL.format(model=source_id))
+            for slug, (answer, source_id) in folded.items()
+        }
+
+    def llmstats() -> dict[str, tuple[bool, str]]:
+        folded = fold_vision(
+            fetch_llmstats.model_vision(),
+            load_llmstats_to_slug_mapping(llmstats_mapping_path),
+        )
+        return {
+            slug: (answer, _vision.LLMSTATS_MODEL_URL.format(source_id))
+            for slug, (answer, source_id) in folded.items()
+        }
+
+    apply_source("openrouter", openrouter)
+    apply_source("llmstats", llmstats)
+    if read_repos:
+        # One API request per repo, so only where the repo's answer could land.
+        for model in models:
+            if not _vision.needs_repo_vision(model):
+                continue
+            answer, page = _vision.fetch_hf_vision(model.get("url"))
+            if page is not None:
+                filled += _vision.apply_vision(model, answer, page, changes)
+    return filled, changes
+
+
 def build_fetch_toolathlon_cmd(script: Path) -> list[str]:
     return [sys.executable, str(script), "--format", "json"]
 
@@ -2438,6 +2543,74 @@ def update_zerobench_scores(
             ZEROBENCH_SOURCE_URL, changes, fill_urls_only=fill_urls_only,
         )
 
+    return matched, updated, changes
+
+
+def build_fetch_zerobench_tools_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--table", "tools", "--format", "json"]
+
+
+def fetch_zerobench_tools_data(
+    script: Path, mapping_path: Path
+) -> dict[str, dict[str, Any]]:
+    """slug -> best pass@5 with-tools row of ZeroBench's externally-reported table.
+
+    One name mapping serves both ZeroBench tables. Several publishers report
+    one model with tools, each in its own harness; the best of them is kept
+    (keep_best_row), the rule fetch_zerobench.py's docstring explains.
+    """
+    cmd = build_fetch_zerobench_tools_cmd(script)
+    proc = run_fetch(cmd, label="fetch_zerobench.py --table tools")
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"fetch_zerobench.py --table tools failed ({proc.returncode}): {proc.stderr.strip()}"
+        )
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError("Unexpected zerobench tools JSON format: expected a list")
+
+    zerobench_to_slug = load_zerobench_to_slug_mapping(mapping_path)
+    by_slug: dict[str, dict[str, Any]] = {}
+    for row in payload:
+        if not isinstance(row, dict):
+            continue
+        name = row.get("model")
+        if not isinstance(name, str) or not name:
+            continue
+        slug = zerobench_to_slug.get(name)
+        if not slug:
+            continue
+        keep_best_row(by_slug, slug, row, "score")
+    return by_slug
+
+
+def update_zerobench_tools_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    """Write zerobench_tools from the externally-reported table.
+
+    The value cites zerobench.github.io, the page it was read from; the
+    maintainers vet each row (harness, sampling, provenance) in its notes,
+    which is why this ranks over the raw model cards that feed the same column.
+    """
+    matched = 0
+    updated = 0
+    changes: list[tuple[str, str, Any, Any]] = []
+    for model in doc.get("models", []):
+        slug = model.get("name")
+        if not isinstance(slug, str) or not slug:
+            continue
+        row = by_slug.get(slug)
+        if row is None:
+            continue
+        matched += 1
+        updated += apply_score(
+            doc, model, slug, ZEROBENCH_TOOLS_KEY, row.get("score"),
+            ZEROBENCH_SOURCE_URL, changes, fill_urls_only=fill_urls_only,
+        )
     return matched, updated, changes
 
 
@@ -4116,6 +4289,7 @@ def main() -> int:
         listed.append(build_fetch_swe_bench_pro_v2_cmd(swe_bench_pro_v2_path))
     if not args.skip_zerobench:
         listed.append(build_fetch_zerobench_cmd(zerobench_path))
+        listed.append(build_fetch_zerobench_tools_cmd(zerobench_path))
     if not args.skip_arena:
         listed.append(build_fetch_arena_cmd(arena_path))
     if not args.skip_arc_prize:
@@ -4310,6 +4484,19 @@ def main() -> int:
                 doc,
             )
             changes.extend(hf_license_changes)
+
+    # Whether each model takes images, from every source under AA's (whose
+    # answer landed in the AA pass). Not a score, so the URL backfill skips it.
+    vision_filled = 0
+    if not args.skip_vision and not args.fill_source_urls:
+        vision_filled, vision_changes = source_update(
+            failed_sources, (0, []),
+            "fill_vision",
+            fill_vision,
+            doc, openrouter_mapping_path, llmstats_model_mapping_path,
+            read_repos=not args.skip_huggingface,
+        )
+        changes.extend(vision_changes)
 
     toolathlon_by_slug: dict[str, dict[str, Any]] = {}
     toolathlon_matched = 0
@@ -4589,6 +4776,20 @@ def main() -> int:
             doc, zerobench_by_slug, fill_urls_only=args.fill_source_urls
         )
         changes.extend(zerobench_changes)
+        # The same page's externally-reported table, for the with-tools column
+        # no official board publishes.
+        zerobench_tools_by_slug = source_data(
+            fetch_failures, fetch_zerobench_tools_data, zerobench_path, zerobench_mapping_path
+        )
+        zerobench_tools_matched, zerobench_tools_updated, zerobench_tools_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_zerobench_tools_scores",
+            update_zerobench_tools_scores,
+            doc, zerobench_tools_by_slug, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(zerobench_tools_changes)
+        zerobench_matched += zerobench_tools_matched
+        zerobench_updated += zerobench_tools_updated
 
     # Arena: people's votes between two answers, and Agent Arena's session
     # scores. First-party for its five columns, which nothing else reports.
@@ -4916,6 +5117,8 @@ def main() -> int:
         if not args.fill_source_urls:
             print(f"params values filled from huggingface: {hf_params_filled}")
             print(f"license values filled from huggingface: {hf_license_filled}")
+    if not args.skip_vision and not args.fill_source_urls:
+        print(f"vision values written: {vision_filled}")
     if not args.skip_toolathlon:
         print(f"{action} from toolathlon: {toolathlon_updated}")
     if not args.skip_programbench:

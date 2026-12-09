@@ -159,6 +159,10 @@ class IndexDef(NamedTuple):
     False. The head is what a thinly covered model can reorder, so it is the
     default; an index whose top is measured almost in full has nothing there
     for it to protect.
+
+    `min_scored_fraction` overrides MIN_SCORED_FRACTION for this index alone,
+    where its coverage clusters fall elsewhere (see evidence_bar()). None, the
+    default, means the shared bar.
     """
 
     key: str
@@ -166,6 +170,7 @@ class IndexDef(NamedTuple):
     contributing: list[tuple[str, float]]
     transfer_ratio: float = 0.0
     head_calibrated: bool = True
+    min_scored_fraction: float | None = None
 
 
 # The derived columns this script fills, in the order their score keys are
@@ -585,12 +590,46 @@ INDEXES: list[IndexDef] = [
     IndexDef(
         key="vision_index",
         fallback_source_url="https://github.com/dgrieser/ai-bench#vision-index",
+        # 0.10, not the shared 0.18. Since the 2026-12-07 members joined, the
+        # group weighs 5.95 and coverage steps at 0.168 (MMMU Pro alone, most
+        # of the ranked field), 0.118 (OSWorld-Verified alone), 0.084
+        # (BabyVision alone) and 0.059 (any 0.35 member alone). 0.18 would cut
+        # the whole MMMU Pro block -- 28 models AA itself has run on an image
+        # -- for no change in what they were measured on; 0.10 keeps every
+        # model the bar admitted before and stops above a single minor member.
+        # See README, "Why the evidence bar is nearly inert here".
+        min_scored_fraction=0.10,
         contributing=[
             ("mmmu_pro", 1.0),
             ("osworld_verified", 0.7),
-            ("mathvista_mini", 0.35),
+            # 0.2 since 2026-12-07: saturated (the top five inside three
+            # points) and 0.96 with MMMU Pro, and MathVision now covers the
+            # same ground on harder problems.
+            ("mathvista_mini", 0.2),
             ("zerobench", 0.35),
+            # The same 100 questions at pass@5 with a code tool, the figure
+            # labs publish. The rung ZeroBench pass@1 sits on, for the opposite
+            # trade: its range is live (14-65 where pass@1 is 0-43) and it
+            # reaches nine tracked models pass@1 never scored, but the tool
+            # harness is each lab's own and pass@5 rewards sampling as much as
+            # sight. 14 models, mostly via the maintainers' vetted provider
+            # table -- see README, "Vision Index".
+            ("zerobench_tools", 0.35),
             ("charxiv_reasoning", 0.35),
+            # The vision members added 2026-12-07 -- see README, "Vision
+            # Index", for each one's rationale. BabyVision is the most
+            # independent of MMMU Pro (Spearman 0.73) and the one a language
+            # prior cannot shortcut, so it carries the most. Its tool runs are a
+            # column of their own because tools are worth 20-30 points there,
+            # and labs lead with them. CharXiv's tool runs add the least: the
+            # no-tools column already measures the same thing, 4-8 points lower.
+            ("babyvision", 0.5),
+            ("babyvision_tools", 0.35),
+            ("mathvision", 0.35),
+            ("omnidocbench_1_5", 0.35),
+            ("screenspot_pro", 0.35),
+            ("simplevqa", 0.25),
+            ("charxiv_reasoning_tools", 0.2),
             # 0.15, the floor, and a sentinel rather than a discriminator today.
             # OSWorld 2.0 is the one long-horizon computer-use run in the table
             # -- 108 multi-hour workflows where the best official run completes
@@ -1081,6 +1120,15 @@ SECOND_HAND_WEIGHT = 0.5
 # 12-15% one would make 90% of the ranked field less than half measured -- see
 # README, "Why the evidence bar is 18%".
 MIN_SCORED_FRACTION = 0.18
+
+
+def evidence_bar(index: "IndexDef") -> float:
+    """The share of `index`'s weight a model needs to be ranked: its own
+    override if it declares one, else MIN_SCORED_FRACTION (read at call time,
+    so a test that moves the shared bar moves every index without one)."""
+    if index.min_scored_fraction is not None:
+        return index.min_scored_fraction
+    return MIN_SCORED_FRACTION
 
 # The Bradley-Terry prior: pseudo-comparisons, half won and half lost, against
 # an opponent fixed at the centre of the field. It is what keeps the fit
@@ -1646,7 +1694,7 @@ def compute_index(
             if math.isfinite(index_score(model, key, factors))
         ]
 
-    min_scored_weight = MIN_SCORED_FRACTION * total_weight
+    min_scored_weight = evidence_bar(index) * total_weight
     ability = bradley_terry(record)
 
     # bradley_terry centres the abilities on the field, so the middle this
@@ -1838,7 +1886,7 @@ def calibrate(
     # the gaps these models' held-out benchmarks show -- so the ratio says how
     # far coverage error reaches against the differences that order the top.
     head = (
-        calibration_head(models, full, ability, factors)
+        calibration_head(models, full, ability, factors, evidence_bar(index))
         if index.head_calibrated
         else set(ability)
     )
@@ -1957,9 +2005,11 @@ def calibration_head(
     record: Comparisons,
     ability: dict[str, float],
     factors: dict[str, RevisionFactor] | None = None,
+    bar: float | None = None,
 ) -> set[str]:
     """The models calibrate() measures on: the ranked field -- those clearing
-    MIN_SCORED_FRACTION, as in compute_index -- cut to its top
+    the index's evidence bar (`bar`, MIN_SCORED_FRACTION when None), as in
+    compute_index -- cut to its top
     CALIBRATION_TOP_FRACTION by fitted ability, and never to fewer than
     CALIBRATION_TOP_MIN (or the whole ranked field, when that is smaller)."""
     total_weight = sum(record.weight.values())
@@ -1975,7 +2025,7 @@ def calibration_head(
             for key, weight in record.weight.items()
             if math.isfinite(index_score(model, key, factors))
         )
-        if covered > 0 and covered >= MIN_SCORED_FRACTION * total_weight:
+        if covered > 0 and covered >= (MIN_SCORED_FRACTION if bar is None else bar) * total_weight:
             ranked.append(name)
     ranked.sort(key=lambda name: (-ability[name], name))
     size = max(CALIBRATION_TOP_MIN, round(CALIBRATION_TOP_FRACTION * len(ranked)))
@@ -2387,7 +2437,7 @@ def report_stored(
         print(
             f"{index.key}: {len(values)} model(s): {ranked} ranked, "
             f"{len(values) - ranked} unranked "
-            f"(< {MIN_SCORED_FRACTION:.0%} of the weight of "
+            f"(< {evidence_bar(index):.0%} of the weight of "
             f"{len(index.contributing)} benchmarks)"
         )
         if missing:
@@ -2592,7 +2642,7 @@ def main() -> int:
         print(
             f"{index.key}: {len(values)} model(s): {ranked} ranked, "
             f"{len(values) - ranked} unranked "
-            f"(< {MIN_SCORED_FRACTION:.0%} of the weight of "
+            f"(< {evidence_bar(index):.0%} of the weight of "
             f"{len(index.contributing)} benchmarks)"
         )
 

@@ -683,6 +683,7 @@ EVALS_REPORT_CHECKS = {
 # hold their label to.
 EVALS_REPORT_UNVERSIONED = {
     "swe-bench-multimodal", "swe-bench-multilingual", "ifbench", "mmlu-pro", "zerobench",
+    "screenspot-pro",
 }
 
 

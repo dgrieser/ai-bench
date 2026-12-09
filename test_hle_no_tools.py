@@ -144,6 +144,7 @@ class TestNoMappedLabelContradictsItsColumn(unittest.TestCase):
         "hle", "hle_diamond", "aime_2025", "aime_2026", "gpqa_diamond", "mmlu_pro", "mmmu_pro",
         "scicode", "zerobench", "charxiv_reasoning", "mathvista_mini", "critpt",
         "hmmt_feb_2026", "mmmlu", "simpleqa_verified", "arc_agi_2",
+        "babyvision", "mathvision", "screenspot_pro", "simplevqa", "omnidocbench_1_5",
     }
     TOOLS = re.compile(
         r"w/\s*(?:tools?|python)|with\s+tools?|with\s+search|search\s+agent"
@@ -617,6 +618,14 @@ class TestLlmStatsResolution(unittest.TestCase):
         # SWE-bench Pro's board serves the public split and reports naming no
         # split: a "public set" row scores the second label.
         boards["swe-bench-pro"].append({"model_id": "b", "score": 0.4, "analysis_method": "Public set"})
+        # ZeroBench's board feeds only its with-tools pass@5 rows.
+        boards["zerobench"] = [
+            {"model_id": "a", "score": 0.5, "analysis_method": "Pass@5; main split with tools"},
+        ]
+        # BabyVision's board serves a plain and a with-tools label, and
+        # CharXiv's only its with-tools rows: one tool row on each.
+        boards["babyvision"].append({"model_id": "b", "score": 0.6, "analysis_method": "With Python"})
+        boards["charxiv-r"] = [{"model_id": "a", "score": 0.8, "analysis_method": "With code interpreter"}]
         resolved = self._run(payload, lambda _mid: detail, boards)
         expected = sorted({label for scores in resolved.values() for label in scores})
 

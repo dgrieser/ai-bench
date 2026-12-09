@@ -15,6 +15,7 @@ from typing import Any
 
 import _history
 import _vram_overrides
+import _vision
 import derive_indexes
 from _scores import editable_benchmarks, round_score, stamp_score_source, stamp_score_updated
 from _selector import (
@@ -212,6 +213,19 @@ def parse_args(doc: dict[str, Any], argv: list[str] | None = None) -> argparse.N
             f"{_vram_overrides.OVERRIDES_PATH.name} and ignored until Spheron reports another.",
         )
     parser.add_argument(
+        "--vision",
+        choices=("yes", "no", "null"),
+        help="Whether the model takes images as input. A source that states the model's "
+        "modalities (Artificial Analysis, OpenRouter, llm-stats, the weights repo) replaces "
+        "a typed answer on the next refresh unless --pin is given. 'null' clears it.",
+    )
+    parser.add_argument(
+        "--pin",
+        action="store_true",
+        help="With --vision yes|no: keep the answer through every refresh, for a source "
+        "that has it wrong.",
+    )
+    parser.add_argument(
         "--vram-url",
         metavar="URL",
         help="Page the --vram-* figures were worked out from. Required with them.",
@@ -226,7 +240,7 @@ def parse_args(doc: dict[str, Any], argv: list[str] | None = None) -> argparse.N
         f"--{key.replace('_', '-')}" for key in METADATA_FIELDS
     } | set(SCORE_PROVENANCE_FLAGS) | {
         f"--{key.replace('_', '-')}" for key in VRAM_FLAGS
-    } | {"--vram-url", "--vram-reason"}
+    } | {"--vram-url", "--vram-reason", "--vision", "--pin"}
     for key, benchmark in editable_benchmarks(doc).items():
         flag = f"--{key.replace('_', '-')}"
         if flag in reserved_flags:
@@ -810,6 +824,8 @@ def main() -> int:
                 + ", ".join(f"--{key.replace('_', '-')}" for key in vram_flags)
                 + "."
             )
+        if args.vision is not None or args.pin:
+            raise ValueError("--missing cannot be combined with --vision or --pin.")
         if provenance_flags:
             # --missing walks every model with a gap; one date and one page
             # could not honestly describe that whole sweep.
@@ -892,7 +908,10 @@ def main() -> int:
         raise ValueError(
             f"'{model['name']}' is a closed reference model; it carries no license."
         )
-    if not score_updates and not metadata_updates and not vram_updates:
+    vision_update = args.vision
+    if args.pin and vision_update not in ("yes", "no"):
+        raise ValueError("--pin needs --vision yes or --vision no.")
+    if not score_updates and not metadata_updates and not vram_updates and vision_update is None:
         raise ValueError("No score or metadata updates provided.")
     if provenance_flags and not score_updates:
         raise ValueError(
@@ -920,6 +939,13 @@ def main() -> int:
     for key, value in metadata_updates.items():
         if read_field(model, key) != value:
             write_field(model, key, value)
+            changed += 1
+
+    if vision_update is not None:
+        value = {"yes": True, "no": False, "null": None}[vision_update]
+        source = _vision.PINNED if args.pin else None
+        if model.get(_vision.FIELD) != value or model.get(_vision.SOURCE_FIELD) != source:
+            _vision.set_by_hand(model, value, pin=args.pin)
             changed += 1
 
     if vram_updates:

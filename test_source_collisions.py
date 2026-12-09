@@ -83,6 +83,8 @@ class TestRowFetchers(unittest.TestCase):
         ("bfcl", "score", "fetch_bfcl_data"),
         ("openrouter", "score", "fetch_openrouter_data"),
         ("hle_diamond", "score", "fetch_hle_diamond_data"),
+        # ZeroBench's with-tools table lists one model once per publisher.
+        ("zerobench_tools", "score", "fetch_zerobench_tools_data"),
     ]
 
     # The revision-split sources file rows under a column per revision, so the

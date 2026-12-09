@@ -186,6 +186,26 @@ BOARD_FIELDS = {
     "deepswe_1_1": "deepswe-1.1",
     "livecodebench_v6": "livecodebench-v6",
     "osworld_verified": "osworld-verified",
+    # ZeroBench with tools, at pass@5 -- the run labs lead with. The board
+    # mixes it with pass@1 and no-tools rows (and with scores on two scales:
+    # Seed 1.8's 11.0 beside DeepSeek's 0.51), so the note decides which rows
+    # are this column's; see BOARD_METHOD_FILTERS. The no-tools zerobench
+    # column is not read from here: the maintainers' own board covers it.
+    "zerobench_tools": "zerobench",
+    # The vision boards added 2026-12-07. Each mixes runs allowed a code
+    # interpreter (or a cropping tool, or search) with plain ones, and labs
+    # lead with the tool number, so every one is read through a filter on the
+    # note -- see BOARD_METHOD_FILTERS. BabyVision and CharXiv keep the tool
+    # runs as columns of their own; the others drop them. CharXiv's no-tools
+    # column is not read from here (the flat charxiv_r stays parked; see
+    # _llmstats_mapping): only its labelled tool runs are.
+    "babyvision": "babyvision",
+    "babyvision_tools": "babyvision",
+    "charxiv_r_tools": "charxiv-r",
+    "mathvision": "mathvision",
+    "screenspot_pro": "screenspot-pro",
+    "simplevqa": "simplevqa",
+    "omnidocbench_1_5": "omnidocbench-1.5",
 }
 
 # Flat fields that must not be ingested as-is because the board labels above
@@ -224,6 +244,17 @@ _APEX_LABEL_REVISIONS = {"apex_agents_1_0": "1.0", "apex_agents_1_1": "1.1"}
 # A row with no note passes a "drop" rule and fails a "keep" rule, so the keep
 # rules are kept for boards where the unwanted series is the common one.
 _CYBERGYM_E2E_RE = re.compile(r"\bE2E\b", re.IGNORECASE)
+# A vision board row run with tools: a code interpreter, Python, a cropping
+# tool or search ("With CI", "w/ python", "with Python (cropping tool)",
+# "With search"). Not when the note's first clause says the number is the
+# no-tools one -- "without Python" does not match "with python" anyway, but
+# a note can carry both numbers and say which one it reports first.
+_VISION_TOOL_RUN_RE = re.compile(
+    r"^(?![^.;]*\b(?:without|no)\s+(?:python|tools?|ci)\b)"
+    r"(?=.*(?:\b(?:with|w/)\s*(?:python|tools?|code[\s-]*interpreter|ci|search)\b"
+    r"|\bcropping tool\b))",
+    re.IGNORECASE | re.DOTALL,
+)
 BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     # Pre-Verified Toolathlon numbers are labelled "Toolathlon" or not at all;
     # Verified ones say so, as the series' own leaderboard does.
@@ -243,6 +274,37 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     # LiveCodeBench's column is the no-tool run; a row allowed a code tool
     # (or reporting best-of-k) is a different measurement.
     "livecodebench_v6": ("drop", re.compile(r"\bwith tools?\b|\bw/ ?tools?\b|\bpass@(?:[2-9]|\d{2,})\b", re.IGNORECASE)),
+    # ZeroBench with tools: a note has to say both pass@5 and that tools (or
+    # Python) were allowed. "Main split; pass@5" is Kimi K3.1 Pro's no-tools
+    # pass@5 and stays out, as does a with-tools note naming no budget.
+    "zerobench_tools": (
+        "keep",
+        re.compile(
+            r"^(?=.*\bpass@5\b)(?=.*(?:\bwith(?:\s+|-)(?:tools?|python)\b|\bw/\s*(?:tools?|python)\b))",
+            re.IGNORECASE | re.DOTALL,
+        ),
+    ),
+    # The vision boards: one note pattern for "this run had tools", shared, so
+    # each pair of columns splits the board the same way. A note whose first
+    # clause says the number is the no-tools one ("ScreenSpot Pro (no tools)",
+    # "original (without Python). Vendor card (original/with Python 76.5/
+    # 87.7)") is a no-tools row whatever it says later.
+    "babyvision": ("drop", _VISION_TOOL_RUN_RE),
+    "babyvision_tools": ("keep", _VISION_TOOL_RUN_RE),
+    "charxiv_r_tools": ("keep", _VISION_TOOL_RUN_RE),
+    "mathvision": ("drop", _VISION_TOOL_RUN_RE),
+    "screenspot_pro": ("drop", _VISION_TOOL_RUN_RE),
+    "simplevqa": ("drop", _VISION_TOOL_RUN_RE),
+    # OmniDocBench 1.5's column is the benchmark's Overall score (text edit
+    # distance, table TEDS and formula CDM folded together, higher is
+    # better), the number Qwen, Kimi and MiniMax print. The board also files
+    # the text edit distance alone, raw (Seed 1.8 0.106, lower is better) or
+    # inverted (GPT-5.4 0.891 = 1 - 0.109): a different metric on either
+    # scale, so any row whose note names an edit distance or error rate goes.
+    "omnidocbench_1_5": (
+        "drop",
+        re.compile(r"\bedit[\s-]*distance\b|\berror rate\b|\bv?1\.6\b", re.IGNORECASE),
+    ),
     # OSWorld 2.x is its own column family, should a 2.0 note stray here.
     "osworld_verified": ("drop", re.compile(r"\bOSWorld[- ]?2\b", re.IGNORECASE)),
 }
@@ -362,6 +424,24 @@ def fetch_leaderboard() -> list:
         raise ValueError("Unexpected response: expected a JSON list")
     _cache.store("llmstats-leaderboard", URL, payload, ttl)
     return payload
+
+
+def model_vision() -> dict[str, bool]:
+    """llm-stats model_id -> its record's ``multimodal`` flag, where it states one.
+
+    Not a score: update.py files it as the model's `vision` field (_vision.py,
+    rank llm-stats). Read off the same cached flat leaderboard as the scores,
+    so it costs no request of its own.
+    """
+    out: dict[str, bool] = {}
+    for item in fetch_leaderboard():
+        if not isinstance(item, dict):
+            continue
+        model_id = item.get("model_id")
+        flag = item.get("multimodal")
+        if isinstance(model_id, str) and model_id and isinstance(flag, bool):
+            out.setdefault(model_id, flag)
+    return out
 
 
 def _flat_scores(item: dict) -> dict[str, float]:
@@ -582,6 +662,17 @@ def board_scores(
             continue
         if label is not None and not board_row_kept(label, entry.get("analysis_method"), entry):
             continue
+        # A board's own rows can disagree on scale (ZeroBench: 11.0 beside
+        # 0.51). normalized_score is always 0-1, so a percentage-scale row is
+        # read through it -- only when it says the same thing as the score.
+        normalized = entry.get("normalized_score")
+        if (
+            score > 1
+            and isinstance(normalized, (int, float))
+            and not isinstance(normalized, bool)
+            and abs(score / 100 - normalized) < 1e-6
+        ):
+            score = normalized
         out.setdefault(model_id, float(score))
     return out
 

@@ -74,5 +74,23 @@
   "tencent/Hy4-flash": {
     "MMLU-Pro": "card section 'Pretrained model capability': few-shot score of the Hy4 flash-base pretrained model, not the instruct model this entry tracks",
     "MMMU-Pro (Standard, 10 opts)": "card section 'Pretrained model capability': few-shot score of the Hy4 flash-base pretrained model, not the instruct model this entry tracks"
+  },
+  "Qwen/Qwen3.5-397B-A17B": {
+    "BabyVision": "same footnote as Qwen3.5-27B: BabyVision is \"with CI / without CI\", CI first"
+  },
+  "Qwen/Qwen3.5-122B-A10B": {
+    "BabyVision": "same footnote as Qwen3.5-27B: BabyVision is \"with CI / without CI\", CI first"
+  },
+  "Qwen/Qwen3.5-27B": {
+    "BabyVision": "footnote: 'BabyVision: scores reported as \"with CI / without CI\"' -- the first number, the one the cell parser takes, is the code-interpreter run; llm-stats files the same number under babyvision_tools"
+  },
+  "Qwen/Qwen3.5-35B-A3B": {
+    "BabyVision": "same footnote as Qwen3.5-27B: BabyVision is \"with CI / without CI\", CI first"
+  },
+  "Qwen/Qwen3.5-9B": {
+    "BabyVision": "same footnote as Qwen3.5-27B: BabyVision is \"with CI / without CI\", CI first"
+  },
+  "Qwen/Qwen3.5-4B": {
+    "BabyVision": "same footnote as Qwen3.5-27B: BabyVision is \"with CI / without CI\", CI first"
   }
 }
