@@ -1,12 +1,4 @@
 {"entries": [
-{"at": "2026-08-08T03:35:51Z", "by": "proposal", "commit": "7f2b435", "previous": null, "route": "update_osworld_mapping.py", "subject": "claude-fable-5[1m]", "value": "__unmappable__"},
-{"at": "2026-08-08T03:35:51Z", "by": "proposal", "commit": "7f2b435", "previous": null, "route": "update_osworld_mapping.py", "subject": "claude-opus-5[1m]", "value": "__unmappable__"},
-{"at": "2026-08-08T06:15:00Z", "by": "proposal", "commit": "521a5a1", "previous": null, "route": "update_deepswe_mapping.py", "subject": "muse-spark-1-2[xhigh]", "value": "__unmappable__"},
-{"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "AA-Omni-Public Acc", "value": "__unmappable__"},
-{"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "AA-Omni-Public Index", "value": "aa_omniscience"},
-{"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "AA-Omni-Public Non-hallu", "value": "aa_omniscience_hallucination"},
-{"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "BFCLv4", "value": "__unmappable__"},
-{"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "BrowseComp+ (OpenClaw)", "value": "browsecomp"},
 {"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Claw-Eval average (EN)", "value": "__unmappable__"},
 {"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "IFStruct", "value": "__unmappable__"},
 {"at": "2026-08-10T13:34:53Z", "by": "hand", "commit": "d0ebb70", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LiveCodeBenchv6", "value": "livecodebench"},
@@ -3998,5 +3990,13 @@
 {"at": "2026-12-09T04:56:35Z", "by": "hand", "commit": "a1d0042", "previous": null, "route": "update_zerobench_mapping.py", "subject": "muse spark 1.2", "value": "__unmappable__"},
 {"at": "2026-12-09T04:56:35Z", "by": "hand", "commit": "a1d0042", "previous": null, "route": "update_zerobench_mapping.py", "subject": "muse spark open", "value": "muse-spark-open"},
 {"at": "2026-12-09T04:56:35Z", "by": "hand", "commit": "a1d0042", "previous": null, "route": "update_zerobench_mapping.py", "subject": "qwen3.7 plus", "value": "__unmappable__"},
-{"at": "2026-12-09T04:56:35Z", "by": "hand", "commit": "a1d0042", "previous": null, "route": "update_zerobench_mapping.py", "subject": "qwen3.8 max", "value": "qwen3-8-2-4t-a95b"}
+{"at": "2026-12-09T04:56:35Z", "by": "hand", "commit": "a1d0042", "previous": null, "route": "update_zerobench_mapping.py", "subject": "qwen3.8 max", "value": "qwen3-8-2-4t-a95b"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_aa_coding_agents_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "muse ember 1.1", "value": "muse-ember-1-1"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "muse ember 1.1", "value": "muse-ember-1-1"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "Flint", "value": "flint-v1-0"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "Flint (Q4_1 GGUF)", "value": "__unmappable__"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "google/gemini-nano-banana-3", "value": "__unmappable__"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "meta/muse-ember-1.1", "value": "muse-ember-1-1"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "meta/ember_1_1", "value": "muse-ember-1-1"},
+{"at": "2026-12-09T07:45:41Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48254598546", "subject": "zai/glm-5.4", "value": "glm-5-4"}
 ]}
