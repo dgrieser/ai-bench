@@ -12681,6 +12681,7 @@
    "Average (EN)": "__unmappable__",
    "Average Score": "__unmappable__",
    "Average Score (out of 4)": "__unmappable__",
+   "Avg.": "__unmappable__",
    "BBEH (EM)": "__unmappable__",
    "BBH": "__unmappable__",
    "BBH (CoT EM)": "__unmappable__",
@@ -12830,6 +12831,7 @@
    "Chinese-SimpleQA (Pass@1)": "__unmappable__",
    "Chinese-simpleQA": "__unmappable__",
    "ChineseSimpleQA (LLM-Judge)": "__unmappable__",
+   "Claude Code": "__unmappable__",
    "Claw Eval (pass@3)": "__unmappable__",
    "Claw Eval (pass^3)": "__unmappable__",
    "Claw-Eval": "__unmappable__",
@@ -12908,6 +12910,7 @@
    "DeepSearchQA (f1-score)": "__unmappable__",
    "DeepSearchQA Inkling 2 Mini with compaction": "__unmappable__",
    "DeepSearchQA w/ context management": "__unmappable__",
+   "DeepSeek Harness": "__unmappable__",
    "DeepresearchBII": "__unmappable__",
    "DeepresearchBench": "__unmappable__",
    "Delores-Lin/MDPBench (ar)": "__unmappable__",
@@ -14241,6 +14244,7 @@
    "mercor/APEX-v1-extended (apex-v1)": "__unmappable__",
    "mercor/apex-agents": "apex_agents_1_0",
    "mercor/apex-agents-v1.1": "apex_agents_1_1",
+   "mercor/coworker-bench": "__unmappable__",
    "mondk/IFMix": "__unmappable__",
    "open-agent-leaderboard/results (appworld)": "__unmappable__",
    "open-agent-leaderboard/results (browsecomp_plus)": "__unmappable__",
@@ -14275,6 +14279,7 @@
    "vals-ai/vals_index (code_migration)": "__unmappable__",
    "vals-ai/vals_index (emb)": "__unmappable__",
    "vals-ai/vals_index (finance_agent)": "__unmappable__",
+   "vals-ai/vals_index (legal_agent_benchmark)": "__unmappable__",
    "vals-ai/vals_index (legal_research)": "__unmappable__",
    "vals-ai/vals_index (overall)": "__unmappable__",
    "vals-ai/vals_index (tax_agent_bench)": "__unmappable__",
@@ -15595,6 +15600,7 @@
    "Motif-Technologies/Motif-3": "motif-3",
    "Nanbeige/Nanbeige4.1-3B": "nanbeige4-1-3b",
    "Nanbeige/Nanbeige4.3-33B": "nanbeige4-3-33b",
+   "Nanbeige/Nanbeige4.3-3B": "nanbeige4-3-3b",
    "NousResearch/Hermes-4-14B": "__unmappable__",
    "NousResearch/Hermes-4-405B": "hermes-4-llama-3-1-405b",
    "NousResearch/Hermes-4-70B": "hermes-4-llama-3-1-70b",
@@ -15999,6 +16005,7 @@
    "MiniMax M3": "minimax-m3",
    "Mistral Large 4": "mistral-large-4",
    "Muse Ember": "muse-ember",
+   "Muse Ember 1.1": "muse-ember-1-1",
    "Muse Wonder": "muse-wonder",
    "Nemotron 3.5 Super VL": "nemotron-3-5-super-vl",
    "Opus 4.7": "__unmappable__",
@@ -16054,11 +16061,13 @@
    "alibaba/qwen3.7-plus": "__closed_weights__",
    "alibaba/qwen3.8-27b": "qwen3-8-27b",
    "alibaba/qwen3.8-max": "qwen3-8-2-4t-a95b",
+   "alibaba/qwen3.8-max-0902": "__unmappable__",
    "alibaba/qwen3.8-max-internal": "__unmappable__",
    "alibaba/qwen4-max": "qwen4-max",
    "amazon/ergo-1.0": "amazon-ergo",
    "ant/ling-3.0-flash-2607": "ling-3-0-flash",
    "ant/ling-3.0-flash-af-rc3": "ling-3-0-flash-fin",
+   "ant/ling-3.0-flash-fin": "ling-3-0-flash-fin",
    "anthropic/claude-3-5-haiku-20241022": "__closed_weights__",
    "anthropic/claude-3-5-sonnet-20241022": "__closed_weights__",
    "anthropic/claude-3-7-sonnet-20250219": "__closed_weights__",
@@ -16141,6 +16150,7 @@
    "google/gemini-4-argon": "gemini-4-argon",
    "google/gemini-4-carbon": "gemini-4-carbon",
    "google/gemini-4-hydrogen": "gemini-4-hydrogen",
+   "google/gemini-4-neon": "gemini-4-neon",
    "google/gemma-4-31b-it": "gemma-4-31b",
    "grok/grok-2-1212": "grok-2-1212",
    "grok/grok-2-vision-1212": "__unmappable__",
@@ -16169,6 +16179,7 @@
    "kimi/kimi-k3.1-pro": "kimi-k3-1-pro",
    "meta/ember_1_1": "muse-ember-1-1",
    "meta/muse-ember": "muse-ember",
+   "meta/muse-ember-1-1": "muse-ember-1-1",
    "meta/muse-spark-open": "muse-spark-open",
    "meta/muse-wonder": "muse-wonder",
    "meta/muse-wonder-full": "muse-wonder-full",
@@ -16245,6 +16256,7 @@
    "tencent/hy4-flash": "hy4-flash",
    "tencent/hy4-preview": "__unmappable__",
    "thinkingmachines/inkling": "inkling",
+   "thinkingmachines/inkling-2-mini": "inkling-2-mini",
    "thinkingmachines/inkling-2-small": "inkling-2-small",
    "thinkingmachines/inkling-mini-1117": "inkling-2-mini",
    "thinkingmachines/inkling-small": "inkling-small",
@@ -22022,6 +22034,220 @@
      0
     ]
    ],
+   "osworld_2_0": [
+    [
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
+     2
+    ]
+   ],
+   "osworld_2_1_partial": [
+    [
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
+     2
+    ]
+   ],
    "osworld_verified": [
     [
      "muse-spark-open",
@@ -22610,6 +22836,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
