@@ -654,6 +654,35 @@ label.check input { width: 1.1rem; height: 1.1rem; }
 details.card > summary { cursor: pointer; }
 details.card > summary .chips { margin-top: .3rem; }
 details.card > details { margin-top: .6rem; }
+/* Delete on a model card's fold: floated beside the name, with margins that
+   pull it back to one line's height, so the chips under it keep the card's
+   full width instead of wrapping a row early on a phone. */
+details.card > summary.has-quick .chips { margin-top: .55rem; }
+.quick-del {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -.55rem -.3rem -.35rem .5rem;
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r);
+  background: var(--bad-soft);
+  color: var(--bad);
+  cursor: pointer;
+}
+.quick-del.undo { border-color: var(--line-strong); background: var(--surface); color: var(--muted); }
+.quick-del:disabled { opacity: .55; cursor: not-allowed; }
+.quick-del svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .card-foot { display: flex; justify-content: flex-end; margin-top: .7rem; }
 
 /* A benchmark column's header cell as the site draws it (index.html: thead th,
@@ -3333,7 +3362,9 @@ function render() {
   syncPolling();
 }
 
-/* Why those cards are disabled, and what to wait for. */
+/* Why those cards are disabled, and what to wait for. The only thing said
+   about a batch once it is sent: Send adds no note of its own, since two boxes
+   saying "dispatched" and "on its way" were one fact read twice on a phone. */
 function inFlightNote() {
   const run = applyingRun();
   const count = state.sent.keys.length;
@@ -3342,10 +3373,9 @@ function inFlightNote() {
     run ? " in " : ", but the run has not appeared on GitHub yet.",
     run ? el("a", { href: run.url, target: "_blank", rel: "noreferrer" }, run.name || String(run.id)) : null,
     run ? ` (${runLabel(run)}).` : "",
-    " Until that run finishes, the questions it answers stay disabled: the queue "
-    + "is only republished when the run pushes, so it still lists them, and "
-    + "answering one twice would have the next batch rejected as stale. Checked "
-    + `every ${POLL_MS / 1000} seconds.`,
+    state.sent.mode === "quick" ? " A quick run: mappings only, no scores refreshed." : "",
+    count === 1 ? " Its card stays disabled until the run finishes."
+      : " Their cards stay disabled until the run finishes.",
   ]));
 }
 
@@ -3401,7 +3431,9 @@ const tabList = (queueCount = null) => [
      one still waiting for the repo its release rule names, is nothing to do. */
   ["cleanup", "Cleanup", state.previews.cases?.filter((c) => c.evidence?.length).length || null],
   ["updates", "Updates", null],
-  ["models", "Models", null],
+  /* The entries worth a decision: barely scored two weeks on, and not already
+     being deleted. See staleModel(). */
+  ["models", "Models", staleModels().length || null],
   ["benchmarks", "Benchmarks", null],
   ["reference", "Reference", state.reference.slugs?.length ?? null],
   ["runs", "Runs", null],
@@ -5735,6 +5767,45 @@ const MODEL_SORTS = [
 const scoredCount = (model) =>
   benchmarks().filter((bench) => model.scores?.[bench] != null).length;
 
+/* A model the boards have passed over: fewer than THIN_SCORES scores, and for
+   a stale one more than STALE_DAYS days after it was added -- long enough that
+   the scores are not simply still on their way. A thin card carries Delete on
+   its fold, and the stale ones are what the Models tab's badge counts. */
+const THIN_SCORES = 5;
+const STALE_DAYS = 14;
+const thinModel = (model) => scoredCount(model) < THIN_SCORES;
+const staleBefore = () => {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000 - STALE_DAYS * 86400000)
+    .toISOString().slice(0, 10);
+};
+const staleModel = (model, before = staleBefore()) =>
+  thinModel(model) && (model.date_added || "") < before;
+/* Less the ones a delete is drafted or in flight for, so the badge counts down
+   as they are dealt with. */
+function staleModels() {
+  const before = staleBefore();
+  return (state.llm?.models || []).filter((model) => {
+    const key = removalOf(model)?.key;
+    return staleModel(model, before)
+      && !(key && (state.answers.has(key) || isSent(key) || isApplied(key)));
+  });
+}
+
+/* The record that takes a model out of llm.json, which depends on what it is:
+   a reference model is on reference-models.json too, and only the Reference
+   tab's "Stop carrying it" record takes both -- answer.py refuses a
+   model-delete for one. Null when the entry says reference but the list that
+   would confirm it was not read: either record could be the one refused, and
+   a refused record sinks its whole batch. */
+function removalOf(model) {
+  if ((state.reference.slugs || []).includes(model.name)) {
+    return { key: REFERENCE_REMOVE_KEY(model.name), kind: "reference-remove", reference: true };
+  }
+  if (model.reference === true) return null;
+  return { key: MODEL_DELETE_KEY(model.name), kind: "model-delete", reference: false };
+}
+
 function sortedModels(models, sort) {
   const added = (m) => m.date_added || "";
   const byNewest = (a, b) => added(b).localeCompare(added(a)) || a.name.localeCompare(b.name);
@@ -5832,10 +5903,14 @@ const MODEL_DELETE_KEY = (name) => `model-delete  ${name}`;
 function renderModelCard(model) {
   const key = `model-edit  ${model.name}`;
   const renameKey = `model-rename  ${model.name}`;
-  const deleteKey = MODEL_DELETE_KEY(model.name);
+  const removal = removalOf(model);
+  const deleteKey = removal?.key ?? MODEL_DELETE_KEY(model.name);
   const rename = state.answers.get(renameKey);
   const existing = state.answers.get(key);
   const deleting = state.answers.has(deleteKey);
+  /* The index needs one closed model to be measured against, so the last
+     reference model has no delete until its replacement is drafted. */
+  const floor = Boolean(removal?.reference) && !deleting && referenceRemaining() <= 1;
   /* Whichever of the three is in flight: a reload drops the drafted record but
      not the lock. */
   const lockKey = [deleteKey, renameKey].find((k) => isSent(k) || isApplied(k)) || key;
@@ -5847,12 +5922,30 @@ function renderModelCard(model) {
   const count = scoredCount(model);
   const mapDrafts = state.mapIndex.doc ? mappingDraftCount(model.name) : 0;
   const hinting = state.answers.has(HINTS_KEY(model.name));
-  card.append(el("summary", {}, [
+  /* Delete without unfolding, on the cards it is most likely wanted for; the
+     same button takes a drafted delete back, whatever the card. */
+  const quick = deleting || (removal && !floor && thinModel(model)) ? el("button", {
+    type: "button",
+    className: `quick-del${deleting ? " undo" : ""}`,
+    title: deleting ? `Keep ${model.name}` : `Delete ${model.name}`,
+    innerHTML: deleting ? UNDO_SVG : TRASH_SVG,
+    onclick: (event) => {
+      /* On the summary, where a click would otherwise fold the card. */
+      event.preventDefault();
+      event.stopPropagation();
+      if (deleting) state.answers.delete(deleteKey);
+      else draftDelete(model, removal, { key, renameKey });
+      render();
+    },
+  }) : null;
+  quick?.setAttribute("aria-label", quick.title);
+  card.append(el("summary", { className: quick ? "has-quick" : "" }, [
+    quick,
     aaMark(model),
     el("span", { className: "subject" }, model.name),
     el("div", { className: "chips" }, [
       chip("", model.creator?.name || "unknown", { prose: true }),
-      chip("added", model.date_added || "?"),
+      chip("added", model.date_added || "?", { className: staleModel(model) ? "now" : "" }),
       chip("scored", `${count} / ${columns.length}`,
         { className: count < columns.length / 4 ? "now" : "" }),
       deleting ? chip("", "deleted on the next run", { prose: true, className: "now" }) : null,
@@ -5873,8 +5966,11 @@ function renderModelCard(model) {
         })),
         el("p", { className: "note-text" },
           `${model.name} leaves llm.json on the next run, with its ${count} score${count === 1 ? "" : "s"} `
-          + "and their history, and its slug is dismissed so the new-model check does "
-          + "not offer it again. Mapping files are left as they are."),
+          + "and their history, and "
+          + (removal?.reference
+            ? "its slug leaves the reference list, so the refresh stops carrying it."
+            : "its slug is dismissed so the new-model check does not offer it again.")
+          + " Mapping files are left as they are."),
       );
       return;
     }
@@ -5883,12 +5979,14 @@ function renderModelCard(model) {
     card.append(
       hintsBlock(model),
       renameBlock(model, renameKey, rename),
-      deleteBlock(model, { key, renameKey, deleteKey }),
+      deleteBlock(model, removal, { key, renameKey, floor }),
       mappingsBlock(model),
     );
     fillModelCard(card, model, { key, renameKey, rename, existing, columns });
   };
-  card.open = state.modelOpen.has(model.name) || Boolean(existing || rename || deleting || mapDrafts || hinting);
+  /* Not for a drafted delete: the fold says so itself and takes it back, and
+     unfolding would push the next card away from the thumb deleting a few. */
+  card.open = state.modelOpen.has(model.name) || Boolean(existing || rename || mapDrafts || hinting);
   card.ontoggle = () => {
     if (card.open) { state.modelOpen.add(model.name); build(); }
     else state.modelOpen.delete(model.name);
@@ -5947,30 +6045,38 @@ function hintsBlock(model) {
 }
 
 /* Delete, for an entry that should never have been tracked. One record per
-   model per run, so drafting it drops this card's edit and rename. A reference
-   model is not deleted here: it is on reference-models.json too, and the
-   Reference tab's Stop carrying takes both. */
-function deleteBlock(model, { key, renameKey, deleteKey }) {
-  const reference = model.reference === true || (state.reference.slugs || []).includes(model.name);
+   model per run, so drafting it drops this card's edit and rename. For a
+   reference model the record is the Reference tab's Stop carrying, which takes
+   it off reference-models.json too -- see removalOf(). */
+/* Asked first, on the fold as well as inside the card: the batch it joins may
+   be sent a screen later, with nothing but a chip to show for the tap. */
+function draftDelete(model, removal, { key, renameKey }) {
+  if (!confirm(`Delete ${model.name} and all of its scores?`)) return;
+  state.answers.delete(key);
+  state.answers.delete(renameKey);
+  state.answers.set(removal.key, { kind: removal.kind, name: model.name });
+}
+
+const TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6'
+  + 'M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"/></svg>';
+const UNDO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+
+function deleteBlock(model, removal, { key, renameKey, floor }) {
   const block = el("div", { className: "provenance" });
   block.append(el("div", { className: "field" }, el("label", {}, "delete")));
-  if (reference) {
-    block.append(el("p", { className: "note-text" },
-      "A reference model: stop carrying it from the Reference tab, which removes "
-      + "the slug and this entry together."));
+  if (!removal || floor) {
+    block.append(el("p", { className: "note-text" }, floor
+      ? "The only reference model left: carry its replacement on the Reference tab first."
+      : "A reference model, and the reference list could not be read: stop "
+        + "carrying it from the Reference tab once it can."));
     return block;
   }
-  block.append(el("div", { className: "options" }, option("Delete this model",
-    "drops the entry from llm.json, scores and history included", {
+  block.append(el("div", { className: "options" }, option("Delete this model", removal.reference
+    ? "drops the entry from llm.json, scores and history included, and its slug from the reference list"
+    : "drops the entry from llm.json, scores and history included", {
       pressed: false,
       className: "decline",
-      onclick: () => {
-        if (!confirm(`Delete ${model.name} and all of its scores?`)) return;
-        state.answers.delete(key);
-        state.answers.delete(renameKey);
-        state.answers.set(deleteKey, { kind: "model-delete", name: model.name });
-        render();
-      },
+      onclick: () => { draftDelete(model, removal, { key, renameKey }); render(); },
     })));
   return block;
 }
@@ -8391,16 +8497,8 @@ async function send() {
         : record.answer]));
     writeSent({ at: Date.now(), keys, queued: queueKeys(keys), mode, skips });
     saveDraft();
-    state.ok = mode === "quick"
-      ? `Dispatched ${body.dispatched} answer(s) as a quick run: it applies them, then `
-        + "re-asks every board's mapping questions without refreshing a score. This "
-        + "page re-reads the queue by itself when it finishes, a couple of minutes "
-        + "from now -- a model added in this batch then has its mapping questions "
-        + "waiting on the Queue tab."
-      : `Dispatched ${body.dispatched} answer(s). The run applies and pushes them. `
-        + "Watch it under Runs; the questions it answers are disabled until it "
-        + "finishes, and its own summary is what counts, not its colour, since a "
-        + "failed refresh reds a run whose answers landed perfectly well.";
+    /* Nothing is said here: the batch is in flight now, and inFlightNote() is
+       the one note about that. */
   } catch (error) {
     state.error = `Could not send: ${error.message}`;
   }
