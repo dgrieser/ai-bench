@@ -162356,9 +162356,9 @@
       "vision": false,
       "vision_source": "https://artificialanalysis.ai/models/nanbeige4-3-3b",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 9.1,
+        "int8": 4.5,
+        "int4": 2.3
       },
       "creator": {
         "name": "Nanbeige",
@@ -163015,6 +163015,11 @@
           "of": 7,
           "share": 0.236
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/Nanbeige/Nanbeige4.3-3B/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/Nanbeige/Nanbeige4.3-3B/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/Nanbeige/Nanbeige4.3-3B/"
       }
     }
   ],

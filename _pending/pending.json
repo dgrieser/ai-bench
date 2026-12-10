@@ -1,800 +1,94 @@
 {
   "questions": [
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-03 - MiniMax",
-      "question": "Carry newly released closed model 'minimax-m4-high' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "minimax-m4-high",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-03 - MiniMax",
-      "question": "Carry newly released closed model 'minimax-m4-low' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "minimax-m4-low",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-03 - MiniMax",
-      "question": "Carry newly released closed model 'minimax-m4-medium' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "minimax-m4-medium",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-03 - MiniMax",
-      "question": "Carry newly released closed model 'minimax-m4-xhigh' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "minimax-m4-xhigh",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "context": {
-        "known": 1849,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Acc avg"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Eval+ Avg"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "τ³-bench (AVG)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "τ² Bench (avg.)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "IFEval Avg"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "MLVU (M-Avg)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "MTBench Avg"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "RefCOCO avg"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'Avg.' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-      "subject": "Avg.",
-      "universe": "benchmarks"
-    },
-    {
       "candidates": [
         {
           "confidence": "weak",
-          "option": "scicode",
-          "reason": "the same name without its first 1 word(s): exact to code, substring match"
+          "option": "claude-fable-5-2",
+          "reason": "exact to Claude Mythos 5.2, most components match"
         },
         {
           "confidence": "weak",
-          "option": "livecodebench",
-          "reason": "the same name without its first 1 word(s): exact to code, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "frontiercode_1_0",
-          "reason": "the same name without its first 1 word(s): exact to code, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "frontiercode_1_1",
-          "reason": "the same name without its first 1 word(s): exact to code, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "frontiercode_2_0",
-          "reason": "the same name without its first 1 word(s): exact to code, substring match"
-        }
-      ],
-      "context": {
-        "known": 1849,
-        "mapped": {
-          "frontiercode_2_0": [
-            "FrontierCode v2.0 stirrup v0.2.1"
-          ],
-          "livecodebench": [
-            "Competitive coding LiveCodeBench v6",
-            "LCB v6",
-            "Live Code Bench v6",
-            "Live-Code-Bench-V6",
-            "LiveCodeBench (Mean@4)",
-            "LiveCodeBench (Pass@1)",
-            "LiveCodeBench (pass@1)",
-            "LiveCodeBench (v1–v6 cumul)",
-            "LiveCodeBench (v6 2025-08–2025-05)",
-            "LiveCodeBench (v6)",
-            "LiveCodeBench v6",
-            "LiveCodeBench v6 (02/2025-05/2025)",
-            "LiveCodeBench v6 (25.02-25.05)",
-            "LiveCodeBench v6 (Feb–May)",
-            "LiveCodeBench v6 Competitive coding",
-            "LiveCodeBench-V6",
-            "LiveCodeBench-v6",
-            "LiveCodeBenchV6",
-            "LiveCodeBenchv6"
-          ],
-          "scicode": [
-            "SciCode",
-            "SciCode (wbg)",
-            "SciCode Scientific coding",
-            "Scicode"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Terminal-Bench 2.1 (Claude Code)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Terminal-Bench 4.0 (Claude Code)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Terminal-Bench 4.1 (Claude Code)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'Claude Code' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-      "subject": "Claude Code",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'DeepSeek Harness' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-      "subject": "DeepSeek Harness",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'mercor/coworker-bench' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
-      "subject": "mercor/coworker-bench",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "aa_cyber_index",
-          "reason": "the same name without its first 3 word(s): exact to index, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "aa_legal_index",
-          "reason": "the same name without its first 3 word(s): exact to index, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "aa_finance_index",
-          "reason": "the same name without its first 3 word(s): exact to index, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "aa_economics_index",
-          "reason": "the same name without its first 3 word(s): exact to index, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "aa_coding_index_4_0",
-          "reason": "the same name without its first 3 word(s): exact to index, substring match"
-        }
-      ],
-      "context": {
-        "known": 1849,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (finance_agent)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (legal_research)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (tax_agent_bench)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (emb)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (overall)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (code_migration)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (vibe_code_bench)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "vals-ai/vals_index (terminal_bench_4)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'vals-ai/vals_index (legal_agent_benchmark)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/thinkingmachines/Inkling",
-      "subject": "vals-ai/vals_index (legal_agent_benchmark)",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "nanbeige4-3-3b",
-          "reason": "exact to Nanbeige4.3-3B, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "nanbeige4-1-3b",
-          "reason": "exact to Nanbeige4.3-3B, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "nanbeige4-3-33b",
-          "reason": "exact to Nanbeige4.3-3B, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "g9v3-3b",
-          "reason": "the same name without its first 1 word(s): exact to 3-3b, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ministral-3-3b",
-          "reason": "the same name without its first 1 word(s): exact to 3-3b, substring match"
-        }
-      ],
-      "context": {
-        "known": 243,
-        "mapped": {
-          "g9v3-3b": [
-            "ai9stars/G9v3-3B"
-          ],
-          "ministral-3-3b": [
-            "mistralai/Ministral-3-3B-Instruct-2512"
-          ],
-          "nanbeige4-1-3b": [
-            "Nanbeige/Nanbeige4.1-3B"
-          ],
-          "nanbeige4-3-33b": [
-            "Nanbeige/Nanbeige4.3-33B"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "nanbeige4-1-3b"
-            ],
-            "name": "Nanbeige/Nanbeige4.1-3B"
-          },
-          {
-            "mapped_to": [
-              "nanbeige4-3-33b"
-            ],
-            "name": "Nanbeige/Nanbeige4.3-33B"
-          }
-        ]
-      },
-      "default": "nanbeige4-3-3b",
-      "if_previous": null,
-      "note": null,
-      "question": "Map Spheron path 'Nanbeige/Nanbeige4.3-3B' to llm.json model",
-      "route": "update_spheron_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.spheron.network/tools/gpu-recommender/Nanbeige/Nanbeige4.3-3B/",
-      "subject": "Nanbeige/Nanbeige4.3-3B",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "muse-ember-1-1",
-          "reason": "exact to Muse Ember 1.1, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "muse-ember",
-          "reason": "exact to Muse Ember 1.1, most components match"
-        }
-      ],
-      "context": {
-        "known": 74,
-        "mapped": {
-          "muse-ember": [
-            "Muse Ember"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "muse-ember"
-            ],
-            "name": "Muse Ember"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Terminal-Bench model 'Muse Ember 1.1' to llm.json model",
-      "route": "update_tbench_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
-      "subject": "Muse Ember 1.1",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "qwen3-8-27b",
+          "option": "claude-opus-5-5",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "qwen3-8-flash-next",
+          "option": "claude-haiku-5-5",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "qwen3-8-2-4t-a95b",
+          "option": "claude-sonnet-5-5",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "qwen3-8b-instruct",
-          "reason": "drop suffix to a variant, substring match"
+          "option": "claude-fable-5-1",
+          "reason": "drop suffix to a variant, most components match"
         }
       ],
       "context": {
-        "known": 229,
+        "known": 42,
         "mapped": {
-          "qwen3-8-2-4t-a95b": [
-            "alibaba/qwen3.8-max"
-          ],
-          "qwen3-8-27b": [
-            "alibaba/qwen3.8-27b"
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "qwen3-8-2-4t-a95b"
+              "__closed_weights__"
             ],
-            "name": "alibaba/qwen3.8-max"
+            "name": "Claude Mythos 5"
           },
           {
             "mapped_to": [
-              "__unmappable__"
+              "claude-mythos-5-1"
             ],
-            "name": "alibaba/qwen3.8-max-internal"
+            "name": "Claude Mythos 5.1"
           },
           {
             "mapped_to": [
-              "__unmappable__"
+              "claude-opus-5"
             ],
-            "name": "alibaba/qwen3-max"
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
           },
           {
             "mapped_to": [
               "__closed_weights__"
             ],
-            "name": "alibaba/qwen3.7-max"
-          },
-          {
-            "mapped_to": [
-              "qwen3-8-27b"
-            ],
-            "name": "alibaba/qwen3.8-27b"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "alibaba/qwen3-max-preview"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "alibaba/qwen3.6-max-preview"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "alibaba/qwen3-max-2026-01-23"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Vals AI path 'alibaba/qwen3.8-max-0902' to llm.json model",
-      "route": "update_vals_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
-      "subject": "alibaba/qwen3.8-max-0902",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "ling-3-0-flash-fin",
-          "reason": "exact to ling-3.0-flash-fin, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-3-0-flash",
-          "reason": "exact to ling-3.0-flash-fin, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-3-0-flash-vl",
-          "reason": "exact to ling-3.0-flash-fin, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-3-0-tiny",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-3-1-flash",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 229,
-        "mapped": {
-          "ling-3-0-flash": [
-            "ant/ling-3.0-flash-2607"
-          ],
-          "ling-3-0-flash-fin": [
-            "ant/ling-3.0-flash-af-rc3"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "ling-3-0-flash"
-            ],
-            "name": "ant/ling-3.0-flash-2607"
-          },
-          {
-            "mapped_to": [
-              "ling-3-0-flash-fin"
-            ],
-            "name": "ant/ling-3.0-flash-af-rc3"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Vals AI path 'ant/ling-3.0-flash-fin' to llm.json model",
-      "route": "update_vals_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-2-1",
-      "subject": "ant/ling-3.0-flash-fin",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "gemini-4-neon",
-          "reason": "exact to gemini-4-neon, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-argon",
-          "reason": "exact to gemini-4-neon, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-carbon",
-          "reason": "exact to gemini-4-neon, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-hydrogen",
-          "reason": "exact to gemini-4-neon, most components match"
-        }
-      ],
-      "context": {
-        "known": 229,
-        "mapped": {
-          "gemini-4-argon": [
-            "google/gemini-4-argon"
-          ],
-          "gemini-4-carbon": [
-            "google/gemini-4-carbon"
-          ],
-          "gemini-4-hydrogen": [
-            "google/gemini-4-hydrogen"
-          ],
-          "gemini-4-neon": [
-            "google/cobalt-c-high-1p00"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gemini-4-argon"
-            ],
-            "name": "google/gemini-4-argon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-carbon"
-            ],
-            "name": "google/gemini-4-carbon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-hydrogen"
-            ],
-            "name": "google/gemini-4-hydrogen"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Vals AI path 'google/gemini-4-neon' to llm.json model",
-      "route": "update_vals_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
-      "subject": "google/gemini-4-neon",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "muse-ember-1-1",
-          "reason": "exact to muse-ember-1-1, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "muse-ember",
-          "reason": "exact to muse-ember-1-1, most components match"
-        }
-      ],
-      "context": {
-        "known": 229,
-        "mapped": {
-          "muse-ember": [
-            "meta/muse-ember"
-          ],
-          "muse-ember-1-1": [
-            "meta/ember_1_1"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "muse-ember"
-            ],
-            "name": "meta/muse-ember"
+            "name": "Claude Mythos Preview"
           },
           {
             "mapped_to": [
               "__closed_weights__"
             ],
-            "name": "meta/muse_spark_1_1"
+            "name": "Claude Opus 4.5"
           },
           {
             "mapped_to": [
               "__closed_weights__"
             ],
-            "name": "meta/muse_spark_1_2"
-          },
-          {
-            "mapped_to": [
-              "__closed_weights__"
-            ],
-            "name": "meta/muse_spark_1_3"
-          },
-          {
-            "mapped_to": [
-              "__closed_weights__"
-            ],
-            "name": "meta/muse_spark_1_3_max"
+            "name": "Claude Sonnet 4.5"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Vals AI path 'meta/muse-ember-1-1' to llm.json model",
-      "route": "update_vals_mapping.py",
+      "question": "Map cybergym.io model 'Claude Mythos 5.2' to llm.json model",
+      "route": "update_cybergym_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
-      "subject": "meta/muse-ember-1-1",
+      "source_url": "https://www.cybergym.io/exploitgym/",
+      "subject": "Claude Mythos 5.2",
       "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "inkling-2-mini",
-          "reason": "exact to inkling-2-mini, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "inkling-2-small",
-          "reason": "exact to inkling-2-mini, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-mini-2-0",
-          "reason": "the same name without its first 1 word(s): exact to 2-mini, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "a-x-k2",
-          "reason": "the same name without its first 1 word(s): drop descriptor suffix to a variant, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-2",
-          "reason": "the same name without its first 1 word(s): drop descriptor suffix to a variant, substring match"
-        }
-      ],
-      "context": {
-        "known": 229,
-        "mapped": {
-          "glm-5-2": [
-            "zai/glm-5.2"
-          ],
-          "inkling-2-mini": [
-            "thinkingmachines/inkling-mini-1117"
-          ],
-          "inkling-2-small": [
-            "thinkingmachines/inkling-2-small"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "inkling-2-small"
-            ],
-            "name": "thinkingmachines/inkling-2-small"
-          },
-          {
-            "mapped_to": [
-              "inkling-2-mini"
-            ],
-            "name": "thinkingmachines/inkling-mini-1117"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Vals AI path 'thinkingmachines/inkling-2-mini' to llm.json model",
-      "route": "update_vals_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4",
-      "subject": "thinkingmachines/inkling-2-mini",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
     }
   ]
 }
