@@ -401,7 +401,13 @@ tells you why.
   *least scored first* (the default; ties go to the newest) or *last added
   first*. One box filters by model or provider: its suggestions list every
   provider (with its model count) ahead of the model names, and a provider's
-  exact name shows that provider's models only. A card's form is only built
+  exact name shows that provider's models only. The tab's badge counts the
+  models with fewer than five scores more than 14 days after they were added —
+  the ones the boards have passed over — less those a delete is already drafted
+  or in flight for; their *added* chip is amber. Every card with fewer than
+  five scores carries a delete button on its fold (the same confirm and the
+  same record as **Delete this model** below, without unfolding), which turns
+  into an undo once drafted. A card's form is only built
   when it is unfolded. Unfolded, it lists **every** non-derived column, the
   missing ones included (dashed, with `missing` in the box): type into an empty
   one to add a score, change a filled one to correct it, clear it to remove it.
@@ -455,9 +461,10 @@ tells you why.
   pending line about it in `check_new-decisions.json` is cleared). Mapping files
   are left alone: a source name mapped onto the slug matches nothing until the
   model is added back. It replaces any edit or rename drafted on the card, and
-  *Keep it* takes it back. A reference model has no Delete; *Stop carrying it*
-  on the Reference tab removes the slug and the entry together, and
-  `answer.py` refuses a `model-delete` for one.
+  *Keep it* takes it back. For a reference model the same button sends the
+  Reference tab's *Stop carrying it* instead (a `reference-remove`, which
+  removes the slug and the entry together), since `answer.py` refuses a
+  `model-delete` for one; the last reference model has no Delete.
   At the top of the card is **not this**: the model's hints for whoever maps a
   name onto it, one per line ("Muse Spark (the closed API model)", "the -fp8
   quant"). They are stored as `excludes` on the model's entry in `llm.json`,
@@ -752,7 +759,9 @@ carries the same `if_previous`, the run applies the first, and `answer.py` then
 rejects the second as stale — and a batch is all or nothing, so every other
 answer in that sitting goes down with it. The page therefore remembers what it
 dispatched, marks those cards *sent*, and disables them until the run is no
-longer in flight; everything else stays answerable. The lock survives a reload
+longer in flight; everything else stays answerable. One amber note says so
+while the run is under way — how many answers, in which run — and Send adds
+none of its own. The lock survives a reload
 (that is the advice above, after all) and lifts only on a run list the page
 actually managed to read, never on a failed one.
 
