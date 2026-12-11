@@ -428,7 +428,15 @@ class TestMappingFolding(unittest.TestCase):
     """
 
     #: slug -> why more than one Vals path legitimately names it.
-    ALLOWED_DOUBLE: dict[str, str] = {}
+    ALLOWED_DOUBLE: dict[str, str] = {
+        # Vals served these models under a codename or dated path first and
+        # renamed the path to the release name on 2026-12-10; the old path is
+        # on no board since, so only one of the two ever carries a score.
+        "gemini-4-neon": "google/cobalt-c-high-1p00 renamed google/gemini-4-neon",
+        "ling-3-0-flash-fin": "ant/ling-3.0-flash-af-rc3 renamed ant/ling-3.0-flash-fin",
+        "inkling-2-mini": "thinkingmachines/inkling-mini-1117 renamed thinkingmachines/inkling-2-mini",
+        "muse-ember-1-1": "meta/ember_1_1 renamed meta/muse-ember-1-1",
+    }
 
     VALS_ROUTE = "update_vals_mapping.py"
 

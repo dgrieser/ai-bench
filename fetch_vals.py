@@ -101,6 +101,14 @@ BENCHMARKS: dict[str, str] = {
     # as AA does on 4.0 and 2.1, so these fill gaps rather than displace
     # either. Only "terminal-bench-4" is version-pinned, because its slug
     # names the major and not the revision -- see VERSIONS below.
+    #
+    # 4.1 (2026-12) is 4.0's tasks under hardened verifiers, at a page of its
+    # own whose slug names the revision, as terminal-bench-2-1's does. The 4.0
+    # page stays up, archived ("superseded by Terminal-Bench 4.1. Previous 4.0
+    # results are preserved here"), and is still read for terminal_bench_4_0,
+    # which derive_indexes carries onto 4.1 for models without a 4.1 run --
+    # see ARCHIVED below.
+    "terminal-bench-4-1": "terminal_bench_4_1",
     "terminal-bench-4": "terminal_bench_4_0",
     "terminal-bench-2-1": "terminal_bench_2_1",
     "terminal-bench-2": "terminal_bench_2_0",
@@ -179,7 +187,7 @@ VALS_OWN_BENCHMARKS: frozenset[str] = frozenset(
 # one is in BENCHMARKS rather than that the page is current. A pinned board
 # that is archived and *not* listed here is a column that silently stopped
 # tracking its benchmark.
-ARCHIVED: frozenset[str] = frozenset({"vibe-code-v1-1", "cyber-v1"})
+ARCHIVED: frozenset[str] = frozenset({"vibe-code-v1-1", "cyber-v1", "terminal-bench-4"})
 
 # The version a board's column measures, for the boards whose slug does not
 # carry one. Vals stamps a version into every board's metadata but names only
@@ -399,8 +407,8 @@ def board(slug: str) -> tuple[dict[str, Any], dict[str, Any]]:
 
     One `update-all` reads every board twice -- update_vals_mapping.py for the
     model paths, update.py for the scores -- in two processes minutes apart, so
-    only a cache on disk can make them share a fetch. At fourteen boards that is
-    fourteen requests saved a run, on the same terms artificialanalysis.py's and
+    only a cache on disk can make them share a fetch. At fifteen boards that is
+    fifteen requests saved a run, on the same terms artificialanalysis.py's and
     fetch_llmstats.py's caches already run under: the TTL decides freshness, a
     changed key misses, and every failure is a miss.
 
@@ -434,7 +442,7 @@ def get_scores(slugs: list[str]) -> list[dict]:
     cost_per_test, date (the day the board last moved), rank (within the
     benchmark, 1 = best).
     """
-    # Fourteen small pages on one host, independent of one another: read
+    # Fifteen small pages on one host, independent of one another: read
     # together, reported in BENCHMARKS order.
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         boards = list(pool.map(board, slugs))
