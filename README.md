@@ -943,14 +943,15 @@ solely publishes — [Vibe Code Bench](#why-vibe-code-bench-enters-at-075) and C
 the Vals page is the benchmark's leaderboard, so it ranks 2 with the other
 first-party boards. The line is drawn per board, not per source.
 
-Fourteen of its boards name a column `llm.json` tracks — the table lives in
+Fifteen of its boards name a column `llm.json` tracks — the table lives in
 `fetch_vals.BENCHMARKS`, and adding an entry there is all it takes to ingest one
 more:
 
 | Vals board | Column | Note |
 | --- | --- | --- |
 | `swebench` | `swe_bench_verified` | Titled "SWE-bench Verified"; the metadata slug is the bare `swebench` |
-| `terminal-bench-4` | `terminal_bench_4_0` | Version-pinned: the slug names the major and stops there, see below |
+| `terminal-bench-4-1` | `terminal_bench_4_1` | The current revision (2026-12); the slug names it, so no pin is needed |
+| `terminal-bench-4` | `terminal_bench_4_0` | Archived since 4.1 (`fetch_vals.ARCHIVED`), still read for its field; version-pinned: the slug names the major and stops there, see below |
 | `terminal-bench-2-1` / `terminal-bench-2` | `terminal_bench_2_1` / `terminal_bench_2_0` | Each page stamps its own version, so neither can be read as the other |
 | `lcb` | `livecodebench` | Vals' own implementation |
 | `gpqa` | `gpqa_diamond` | |
