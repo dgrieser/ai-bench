@@ -1,46 +1,17 @@
 {
  "version": 1,
- "checked_at": "2026-12-10T20:02:15Z",
- "commit": "6923ccfc6742250384ed8b0e61139ae38522140e",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/48634433558",
+ "checked_at": "2026-12-11T21:14:31Z",
+ "commit": "78a404abad342e8381791989a3eb8af8f406588d",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/48876706634",
  "python": "3.13.18",
- "duration_s": 210.9,
+ "duration_s": 122.4,
  "totals": {
   "files": 78,
   "files_broken": 0,
   "tests": 1867,
-  "failed": 2,
+  "failed": 0,
   "skipped": 2,
-  "passed": 1863
+  "passed": 1865
  },
- "failures": [
-  {
-   "test": "test_vals.TestMappingFolding.test_no_two_paths_map_to_one_model",
-   "kind": "failure",
-   "message": "AssertionError: {'ling-3-0-flash-fin': ['ant/ling-3.0-flas[258 chars]17']} != {}\n+ {}\n- {'gemini-4-neon': ['google/cobalt-c-high-1p00', 'google/gemini-4-neon'],\n-  'inkling-2-mini': ['thinkingmachines/inkling-2-mini',\n-                     'thinkingmachines/inkling-mini-1117'],\n-  'ling-3-0-flash-fin': ['ant/ling-3.0-flash-af-rc3', 'ant/ling-3.0-flash-fin'],\n-  'muse-ember-1-1': ['meta/ember_1_1', 'meta/muse-ember-1-1']} : two Vals paths write to one llm.json row; park the one that names another model, or record it in ALLOWED_DOUBLE with its reason",
-   "traceback": "Traceback (most recent call last):\n  File \"test_vals.py\", line 501, in test_no_two_paths_map_to_one_model\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        folded,\n        ^^^^^^^\n    ...<2 lines>...\n        \"another model, or record it in ALLOWED_DOUBLE with its reason\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: {'ling-3-0-flash-fin': ['ant/ling-3.0-flas[258 chars]17']} != {}\n+ {}\n- {'gemini-4-neon': ['google/cobalt-c-high-1p00', 'google/gemini-4-neon'],\n-  'inkling-2-mini': ['thinkingmachines/inkling-2-mini',\n-                     'thinkingmachines/inkling-mini-1117'],\n-  'ling-3-0-flash-fin': ['ant/ling-3.0-flash-af-rc3', 'ant/ling-3.0-flash-fin'],\n-  'muse-ember-1-1': ['meta/ember_1_1', 'meta/muse-ember-1-1']} : two Vals paths write to one llm.json row; park the one that names another model, or record it in ALLOWED_DOUBLE with its reason\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 0.002,
-   "doc": "",
-   "line": 480,
-   "file": "test_vals.py",
-   "since": "2026-12-10T20:02:15Z",
-   "since_commit": "6923ccfc6742250384ed8b0e61139ae38522140e"
-  },
-  {
-   "test": "test_versions_scale_vals.TestValsSuperseded.test_no_pinned_board_is_superseded (slug='terminal-bench-4')",
-   "kind": "failure",
-   "message": "AssertionError: https://www.vals.ai/benchmarks/terminal-bench-4 (pinned 4.0) says it is archived: 'ts Blog About Coding Terminal-Bench 4.0 Archived Benchmark Terminal-Bench 4.0 has been superseded by Terminal-Bench 4.1 . Previous 4.0 results are preserved here. Benchmarks / Coding Academic Terminal-Bench 4.0 Updated 12/8/2026 Version 4.0 View trajectories Frontier-difficulty terminal tasks across'",
-   "traceback": "Traceback (most recent call last):\n  File \"test_versions_scale_vals.py\", line 562, in test_no_pinned_board_is_superseded\n    self.fail(\n    ~~~~~~~~~^\n        f\"{url} (pinned {pinned}) says it is archived: \"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"{text[max(0, at - 40):at + 260]!r}\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: https://www.vals.ai/benchmarks/terminal-bench-4 (pinned 4.0) says it is archived: 'ts Blog About Coding Terminal-Bench 4.0 Archived Benchmark Terminal-Bench 4.0 has been superseded by Terminal-Bench 4.1 . Previous 4.0 results are preserved here. Benchmarks / Coding Academic Terminal-Bench 4.0 Updated 12/8/2026 Version 4.0 View trajectories Frontier-difficulty terminal tasks across'\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 0.056,
-   "doc": "fetch_vals.VERSIONS pins boards whose slug names no revision, and\ntest_source_versions checks the stamped version still matches. That\npasses on a board Vals has *archived* in favour of a newer revision at\nanother slug: the old page keeps its stamp, so the pin holds while the\ncolumn stops tracking the current benchmark. Vals says so on the page\n-- an \"Archived Benchmark\" banner, and a version selector whose\nnewest entry is another slug. Fails on either.\n\nWhen it fails: the new revision lives at the slug the selector names.\nGive it a column (vibe_code_bench_1_1_1, say), add that slug to\nfetch_vals.BENCHMARKS (and VERSIONS if its slug names no revision\neither), and keep the old slug only if its column should keep filling\n-- as cyber-v1 does for CyberBench 1.0 and vibe-code-v1-1 for Vibe Code\nBench 1.1. A board kept that way goes in fetch_vals.ARCHIVED: its\nbanner is then expected, and what is checked instead is that the\nrevision superseding it is read too, under the version it is labelled\nwith.",
-   "line": 535,
-   "file": "test_versions_scale_vals.py",
-   "since": "2026-12-10T20:02:15Z",
-   "since_commit": "6923ccfc6742250384ed8b0e61139ae38522140e"
-  }
- ]
+ "failures": []
 }
