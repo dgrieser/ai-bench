@@ -21159,7 +21159,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "simpleqa_verified": 10.4,
+        "simpleqa_verified": 10.9,
         "ale_bench": 926,
         "mmmlu": 88.4,
         "arena_text": 1452,
@@ -21268,7 +21268,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "simpleqa_verified": "2026-10-30",
+        "simpleqa_verified": "2026-12-11",
         "ale_bench": "2026-10-30",
         "mmmlu": "2026-10-30",
         "arena_text": "2026-10-30",
@@ -21806,6 +21806,11 @@
           {
             "date": "2026-10-30",
             "score": 10.4,
+            "source": "https://epoch.ai/benchmarks/simple-qa-verified"
+          },
+          {
+            "date": "2026-12-11",
+            "score": 10.9,
             "source": "https://epoch.ai/benchmarks/simple-qa-verified"
           }
         ],
@@ -98803,7 +98808,7 @@
         "ifbench": null,
         "itbench_aa": 49.5,
         "gdpval_aa": 1770,
-        "aa_briefcase": 1670,
+        "aa_briefcase": 1665,
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": null,
@@ -98927,7 +98932,7 @@
         "ifbench": null,
         "itbench_aa": "2026-09-24",
         "gdpval_aa": "2026-12-04",
-        "aa_briefcase": "2026-10-16",
+        "aa_briefcase": "2026-12-11",
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": null,
@@ -99637,6 +99642,11 @@
           {
             "date": "2026-10-16",
             "score": 1670,
+            "source": "https://artificialanalysis.ai/models/claude-fable-5-1"
+          },
+          {
+            "date": "2026-12-11",
+            "score": 1665,
             "source": "https://artificialanalysis.ai/models/claude-fable-5-1"
           }
         ],
@@ -109942,7 +109952,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": 1620,
-        "aa_briefcase": 1485,
+        "aa_briefcase": 1490,
         "browsecomp": null,
         "cybergym": 95.1,
         "exploitgym": 6,
@@ -110523,7 +110533,7 @@
           },
           {
             "date": "2026-12-11",
-            "score": 1485,
+            "score": 1490,
             "source": "https://artificialanalysis.ai/models/mimo-v2-6-flash"
           }
         ],
@@ -115418,7 +115428,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": 1470,
-        "aa_briefcase": 1475,
+        "aa_briefcase": 1470,
         "browsecomp": null,
         "cybergym": 82.2,
         "exploitgym": null,
@@ -115528,7 +115538,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": "2026-12-04",
-        "aa_briefcase": "2026-10-19",
+        "aa_briefcase": "2026-12-11",
         "browsecomp": null,
         "cybergym": "2026-10-19",
         "exploitgym": null,
@@ -115928,6 +115938,11 @@
           {
             "date": "2026-10-19",
             "score": 1475,
+            "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
+          },
+          {
+            "date": "2026-12-11",
+            "score": 1470,
             "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
           }
         ],
@@ -117129,7 +117144,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": 1840,
-        "aa_briefcase": 1810,
+        "aa_briefcase": 1805,
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": 26.6,
@@ -117251,7 +117266,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": "2026-10-02",
-        "aa_briefcase": "2026-11-26",
+        "aa_briefcase": "2026-12-11",
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": "2026-10-08",
@@ -117881,6 +117896,11 @@
           {
             "date": "2026-11-26",
             "score": 1810,
+            "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
+          },
+          {
+            "date": "2026-12-11",
+            "score": 1805,
             "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
           }
         ],
@@ -137741,7 +137761,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": 1475,
-        "aa_briefcase": 1400,
+        "aa_briefcase": 1395,
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": null,
@@ -138332,7 +138352,7 @@
           },
           {
             "date": "2026-12-11",
-            "score": 1400,
+            "score": 1395,
             "source": "https://artificialanalysis.ai/models/gpt-6-1-terra"
           }
         ],
@@ -159763,7 +159783,7 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1630,
+        "aa_briefcase": 1625,
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
@@ -159908,7 +159928,7 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-04",
+        "aa_briefcase": "2026-12-11",
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
@@ -160220,6 +160240,11 @@
           {
             "date": "2026-12-04",
             "score": 1630,
+            "source": "https://artificialanalysis.ai/models/minimax-m4"
+          },
+          {
+            "date": "2026-12-11",
+            "score": 1625,
             "source": "https://artificialanalysis.ai/models/minimax-m4"
           }
         ],
