@@ -1,11 +1,4 @@
 {"entries": [
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "BFCL v3 only", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Beam128K", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "C-SimpleQA", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "CMMLU", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "CRUXEval-I", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Charxiv Reasoning", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Creative writing v3 / EQ Bench", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "DeepSearch QA", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "DeepresearchBench", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Delores-Lin/MDPBench (ar)", "value": "__unmappable__"},
@@ -3998,5 +3991,12 @@
 {"at": "2026-12-11T09:09:12Z", "by": "admin", "previous": null, "route": "update_llmstats_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48751258797", "subject": "solar-mini-4-5", "value": "solar-mini-4-5"},
 {"at": "2026-12-11T09:21:35Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48753271976", "subject": "SeerRay-Lab/TAE-Bench (routine)", "value": "__unmappable__"},
 {"at": "2026-12-11T09:21:35Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48753271976", "subject": "SeerRay-Lab/TAE-Bench (strategic)", "value": "__unmappable__"},
-{"at": "2026-12-11T09:21:35Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48753271976", "subject": "SeerRay-Lab/TAE-Bench (teb191)", "value": "__unmappable__"}
+{"at": "2026-12-11T09:21:35Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48753271976", "subject": "SeerRay-Lab/TAE-Bench (teb191)", "value": "__unmappable__"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_aa_coding_agents_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "gpt 6.3 astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "Muse Ember 1.1", "value": "muse-ember-1-1"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "Qwen4-35B-A3B", "value": "qwen4-35b-a3b"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "Tencent Hy4", "value": "hy4"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_frontiercode_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "GPT-6.3 Astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "openai/gpt-6.3-astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-12T07:53:08Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/48949208439", "subject": "openai/gpt-6.3-astra", "value": "gpt-6-3-astra"}
 ]}
