@@ -94,7 +94,9 @@
       "route_kind": "mapping",
       "source_url": "https://kernelbench.com/",
       "subject": "GPT-6.3 Astra",
-      "universe": "models"
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
     },
     {
       "candidates": [
@@ -196,7 +198,9 @@
       "route_kind": "llmstats-model",
       "source_url": "https://llm-stats.com/models/gpt-6.3-astra",
       "subject": "gpt-6.3-astra",
-      "universe": "models"
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
     },
     {
       "candidates": [
@@ -298,7 +302,9 @@
       "route_kind": "mapping",
       "source_url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "subject": "GPT-6.3 Astra",
-      "universe": "models"
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
     }
   ]
 }
