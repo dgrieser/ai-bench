@@ -940,6 +940,8 @@ select {
 .bench-tag.pill .pill-model { font-weight: 400; }
 .bench-tag.pill.shared { border-style: dashed; opacity: .8; }
 .map-line > .map-supplies { grid-column: 1 / -1; margin-top: 0; }
+.mappings .map-joint { margin: .3rem 0 .2rem; font-size: .75rem; }
+.map-line > .map-hint { font-size: .75rem; color: var(--accent); }
 /* The ruled-out slugs: a count until opened to edit. */
 .ruled-fold > summary { cursor: pointer; font-size: .8125rem; color: var(--muted); }
 .ruled-fold[open] > summary { margin-bottom: .4rem; }
@@ -6532,6 +6534,46 @@ function segChoice(choices, current, onpick, disabled = false) {
   return box;
 }
 
+/* A column the model is supplied, as a pill with the value stored for it. */
+function supplyValue(model, key) {
+  if (key === "vram") {
+    const v = model.vram || {};
+    const n = v.fp16 ?? v.int8 ?? v.int4;
+    return n == null ? "" : `${n} GB${v.fp16 == null ? "" : " fp16"}`;
+  }
+  if (key === "license") return model.license?.name || "";
+  const value = model.scores?.[key];
+  if (typeof value !== "number") return "";
+  const decimals = state.llm?.benchmarks?.[key]?.decimals;
+  return Number.isInteger(decimals) ? value.toFixed(decimals) : String(value);
+}
+function supplyPill(model, key) {
+  const value = supplyValue(model, key);
+  return el("span", { className: "bench-tag pill", title: value ? `${key}: ${value}` : key },
+    [el("span", { className: "pill-model" }, benchShort(key)), value ? " " : "", value ? el("b", {}, value) : ""]);
+}
+function supplyPills(model, keys, label) {
+  return el("div", { className: "map-supplies" },
+    [el("span", { className: "map-label" }, label), ...keys.map((key) => supplyPill(model, key))]);
+}
+
+/* What a Park or a Remove picked on a line does, shown under it. */
+const PICK_HINT = {
+  park: "Park: the line stays in the file, set to __unmappable__. The name stops feeding any model "
+    + "and the queue does not ask about it again -- for a name that should never map (a duplicate, "
+    + "a preview, a variant not tracked).",
+  remove: "Remove: the line is deleted. The name stops feeding this model and the queue asks about "
+    + "it again on the next run, so it can be mapped afresh.",
+};
+const LABEL_PICK_HINT = {
+  park: "Park: the line stays in the file, set to __unmappable__. The label stops filling any column "
+    + "and the queue does not ask about it again.",
+  remove: "Remove: the line is deleted. The label stops filling this column and the queue asks about "
+    + "it again on the next run.",
+};
+const pickHint = (current, hints) => (hints[current]
+  ? el("p", { className: "note-text map-hint" }, hints[current]) : null);
+
 function mappingsBlock(model) {
   const name = model.name;
   const box = el("details", { className: "provenance mappings" });
@@ -6562,10 +6604,10 @@ function mappingsBlock(model) {
   ]));
   box.append(el("p", { className: "note-text" },
     "Every name a source publishes that is mapped onto this model, and the columns that source "
-    + "supplies to it now (read off the page each score is credited to). Park writes __unmappable__; "
-    + "Remove takes the line out, so the queue asks about the name again; Move puts it onto another "
-    + "model. Re-pointing a name does not move the scores already stored -- the next full run "
-    + "re-reads the source."));
+    + "supplies to it now, with the stored value (read off the page each score is credited to). "
+    + "When a source has one name for this model its scores sit under that name; when it has "
+    + "several, they sit above the names, shared. Re-pointing a name does not move the scores "
+    + "already stored -- the next full run re-reads the source."));
 
   const redraw = () => { render(); };
   const models = () => (state.llm?.models || []).map((m) => m.name);
@@ -6579,17 +6621,29 @@ function mappingsBlock(model) {
       route.route_kind !== "*" ? el("span", { className: "map-kind" }, route.route_kind) : null,
       el("span", { className: "map-file mono" }, route.file),
     ]));
-    if (g.supplies.length) {
-      section.append(el("div", { className: "map-supplies" }, [
-        el("span", { className: "map-label" }, "supplies"),
-        ...g.supplies.map((key) => el("span", { className: "bench-tag", title: key }, benchShort(key))),
-      ]));
-    } else if (g.lines.length) {
-      section.append(el("div", { className: "map-supplies" },
-        el("span", { className: "map-label" }, "supplies no score right now")));
+    /* A score's page names the source, not the name that delivered it, so
+       the columns can be pinned on a line only when it is the source's one
+       name for this model. With several, the fetcher folded them together
+       (the best number per column wins) and the pills are theirs jointly. */
+    const live = g.lines.filter((l) => !l.added);
+    const solo = live.length === 1 ? live[0] : null;
+    if (live.length > 1) {
+      section.append(supplyPills(model, g.supplies, g.supplies.length
+        ? `all ${live.length} names below, together`
+        : `none of the ${live.length} names below supplies a score right now`));
+      section.append(el("p", { className: "note-text map-joint" },
+        `${mapSource(g.rid)} folds these ${live.length} names into ${name} and keeps the best number `
+        + "per column; which name each score came from is not recorded. Parking or removing one of "
+        + "them loses a score only if that name was the one carrying it."));
+    } else if (!solo && g.supplies.length) {
+      section.append(supplyPills(model, g.supplies, "supplies"));
     }
 
-    for (const line of g.lines) section.append(mapLineRow(g.rid, line, name, { isAa, models, redraw }));
+    for (const line of g.lines) {
+      section.append(mapLineRow(g.rid, line, name, {
+        isAa, models, redraw, supplies: line === solo ? g.supplies : null,
+      }));
+    }
     for (const line of g.parked) section.append(parkedRow(g.rid, line, name, redraw));
     for (const entry of g.ruled) section.append(ruledRow(g.rid, entry, name, isAa, redraw));
     box.append(section);
@@ -6600,13 +6654,13 @@ function mappingsBlock(model) {
     if (card.length) {
       section.append(el("div", { className: "map-supplies" }, [
         el("span", { className: "map-label" }, "model card (the url field)"),
-        ...card.map((key) => el("span", { className: "bench-tag", title: key }, benchShort(key))),
+        ...card.map((key) => supplyPill(model, key)),
       ]));
     }
     if (other.length) {
       section.append(el("div", { className: "map-supplies" }, [
         el("span", { className: "map-label" }, "pages cited by hand"),
-        ...other.map((key) => el("span", { className: "bench-tag", title: key }, benchShort(key))),
+        ...other.map((key) => supplyPill(model, key)),
       ]));
     }
     box.append(section);
@@ -6621,7 +6675,7 @@ function mappingsBlock(model) {
 
 /* One line of a mapping file that names the model: Keep / Park / Remove /
    Move, or for the AA file (keyed by the model) the slug it reads. */
-function mapLineRow(rid, line, name, { isAa, models, redraw }) {
+function mapLineRow(rid, line, name, { isAa, models, redraw, supplies = null }) {
   const key = MAP_EDIT_KEY(rid, line.subject);
   const record = state.answers.get(key);
   const sent = isSent(key);
@@ -6655,7 +6709,17 @@ function mapLineRow(rid, line, name, { isAa, models, redraw }) {
     redraw();
   }, sent);
   row.append(label, seg);
+  if (supplies) {
+    const model = (state.llm?.models || []).find((m) => m.name === name) || {};
+    row.append(supplies.length
+      ? supplyPills(model, supplies, "this name supplies")
+      : el("div", { className: "map-supplies" }, el("span", { className: "map-label" }, "supplies no score right now")));
+  }
   if (sent) row.append(el("p", { className: "note-text" }, "sent -- waiting for the run"));
+  if (!line.added) {
+    const hint = pickHint(current, PICK_HINT);
+    if (hint) row.append(hint);
+  }
 
   if (current === "move" || state.mapMoving.has(key)) {
     const pool = isAa ? () => state.aa.slugs || [] : () => models().filter((m) => m !== name);
@@ -7016,6 +7080,10 @@ function labelRow(rid, line, key, redraw) {
   }, sent));
   if (sent) row.append(el("p", { className: "note-text" }, "sent -- waiting for the run"));
   if (!line.added) row.append(receivedPills(rid, line.label));
+  if (!line.added) {
+    const hint = pickHint(current, LABEL_PICK_HINT);
+    if (hint) row.append(hint);
+  }
   if (current === "move") {
     const problem = el("p", { className: "note-text bad-text map-problem" });
     const pool = () => benchmarks().filter((k) => k !== key);
