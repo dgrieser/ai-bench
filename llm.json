@@ -157061,7 +157061,7 @@
         "livecodebench": null,
         "scicode": null,
         "terminal_bench_4_1": 49,
-        "terminal_bench_4_0": 42.9,
+        "terminal_bench_4_0": 46.2,
         "terminal_bench_3_0": null,
         "terminal_bench_2_1": null,
         "terminal_bench_2_0": null,
@@ -157206,7 +157206,7 @@
         "livecodebench": null,
         "scicode": null,
         "terminal_bench_4_1": "2026-12-01",
-        "terminal_bench_4_0": "2026-12-02",
+        "terminal_bench_4_0": "2026-12-13",
         "terminal_bench_3_0": null,
         "terminal_bench_2_1": null,
         "terminal_bench_2_0": null,
@@ -157349,7 +157349,7 @@
         "livecodebench": null,
         "scicode": null,
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/amazon-ergo",
-        "terminal_bench_4_0": "https://www.vals.ai/benchmarks/terminal-bench-4",
+        "terminal_bench_4_0": "https://huggingface.co/Amazon-FMR/Ergo",
         "terminal_bench_3_0": null,
         "terminal_bench_2_1": null,
         "terminal_bench_2_0": null,
@@ -157608,6 +157608,11 @@
             "date": "2026-12-02",
             "score": 42.9,
             "source": "https://www.vals.ai/benchmarks/terminal-bench-4"
+          },
+          {
+            "date": "2026-12-13",
+            "score": 46.2,
+            "source": "https://huggingface.co/Amazon-FMR/Ergo"
           }
         ],
         "terminal_bench_science_0_1": [
