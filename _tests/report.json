@@ -1,17 +1,32 @@
 {
  "version": 1,
- "checked_at": "2026-12-11T21:14:31Z",
- "commit": "78a404abad342e8381791989a3eb8af8f406588d",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/48876706634",
+ "checked_at": "2026-12-13T19:24:50Z",
+ "commit": "7affe97fcaac7ae8599c50ee0bfc3df8f078d86e",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/49152651208",
  "python": "3.13.18",
- "duration_s": 122.4,
+ "duration_s": 199.3,
  "totals": {
   "files": 78,
   "files_broken": 0,
   "tests": 1867,
-  "failed": 0,
+  "failed": 1,
   "skipped": 2,
-  "passed": 1865
+  "passed": 1864
  },
- "failures": []
+ "failures": [
+  {
+   "test": "test_vals.TestMappingFolding.test_no_two_paths_map_to_one_model",
+   "kind": "failure",
+   "message": "AssertionError: {'amazon-ergo': ['amazon/ergo-1.0', 'amazon/ergo-1.0-2026-12-11']} != {}\n- {'amazon-ergo': ['amazon/ergo-1.0', 'amazon/ergo-1.0-2026-12-11']}\n+ {} : two Vals paths write to one llm.json row; park the one that names another model, or record it in ALLOWED_DOUBLE with its reason",
+   "traceback": "Traceback (most recent call last):\n  File \"test_vals.py\", line 509, in test_no_two_paths_map_to_one_model\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        folded,\n        ^^^^^^^\n    ...<2 lines>...\n        \"another model, or record it in ALLOWED_DOUBLE with its reason\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: {'amazon-ergo': ['amazon/ergo-1.0', 'amazon/ergo-1.0-2026-12-11']} != {}\n- {'amazon-ergo': ['amazon/ergo-1.0', 'amazon/ergo-1.0-2026-12-11']}\n+ {} : two Vals paths write to one llm.json row; park the one that names another model, or record it in ALLOWED_DOUBLE with its reason\n",
+   "stdout": "",
+   "stderr": "",
+   "duration_s": 0.002,
+   "doc": "",
+   "line": 488,
+   "file": "test_vals.py",
+   "since": "2026-12-13T19:24:50Z",
+   "since_commit": "7affe97fcaac7ae8599c50ee0bfc3df8f078d86e"
+  }
+ ]
 }
