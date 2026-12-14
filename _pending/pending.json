@@ -3,6 +3,58 @@
     {
       "candidates": [
         {
+          "confidence": "exact",
+          "option": "ernie-5-5-flash-preview",
+          "reason": "exact to ernie 5.5 flash preview, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ernie-4-5-300b-a47b",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "step-5-preview",
+          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-5-3-flash",
+          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "step-3-5-flash",
+          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
+        }
+      ],
+      "context": {
+        "known": 70,
+        "mapped": {
+          "glm-5-3-flash": [
+            "glm 5.3 flash"
+          ],
+          "step-5-preview": [
+            "step 5 preview"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Coding Agent Index model 'ernie 5.5 flash preview' to llm.json model",
+      "route": "update_aa_coding_agents_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+      "subject": "ernie 5.5 flash preview",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
           "confidence": "weak",
           "option": "deepseek-v4-1-flash",
           "reason": "exact to deepseek-v4-1-flash-1214, most components match"
@@ -37,6 +89,110 @@
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "subject": "deepseek-v4-1-flash-1214",
       "universe": "aa-slugs"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-3-astra",
+          "reason": "exact to GPT-6.3 Astra, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-3-astra-persistent",
+          "reason": "exact to GPT-6.3 Astra, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-astra",
+          "reason": "exact to GPT-6.3 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-astra",
+          "reason": "exact to GPT-6.3 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 322,
+        "mapped": {
+          "gpt-6-2-astra": [
+            "GPT-6.2 Astra"
+          ],
+          "gpt-6-astra": [
+            "GPT-6 Astra"
+          ],
+          "gpt-6-sol": [
+            "GPT-6 Sol"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "GPT-6 Astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-2-astra"
+            ],
+            "name": "GPT-6.2 Astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-sol"
+            ],
+            "name": "GPT-6 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-luna"
+            ],
+            "name": "GPT-6 Luna"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-1-sol"
+            ],
+            "name": "GPT-6.1 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-2-sol"
+            ],
+            "name": "GPT-6.2 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-luna"
+            ],
+            "name": "GPT-5.6 Luna"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'GPT-6.3 Astra' to llm.json model",
+      "route": "update_epoch_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://epoch.ai/benchmarks",
+      "subject": "GPT-6.3 Astra",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
     },
     {
       "candidates": [
@@ -228,59 +384,6 @@
       "weights_from": "sources"
     },
     {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "deepswe_1_0",
-          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepswe_1_1",
-          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "real_swe_1_0",
-          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "real_swe_1_1",
-          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_1_1",
-          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
-        }
-      ],
-      "context": {
-        "known": 1866,
-        "mapped": {
-          "deepswe_1_1": [
-            "Agentic coding DeepSWE 1.1",
-            "DeepSWE (v1.1)",
-            "DeepSWE 1.1",
-            "DeepSWE pass@1",
-            "DeepSWE v1.1",
-            "DeepSWE v1.1 (Resolved)",
-            "DeepSWE v1.1 mini-swe-agent v2.4.6"
-          ]
-        },
-        "siblings": []
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'SWE-sweep' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "subject": "SWE-sweep",
-      "universe": "benchmarks"
-    },
-    {
       "candidates": [],
       "default": null,
       "if_previous": null,
@@ -321,7 +424,7 @@
         }
       ],
       "context": {
-        "known": 1866,
+        "known": 1867,
         "mapped": {
           "terminal_bench_2_0": [
             "Terminal Bench 2",

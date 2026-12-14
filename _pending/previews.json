@@ -516,7 +516,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "ernie 5.5 flash preview",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": true
+        }
+      ]
     },
     {
       "name": "nex-n3-flash-preview",
@@ -1910,7 +1919,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "ernie 5.5 flash preview",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": true
+        }
+      ]
     }
   ],
   "done": [

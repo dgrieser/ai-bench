@@ -75029,7 +75029,8 @@
         "terminal_bench_4_1": 12.6,
         "kernelbench_mega": 12.1,
         "apex_agents_1_1": 47.8,
-        "vibe_code_bench_1_1_1": 68.5
+        "vibe_code_bench_1_1_1": 68.5,
+        "swe_sweep": 0.57
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -75146,7 +75147,8 @@
         "terminal_bench_4_1": "2026-11-27",
         "kernelbench_mega": "2026-11-27",
         "apex_agents_1_1": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -75263,7 +75265,8 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/kimi-k3",
         "kernelbench_mega": "https://kernelbench.com",
         "apex_agents_1_1": "https://epoch.ai/benchmarks/apex-agents",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -75390,6 +75393,13 @@
             "date": "2026-09-19",
             "score": 17.5,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 0.57,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_hard": [
@@ -90287,7 +90297,8 @@
         "critpt_hard_2_0": 24.5,
         "terminal_bench_4_1": 32.8,
         "aa_coding_agent_index_2_1": 39,
-        "vibe_code_bench_1_1_1": 19.4
+        "vibe_code_bench_1_1_1": 19.4,
+        "swe_sweep": 0.71
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -90407,7 +90418,8 @@
         "critpt_hard_2_0": "2026-11-04",
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-24",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -90527,7 +90539,8 @@
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/glm-5-3-flash",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/glm-5-3-flash",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -90729,6 +90742,13 @@
             "date": "2026-09-19",
             "score": 7,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 0.71,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_hard": [
@@ -97517,7 +97537,8 @@
         "kernelbench_mega": 15.1,
         "vibe_code_bench_1_1_1": 67.4,
         "terminal_bench_4_1": 28.3,
-        "swe_marathon_1_2": 29.2
+        "swe_marathon_1_2": 29.2,
+        "swe_sweep": 1.65
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -97631,7 +97652,8 @@
         "vibe_code_bench_1_1_1": "2026-11-27",
         "terminal_bench_4_1": "2026-11-27",
         "swe_marathon_1_2": "2026-11-28",
-        "deepcve": "2026-12-04"
+        "deepcve": "2026-12-04",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -97745,7 +97767,8 @@
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
-        "deepcve": "https://deepcve.generalanalysis.com"
+        "deepcve": "https://deepcve.generalanalysis.com",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -97812,6 +97835,13 @@
             "date": "2026-10-02",
             "score": 16.5,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 1.65,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_hard": [
@@ -99065,7 +99095,8 @@
         "terminal_bench_4_1": 53.5,
         "aa_coding_agent_index_2_1": 52.5,
         "kernelbench_mega": 19.3,
-        "vibe_code_bench_1_1_1": 78.7
+        "vibe_code_bench_1_1_1": 78.7,
+        "swe_sweep": 2.85
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -99187,7 +99218,8 @@
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
         "kernelbench_mega": "2026-11-27",
-        "vibe_code_bench_1_1_1": "2026-11-27"
+        "vibe_code_bench_1_1_1": "2026-11-27",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -99309,7 +99341,8 @@
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/claude-fable-5-1",
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "kernelbench_mega": "https://kernelbench.com",
-        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+        "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -99516,6 +99549,13 @@
             "date": "2026-09-19",
             "score": 53.5,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 2.85,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_mega": [
@@ -100493,7 +100533,8 @@
         "aa_engineering_index": 29,
         "aa_economics_index": 33,
         "terminal_bench_4_1": 11.6,
-        "arena_agent": -5.1
+        "arena_agent": -5.1,
+        "swe_sweep": 2.53
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -100608,7 +100649,8 @@
         "aa_engineering_index": "2026-12-02",
         "aa_economics_index": "2026-12-02",
         "terminal_bench_4_1": "2026-11-27",
-        "arena_agent": "2026-12-04"
+        "arena_agent": "2026-12-04",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -100723,7 +100765,8 @@
         "aa_engineering_index": "https://artificialanalysis.ai/models/gpt-5-6-luna",
         "aa_economics_index": "https://artificialanalysis.ai/models/gpt-5-6-luna",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-5-6-luna",
-        "arena_agent": "https://arena.ai/leaderboard/agent"
+        "arena_agent": "https://arena.ai/leaderboard/agent",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -100870,6 +100913,13 @@
             "date": "2026-09-19",
             "score": 9,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 2.53,
+            "source": "https://swesweep.com"
           }
         ],
         "vibe_code_bench_1_1": [
@@ -101584,7 +101634,8 @@
         "terminal_bench_science_0_1": 13.8,
         "frontiercode_2_0": 23.9,
         "critpt_hard_2_0": 50.5,
-        "terminal_bench_4_1": 34.3
+        "terminal_bench_4_1": 34.3,
+        "swe_sweep": 1.55
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -101698,7 +101749,8 @@
         "terminal_bench_science_0_1": "2026-11-04",
         "frontiercode_2_0": "2026-11-04",
         "critpt_hard_2_0": "2026-11-04",
-        "terminal_bench_4_1": "2026-11-27"
+        "terminal_bench_4_1": "2026-11-27",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -101812,7 +101864,8 @@
         "terminal_bench_science_0_1": "https://artificialanalysis.ai/models/gpt-5-6-terra",
         "frontiercode_2_0": "https://artificialanalysis.ai/models/gpt-5-6-terra",
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/gpt-5-6-terra",
-        "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-5-6-terra"
+        "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-5-6-terra",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -101954,6 +102007,13 @@
             "date": "2026-09-19",
             "score": 15,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 1.55,
+            "source": "https://swesweep.com"
           }
         ],
         "vibe_code_bench_1_1": [
@@ -102747,7 +102807,8 @@
         "aa_intelligence_index_4_3": 47,
         "terminal_bench_science_0_1": 22.4,
         "critpt_hard_2_0": 60,
-        "terminal_bench_4_1": 39.9
+        "terminal_bench_4_1": 39.9,
+        "swe_sweep": 4.7
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -102854,7 +102915,8 @@
         "aa_intelligence_index_4_3": "2026-09-19",
         "terminal_bench_science_0_1": "2026-11-04",
         "critpt_hard_2_0": "2026-11-04",
-        "terminal_bench_4_1": "2026-11-27"
+        "terminal_bench_4_1": "2026-11-27",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -102961,7 +103023,8 @@
         "aa_intelligence_index_4_3": "https://artificialanalysis.ai/models/gpt-5-6-sol",
         "terminal_bench_science_0_1": "https://artificialanalysis.ai/models/gpt-5-6-sol",
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/gpt-5-6-sol",
-        "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-5-6-sol"
+        "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-5-6-sol",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -103043,6 +103106,13 @@
             "date": "2026-09-19",
             "score": 15.5,
             "source": "https://programbench.com/extended"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 4.7,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_hard": [
@@ -103940,7 +104010,8 @@
         "aa_coding_agent_index_2_1": 53.1,
         "swe_marathon_1_2": 57.5,
         "vibe_code_bench_1_1_1": 77.5,
-        "kernelbench_mega": 20.9
+        "kernelbench_mega": 20.9,
+        "swe_sweep": 8.92
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -104066,7 +104137,8 @@
         "aa_coding_agent_index_2_1": "2026-11-14",
         "swe_marathon_1_2": "2026-11-28",
         "vibe_code_bench_1_1_1": "2026-11-27",
-        "kernelbench_mega": "2026-12-02"
+        "kernelbench_mega": "2026-12-02",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -104192,7 +104264,8 @@
         "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-        "kernelbench_mega": "https://kernelbench.com"
+        "kernelbench_mega": "https://kernelbench.com",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -104394,6 +104467,13 @@
             "date": "2026-10-22",
             "score": 52.5,
             "source": "https://programbench.com/extended"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 8.92,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_mega": [
@@ -111421,7 +111501,8 @@
         "aa_coding_agent_index_2_1": 58.2,
         "swe_marathon_1_2": 72.5,
         "kernelbench_mega": 35.3,
-        "vibe_code_bench_1_1_1": 78.5
+        "vibe_code_bench_1_1_1": 78.5,
+        "swe_sweep": 3.61
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -111546,7 +111627,8 @@
         "swe_marathon_1_2": "2026-11-28",
         "kernelbench_mega": "2026-11-27",
         "vibe_code_bench_1_1_1": "2026-11-27",
-        "deepcve": "2026-12-04"
+        "deepcve": "2026-12-04",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -111671,7 +111753,8 @@
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "kernelbench_mega": "https://kernelbench.com",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-        "deepcve": "https://deepcve.generalanalysis.com"
+        "deepcve": "https://deepcve.generalanalysis.com",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -111861,6 +111944,13 @@
             "date": "2026-09-22",
             "score": 65,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 3.61,
+            "source": "https://swesweep.com"
           }
         ],
         "kernelbench_mega": [
@@ -115756,7 +115846,8 @@
         "critpt_2_0": 51.4,
         "critpt_hard_2_0": 32.5,
         "vibe_code_bench_1_1_1": 57.3,
-        "terminal_bench_4_1": 25.8
+        "terminal_bench_4_1": 25.8,
+        "swe_sweep": 0.66
       },
       "scores_updated": {
         "openbench_index": "2026-12-14",
@@ -115864,7 +115955,8 @@
         "critpt_2_0": "2026-11-04",
         "critpt_hard_2_0": "2026-11-04",
         "vibe_code_bench_1_1_1": "2026-11-27",
-        "terminal_bench_4_1": "2026-11-27"
+        "terminal_bench_4_1": "2026-11-27",
+        "swe_sweep": "2026-12-14"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -115972,7 +116064,8 @@
         "critpt_2_0": "https://artificialanalysis.ai/evaluations/critpt-v2",
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-        "terminal_bench_4_1": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
+        "terminal_bench_4_1": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+        "swe_sweep": "https://swesweep.com"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -116100,6 +116193,13 @@
             "date": "2026-11-04",
             "score": 38.6,
             "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
+          }
+        ],
+        "swe_sweep": [
+          {
+            "date": "2026-12-14",
+            "score": 0.66,
+            "source": "https://swesweep.com"
           }
         ],
         "nl2repo": [
