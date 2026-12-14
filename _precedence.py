@@ -140,6 +140,7 @@ import fetch_openrouter
 import fetch_osworld
 import fetch_kernelbench
 import fetch_programbench
+import fetch_swe_sweep
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_deepcve
@@ -192,6 +193,9 @@ REAL_SWE_SOURCE_URL = canonical(fetch_real_swe.URL)
 # root is the top ten of the same runs and prefix-matches everything under
 # the host, including the per-run pages.
 PROGRAMBENCH_SOURCE_URL = canonical(fetch_programbench.LEADERBOARD_URL)
+# swesweep.com's root is the single-agent board; /multi-agent/ is another
+# setup and is not read. As a prefix the root also covers the per-model pages.
+SWE_SWEEP_SOURCE_URL = canonical(fetch_swe_sweep.LEADERBOARD_URL)
 # kernelbench.com, ranked as a host: the homepage carries the live decks (Mega
 # is read) and /hard the retired Hard deck's frozen archive. As a prefix the
 # host covers both, and the scores read before Hard's retirement, which cite
@@ -327,6 +331,7 @@ def _ranked_prefixes() -> tuple[tuple[str, int], ...]:
         (SWE_BENCH_PRO_V2_SOURCE_URL, RANK_BENCHMARK_SITE),
         (REAL_SWE_SOURCE_URL, RANK_BENCHMARK_SITE),
         (PROGRAMBENCH_SOURCE_URL, RANK_BENCHMARK_SITE),
+        (SWE_SWEEP_SOURCE_URL, RANK_BENCHMARK_SITE),
         (KERNELBENCH_SOURCE_URL, RANK_BENCHMARK_SITE),
         (BFCL_SOURCE_URL, RANK_BENCHMARK_SITE),
         (DATACURVE_SOURCE_URL, RANK_BENCHMARK_SITE),

@@ -48,6 +48,7 @@ import fetch_openrouter
 import fetch_osworld
 import fetch_kernelbench
 import fetch_programbench
+import fetch_swe_sweep
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_deepcve
@@ -197,6 +198,7 @@ def build_inventory() -> list[tuple[str, tuple[str, ...]]]:
         (fetch_swe_marathon.URL, ("swe_marathon_1_0", "swe_marathon_1_1", "swe_marathon_1_2")),
         (fetch_real_swe.URL, ("real_swe_1_1", "real_swe_1_0")),
         (fetch_programbench.LEADERBOARD_URL, ("programbench_almost",)),
+        (fetch_swe_sweep.LEADERBOARD_URL, ("swe_sweep",)),
         # The homepage carries the live Mega deck; Hard was retired to its own
         # frozen archive page on 2026-11-23.
         (fetch_kernelbench.source_url(fetch_kernelbench.MEGA_KEY), (fetch_kernelbench.MEGA_KEY,)),
