@@ -783,6 +783,29 @@
         "https://www.vals.ai/benchmarks/programbench"
       ]
     },
+    "swe_sweep": {
+      "name": "SWE-sweep",
+      "short_name": "Sweep",
+      "category": "Software Engineering",
+      "decimals": 2,
+      "description": "Finding and fixing bugs nobody has reported: the agent gets a real repository at a commit where many known bugs coexist and a broad instruction to find and fix as many as it can, with no issue text and no hint about what is broken or where. 4,068 reference bugs across 100 repositories in 22 languages, each confirmed by an upstream fix and graded by that fix's hidden fail-to-pass tests; a patch that breaks the repository's original test suite scores the whole repository zero. Published runs are the maintainers' own, in mini-SWE-agent. The score is the share of all 4,068 bugs resolved, so a repository a model was not run on counts as none resolved; stored to two decimals because one bug is 0.025 points and most of the field sits below 2%.",
+      "settings": [
+        "Bugs resolved %",
+        "4,068 bugs",
+        "100 repos",
+        "mini-SWE-agent",
+        "no issue text"
+      ],
+      "excludes": [
+        "the multi-agent board",
+        "model-card self-reports, which use their own harness and a different scale"
+      ],
+      "urls": [
+        "https://swesweep.com/",
+        "https://arxiv.org/abs/2611.35250",
+        "https://github.com/facebookresearch/swe-sweep"
+      ]
+    },
     "kernelbench_hard": {
       "name": "KernelBench Hard",
       "short_name": "KernBench",
@@ -166992,7 +167015,8 @@
     "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
     "https://deepcve.generalanalysis.com",
     "https://evals.report/benchmarks/screenspot-pro",
-    "https://www.vals.ai/benchmarks/terminal-bench-4-1"
+    "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+    "https://swesweep.com"
   ],
   "index_rankings": {
     "since": "2026-10-02",

@@ -35,6 +35,7 @@ A comprehensive system for collecting, normalizing, and aggregating LLM benchmar
 | **Terminal-Bench** | Research (benchmark's own leaderboard) | RSC flight payload |
 | **Agents' Last Exam (Berkeley RDI)** | Research (benchmark's own leaderboard) | JSON API |
 | **ProgramBench** | Research (benchmark's own leaderboard) | Leaderboard table in the served HTML |
+| **SWE-sweep** | Research (benchmark's own leaderboard) | Leaderboard table in the served HTML (the cell's unrounded `data-val`) |
 | **kernelbench.com** | Research (benchmark's own leaderboard: the Mega deck and the frozen Hard archive, both on the RTX PRO 6000) | RSC flight payload (every deck's audited cells; the homepage for Mega, `/hard` for Hard) |
 | **Vals AI** | Independent evaluator (and first-party for Vibe Code Bench and CyberBench) | Astro island props |
 | **cybergym.io (Berkeley RDI)** | Research (benchmark's own leaderboards: CyberGym, ExploitGym) | One static JSON file per board |
@@ -3131,6 +3132,36 @@ to report as unknown.
 
 Re-running `--calibrate` after the admission left the coding group's
 [transfer ratio](#how-far-one-benchmark-speaks-for-the-others) at **0.012**.
+
+### SWE-sweep is a column, not yet an index member
+
+`swe_sweep` (since 2026-12-14) is read from [swesweep.com](https://swesweep.com/)
+by `fetch_swe_sweep.py`. The agent gets a repository with no issue text and has
+to find and fix as many of its 4,068 known bugs (100 repositories, 22
+languages) as it can. It is carried as a column only, and is in no derived
+index:
+
+- **It is narrow.** 10 models here have a score, and only 4 of them are
+  open-weight (DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3.1 Flash, Kimi K3).
+  All 4 sit between 0.57% and 1.65%, where a gap of a few bugs out of 4,068
+  decides the order.
+- **It is one snapshot.** The board holds the model set frozen for the paper
+  (updated November 2, 2026), and public submissions are not open yet.
+- **What argues for it later.** The maintainers run every model themselves,
+  and the board measures discovery as well as repair, which no other member
+  does. On the 10 shared models its Spearman correlation is 0.67 with the
+  Coding index (0.74 with FrontierCode 2.0, 0.73 with Terminal-Bench 4.1), so
+  it is not a copy of anything already in the index. Revisit at about 0.4 once
+  the open-weight field widens.
+
+Stored to two decimals (`"decimals": 2`). The score is the cell's `data-val`,
+checked against the printed one-decimal value. The denominator is every bug,
+including bugs in repositories a model was not run on (Astra 6 was run on 93
+of 100), because that is the number the board ranks by. Model-card claims are
+not mapped onto the column (`huggingface-benchmark-name-mapping.json` has
+`"SWE-sweep": "__unmappable__"`). They come from the vendor's own harness, on
+another scale: the DeepSeek-V4.1-Flash-1214 card gives Claude Opus 5.5 10.1,
+where the board has 3.61.
 
 ### Why the evidence bar is 18%
 

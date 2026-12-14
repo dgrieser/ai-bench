@@ -39,6 +39,7 @@ import fetch_mcp_atlas
 import fetch_openrouter
 import fetch_osworld
 import fetch_programbench
+import fetch_swe_sweep
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_deepcve
@@ -75,6 +76,7 @@ from _precedence import (
     KERNELBENCH_KEY_URLS,
     KERNELBENCH_SOURCE_URL,
     PROGRAMBENCH_SOURCE_URL,
+    SWE_SWEEP_SOURCE_URL,
     REAL_SWE_SOURCE_URL,
     SEC_BENCH_SOURCE_URL,
     SEC_BENCH_KEY_URLS,
@@ -127,6 +129,7 @@ from _huggingface_mapping import load_hf_card_exclusions, load_hf_to_key_mapping
 from _deepswe_mapping import load_deepswe_to_slug_mapping
 from _toolathlon_mapping import load_toolathlon_to_slug_mapping
 from _programbench_mapping import load_programbench_to_slug_mapping
+from _swe_sweep_mapping import load_swe_sweep_to_slug_mapping
 from _kernelbench_mapping import load_kernelbench_to_slug_mapping
 from _real_swe_mapping import load_real_swe_to_slug_mapping
 from _frontierswe_mapping import load_frontierswe_to_slug_mapping
@@ -164,6 +167,7 @@ SEC_BENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_sec_bench.py")
 DEEPCVE_SCRIPT = Path(__file__).resolve().with_name("fetch_deepcve.py")
 HLE_DIAMOND_SCRIPT = Path(__file__).resolve().with_name("fetch_hle_diamond.py")
 PROGRAMBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_programbench.py")
+SWE_SWEEP_SCRIPT = Path(__file__).resolve().with_name("fetch_swe_sweep.py")
 KERNELBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_kernelbench.py")
 REAL_SWE_SCRIPT = Path(__file__).resolve().with_name("fetch_real_swe.py")
 BFCL_SCRIPT = Path(__file__).resolve().with_name("fetch_bfcl.py")
@@ -585,6 +589,11 @@ def parse_args() -> argparse.Namespace:
         "--skip-programbench",
         action="store_true",
         help="Skip fetching scores from the ProgramBench leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-swe-sweep",
+        action="store_true",
+        help="Skip fetching scores from the SWE-sweep leaderboard.",
     )
     parser.add_argument(
         "--skip-kernelbench",
@@ -2247,6 +2256,69 @@ def update_programbench_scores(
         updated += apply_score(
             doc, model, slug, "programbench_almost", programbench_model.get("score"),
             PROGRAMBENCH_SOURCE_URL, changes, fill_urls_only=fill_urls_only,
+        )
+
+    return matched, updated, changes
+
+
+def build_fetch_swe_sweep_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_swe_sweep_data(
+    script: Path, mapping_path: Path
+) -> dict[str, dict[str, Any]]:
+    cmd = build_fetch_swe_sweep_cmd(script)
+    proc = run_fetch(cmd)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"fetch_swe_sweep.py failed ({proc.returncode}): {proc.stderr.strip()}"
+        )
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError("Unexpected swe-sweep JSON format: expected a list")
+
+    swe_sweep_to_slug = load_swe_sweep_to_slug_mapping(mapping_path)
+    by_slug: dict[str, dict[str, Any]] = {}
+    for row in payload:
+        if not isinstance(row, dict):
+            continue
+        swe_sweep_name = row.get("model")
+        if not isinstance(swe_sweep_name, str) or not swe_sweep_name:
+            continue
+        slug = swe_sweep_to_slug.get(swe_sweep_name)
+        if not slug:
+            continue
+        # The board publishes a row per effort ("Luna 5.6", "Luna 5.6 (high)",
+        # "Luna 5.6 (xhigh)"), so one slug can collect several; the best
+        # reported run wins, the same rule every other multi-row source follows.
+        keep_best_row(by_slug, slug, row, "score")
+    return by_slug
+
+
+def update_swe_sweep_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    models = doc.get("models", [])
+    matched = 0
+    updated = 0
+    changes: list[tuple[str, str, Any, Any]] = []
+
+    for model in models:
+        slug = model.get("name")
+        if not isinstance(slug, str) or not slug:
+            continue
+        swe_sweep_model = by_slug.get(slug)
+        if swe_sweep_model is None:
+            continue
+
+        matched += 1
+        updated += apply_score(
+            doc, model, slug, "swe_sweep", swe_sweep_model.get("score"),
+            SWE_SWEEP_SOURCE_URL, changes, fill_urls_only=fill_urls_only,
         )
 
     return matched, updated, changes
@@ -4093,6 +4165,7 @@ def main() -> int:
     bfcl_path = BFCL_SCRIPT
     frontierswe_path = FRONTIERSWE_SCRIPT
     programbench_path = PROGRAMBENCH_SCRIPT
+    swe_sweep_path = SWE_SWEEP_SCRIPT
     kernelbench_path = KERNELBENCH_SCRIPT
     real_swe_path = REAL_SWE_SCRIPT
     tbench_path = TBENCH_SCRIPT
@@ -4127,6 +4200,9 @@ def main() -> int:
     )
     programbench_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-programbench-to-artificialanalysis.json"
+    )
+    swe_sweep_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-swe-sweep-to-artificialanalysis.json"
     )
     kernelbench_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-kernelbench-to-artificialanalysis.json"
@@ -4259,6 +4335,8 @@ def main() -> int:
         listed.append(build_fetch_toolathlon_cmd(toolathlon_path))
     if not args.skip_programbench:
         listed.append(build_fetch_programbench_cmd(programbench_path))
+    if not args.skip_swe_sweep:
+        listed.append(build_fetch_swe_sweep_cmd(swe_sweep_path))
     if not args.skip_kernelbench:
         listed.append(build_fetch_kernelbench_cmd(kernelbench_path))
     if not args.skip_real_swe:
@@ -4530,6 +4608,24 @@ def main() -> int:
             )
         )
         changes.extend(programbench_changes)
+
+    swe_sweep_by_slug: dict[str, dict[str, Any]] = {}
+    swe_sweep_matched = 0
+    swe_sweep_updated = 0
+    if not args.skip_swe_sweep:
+        swe_sweep_by_slug = source_data(
+            fetch_failures, fetch_swe_sweep_data,
+            swe_sweep_path, swe_sweep_mapping_path
+        )
+        swe_sweep_matched, swe_sweep_updated, swe_sweep_changes = (
+            source_update(
+                failed_sources, (0, 0, []),
+                "update_swe_sweep_scores",
+                update_swe_sweep_scores,
+                doc, swe_sweep_by_slug, fill_urls_only=args.fill_source_urls
+            )
+        )
+        changes.extend(swe_sweep_changes)
 
     # kernelbench.com: the Mega deck on the RTX PRO 6000 as each model's mean
     # speedup over the torch baseline, and the retired Hard deck's frozen
@@ -4974,6 +5070,8 @@ def main() -> int:
         print(f"models returned by toolathlon: {len(toolathlon_by_slug)}")
     if not args.skip_programbench:
         print(f"models returned by programbench: {len(programbench_by_slug)}")
+    if not args.skip_swe_sweep:
+        print(f"models returned by swe-sweep: {len(swe_sweep_by_slug)}")
     if not args.skip_kernelbench:
         print(f"models returned by kernelbench: {revision_model_count(kernelbench_by_key)}" + revision_breakdown(kernelbench_by_key))
     if not args.skip_real_swe:
@@ -5053,6 +5151,8 @@ def main() -> int:
         print(f"models matched on toolathlon: {toolathlon_matched}")
     if not args.skip_programbench:
         print(f"models matched on programbench: {programbench_matched}")
+    if not args.skip_swe_sweep:
+        print(f"models matched on swe-sweep: {swe_sweep_matched}")
     if not args.skip_kernelbench:
         print(f"models matched on kernelbench: {kernelbench_matched}")
     if not args.skip_real_swe:
@@ -5123,6 +5223,8 @@ def main() -> int:
         print(f"{action} from toolathlon: {toolathlon_updated}")
     if not args.skip_programbench:
         print(f"{action} from programbench: {programbench_updated}")
+    if not args.skip_swe_sweep:
+        print(f"{action} from swe-sweep: {swe_sweep_updated}")
     if not args.skip_kernelbench:
         print(f"{action} from kernelbench: {kernelbench_updated}")
     if not args.skip_real_swe:
