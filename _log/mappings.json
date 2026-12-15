@@ -1,13 +1,4 @@
 {"entries": [
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "FutureMa/EvasionBench", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "GSM-Infinite Hard", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Gaia2", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "GlobalMMLU", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "HLE *(no tools)", "value": "hle"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "IntelligenceLab/Long-Horizon-Terminal-Bench (lhtb)", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "InternScience/ResearchClawBench (overall)", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LCB v3", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LCBv5-v6", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LEXam-Benchmark/LEXam (mcq_4_choices)", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LEXam-Benchmark/LEXam (open_question)", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LiquidAI/ifstruct-v1.0 (ifstruct_v1)", "value": "__unmappable__"},
@@ -3998,5 +3989,14 @@
 {"at": "2026-12-14T21:44:15Z", "by": "hand", "commit": "01d5426", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Opus 5 (xhigh)", "value": "claude-opus-5"},
 {"at": "2026-12-14T21:44:15Z", "by": "hand", "commit": "01d5426", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Opus 5.5 (xhigh)", "value": "claude-opus-5-5"},
 {"at": "2026-12-14T21:44:15Z", "by": "hand", "commit": "01d5426", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Sol 5.6 (xhigh)", "value": "gpt-5-6-sol"},
-{"at": "2026-12-14T21:44:15Z", "by": "hand", "commit": "01d5426", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Terra 5.6 (xhigh)", "value": "gpt-5-6-terra"}
+{"at": "2026-12-14T21:44:15Z", "by": "hand", "commit": "01d5426", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Terra 5.6 (xhigh)", "value": "gpt-5-6-terra"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "THU-ResearchMath", "value": "__unmappable__"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "Terminal-Bench Science 0.1", "value": "terminal_bench_science_0_1"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_aa_coding_agents_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "ernie 5.5 flash preview", "value": "ernie-5-5-flash-preview"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "GPT-6.3 Astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_evals_report_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "Aion 1.0 Instruct 2.3B", "value": "aion-1-0-instruct-2-3b"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_evals_report_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "Inkling 2 Mini", "value": "inkling-2-mini"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_hle_diamond_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "GPT-6.3 Astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-15T21:07:46Z", "by": "auto", "previous": "aion-1-0-instruct", "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "microsoft/Aion-1.0-Instruct-2.3B", "value": "aion-1-0-instruct-2-3b", "why": "re-pointed at aion-1-0-instruct-2-3b, added in the same batch"}
 ]}
