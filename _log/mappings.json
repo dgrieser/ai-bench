@@ -1,8 +1,4 @@
 {"entries": [
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LEXam-Benchmark/LEXam (mcq_4_choices)", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LEXam-Benchmark/LEXam (open_question)", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LiquidAI/ifstruct-v1.0 (ifstruct_v1)", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LitQA2", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LiveCodeBench *(24/8~25/5)", "value": "livecodebench"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LongBench-v2", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MCP Atlas (Public)", "value": "__unmappable__"},
@@ -3998,5 +3994,9 @@
 {"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_evals_report_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "Inkling 2 Mini", "value": "inkling-2-mini"},
 {"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_hle_diamond_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "GPT-6.3 Astra", "value": "gpt-6-3-astra"},
 {"at": "2026-12-15T21:07:46Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "value": "deepseek-v4-1-flash-1214"},
-{"at": "2026-12-15T21:07:46Z", "by": "auto", "previous": "aion-1-0-instruct", "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "microsoft/Aion-1.0-Instruct-2.3B", "value": "aion-1-0-instruct-2-3b", "why": "re-pointed at aion-1-0-instruct-2-3b, added in the same batch"}
+{"at": "2026-12-15T21:07:46Z", "by": "auto", "previous": "aion-1-0-instruct", "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49647589865", "subject": "microsoft/Aion-1.0-Instruct-2.3B", "value": "aion-1-0-instruct-2-3b", "why": "re-pointed at aion-1-0-instruct-2-3b, added in the same batch"},
+{"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_hle_diamond_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "Inkling 2 Small", "value": "inkling-2-small"},
+{"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "qwen/qwen3.8-flash-next", "value": "qwen3-8-flash-next"},
+{"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "scaledown/toolcall-fast", "value": "__unmappable__"},
+{"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "deepseek/deepseek-v4.1-flash-1214", "value": "deepseek-v4-1-flash-1214"}
 ]}
