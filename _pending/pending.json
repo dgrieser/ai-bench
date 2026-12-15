@@ -4,385 +4,40 @@
       "candidates": [
         {
           "confidence": "exact",
-          "option": "ernie-5-5-flash-preview",
-          "reason": "exact to ernie 5.5 flash preview, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ernie-4-5-300b-a47b",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "step-5-preview",
-          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-3-flash",
-          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "step-3-5-flash",
-          "reason": "the same name without its first 1 word(s): exact to 5-5-flash-preview, most components match"
-        }
-      ],
-      "context": {
-        "known": 70,
-        "mapped": {
-          "glm-5-3-flash": [
-            "glm 5.3 flash"
-          ],
-          "step-5-preview": [
-            "step 5 preview"
-          ]
-        },
-        "siblings": []
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Coding Agent Index model 'ernie 5.5 flash preview' to llm.json model",
-      "route": "update_aa_coding_agents_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-      "subject": "ernie 5.5 flash preview",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "deepseek-v4-1-flash",
-          "reason": "exact to deepseek-v4-1-flash-1214, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepseek-v4-1-flash-1017",
-          "reason": "exact to deepseek-v4-1-flash-1214, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepseek-v4-1-flash-1017-high",
-          "reason": "exact to deepseek-v4-1-flash-1214, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepseek-v4-1-flash-non-reasoning",
-          "reason": "exact to deepseek-v4-1-flash-1214, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepseek-v4-1-flash-1017-non-reasoning",
-          "reason": "exact to deepseek-v4-1-flash-1214, most components match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Which Artificial Analysis slug is llm.json model 'deepseek-v4-1-flash-1214'?",
-      "route": "update_artificialanalysis_mapping.py",
-      "route_kind": "aa-mapping",
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "subject": "deepseek-v4-1-flash-1214",
-      "universe": "aa-slugs"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "gpt-6-3-astra",
-          "reason": "exact to GPT-6.3 Astra, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-3-astra-persistent",
-          "reason": "exact to GPT-6.3 Astra, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-astra",
-          "reason": "exact to GPT-6.3 Astra, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-2-astra",
-          "reason": "exact to GPT-6.3 Astra, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-sol",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 322,
-        "mapped": {
-          "gpt-6-2-astra": [
-            "GPT-6.2 Astra"
-          ],
-          "gpt-6-astra": [
-            "GPT-6 Astra"
-          ],
-          "gpt-6-sol": [
-            "GPT-6 Sol"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gpt-6-astra"
-            ],
-            "name": "GPT-6 Astra"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-2-astra"
-            ],
-            "name": "GPT-6.2 Astra"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-sol"
-            ],
-            "name": "GPT-6 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-luna"
-            ],
-            "name": "GPT-6 Luna"
-          },
-          {
-            "mapped_to": [
-              "gpt-5-6-sol"
-            ],
-            "name": "GPT-5.6 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-1-sol"
-            ],
-            "name": "GPT-6.1 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-2-sol"
-            ],
-            "name": "GPT-6.2 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-5-6-luna"
-            ],
-            "name": "GPT-5.6 Luna"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Epoch AI model 'GPT-6.3 Astra' to llm.json model",
-      "route": "update_epoch_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://epoch.ai/benchmarks",
-      "subject": "GPT-6.3 Astra",
-      "universe": "models",
-      "weights": "closed",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "ornith-1-0-9b",
-          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ornith-1-0-35b",
-          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ornith-1-0-397b",
-          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "exaone-4-0-1-2b",
-          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "olmo-3-1-32b-instruct",
-          "reason": "the same name without its first 1 word(s): drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 127,
-        "mapped": {
-          "ornith-1-0-397b": [
-            "Ornith-1.0-397B"
-          ]
-        },
-        "siblings": []
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map evals.report model 'Aion 1.0 Instruct 2.3B' to llm.json model",
-      "route": "update_evals_report_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://evals.report/benchmarks/ifbench?tab=scores",
-      "subject": "Aion 1.0 Instruct 2.3B",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "inkling-2-mini",
-          "reason": "exact to Inkling 2 Mini, exact match"
-        },
-        {
-          "confidence": "weak",
           "option": "inkling-2-small",
-          "reason": "exact to Inkling 2 Mini, most components match"
+          "reason": "exact to Inkling 2 Small, exact match"
         },
         {
           "confidence": "weak",
-          "option": "ling-mini-2-0",
-          "reason": "the same name without its first 1 word(s): exact to 2-mini, all components match"
+          "option": "inkling-small",
+          "reason": "exact to Inkling 2 Small, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "inkling-2-mini",
+          "reason": "exact to Inkling 2 Small, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "devstral-small-2",
+          "reason": "the same name without its first 1 word(s): exact to 2-small, all components match"
         },
         {
           "confidence": "weak",
           "option": "a-x-k2",
           "reason": "the same name without its first 1 word(s): drop descriptor suffix to a variant, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-2",
-          "reason": "the same name without its first 1 word(s): drop descriptor suffix to a variant, substring match"
         }
       ],
-      "context": {
-        "known": 127,
-        "mapped": {
-          "glm-5-2": [
-            "GLM-5",
-            "GLM-5.2"
-          ]
-        },
-        "siblings": []
-      },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map evals.report model 'Inkling 2 Mini' to llm.json model",
-      "route": "update_evals_report_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://evals.report/benchmarks/screenspot-pro?tab=scores",
-      "subject": "Inkling 2 Mini",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "gpt-6-3-astra",
-          "reason": "exact to GPT-6.3 Astra, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-3-astra-persistent",
-          "reason": "exact to GPT-6.3 Astra, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-astra",
-          "reason": "exact to GPT-6.3 Astra, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-2-astra",
-          "reason": "exact to GPT-6.3 Astra, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gpt-6-sol",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 25,
-        "mapped": {
-          "gpt-6-2-astra": [
-            "GPT-6.2 Astra"
-          ],
-          "gpt-6-astra": [
-            "GPT-6 Astra"
-          ],
-          "gpt-6-sol": [
-            "GPT-6 Sol"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gpt-6-astra"
-            ],
-            "name": "GPT-6 Astra"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-2-astra"
-            ],
-            "name": "GPT-6.2 Astra"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-sol"
-            ],
-            "name": "GPT-6 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-5-6-sol"
-            ],
-            "name": "GPT-5.6 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-1-sol"
-            ],
-            "name": "GPT-6.1 Sol"
-          },
-          {
-            "mapped_to": [
-              "gpt-6-2-sol"
-            ],
-            "name": "GPT-6.2 Sol"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HLE-Diamond model 'GPT-6.3 Astra' to llm.json model",
+      "question": "Map HLE-Diamond model 'Inkling 2 Small' to llm.json model",
       "route": "update_hle_diamond_mapping.py",
       "route_kind": "mapping",
       "source_url": "https://lastexam.ai/blog/hle-diamond",
-      "subject": "GPT-6.3 Astra",
+      "subject": "Inkling 2 Small",
       "universe": "models",
-      "weights": "closed",
+      "weights": "open",
       "weights_from": "sources"
     },
     {
@@ -390,161 +45,161 @@
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map HF label 'THU-ResearchMath' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
+      "question": "Map OpenRouter model 'juice/juice-1' to llm.json model",
+      "route": "update_openrouter_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "subject": "THU-ResearchMath",
-      "universe": "benchmarks"
+      "source_url": "https://openrouter.ai/juice/juice-1",
+      "subject": "juice/juice-1",
+      "universe": "models"
     },
     {
       "candidates": [
         {
-          "confidence": "exact",
-          "option": "terminal_bench_science_0_1",
-          "reason": "exact to Terminal-Bench Science 0.1, exact match"
+          "confidence": "weak",
+          "option": "qwen3-8-flash-next",
+          "reason": "the same name without the vendor prefix"
         },
         {
           "confidence": "weak",
-          "option": "terminal_bench_2_0",
+          "option": "qwen3-8-27b",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "terminal_bench_3_0",
+          "option": "qwen3-8-2-4t-a95b",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "terminal_bench_4_0",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "qwen3-8b-instruct",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "terminal_bench_hard",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "qwen3-coder-next",
+          "reason": "the same name without its first 3 word(s): exact to next, substring match"
         }
       ],
       "context": {
-        "known": 1867,
+        "known": 469,
         "mapped": {
-          "terminal_bench_2_0": [
-            "Terminal Bench 2",
-            "Terminal Bench 2.0",
-            "Terminal Bench 2.0 (Acc)",
-            "Terminal Bench Core 2.0",
-            "Terminal-Bench 2.0",
-            "Terminal-Bench 2.0 (Terminus-2)",
-            "TerminalBench(acc)",
-            "harborframework/terminal-bench-2.0 (terminalbench_2)"
+          "qwen3-8-2-4t-a95b": [
+            "qwen/qwen3.8-2.4t-a95b"
           ],
-          "terminal_bench_3_0": [
-            "Terminal Bench 3.0",
-            "Terminal-Bench 3.0 (Pass@1)",
-            "harborframework/terminal-bench (terminalbench_3)"
+          "qwen3-8-27b": [
+            "qwen/qwen3.8-27b"
           ],
-          "terminal_bench_4_0": [
-            "Terminal Bench 4",
-            "Terminal Bench 4.0",
-            "Terminal Bench Core 4.0",
-            "Terminal Bench v4.0",
-            "Terminal Bench v4.0 mini-swe-agent v2.4.6",
-            "Terminal-Bench 4",
-            "Terminal-Bench 4.0",
-            "Terminal-Bench 4.0 (Pass@1)",
-            "Terminal-Bench 4.0 pass@1",
-            "TerminalBench 4.0",
-            "harborframework/terminal-bench (terminalbench_4)",
-            "harborframework/terminal-bench-4.0 (terminalbench_4)"
+          "qwen3-8-flash-next": [
+            "qwen/qwen3.8-flash"
           ],
-          "terminal_bench_hard": [
-            "Terminal Bench (hard subset)",
-            "Terminal Bench Hard",
-            "Terminal-Bench Hard"
+          "qwen3-8b-instruct": [
+            "qwen/qwen3-8b"
           ],
-          "terminal_bench_science_0_1": [
-            "Terminal-Bench Science 0.1 pass@1",
-            "Terminal-Bench-Science 0.1",
-            "harborframework/terminal-bench-science (terminalbenchscience_0_1)"
+          "qwen3-coder-next": [
+            "qwen/qwen3-coder-next"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "terminal_bench_science_0_1"
+              "qwen3-8-flash-next"
             ],
-            "name": "Terminal-Bench-Science 0.1"
-          },
-          {
-            "mapped_to": [
-              "terminal_bench_science_0_1"
-            ],
-            "name": "Terminal-Bench Science 0.1 pass@1"
-          },
-          {
-            "mapped_to": [
-              "terminal_bench_science_0_1"
-            ],
-            "name": "harborframework/terminal-bench-science (terminalbenchscience_0_1)"
-          },
-          {
-            "mapped_to": [
-              "terminal_bench_4_0"
-            ],
-            "name": "Terminal-Bench 4.0 pass@1"
-          },
-          {
-            "mapped_to": [
-              "terminal_bench_3_0"
-            ],
-            "name": "Terminal-Bench 3.0 (Pass@1)"
-          },
-          {
-            "mapped_to": [
-              "terminal_bench_4_0"
-            ],
-            "name": "Terminal-Bench 4.0 (Pass@1)"
+            "name": "qwen/qwen3.8-flash"
           },
           {
             "mapped_to": [
               "__unmappable__"
             ],
-            "name": "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0"
+            "name": "qwen/qwen3.8-omni-flash"
           },
           {
             "mapped_to": [
-              "terminal_bench_2_0"
+              "qwen3-8-27b"
             ],
-            "name": "Terminal Bench 2.0"
+            "name": "qwen/qwen3.8-27b"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "qwen/qwen3.6-flash"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "qwen/qwen3.7-flash"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "qwen/qwen3-coder-flash"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "qwen/qwen3.8-max-0902"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "qwen/qwen3.8-max-prime"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map HF label 'Terminal-Bench Science 0.1' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
+      "question": "Map OpenRouter model 'qwen/qwen3.8-flash-next' to llm.json model",
+      "route": "update_openrouter_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "subject": "Terminal-Bench Science 0.1",
-      "universe": "benchmarks"
+      "source_url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
+      "subject": "qwen/qwen3.8-flash-next",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 469,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "scaledown/toolcall"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'scaledown/toolcall-fast' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/scaledown/toolcall-fast",
+      "subject": "scaledown/toolcall-fast",
+      "universe": "models"
     },
     {
       "candidates": [
         {
           "confidence": "exact",
           "option": "deepseek-v4-1-flash-1214",
-          "reason": "exact to DeepSeek-V4.1-Flash-1214, exact match"
+          "reason": "exact to deepseek-v4.1-flash-1214, exact match"
         },
         {
           "confidence": "weak",
           "option": "deepseek-v4-1-flash",
-          "reason": "exact to DeepSeek-V4.1-Flash-1214, most components match"
+          "reason": "exact to deepseek-v4.1-flash-1214, most components match"
         },
         {
           "confidence": "weak",
           "option": "deepseek-v4-1-flash-1017",
-          "reason": "exact to DeepSeek-V4.1-Flash-1214, most components match"
+          "reason": "exact to deepseek-v4.1-flash-1214, most components match"
         },
         {
           "confidence": "weak",
@@ -558,19 +213,16 @@
         }
       ],
       "context": {
-        "known": 244,
+        "known": 236,
         "mapped": {
           "deepseek-v4-1-flash": [
-            "deepseek-ai/DeepSeek-V4.1-Flash"
+            "deepseek/deepseek-v4.1-flash"
           ],
           "deepseek-v4-1-flash-1017": [
-            "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+            "deepseek/deepseek-v4.1-flash-1017"
           ],
           "deepseek-v4-flash": [
-            "deepseek-ai/DeepSeek-V4-Flash"
-          ],
-          "deepseek-v4-flash-vision": [
-            "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+            "deepseek/deepseek-v4-flash-0731"
           ]
         },
         "siblings": [
@@ -578,49 +230,51 @@
             "mapped_to": [
               "deepseek-v4-1-flash"
             ],
-            "name": "deepseek-ai/DeepSeek-V4.1-Flash"
+            "name": "deepseek/deepseek-v4.1-flash"
           },
           {
             "mapped_to": [
               "deepseek-v4-1-flash-1017"
             ],
-            "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
-          },
-          {
-            "mapped_to": [
-              "deepseek-v4-flash"
-            ],
-            "name": "deepseek-ai/DeepSeek-V4-Flash"
+            "name": "deepseek/deepseek-v4.1-flash-1017"
           },
           {
             "mapped_to": [
               "__unmappable__"
             ],
-            "name": "deepseek-ai/DeepSeek-V4-Flash-0731"
+            "name": "deepseek/deepseek-v4-flash"
           },
           {
             "mapped_to": [
-              "deepseek-v4-flash-vision"
+              "deepseek-v4-flash"
             ],
-            "name": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+            "name": "deepseek/deepseek-v4-flash-0731"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek/deepseek-v4-pro"
           },
           {
             "mapped_to": [
               "deepseek-v4-pro"
             ],
-            "name": "deepseek-ai/DeepSeek-V4-Pro"
+            "name": "deepseek/deepseek-v4-pro-0813"
           }
         ]
       },
-      "default": "deepseek-v4-1-flash-1214",
+      "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Spheron path 'deepseek-ai/DeepSeek-V4.1-Flash-1214' to llm.json model",
-      "route": "update_spheron_mapping.py",
+      "question": "Map Vals AI path 'deepseek/deepseek-v4.1-flash-1214' to llm.json model",
+      "route": "update_vals_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://www.spheron.network/tools/gpu-recommender/deepseek-ai/DeepSeek-V4.1-Flash-1214/",
-      "subject": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "universe": "models"
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "subject": "deepseek/deepseek-v4.1-flash-1214",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     }
   ]
 }

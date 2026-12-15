@@ -255,6 +255,21 @@
           "follows_url": false
         },
         {
+          "key": "swe_atlas_qna_aa",
+          "value": 54.8,
+          "date": "2026-12-15",
+          "source": "https://artificialanalysis.ai/agents/coding-agents",
+          "rank": 1,
+          "rank_label": "AA Coding Agent Index",
+          "route": "update_aa_coding_agents_mapping.py",
+          "era": "unknown",
+          "why": "no release date to compare against",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
           "key": "terminal_bench_4_0",
           "value": 30.3,
           "date": "2026-11-27",
@@ -523,18 +538,24 @@
           "note": null,
           "recredit_to": null,
           "follows_url": false
+        },
+        {
+          "key": "aa_coding_agent_index_2_1",
+          "value": 34.4,
+          "date": "2026-12-15",
+          "source": "https://artificialanalysis.ai/agents/coding-agents",
+          "rank": 1,
+          "rank_label": "AA Coding Agent Index",
+          "route": "update_aa_coding_agents_mapping.py",
+          "era": "unknown",
+          "why": "no release date to compare against",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "ernie 5.5 flash preview",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": true
-        }
-      ]
+      "queue": []
     },
     {
       "name": "nex-n3-flash-preview",
@@ -1928,16 +1949,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "ernie 5.5 flash preview",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": true
-        }
-      ]
+      "queue": []
     }
   ],
   "done": [
