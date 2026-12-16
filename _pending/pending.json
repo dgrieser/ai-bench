@@ -253,6 +253,69 @@
     {
       "candidates": [
         {
+          "confidence": "weak",
+          "option": "gemma-4-31b",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemma-4-12b",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemma-4-e2b",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemma-4-e4b",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemma-4-26b-a4b",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 323,
+        "mapped": {
+          "gemma-4-26b-a4b": [
+            "Gemma 4 26B A4B"
+          ],
+          "gemma-4-31b": [
+            "Gemma 4 31B IT"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gemma-4-31b"
+            ],
+            "name": "Gemma 4 31B IT"
+          },
+          {
+            "mapped_to": [
+              "gemma-4-26b-a4b"
+            ],
+            "name": "Gemma 4 26B A4B"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'Gemma 4 31B IT QAT' to llm.json model",
+      "route": "update_epoch_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://epoch.ai/benchmarks",
+      "subject": "Gemma 4 31B IT QAT",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
           "confidence": "exact",
           "option": "deepseek-v4-1-flash-1214",
           "reason": "exact to DeepSeek V4.1 Flash (1214), exact match"
