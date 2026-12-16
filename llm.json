@@ -4623,7 +4623,7 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "arena_text": 1365,
-        "arena_text_non_english": 1341,
+        "arena_text_non_english": 1342,
         "aa_omniscience_1_0": -62.6,
         "aa_omniscience_accuracy_1_0": 16.2,
         "aa_omniscience_hallucination_1_0": 93.9,
@@ -4714,7 +4714,7 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "arena_text": "2026-11-13",
-        "arena_text_non_english": "2026-10-30",
+        "arena_text_non_english": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
         "aa_omniscience_hallucination_1_0": "2026-08-07",
@@ -4933,6 +4933,11 @@
           {
             "date": "2026-10-30",
             "score": 1341,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1342,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -9702,7 +9707,7 @@
         "mmmlu": 86.7,
         "arena_text": 1417,
         "arena_text_non_english": 1397,
-        "arena_webdev": 1361,
+        "arena_webdev": 1360,
         "aa_omniscience_1_0": -41.5,
         "aa_omniscience_accuracy_1_0": 24.4,
         "aa_omniscience_hallucination_1_0": 87.1,
@@ -9797,7 +9802,7 @@
         "mmmlu": "2026-10-30",
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-10-30",
-        "arena_webdev": "2026-12-09",
+        "arena_webdev": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
         "aa_omniscience_hallucination_1_0": "2026-08-07",
@@ -10177,6 +10182,11 @@
           {
             "date": "2026-12-09",
             "score": 1361,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1360,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -22118,7 +22128,7 @@
         "ale_bench": 927,
         "mmmlu": 86.3,
         "arena_text": 1438,
-        "arena_text_non_english": 1423,
+        "arena_text_non_english": 1424,
         "arena_webdev": 1358,
         "aa_omniscience_1_0": -50.8,
         "aa_omniscience_accuracy_1_0": 19.1,
@@ -22226,7 +22236,7 @@
         "ale_bench": "2026-10-30",
         "mmmlu": "2026-10-30",
         "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-10-30",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -22657,6 +22667,11 @@
           {
             "date": "2026-10-30",
             "score": 1423,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1424,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -26803,10 +26818,10 @@
         "apex_agents_1_0": 25.6,
         "nl2repo": 45.6,
         "mmmlu": 80.2,
-        "arena_text": 1456,
+        "arena_text": 1457,
         "arena_text_non_english": 1443,
         "arena_webdev": 1507,
-        "arena_agent": -10.1,
+        "arena_agent": -10.5,
         "arena_agent_tool_hallucination": -4.1,
         "aa_omniscience_1_0": -18.5,
         "aa_omniscience_accuracy_1_0": 32,
@@ -26903,10 +26918,10 @@
         "apex_agents_1_0": "2026-10-30",
         "nl2repo": "2026-10-30",
         "mmmlu": "2026-10-30",
-        "arena_text": "2026-11-23",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-01",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -27300,6 +27315,11 @@
             "date": "2026-11-23",
             "score": 1456,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1457,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -27435,6 +27455,11 @@
           {
             "date": "2026-12-13",
             "score": -10.1,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -10.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -27721,9 +27746,9 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "mmmlu": 64.8,
-        "arena_text": 1305,
-        "arena_text_non_english": 1275,
-        "arena_webdev": 1194,
+        "arena_text": 1304,
+        "arena_text_non_english": 1273,
+        "arena_webdev": 1193,
         "aa_omniscience_1_0": -64.1,
         "aa_omniscience_accuracy_1_0": 12.3,
         "aa_omniscience_hallucination_1_0": 87.1,
@@ -27815,9 +27840,9 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "mmmlu": "2026-10-30",
-        "arena_text": "2026-11-19",
-        "arena_text_non_english": "2026-11-19",
-        "arena_webdev": "2026-12-14",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
         "aa_omniscience_hallucination_1_0": "2026-08-07",
@@ -28022,6 +28047,11 @@
             "date": "2026-11-19",
             "score": 1305,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1304,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -28038,6 +28068,11 @@
           {
             "date": "2026-11-19",
             "score": 1275,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1273,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -28065,6 +28100,11 @@
           {
             "date": "2026-12-14",
             "score": 1194,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1193,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -29343,7 +29383,7 @@
         "arena_text": 1426,
         "arena_text_non_english": 1406,
         "arena_webdev": 1263,
-        "arena_agent": -16.2,
+        "arena_agent": -16.5,
         "arena_agent_tool_hallucination": -5.3,
         "aa_omniscience_1_0": -36.8,
         "aa_omniscience_1_1": -38.7,
@@ -29453,7 +29493,7 @@
         "arena_text": "2026-11-13",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-11-10",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_1_1": "2026-10-28",
@@ -30048,6 +30088,11 @@
           {
             "date": "2026-12-13",
             "score": -16.2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -16.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -34904,7 +34949,7 @@
         "arena_text": 1475,
         "arena_text_non_english": 1462,
         "arena_webdev": 1608,
-        "arena_agent": -1.6,
+        "arena_agent": -1.3,
         "arena_agent_tool_hallucination": 1.3,
         "aa_omniscience_1_0": 4.4,
         "aa_omniscience_accuracy_1_0": 24.3,
@@ -35020,7 +35065,7 @@
         "arena_text": "2026-10-30",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-12-03",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -35710,6 +35755,11 @@
             "date": "2026-12-13",
             "score": -1.6,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -1.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -36123,10 +36173,10 @@
         "vending_bench_2": 2158,
         "nl2repo": 42.1,
         "claw_eval": 74.5,
-        "arena_text": 1434,
-        "arena_text_non_english": 1417,
+        "arena_text": 1432,
+        "arena_text_non_english": 1415,
         "arena_webdev": 1484,
-        "arena_agent": -13.8,
+        "arena_agent": -13.6,
         "arena_agent_tool_hallucination": -0.3,
         "aa_intelligence_index_5_0": 19,
         "aa_omniscience_1_0": 1.4,
@@ -36243,10 +36293,10 @@
         "vending_bench_2": "2026-10-30",
         "nl2repo": "2026-10-30",
         "claw_eval": "2026-10-30",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-11-07",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-11-24",
         "aa_omniscience_1_0": "2026-08-01",
@@ -36889,6 +36939,11 @@
             "date": "2026-11-20",
             "score": 1434,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1432,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -36920,6 +36975,11 @@
           {
             "date": "2026-11-23",
             "score": 1417,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1415,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -36994,6 +37054,11 @@
           {
             "date": "2026-12-13",
             "score": -13.8,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -13.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -47728,7 +47793,7 @@
         "ale_bench": 341,
         "apex_agents_1_0": 4,
         "arena_text": 1424,
-        "arena_text_non_english": 1408,
+        "arena_text_non_english": 1407,
         "arena_webdev": 1342,
         "aa_omniscience_1_0": -41.9,
         "aa_omniscience_accuracy_1_0": 26.9,
@@ -47820,7 +47885,7 @@
         "ale_bench": "2026-10-30",
         "apex_agents_1_0": "2026-10-30",
         "arena_text": "2026-10-30",
-        "arena_text_non_english": "2026-10-30",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-11-16",
         "aa_omniscience_1_0": "2026-09-23",
         "aa_omniscience_accuracy_1_0": "2026-09-25",
@@ -48131,6 +48196,11 @@
           {
             "date": "2026-10-30",
             "score": 1408,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1407,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -48460,7 +48530,7 @@
         "ale_bench": 399,
         "vending_bench_2": 2377,
         "apex_agents_1_0": 3.1,
-        "arena_text": 1441,
+        "arena_text": 1442,
         "arena_text_non_english": 1421,
         "arena_webdev": 1436,
         "aa_omniscience_1_0": -36.4,
@@ -48555,7 +48625,7 @@
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
         "apex_agents_1_0": "2026-10-30",
-        "arena_text": "2026-11-09",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-11-16",
         "aa_omniscience_1_0": "2026-08-07",
@@ -48851,6 +48921,11 @@
           {
             "date": "2026-11-09",
             "score": 1441,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1442,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -51825,7 +51900,7 @@
         "simplevqa": null,
         "ale_bench": 738,
         "arena_text": 1392,
-        "arena_text_non_english": 1369,
+        "arena_text_non_english": 1368,
         "arena_webdev": 1332,
         "aa_omniscience_1_0": -45.4,
         "aa_omniscience_accuracy_1_0": 24.8,
@@ -51917,7 +51992,7 @@
         "simplevqa": null,
         "ale_bench": "2026-10-30",
         "arena_text": "2026-10-30",
-        "arena_text_non_english": "2026-11-10",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-09",
         "aa_omniscience_1_0": "2026-09-23",
         "aa_omniscience_accuracy_1_0": "2026-09-25",
@@ -52235,6 +52310,11 @@
           {
             "date": "2026-11-10",
             "score": 1369,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1368,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -60186,8 +60266,8 @@
         "ale_bench": 265,
         "mmmlu": 85.5,
         "arena_text": 1415,
-        "arena_text_non_english": 1399,
-        "arena_webdev": 1233,
+        "arena_text_non_english": 1398,
+        "arena_webdev": 1234,
         "aa_omniscience_1_0": -39.6,
         "aa_omniscience_accuracy_1_0": 25,
         "aa_omniscience_hallucination_1_0": 86,
@@ -60280,8 +60360,8 @@
         "ale_bench": "2026-10-30",
         "mmmlu": "2026-10-30",
         "arena_text": "2026-11-09",
-        "arena_text_non_english": "2026-11-09",
-        "arena_webdev": "2026-11-19",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
         "aa_omniscience_hallucination_1_0": "2026-08-07",
@@ -60616,6 +60696,11 @@
             "date": "2026-11-09",
             "score": 1399,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1398,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -60647,6 +60732,11 @@
           {
             "date": "2026-11-19",
             "score": 1233,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1234,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -62537,7 +62627,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "arena_text": 1365,
+        "arena_text": 1366,
         "arena_text_non_english": 1350,
         "aa_omniscience_1_0": -67.2,
         "aa_omniscience_accuracy_1_0": 13,
@@ -62628,7 +62718,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "arena_text": "2026-10-30",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-09",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -62879,6 +62969,11 @@
           {
             "date": "2026-10-30",
             "score": 1365,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1366,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -67252,7 +67347,7 @@
         "apex_agents_1_1": 22.7,
         "arena_text": 1427,
         "arena_text_non_english": 1407,
-        "arena_agent": -23.2,
+        "arena_agent": -23.3,
         "arena_agent_tool_hallucination": -0.2,
         "real_swe_1_1": 4.8,
         "aa_intelligence_index_5_0": 12,
@@ -67364,7 +67459,7 @@
         "apex_agents_1_1": "2026-10-30",
         "arena_text": "2026-11-20",
         "arena_text_non_english": "2026-11-20",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -67987,6 +68082,11 @@
           {
             "date": "2026-12-13",
             "score": -23.2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -23.3,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -68883,10 +68983,10 @@
         "apex_agents_1_1": 33.8,
         "arc_agi_2": 36.5,
         "ale_bench": 946,
-        "arena_text": 1443,
-        "arena_text_non_english": 1432,
+        "arena_text": 1442,
+        "arena_text_non_english": 1430,
         "arena_webdev": 1414,
-        "arena_agent": -24,
+        "arena_agent": -23.5,
         "arena_agent_tool_hallucination": -3.4,
         "real_swe_1_1": 8,
         "aa_intelligence_index_5_0": 13,
@@ -69001,10 +69101,10 @@
         "apex_agents_1_1": "2026-10-30",
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-11-09",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -69554,6 +69654,11 @@
             "date": "2026-11-20",
             "score": 1443,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1442,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -69575,6 +69680,11 @@
           {
             "date": "2026-11-23",
             "score": 1432,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1430,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -69659,6 +69769,11 @@
           {
             "date": "2026-12-13",
             "score": -24,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -23.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -72403,9 +72518,9 @@
         "claw_eval": 52.8,
         "apex_agents_1_0": 14.4,
         "hmmt_feb_2026": 87.1,
-        "arena_text": 1450,
+        "arena_text": 1449,
         "arena_text_non_english": 1435,
-        "arena_webdev": 1437,
+        "arena_webdev": 1436,
         "aa_omniscience_1_0": -7.3,
         "aa_omniscience_accuracy_1_0": 35.2,
         "aa_omniscience_hallucination_1_0": 65.7,
@@ -72504,9 +72619,9 @@
         "claw_eval": "2026-10-30",
         "apex_agents_1_0": "2026-10-30",
         "hmmt_feb_2026": "2026-10-30",
-        "arena_text": "2026-10-30",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-10-30",
-        "arena_webdev": "2026-12-14",
+        "arena_webdev": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
         "aa_omniscience_hallucination_1_0": "2026-08-07",
@@ -72880,6 +72995,11 @@
             "date": "2026-10-30",
             "score": 1450,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1449,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -72918,6 +73038,11 @@
           {
             "date": "2026-12-14",
             "score": 1437,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1436,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -74322,7 +74447,7 @@
         "apex_agents_1_1": 37.6,
         "ale_bench": 886,
         "vending_bench_2": 5083,
-        "arena_webdev": 1475,
+        "arena_webdev": 1474,
         "aa_omniscience_1_0": -10.2,
         "aa_omniscience_accuracy_1_0": 39.6,
         "aa_omniscience_hallucination_1_0": 82.4,
@@ -74418,7 +74543,7 @@
         "apex_agents_1_1": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_webdev": "2026-11-19",
+        "arena_webdev": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
         "aa_omniscience_hallucination_1_0": "2026-08-07",
@@ -74806,6 +74931,11 @@
             "date": "2026-11-19",
             "score": 1475,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1474,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "aa_omniscience_1_0": [
@@ -75084,7 +75214,7 @@
         "arena_text": 1488,
         "arena_text_non_english": 1477,
         "arena_webdev": 1660,
-        "arena_agent": 0.5,
+        "arena_agent": 0.7,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 20,
         "real_swe_1_1": 11.2,
@@ -75202,7 +75332,7 @@
         "arena_text": "2026-11-20",
         "arena_text_non_english": "2026-11-13",
         "arena_webdev": "2026-12-03",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-15",
@@ -75930,6 +76060,11 @@
           {
             "date": "2026-12-13",
             "score": 0.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 0.7,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -76850,7 +76985,7 @@
         "ale_bench": 514,
         "claw_eval": 62.1,
         "arena_text": 1434,
-        "arena_text_non_english": 1411,
+        "arena_text_non_english": 1412,
         "arena_webdev": 1438,
         "aa_omniscience_1_0": -9.8,
         "aa_omniscience_accuracy_1_0": 16.8,
@@ -76946,7 +77081,7 @@
         "ale_bench": "2026-10-30",
         "claw_eval": "2026-10-30",
         "arena_text": "2026-10-30",
-        "arena_text_non_english": "2026-11-09",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-10-30",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -77298,6 +77433,11 @@
             "date": "2026-11-09",
             "score": 1411,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1412,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -77562,9 +77702,9 @@
         "ale_bench": 900,
         "claw_eval": 64,
         "arena_text": 1466,
-        "arena_text_non_english": 1450,
+        "arena_text_non_english": 1451,
         "arena_webdev": 1480,
-        "arena_agent": -13.5,
+        "arena_agent": -13.2,
         "arena_agent_tool_hallucination": -1,
         "aa_omniscience_1_0": 3.3,
         "aa_omniscience_accuracy_1_0": 22.4,
@@ -77659,9 +77799,9 @@
         "ale_bench": "2026-10-30",
         "claw_eval": "2026-10-30",
         "arena_text": "2026-11-13",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-05",
         "aa_omniscience_1_0": "2026-08-09",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -78023,6 +78163,11 @@
             "date": "2026-11-23",
             "score": 1450,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1451,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -78061,6 +78206,11 @@
           {
             "date": "2026-12-13",
             "score": -13.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -13.2,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -78350,7 +78500,7 @@
         "arena_text": 1405,
         "arena_text_non_english": 1390,
         "arena_webdev": 1408,
-        "arena_agent": -23.7,
+        "arena_agent": -24.6,
         "arena_agent_tool_hallucination": -2.7,
         "frontiercode_2_0": 4.8,
         "aa_intelligence_index_5_0": 13,
@@ -78465,7 +78615,7 @@
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-12-03",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -79076,6 +79226,11 @@
           {
             "date": "2026-12-13",
             "score": -23.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -24.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -82724,7 +82879,7 @@
         "tau2_bench_retail": 87.1,
         "tau2_bench_airline": 78,
         "arena_text": 1425,
-        "arena_text_non_english": 1420,
+        "arena_text_non_english": 1421,
         "arena_webdev": 1353,
         "aa_intelligence_index_5_0": 6,
         "aa_omniscience_1_0": -32.9,
@@ -82831,7 +82986,7 @@
         "tau2_bench_retail": "2026-10-30",
         "tau2_bench_airline": "2026-10-30",
         "arena_text": "2026-11-09",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-08-11",
@@ -83325,6 +83480,11 @@
             "date": "2026-11-23",
             "score": 1420,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1421,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -83679,7 +83839,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "arena_text": 1352,
+        "arena_text": 1351,
         "arena_text_non_english": 1320,
         "aa_intelligence_index_5_0": 6,
         "aa_omniscience_1_0": 17.5,
@@ -83783,7 +83943,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "arena_text": "2026-11-19",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-07",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-31",
@@ -84226,6 +84386,11 @@
             "date": "2026-11-19",
             "score": 1352,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1351,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -84539,9 +84704,9 @@
         "vending_bench_2": 8164,
         "nl2repo": 58,
         "arena_text": 1481,
-        "arena_text_non_english": 1468,
+        "arena_text_non_english": 1467,
         "arena_webdev": 1622,
-        "arena_agent": -0.4,
+        "arena_agent": -0.1,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 37.5,
         "real_swe_1_1": 26.4,
@@ -84665,9 +84830,9 @@
         "vending_bench_2": "2026-10-30",
         "nl2repo": "2026-10-30",
         "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-09",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-15",
@@ -85477,6 +85642,11 @@
             "date": "2026-11-23",
             "score": 1468,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1467,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -85560,6 +85730,11 @@
           {
             "date": "2026-12-13",
             "score": -0.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -0.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -86013,10 +86188,10 @@
         "apex_agents_1_1": 47.5,
         "arc_agi_2": 42.4,
         "nl2repo": 42.3,
-        "arena_text": 1435,
+        "arena_text": 1438,
         "arena_text_non_english": 1424,
         "arena_webdev": 1591,
-        "arena_agent": -6.7,
+        "arena_agent": -6.4,
         "arena_agent_tool_hallucination": -0.6,
         "aa_intelligence_index_5_0": 20,
         "aa_omniscience_1_0": -10,
@@ -86132,10 +86307,10 @@
         "apex_agents_1_1": "2026-10-30",
         "arc_agi_2": "2026-10-30",
         "nl2repo": "2026-10-30",
-        "arena_text": "2026-11-20",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-20",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-08-17",
@@ -86659,6 +86834,11 @@
             "date": "2026-11-20",
             "score": 1435,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1438,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -86779,6 +86959,11 @@
           {
             "date": "2026-12-13",
             "score": -6.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -6.4,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -90350,8 +90535,8 @@
         "arc_agi_2": 65.8,
         "ale_bench": 304,
         "nl2repo": 56.3,
-        "arena_text": 1476,
-        "arena_text_non_english": 1464,
+        "arena_text": 1474,
+        "arena_text_non_english": 1463,
         "arena_webdev": 1613,
         "arena_agent": -4.6,
         "arena_agent_tool_hallucination": 1.3,
@@ -90471,8 +90656,8 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "nl2repo": "2026-10-30",
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-14",
         "arena_agent": "2026-12-13",
         "arena_agent_tool_hallucination": "2026-11-23",
@@ -91108,6 +91293,11 @@
             "date": "2026-11-23",
             "score": 1476,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1474,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -91134,6 +91324,11 @@
           {
             "date": "2026-11-13",
             "score": 1464,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1463,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -91689,7 +91884,7 @@
         "simplevqa": null,
         "nl2repo": 48.1,
         "arena_webdev": 1626,
-        "arena_agent": -6.5,
+        "arena_agent": -6.3,
         "arena_agent_tool_hallucination": -1.2,
         "aa_omniscience_1_0": -9.7,
         "aa_omniscience_1_1": -12.2,
@@ -91796,7 +91991,7 @@
         "simplevqa": null,
         "nl2repo": "2026-10-30",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-27",
         "aa_omniscience_1_1": "2026-10-28",
@@ -92369,6 +92564,11 @@
             "date": "2026-12-13",
             "score": -6.5,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -6.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -92730,7 +92930,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "arena_text": 1289,
+        "arena_text": 1290,
         "arena_text_non_english": 1266,
         "aa_intelligence_index_5_0": 4.7,
         "aa_omniscience_1_0": -14.7,
@@ -92832,7 +93032,7 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "arena_text": "2026-11-10",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-10",
         "aa_intelligence_index_5_0": "2026-10-30",
         "aa_omniscience_1_0": "2026-08-27",
@@ -93201,6 +93401,11 @@
             "date": "2026-11-10",
             "score": 1289,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1290,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -93488,7 +93693,7 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "arena_text": 1289,
-        "arena_text_non_english": 1270,
+        "arena_text_non_english": 1269,
         "aa_omniscience_1_0": -17.2,
         "aa_omniscience_1_1": -16.7,
         "aa_omniscience_accuracy_1_0": 11.2,
@@ -93591,7 +93796,7 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-10",
+        "arena_text_non_english": "2026-12-16",
         "aa_omniscience_1_0": "2026-08-27",
         "aa_omniscience_1_1": "2026-10-30",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -94029,6 +94234,11 @@
           {
             "date": "2026-11-10",
             "score": 1270,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1269,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -95090,8 +95300,8 @@
         "deepcve_public": null,
         "apex_agents_1_0": 37.1,
         "nl2repo": 58.9,
-        "arena_webdev": 1653,
-        "arena_agent": 5.6,
+        "arena_webdev": 1652,
+        "arena_agent": 5.8,
         "arena_agent_tool_hallucination": 0.5,
         "real_swe_1_1": 33.6,
         "terminal_bench_science_0_1": 12.9,
@@ -95202,8 +95412,8 @@
         "cyberbench_1_0": "2026-09-28",
         "apex_agents_1_0": "2026-10-30",
         "nl2repo": "2026-10-30",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "terminal_bench_science_0_1": "2026-11-05",
@@ -95691,6 +95901,11 @@
             "date": "2026-12-14",
             "score": 1653,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1652,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -95752,6 +95967,11 @@
           {
             "date": "2026-12-13",
             "score": 5.6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 5.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -99291,10 +99511,10 @@
         "arc_agi_2": 90,
         "ale_bench": 2143,
         "vending_bench_2": 5422,
-        "arena_text": 1502,
-        "arena_text_non_english": 1494,
+        "arena_text": 1500,
+        "arena_text_non_english": 1492,
         "arena_webdev": 1743,
-        "arena_agent": 17.7,
+        "arena_agent": 16.7,
         "arena_agent_tool_hallucination": 1.1,
         "real_swe_1_0": 45,
         "real_swe_1_1": 45.6,
@@ -99414,10 +99634,10 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-15",
@@ -100124,6 +100344,11 @@
             "date": "2026-11-23",
             "score": 1502,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1500,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -100155,6 +100380,11 @@
           {
             "date": "2026-11-23",
             "score": 1494,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1492,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -100274,6 +100504,11 @@
           {
             "date": "2026-12-13",
             "score": 17.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 16.7,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -101840,8 +102075,8 @@
         "ale_bench": 1951,
         "vending_bench_2": 7343,
         "arena_text": 1468,
-        "arena_text_non_english": 1457,
-        "arena_agent": -3.4,
+        "arena_text_non_english": 1458,
+        "arena_agent": -3.3,
         "arena_agent_tool_hallucination": 1.3,
         "aa_omniscience_1_0": 0.1,
         "aa_omniscience_1_1": -9.3,
@@ -101955,8 +102190,8 @@
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
         "arena_text": "2026-11-07",
-        "arena_text_non_english": "2026-11-07",
-        "arena_agent": "2026-12-13",
+        "arena_text_non_english": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-09-11",
         "aa_omniscience_1_1": "2026-10-28",
@@ -102517,6 +102752,11 @@
             "date": "2026-11-07",
             "score": 1457,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1458,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_agent": [
@@ -102573,6 +102813,11 @@
           {
             "date": "2026-12-13",
             "score": -3.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -3.3,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -103022,7 +103267,7 @@
         "vending_bench_2": 9619,
         "arena_text": 1485,
         "arena_text_non_english": 1475,
-        "arena_agent": 4.2,
+        "arena_agent": 4.6,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 26.3,
         "frontiercode_2_0": 28.9,
@@ -103130,7 +103375,7 @@
         "vending_bench_2": "2026-10-30",
         "arena_text": "2026-10-30",
         "arena_text_non_english": "2026-10-30",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "frontiercode_2_0": "2026-11-13",
@@ -103740,6 +103985,11 @@
             "date": "2026-12-13",
             "score": 4.2,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 4.6,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -104207,10 +104457,10 @@
         "arc_agi_2": 95,
         "ale_bench": 2951,
         "vending_bench_2": 15515,
-        "arena_text": 1475,
-        "arena_text_non_english": 1461,
-        "arena_webdev": 1765,
-        "arena_agent": 15.9,
+        "arena_text": 1478,
+        "arena_text_non_english": 1466,
+        "arena_webdev": 1766,
+        "arena_agent": 16.1,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 46.3,
         "real_swe_1_1": 56,
@@ -104334,10 +104584,10 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-19",
-        "arena_text_non_english": "2026-11-09",
-        "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-20",
@@ -105028,6 +105278,11 @@
             "date": "2026-11-19",
             "score": 1475,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1478,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -105039,6 +105294,11 @@
           {
             "date": "2026-11-09",
             "score": 1461,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1466,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -105086,6 +105346,11 @@
           {
             "date": "2026-12-11",
             "score": 1765,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1766,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -105158,6 +105423,11 @@
           {
             "date": "2026-12-13",
             "score": 15.9,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 16.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -109380,8 +109650,8 @@
         "cybergym_e2e_aa": 78.6,
         "apex_agents_1_1": 54.4,
         "ale_bench": 1158,
-        "arena_text": 1481,
-        "arena_text_non_english": 1463,
+        "arena_text": 1480,
+        "arena_text_non_english": 1461,
         "arena_webdev": 1626,
         "arena_agent": 0,
         "arena_agent_tool_hallucination": 0.2,
@@ -109493,8 +109763,8 @@
         "cybergym_e2e_aa": "2026-10-27",
         "apex_agents_1_1": "2026-10-30",
         "ale_bench": "2026-10-30",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
         "arena_agent": "2026-12-13",
         "arena_agent_tool_hallucination": "2026-11-23",
@@ -109953,6 +110223,11 @@
             "date": "2026-11-20",
             "score": 1481,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1480,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -109974,6 +110249,11 @@
           {
             "date": "2026-11-23",
             "score": 1463,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1461,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -110535,9 +110815,9 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "ale_bench": 1244,
-        "arena_text": 1448,
-        "arena_text_non_english": 1428,
-        "arena_webdev": 1636,
+        "arena_text": 1450,
+        "arena_text_non_english": 1430,
+        "arena_webdev": 1635,
         "arena_agent": -2.2,
         "arena_agent_tool_hallucination": -5.5,
         "aa_intelligence_index_5_0": 27,
@@ -110642,9 +110922,9 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "ale_bench": "2026-10-30",
-        "arena_text": "2026-11-09",
-        "arena_text_non_english": "2026-11-09",
-        "arena_webdev": "2026-12-09",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
         "arena_agent": "2026-12-13",
         "arena_agent_tool_hallucination": "2026-11-19",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -111106,6 +111386,11 @@
             "date": "2026-11-09",
             "score": 1448,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1450,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -111122,6 +111407,11 @@
           {
             "date": "2026-11-09",
             "score": 1428,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1430,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -111174,6 +111464,11 @@
           {
             "date": "2026-12-09",
             "score": 1636,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1635,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -111710,10 +112005,10 @@
         "arc_agi_2": 93.3,
         "ale_bench": 2147,
         "vending_bench_2": 9235,
-        "arena_text": 1507,
-        "arena_text_non_english": 1496,
+        "arena_text": 1504,
+        "arena_text_non_english": 1495,
         "arena_webdev": 1818,
-        "arena_agent": 26,
+        "arena_agent": 26.2,
         "arena_agent_tool_hallucination": 1,
         "real_swe_1_1": 56.8,
         "frontiercode_2_0": 46.9,
@@ -111835,10 +112130,10 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-11",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-19",
         "real_swe_1_1": "2026-10-19",
         "frontiercode_2_0": "2026-11-24",
@@ -112491,6 +112786,11 @@
             "date": "2026-11-23",
             "score": 1507,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1504,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -112522,6 +112822,11 @@
           {
             "date": "2026-11-23",
             "score": 1496,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1495,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -112661,6 +112966,11 @@
           {
             "date": "2026-12-11",
             "score": 26,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 26.2,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -113168,10 +113478,10 @@
         "apex_agents_1_1": 44.3,
         "arc_agi_2": 59.3,
         "ale_bench": 1577,
-        "arena_text": 1443,
-        "arena_text_non_english": 1432,
-        "arena_webdev": 1579,
-        "arena_agent": -0.6,
+        "arena_text": 1441,
+        "arena_text_non_english": 1430,
+        "arena_webdev": 1580,
+        "arena_agent": -0.4,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 10.4,
         "frontiercode_2_0": 25.2,
@@ -113289,10 +113599,10 @@
         "apex_agents_1_1": "2026-10-30",
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -113844,6 +114154,11 @@
             "date": "2026-11-20",
             "score": 1443,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1441,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -113865,6 +114180,11 @@
           {
             "date": "2026-11-23",
             "score": 1432,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1430,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -113923,6 +114243,11 @@
             "date": "2026-12-14",
             "score": 1579,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1580,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -113979,6 +114304,11 @@
           {
             "date": "2026-12-13",
             "score": -0.6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -0.4,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -114456,10 +114786,10 @@
         "arc_agi_2": 89.6,
         "ale_bench": 2462,
         "vending_bench_2": 14428,
-        "arena_text": 1458,
+        "arena_text": 1459,
         "arena_text_non_english": 1445,
         "arena_webdev": 1673,
-        "arena_agent": 8.2,
+        "arena_agent": 8.5,
         "arena_agent_tool_hallucination": 1.3,
         "frontiercode_2_0": 35.6,
         "aa_omniscience_1_0": 27.1,
@@ -114575,10 +114905,10 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-19",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-07",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_omniscience_1_0": "2026-09-22",
@@ -115072,6 +115402,11 @@
             "date": "2026-11-19",
             "score": 1458,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1459,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -115197,6 +115532,11 @@
           {
             "date": "2026-12-13",
             "score": 8.2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 8.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -116063,7 +116403,7 @@
         "simplevqa": null,
         "nl2repo": 61.2,
         "arena_webdev": 1582,
-        "arena_agent": -5.7,
+        "arena_agent": -5.5,
         "arena_agent_tool_hallucination": 0.5,
         "aa_intelligence_index_5_0": 29,
         "aa_omniscience_1_0": 15.6,
@@ -116172,7 +116512,7 @@
         "simplevqa": null,
         "nl2repo": "2026-10-30",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-19",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-19",
@@ -116671,6 +117011,11 @@
           {
             "date": "2026-12-13",
             "score": -5.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -5.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -117807,7 +118152,7 @@
         "arena_text": 1473,
         "arena_text_non_english": 1457,
         "arena_webdev": 1771,
-        "arena_agent": 17.5,
+        "arena_agent": 17.8,
         "arena_agent_tool_hallucination": 1.1,
         "real_swe_1_1": 51.2,
         "frontiercode_2_0": 41.9,
@@ -117927,7 +118272,7 @@
         "arena_text": "2026-11-20",
         "arena_text_non_english": "2026-11-13",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-24",
@@ -118714,6 +119059,11 @@
             "date": "2026-12-13",
             "score": 17.5,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 17.8,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -119145,9 +119495,9 @@
         "arc_agi_2": 94.2,
         "ale_bench": 2744,
         "arena_text": 1482,
-        "arena_text_non_english": 1469,
-        "arena_webdev": 1749,
-        "arena_agent": 13.5,
+        "arena_text_non_english": 1468,
+        "arena_webdev": 1750,
+        "arena_agent": 13.4,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 47.2,
         "frontiercode_2_0": 40.6,
@@ -119264,9 +119614,9 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-20",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-11",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -119879,6 +120229,11 @@
             "date": "2026-11-20",
             "score": 1469,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1468,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -119936,6 +120291,11 @@
             "date": "2026-12-14",
             "score": 1749,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1750,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -119987,6 +120347,11 @@
           {
             "date": "2026-12-11",
             "score": 13.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 13.4,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -120774,10 +121139,10 @@
         "arc_agi_2": 91.3,
         "ale_bench": 2100,
         "vending_bench_2": 13718,
-        "arena_text": 1520,
-        "arena_text_non_english": 1512,
-        "arena_webdev": 1685,
-        "arena_agent": 12.6,
+        "arena_text": 1523,
+        "arena_text_non_english": 1515,
+        "arena_webdev": 1684,
+        "arena_agent": 12.8,
         "arena_agent_tool_hallucination": 0.9,
         "real_swe_1_1": 39.2,
         "frontiercode_2_0": 25.7,
@@ -120894,10 +121259,10 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -121484,6 +121849,11 @@
             "date": "2026-11-20",
             "score": 1520,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1523,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -121520,6 +121890,11 @@
           {
             "date": "2026-11-23",
             "score": 1512,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1515,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -121582,6 +121957,11 @@
           {
             "date": "2026-12-11",
             "score": 1685,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1684,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -121649,6 +122029,11 @@
           {
             "date": "2026-12-13",
             "score": 12.6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 12.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -122837,10 +123222,10 @@
         "cwe_bench_aa": 52.5,
         "deepsec_bench_aa": 15.8,
         "cybergym_e2e_aa": 74.8,
-        "arena_text": 1449,
-        "arena_text_non_english": 1432,
-        "arena_webdev": 1577,
-        "arena_agent": -6,
+        "arena_text": 1448,
+        "arena_text_non_english": 1431,
+        "arena_webdev": 1579,
+        "arena_agent": -5.3,
         "arena_agent_tool_hallucination": -3.6,
         "aa_intelligence_index_5_0": 29,
         "aa_omniscience_1_0": 16.4,
@@ -122949,10 +123334,10 @@
         "cwe_bench_aa": "2026-10-27",
         "deepsec_bench_aa": "2026-10-27",
         "cybergym_e2e_aa": "2026-10-27",
-        "arena_text": "2026-11-13",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-08",
@@ -123450,6 +123835,11 @@
             "date": "2026-11-13",
             "score": 1449,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1448,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -123461,6 +123851,11 @@
           {
             "date": "2026-11-23",
             "score": 1432,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1431,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -123518,6 +123913,11 @@
           {
             "date": "2026-12-14",
             "score": 1577,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1579,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -123590,6 +123990,11 @@
           {
             "date": "2026-12-13",
             "score": -6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -5.3,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -124458,9 +124863,9 @@
         "simpleqa_verified": 22.4,
         "apex_agents_1_1": 51.6,
         "ale_bench": 1213,
-        "arena_text": 1424,
+        "arena_text": 1425,
         "arena_text_non_english": 1409,
-        "arena_webdev": 1570,
+        "arena_webdev": 1572,
         "arena_agent": -8.7,
         "arena_agent_tool_hallucination": 0.4,
         "frontiercode_2_0": 15,
@@ -124575,9 +124980,9 @@
         "simpleqa_verified": "2026-11-03",
         "apex_agents_1_1": "2026-10-30",
         "ale_bench": "2026-10-30",
-        "arena_text": "2026-11-23",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
+        "arena_webdev": "2026-12-16",
         "arena_agent": "2026-12-13",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
@@ -125149,6 +125554,11 @@
             "date": "2026-11-23",
             "score": 1424,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1425,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -125257,6 +125667,11 @@
           {
             "date": "2026-12-14",
             "score": 1570,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1572,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -125729,7 +126144,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": 1630,
-        "aa_briefcase": 1570,
+        "aa_briefcase": 1565,
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": 9.4,
@@ -125770,10 +126185,10 @@
         "arc_agi_2": 61.3,
         "ale_bench": 1587,
         "vending_bench_2": 3602,
-        "arena_text": 1421,
+        "arena_text": 1422,
         "arena_text_non_english": 1406,
         "arena_webdev": 1595,
-        "arena_agent": -0.4,
+        "arena_agent": -0.8,
         "arena_agent_tool_hallucination": -1.3,
         "frontiercode_2_0": 34.9,
         "aa_intelligence_index_5_0": 37,
@@ -125849,7 +126264,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": "2026-10-26",
-        "aa_briefcase": "2026-11-17",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
         "cybergym": null,
         "exploitgym": "2026-10-08",
@@ -125888,10 +126303,10 @@
         "arc_agi_2": "2026-10-30",
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-13",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-09",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -126423,6 +126838,11 @@
             "date": "2026-11-17",
             "score": 1570,
             "source": "https://artificialanalysis.ai/models/claude-haiku-5-5"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1565,
+            "source": "https://artificialanalysis.ai/models/claude-haiku-5-5"
           }
         ],
         "arena_text": [
@@ -126444,6 +126864,11 @@
           {
             "date": "2026-11-13",
             "score": 1421,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1422,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -126580,6 +127005,11 @@
           {
             "date": "2026-12-13",
             "score": -0.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -0.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -127009,10 +127439,10 @@
         "frontiermath_tiers_1_3": 82.1,
         "apex_agents_1_1": 66.1,
         "vending_bench_2": 9432,
-        "arena_text": 1512,
+        "arena_text": 1513,
         "arena_text_non_english": 1500,
         "arena_webdev": 1642,
-        "arena_agent": 1.6,
+        "arena_agent": 1.9,
         "arena_agent_tool_hallucination": 0.1,
         "real_swe_1_1": 42.4,
         "frontiercode_2_0": 27.9,
@@ -127124,10 +127554,10 @@
         "frontiermath_tiers_1_3": "2026-10-30",
         "apex_agents_1_1": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-23",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -127629,6 +128059,11 @@
             "date": "2026-11-23",
             "score": 1512,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1513,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -127789,6 +128224,11 @@
           {
             "date": "2026-12-13",
             "score": 1.6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1.9,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -128134,7 +128574,7 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "arena_webdev": 1722,
-        "arena_agent": 9.6,
+        "arena_agent": 9.8,
         "arena_agent_tool_hallucination": 0.5,
         "aa_intelligence_index_5_0": 50,
         "aa_omniscience_1_0": 30.2,
@@ -128240,7 +128680,7 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-13",
@@ -128726,6 +129166,11 @@
             "date": "2026-12-13",
             "score": 9.6,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 9.8,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -129033,10 +129478,10 @@
         "apex_agents_1_1": 70,
         "arc_agi_2": 61.4,
         "vending_bench_2": 10537,
-        "arena_text": 1444,
-        "arena_text_non_english": 1432,
-        "arena_webdev": 1640,
-        "arena_agent": 2,
+        "arena_text": 1442,
+        "arena_text_non_english": 1430,
+        "arena_webdev": 1641,
+        "arena_agent": 1.9,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 28,
         "frontiercode_2_0": 28.9,
@@ -129155,10 +129600,10 @@
         "apex_agents_1_1": "2026-11-18",
         "arc_agi_2": "2026-10-30",
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-20",
-        "arena_webdev": "2026-12-09",
-        "arena_agent": "2026-12-11",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-20",
         "frontiercode_2_0": "2026-11-24",
@@ -129720,6 +130165,11 @@
             "date": "2026-11-23",
             "score": 1444,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1442,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -129746,6 +130196,11 @@
           {
             "date": "2026-11-20",
             "score": 1432,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1430,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -129808,6 +130263,11 @@
           {
             "date": "2026-12-09",
             "score": 1640,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1641,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -129875,6 +130335,11 @@
           {
             "date": "2026-12-11",
             "score": 2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1.9,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -130658,8 +131123,8 @@
         "simplevqa": null,
         "arena_text": 1415,
         "arena_text_non_english": 1391,
-        "arena_webdev": 1405,
-        "arena_agent": -20.5,
+        "arena_webdev": 1404,
+        "arena_agent": -20.4,
         "arena_agent_tool_hallucination": -10.7,
         "aa_intelligence_index_5_0": 14,
         "aa_omniscience_1_0": 4,
@@ -130770,8 +131235,8 @@
         "simplevqa": null,
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-12-04",
@@ -131299,6 +131764,11 @@
             "date": "2026-12-14",
             "score": 1405,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1404,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -131365,6 +131835,11 @@
           {
             "date": "2026-12-13",
             "score": -20.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -20.4,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -132731,10 +133206,10 @@
         "cwe_bench_aa": 49.2,
         "deepsec_bench_aa": 6.9,
         "cybergym_e2e_aa": 45,
-        "arena_text": 1434,
-        "arena_text_non_english": 1420,
+        "arena_text": 1433,
+        "arena_text_non_english": 1419,
         "arena_webdev": 1438,
-        "arena_agent": -11.2,
+        "arena_agent": -10.8,
         "arena_agent_tool_hallucination": -7.5,
         "apex_agents_1_1": 48.8,
         "arc_agi_2": 23.5,
@@ -132848,10 +133323,10 @@
         "cwe_bench_aa": "2026-10-27",
         "deepsec_bench_aa": "2026-10-27",
         "cybergym_e2e_aa": "2026-10-27",
-        "arena_text": "2026-11-13",
-        "arena_text_non_english": "2026-11-19",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "apex_agents_1_1": "2026-10-30",
         "arc_agi_2": "2026-10-30",
@@ -133352,6 +133827,11 @@
             "date": "2026-11-13",
             "score": 1434,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1433,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -133373,6 +133853,11 @@
           {
             "date": "2026-11-19",
             "score": 1420,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1419,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -133492,6 +133977,11 @@
           {
             "date": "2026-12-13",
             "score": -11.2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -10.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -137242,8 +137732,8 @@
         "cybergym_e2e_aa": 94.7,
         "ale_bench": 1933,
         "apex_agents_1_1": 67.2,
-        "arena_webdev": 1682,
-        "arena_agent": 5.3,
+        "arena_webdev": 1683,
+        "arena_agent": 5.5,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 39.2,
         "aa_intelligence_index_5_0": 47,
@@ -137270,8 +137760,8 @@
         "frontiermath_tier_4": 65.9,
         "frontiermath_tiers_1_3": 78.3,
         "simpleqa_verified": 62.2,
-        "arena_text": 1483,
-        "arena_text_non_english": 1467,
+        "arena_text": 1484,
+        "arena_text_non_english": 1471,
         "terminal_bench_4_1": 68.2,
         "aa_coding_agent_index_2_1": 48.6,
         "vibe_code_bench_1_1_1": 71.5,
@@ -137364,8 +137854,8 @@
         "cybergym_e2e_aa": "2026-10-27",
         "ale_bench": "2026-10-30",
         "apex_agents_1_1": "2026-10-30",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-10",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-26",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -137392,8 +137882,8 @@
         "frontiermath_tier_4": "2026-11-06",
         "frontiermath_tiers_1_3": "2026-11-06",
         "simpleqa_verified": "2026-11-06",
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
         "vibe_code_bench_1_1_1": "2026-11-27",
@@ -137903,6 +138393,11 @@
             "date": "2026-11-23",
             "score": 1483,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1484,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -137929,6 +138424,11 @@
           {
             "date": "2026-11-23",
             "score": 1467,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1471,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -137992,6 +138492,11 @@
             "date": "2026-12-14",
             "score": 1682,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1683,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -138048,6 +138553,11 @@
           {
             "date": "2026-12-10",
             "score": 5.3,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 5.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -138531,7 +139041,7 @@
         "ale_bench": 2609,
         "vending_bench_2": 9107,
         "arena_webdev": 1692,
-        "arena_agent": 13.5,
+        "arena_agent": 13.7,
         "arena_agent_tool_hallucination": 1.3,
         "aa_intelligence_index_5_0": 51,
         "aa_omniscience_1_1": 29.6,
@@ -138551,8 +139061,8 @@
         "critpt_hard_2_0": 68,
         "terminal_bench_4_1": 56.6,
         "aa_coding_agent_index_2_1": 48.7,
-        "arena_text": 1474,
-        "arena_text_non_english": 1461,
+        "arena_text": 1473,
+        "arena_text_non_english": 1457,
         "vibe_code_bench_1_1_1": 75.5
       },
       "scores_updated": {
@@ -138643,7 +139153,7 @@
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-11",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_1": "2026-10-28",
@@ -138663,8 +139173,8 @@
         "critpt_hard_2_0": "2026-11-04",
         "terminal_bench_4_1": "2026-11-27",
         "aa_coding_agent_index_2_1": "2026-11-14",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-20",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
         "vibe_code_bench_1_1_1": "2026-11-27"
       },
       "scores_source": {
@@ -139090,12 +139600,22 @@
             "date": "2026-11-20",
             "score": 1474,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1473,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
           {
             "date": "2026-11-20",
             "score": 1461,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1457,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -139230,6 +139750,11 @@
           {
             "date": "2026-12-11",
             "score": 13.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 13.7,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -140231,10 +140756,10 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "vending_bench_2": 16484,
-        "arena_text": 1527,
-        "arena_text_non_english": 1518,
-        "arena_webdev": 1759,
-        "arena_agent": 20.7,
+        "arena_text": 1528,
+        "arena_text_non_english": 1519,
+        "arena_webdev": 1758,
+        "arena_agent": 21,
         "arena_agent_tool_hallucination": 0.9,
         "frontiercode_2_0": 40.6,
         "aa_intelligence_index_5_0": 60,
@@ -140352,10 +140877,10 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "vending_bench_2": "2026-10-30",
-        "arena_text": "2026-11-20",
-        "arena_text_non_english": "2026-11-13",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -140825,6 +141350,11 @@
             "date": "2026-11-20",
             "score": 1527,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1528,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -140846,6 +141376,11 @@
           {
             "date": "2026-11-13",
             "score": 1518,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1519,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -140888,6 +141423,11 @@
           {
             "date": "2026-12-14",
             "score": 1759,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1758,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -140955,6 +141495,11 @@
           {
             "date": "2026-12-13",
             "score": 20.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 21,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -144430,9 +144975,9 @@
         "aa_briefcase": 1525,
         "browsecomp": null,
         "arena_text": 1412,
-        "arena_text_non_english": 1398,
+        "arena_text_non_english": 1397,
         "arena_webdev": 1639,
-        "arena_agent": -0.2,
+        "arena_agent": 0.1,
         "arena_agent_tool_hallucination": 0.1,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -144570,9 +145115,9 @@
         "aa_briefcase": "2026-11-06",
         "browsecomp": null,
         "arena_text": "2026-11-09",
-        "arena_text_non_english": "2026-11-23",
+        "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-10",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -145083,6 +145628,11 @@
             "date": "2026-11-23",
             "score": 1398,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1397,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -145181,6 +145731,11 @@
           {
             "date": "2026-12-10",
             "score": -0.2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 0.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -145542,10 +146097,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": 1775,
         "browsecomp": null,
-        "arena_text": 1502,
+        "arena_text": 1507,
         "arena_text_non_english": 1496,
         "arena_webdev": 1817,
-        "arena_agent": 32.9,
+        "arena_agent": 33.3,
         "arena_agent_tool_hallucination": 1.3,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -145685,10 +146240,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "2026-12-11",
         "browsecomp": null,
-        "arena_text": "2026-11-23",
+        "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -146236,6 +146791,11 @@
             "date": "2026-11-23",
             "score": 1502,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1507,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -146361,6 +146921,11 @@
           {
             "date": "2026-12-13",
             "score": 32.9,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 33.3,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -146692,10 +147257,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": 1515,
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
-        "arena_webdev": 1581,
-        "arena_agent": -1.2,
+        "arena_text": 1478,
+        "arena_text_non_english": 1468,
+        "arena_webdev": 1582,
+        "arena_agent": -1.1,
         "arena_agent_tool_hallucination": -2.6,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -146833,10 +147398,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "2026-12-04",
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -146972,8 +147537,8 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "https://artificialanalysis.ai/models/muse-ember",
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
+        "arena_text": "https://arena.ai/leaderboard/text",
+        "arena_text_non_english": "https://arena.ai/leaderboard/text",
         "arena_webdev": "https://arena.ai/leaderboard/webdev",
         "arena_agent": "https://arena.ai/leaderboard/agent",
         "arena_agent_tool_hallucination": "https://arena.ai/leaderboard/agent",
@@ -147242,6 +147807,20 @@
             "source": "https://artificialanalysis.ai/models/muse-ember"
           }
         ],
+        "arena_text": [
+          {
+            "date": "2026-12-16",
+            "score": 1478,
+            "source": "https://arena.ai/leaderboard/text"
+          }
+        ],
+        "arena_text_non_english": [
+          {
+            "date": "2026-12-16",
+            "score": 1468,
+            "source": "https://arena.ai/leaderboard/text"
+          }
+        ],
         "arena_webdev": [
           {
             "date": "2026-11-11",
@@ -147286,6 +147865,11 @@
           {
             "date": "2026-12-14",
             "score": 1581,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1582,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -147333,6 +147917,11 @@
           {
             "date": "2026-12-13",
             "score": -1.2,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -1.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -148943,12 +149532,12 @@
         "apex_agents_1_1": 78,
         "agents_last_exam_1_1": 43.4,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1560,
+        "aa_briefcase": 1565,
         "browsecomp": null,
-        "arena_text": 1490,
-        "arena_text_non_english": 1480,
-        "arena_webdev": 1702,
-        "arena_agent": 16.5,
+        "arena_text": 1495,
+        "arena_text_non_english": 1484,
+        "arena_webdev": 1701,
+        "arena_agent": 16.7,
         "arena_agent_tool_hallucination": 0.8,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -149085,12 +149674,12 @@
         "apex_agents_1_1": "2026-11-18",
         "agents_last_exam_1_1": "2026-11-14",
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-13",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
-        "arena_text": "2026-11-13",
-        "arena_text_non_english": "2026-11-13",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -149555,6 +150144,11 @@
             "date": "2026-12-13",
             "score": 1560,
             "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1565,
+            "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen"
           }
         ],
         "arena_text": [
@@ -149562,12 +150156,22 @@
             "date": "2026-11-13",
             "score": 1490,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1495,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
           {
             "date": "2026-11-13",
             "score": 1480,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1484,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -149605,6 +150209,11 @@
           {
             "date": "2026-12-14",
             "score": 1702,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1701,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -149647,6 +150256,11 @@
           {
             "date": "2026-12-13",
             "score": 16.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 16.7,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -149936,8 +150550,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": 1741,
-        "arena_agent": 5.4,
+        "arena_webdev": 1739,
+        "arena_agent": 5.6,
         "arena_agent_tool_hallucination": 1.2,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -150078,8 +150692,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-19",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -150513,6 +151127,11 @@
             "date": "2026-12-11",
             "score": 1741,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1739,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -150549,6 +151168,11 @@
           {
             "date": "2026-12-13",
             "score": 5.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 5.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -151493,12 +152117,12 @@
         "apex_agents_1_1": 72.2,
         "agents_last_exam_1_1": 47.5,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1635,
+        "aa_briefcase": 1640,
         "browsecomp": null,
-        "arena_text": 1467,
-        "arena_text_non_english": 1454,
-        "arena_webdev": 1774,
-        "arena_agent": 13,
+        "arena_text": 1461,
+        "arena_text_non_english": 1451,
+        "arena_webdev": 1776,
+        "arena_agent": 13.1,
         "arena_agent_tool_hallucination": 1.3,
         "cwe_bench_aa": 65,
         "deepsec_bench_aa": 46.8,
@@ -151636,12 +152260,12 @@
         "apex_agents_1_1": "2026-11-20",
         "agents_last_exam_1_1": "2026-11-18",
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-12",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-11",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": "2026-11-18",
         "deepsec_bench_aa": "2026-11-18",
@@ -152116,6 +152740,11 @@
             "date": "2026-12-12",
             "score": 1635,
             "source": "https://artificialanalysis.ai/models/gpt-6-2-astra"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1640,
+            "source": "https://artificialanalysis.ai/models/gpt-6-2-astra"
           }
         ],
         "arena_text": [
@@ -152128,6 +152757,11 @@
             "date": "2026-11-23",
             "score": 1467,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1461,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -152139,6 +152773,11 @@
           {
             "date": "2026-11-23",
             "score": 1454,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1451,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -152192,6 +152831,11 @@
             "date": "2026-12-14",
             "score": 1774,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1776,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -152233,6 +152877,11 @@
           {
             "date": "2026-12-11",
             "score": 13,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 13.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -152578,12 +153227,12 @@
         "apex_agents_1_1": 66.6,
         "agents_last_exam_1_1": 41.8,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1605,
+        "aa_briefcase": 1610,
         "browsecomp": null,
-        "arena_text": 1464,
-        "arena_text_non_english": 1451,
-        "arena_webdev": 1754,
-        "arena_agent": 6.7,
+        "arena_text": 1466,
+        "arena_text_non_english": 1455,
+        "arena_webdev": 1755,
+        "arena_agent": 7.7,
         "arena_agent_tool_hallucination": 1.3,
         "cwe_bench_aa": 61.7,
         "deepsec_bench_aa": 51.6,
@@ -152720,12 +153369,12 @@
         "apex_agents_1_1": "2026-11-20",
         "agents_last_exam_1_1": "2026-11-18",
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-13",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": "2026-11-18",
         "deepsec_bench_aa": "2026-11-18",
@@ -153156,6 +153805,11 @@
             "date": "2026-12-13",
             "score": 1605,
             "source": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1610,
+            "source": "https://artificialanalysis.ai/models/gpt-6-2-sol"
           }
         ],
         "arena_text": [
@@ -153168,6 +153822,11 @@
             "date": "2026-11-23",
             "score": 1464,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1466,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -153179,6 +153838,11 @@
           {
             "date": "2026-11-23",
             "score": 1451,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1455,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -153222,6 +153886,11 @@
             "date": "2026-12-14",
             "score": 1754,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1755,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -153263,6 +153932,11 @@
           {
             "date": "2026-12-13",
             "score": 6.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 7.7,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -153596,10 +154270,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": 1690,
         "browsecomp": null,
-        "arena_text": 1512,
-        "arena_text_non_english": 1509,
-        "arena_webdev": 1757,
-        "arena_agent": 21.7,
+        "arena_text": 1511,
+        "arena_text_non_english": 1505,
+        "arena_webdev": 1758,
+        "arena_agent": 23.1,
         "arena_agent_tool_hallucination": 1.1,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -153739,10 +154413,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "2026-12-12",
         "browsecomp": null,
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -154202,6 +154876,11 @@
             "date": "2026-11-23",
             "score": 1512,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1511,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
@@ -154218,6 +154897,11 @@
           {
             "date": "2026-11-23",
             "score": 1509,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1505,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -154266,6 +154950,11 @@
             "date": "2026-12-14",
             "score": 1757,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1758,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -154307,6 +154996,11 @@
           {
             "date": "2026-12-13",
             "score": 21.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 23.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -154592,10 +155286,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": 1265,
         "browsecomp": 79,
-        "arena_text": 1367,
-        "arena_text_non_english": 1342,
-        "arena_webdev": 1562,
-        "arena_agent": -7.3,
+        "arena_text": 1366,
+        "arena_text_non_english": 1351,
+        "arena_webdev": 1560,
+        "arena_agent": -9.8,
         "arena_agent_tool_hallucination": 1.2,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -154734,10 +155428,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "2026-11-20",
         "browsecomp": "2026-11-20",
-        "arena_text": "2026-11-23",
-        "arena_text_non_english": "2026-11-23",
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -155137,12 +155831,22 @@
             "date": "2026-11-23",
             "score": 1367,
             "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1366,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_text_non_english": [
           {
             "date": "2026-11-23",
             "score": 1342,
+            "source": "https://arena.ai/leaderboard/text"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1351,
             "source": "https://arena.ai/leaderboard/text"
           }
         ],
@@ -155170,6 +155874,11 @@
           {
             "date": "2026-12-14",
             "score": 1562,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1560,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -155202,6 +155911,11 @@
           {
             "date": "2026-12-13",
             "score": -7.3,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -9.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -157656,8 +158370,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": 1615,
-        "arena_agent": -4.1,
+        "arena_webdev": 1613,
+        "arena_agent": -3.1,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -157801,8 +158515,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -158246,6 +158960,11 @@
             "date": "2026-12-14",
             "score": 1615,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1613,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -158277,6 +158996,11 @@
           {
             "date": "2026-12-13",
             "score": -4.1,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -3.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -158513,11 +159237,11 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1655,
+        "aa_briefcase": 1650,
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": 1693,
+        "arena_webdev": 1691,
         "arena_agent": 0.5,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -158658,11 +159382,11 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-12",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": "2026-12-14",
+        "arena_webdev": "2026-12-16",
         "arena_agent": "2026-12-13",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -158972,6 +159696,11 @@
             "date": "2026-12-12",
             "score": 1655,
             "source": "https://artificialanalysis.ai/models/glm-5-4"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1650,
+            "source": "https://artificialanalysis.ai/models/glm-5-4"
           }
         ],
         "arena_webdev": [
@@ -158998,6 +159727,11 @@
           {
             "date": "2026-12-14",
             "score": 1693,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1691,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -159977,12 +160711,12 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1485,
+        "aa_briefcase": 1490,
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1565,
-        "arena_agent": -1.7,
+        "arena_agent": -1.5,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -160122,12 +160856,12 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-04",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -160435,6 +161169,11 @@
             "date": "2026-12-04",
             "score": 1485,
             "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1490,
+            "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
           }
         ],
         "arena_webdev": [
@@ -160468,6 +161207,11 @@
           {
             "date": "2026-12-13",
             "score": -1.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": -1.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -160718,10 +161462,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": 1625,
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
-        "arena_webdev": 1733,
-        "arena_agent": 8.5,
+        "arena_text": 1458,
+        "arena_text_non_english": 1453,
+        "arena_webdev": 1732,
+        "arena_agent": 8.3,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -160863,10 +161607,10 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "2026-12-11",
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -161006,8 +161750,8 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "https://artificialanalysis.ai/models/minimax-m4",
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
+        "arena_text": "https://arena.ai/leaderboard/text",
+        "arena_text_non_english": "https://arena.ai/leaderboard/text",
         "arena_webdev": "https://arena.ai/leaderboard/webdev",
         "arena_agent": "https://arena.ai/leaderboard/agent",
         "arena_agent_tool_hallucination": null,
@@ -161181,6 +161925,20 @@
             "source": "https://artificialanalysis.ai/models/minimax-m4"
           }
         ],
+        "arena_text": [
+          {
+            "date": "2026-12-16",
+            "score": 1458,
+            "source": "https://arena.ai/leaderboard/text"
+          }
+        ],
+        "arena_text_non_english": [
+          {
+            "date": "2026-12-16",
+            "score": 1453,
+            "source": "https://arena.ai/leaderboard/text"
+          }
+        ],
         "arena_webdev": [
           {
             "date": "2026-12-11",
@@ -161190,6 +161948,11 @@
           {
             "date": "2026-12-14",
             "score": 1733,
+            "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1732,
             "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
@@ -161217,6 +161980,11 @@
           {
             "date": "2026-12-13",
             "score": 8.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 8.3,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -161921,8 +162689,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": 1646,
-        "arena_agent": 1.7,
+        "arena_webdev": 1645,
+        "arena_agent": 1.8,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -162066,8 +162834,8 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -162391,6 +163159,11 @@
             "date": "2026-12-11",
             "score": 1646,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1645,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
@@ -162407,6 +163180,11 @@
           {
             "date": "2026-12-13",
             "score": 1.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -163933,7 +164711,7 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": 1726,
+        "arena_webdev": 1737,
         "arena_agent": null,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -164078,7 +164856,7 @@
         "browsecomp": null,
         "arena_text": null,
         "arena_text_non_english": null,
-        "arena_webdev": "2026-12-14",
+        "arena_webdev": "2026-12-16",
         "arena_agent": null,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
@@ -164314,6 +165092,11 @@
             "date": "2026-12-14",
             "score": 1726,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1737,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ]
       },
@@ -164424,12 +165207,12 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1755,
+        "aa_briefcase": 1750,
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
-        "arena_webdev": 1951,
-        "arena_agent": 28.4,
+        "arena_text": 1549,
+        "arena_text_non_english": 1536,
+        "arena_webdev": 1949,
+        "arena_agent": 24,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -164569,12 +165352,12 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-12",
+        "aa_briefcase": "2026-12-16",
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
-        "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_text": "2026-12-16",
+        "arena_text_non_english": "2026-12-16",
+        "arena_webdev": "2026-12-16",
+        "arena_agent": "2026-12-16",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -164716,8 +165499,8 @@
         "agents_last_exam_1_0": null,
         "aa_briefcase": "https://artificialanalysis.ai/models/gpt-6-3-astra",
         "browsecomp": null,
-        "arena_text": null,
-        "arena_text_non_english": null,
+        "arena_text": "https://arena.ai/leaderboard/text",
+        "arena_text_non_english": "https://arena.ai/leaderboard/text",
         "arena_webdev": "https://arena.ai/leaderboard/webdev",
         "arena_agent": "https://arena.ai/leaderboard/agent",
         "arena_agent_tool_hallucination": null,
@@ -164907,6 +165690,25 @@
             "date": "2026-12-12",
             "score": 1755,
             "source": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1750,
+            "source": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+          }
+        ],
+        "arena_text": [
+          {
+            "date": "2026-12-16",
+            "score": 1549,
+            "source": "https://arena.ai/leaderboard/text"
+          }
+        ],
+        "arena_text_non_english": [
+          {
+            "date": "2026-12-16",
+            "score": 1536,
+            "source": "https://arena.ai/leaderboard/text"
           }
         ],
         "arena_webdev": [
@@ -164914,12 +165716,22 @@
             "date": "2026-12-14",
             "score": 1951,
             "source": "https://arena.ai/leaderboard/webdev"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 1949,
+            "source": "https://arena.ai/leaderboard/webdev"
           }
         ],
         "arena_agent": [
           {
             "date": "2026-12-13",
             "score": 28.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-16",
+            "score": 24,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -242544,517 +243356,6 @@
           "from": 145,
           "to": 147,
           "of": 152
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "openbench_index",
-        "model": "muse-spark-open",
-        "from": null,
-        "to": 22,
-        "of": 88,
-        "open": {
-          "from": null,
-          "to": 9,
-          "of": 73
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "openbench_index",
-        "model": "glm-5-2",
-        "from": 26,
-        "to": 28,
-        "of": 88,
-        "open": {
-          "from": 12,
-          "to": 14,
-          "of": 73
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "openbench_index",
-        "model": "reflection-beam",
-        "from": null,
-        "to": 30,
-        "of": 88,
-        "open": {
-          "from": null,
-          "to": 15,
-          "of": 73
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "coding_index",
-        "model": "deepseek-v4-1-flash",
-        "from": 12,
-        "to": 11,
-        "of": 93,
-        "open": {
-          "from": 1,
-          "to": 1,
-          "of": 78,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "coding_index",
-        "model": "gpt-5-6-sol",
-        "from": 11,
-        "to": 12,
-        "of": 93
-      },
-      {
-        "date": "2026-10-16",
-        "index": "coding_index",
-        "model": "muse-spark-open",
-        "from": null,
-        "to": 25,
-        "of": 93,
-        "open": {
-          "from": null,
-          "to": 12,
-          "of": 78
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "coding_index",
-        "model": "reflection-beam",
-        "from": null,
-        "to": 35,
-        "of": 93,
-        "open": {
-          "from": null,
-          "to": 20,
-          "of": 78
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "coding_index",
-        "model": "granite-4-2-30b",
-        "from": 69,
-        "to": 70,
-        "of": 93,
-        "open": {
-          "from": 54,
-          "to": 55,
-          "of": 78
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "coding_index",
-        "model": "qwen3-coder-next",
-        "from": 68,
-        "to": 71,
-        "of": 93,
-        "open": {
-          "from": 53,
-          "to": 56,
-          "of": 78
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "tooling_index",
-        "model": "gpt-6-luna",
-        "from": 30,
-        "to": 29,
-        "of": 130
-      },
-      {
-        "date": "2026-10-16",
-        "index": "tooling_index",
-        "model": "deepseek-v4-pro",
-        "from": 29,
-        "to": 30,
-        "of": 130,
-        "open": {
-          "from": 15,
-          "to": 15,
-          "of": 115,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "tooling_index",
-        "model": "reflection-beam",
-        "from": null,
-        "to": 36,
-        "of": 130,
-        "open": {
-          "from": null,
-          "to": 21,
-          "of": 115
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "tooling_index",
-        "model": "trinity-large-thinking",
-        "from": 83,
-        "to": 85,
-        "of": 130,
-        "open": {
-          "from": 68,
-          "to": 70,
-          "of": 115
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "knowledge_index",
-        "model": "reflection-beam",
-        "from": null,
-        "to": 28,
-        "of": 173,
-        "open": {
-          "from": null,
-          "to": 14,
-          "of": 158
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "knowledge_index",
-        "model": "mistral-large-4",
-        "from": 34,
-        "to": 36,
-        "of": 173,
-        "open": {
-          "from": 19,
-          "to": 21,
-          "of": 158
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "knowledge_index",
-        "model": "a-x-k2",
-        "from": 44,
-        "to": 46,
-        "of": 173,
-        "open": {
-          "from": 29,
-          "to": 31,
-          "of": 158
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "knowledge_index",
-        "model": "llama-4-scout",
-        "from": 142,
-        "to": 144,
-        "of": 173,
-        "open": {
-          "from": 127,
-          "to": 129,
-          "of": 158
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "minimax-m3",
-        "from": 13,
-        "to": 12,
-        "of": 166,
-        "open": {
-          "from": 9,
-          "to": 8,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "kimi-k2-6",
-        "from": 14,
-        "to": 13,
-        "of": 166,
-        "open": {
-          "from": 10,
-          "to": 9,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "kimi-k3",
-        "from": 12,
-        "to": 14,
-        "of": 166,
-        "open": {
-          "from": 8,
-          "to": 10,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "claude-haiku-5-5",
-        "from": 17,
-        "to": 16,
-        "of": 166
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "claude-opus-5-5",
-        "from": 16,
-        "to": 17,
-        "of": 166
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "nvidia-nemotron-3-ultra-550b-a55b",
-        "from": 20,
-        "to": 19,
-        "of": 166,
-        "open": {
-          "from": 12,
-          "to": 12,
-          "of": 151,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "gpt-6-1-sol",
-        "from": 19,
-        "to": 20,
-        "of": 166
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "reflection-beam",
-        "from": null,
-        "to": 30,
-        "of": 166,
-        "open": {
-          "from": null,
-          "to": 19,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "kimi-k2-thinking",
-        "from": 44,
-        "to": 46,
-        "of": 166,
-        "open": {
-          "from": 32,
-          "to": 34,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "granite-4-2-30b",
-        "from": 60,
-        "to": 59,
-        "of": 166,
-        "open": {
-          "from": 46,
-          "to": 45,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "step-3-7-flash",
-        "from": 58,
-        "to": 60,
-        "of": 166,
-        "open": {
-          "from": 44,
-          "to": 46,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "k2-horizon-7b",
-        "from": 61,
-        "to": 60,
-        "of": 166,
-        "open": {
-          "from": 47,
-          "to": 46,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "qwen3-5-397b-a17b",
-        "from": 59,
-        "to": 62,
-        "of": 166,
-        "open": {
-          "from": 45,
-          "to": 48,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "deepseek-v4-flash",
-        "from": 67,
-        "to": 66,
-        "of": 166,
-        "open": {
-          "from": 53,
-          "to": 52,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "mistral-small-4",
-        "from": 65,
-        "to": 67,
-        "of": 166,
-        "open": {
-          "from": 51,
-          "to": 53,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "qwen3-5-122b-a10b",
-        "from": 66,
-        "to": 68,
-        "of": 166,
-        "open": {
-          "from": 52,
-          "to": 54,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "granite-4-2-8b",
-        "from": 74,
-        "to": 73,
-        "of": 166,
-        "open": {
-          "from": 59,
-          "to": 58,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "qwen3-5-35b-a3b",
-        "from": 71,
-        "to": 74,
-        "of": 166,
-        "open": {
-          "from": 56,
-          "to": 59,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "minimax-m2-5",
-        "from": 73,
-        "to": 75,
-        "of": 166,
-        "open": {
-          "from": 58,
-          "to": 60,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "nvidia-nemotron-3-super-120b-a12b",
-        "from": 80,
-        "to": 82,
-        "of": 166,
-        "open": {
-          "from": 65,
-          "to": 67,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "ernie-4-5-300b-a47b",
-        "from": 92,
-        "to": 94,
-        "of": 166,
-        "open": {
-          "from": 77,
-          "to": 79,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "hyperclova-x-seed-think-32b",
-        "from": 116,
-        "to": 118,
-        "of": 166,
-        "open": {
-          "from": 101,
-          "to": 103,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "qwen3-4b-instruct",
-        "from": 140,
-        "to": 141,
-        "of": 166,
-        "open": {
-          "from": 125,
-          "to": 126,
-          "of": 151
-        }
-      },
-      {
-        "date": "2026-10-16",
-        "index": "trust_index",
-        "model": "k2-horizon-0-9b",
-        "from": 141,
-        "to": 142,
-        "of": 166,
-        "open": {
-          "from": 126,
-          "to": 127,
-          "of": 151
         }
       }
     ]

@@ -1,6 +1,396 @@
 {
   "questions": [
     {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "deepseek-v4-1-flash-1214",
+          "reason": "exact to deepseek v4.1 flash 1214, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash",
+          "reason": "exact to deepseek v4.1 flash 1214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash-1017",
+          "reason": "exact to deepseek v4.1 flash 1214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash-vision",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 71,
+        "mapped": {
+          "deepseek-v4-1-flash": [
+            "deepseek v4.1 flash"
+          ],
+          "deepseek-v4-1-flash-1017": [
+            "deepseek v4.1 flash 1017"
+          ],
+          "deepseek-v4-flash": [
+            "deepseek v4 flash",
+            "deepseek v4 flash 0731"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash"
+            ],
+            "name": "deepseek v4.1 flash"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash-1017"
+            ],
+            "name": "deepseek v4.1 flash 1017"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-flash"
+            ],
+            "name": "deepseek v4 flash"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-flash"
+            ],
+            "name": "deepseek v4 flash 0731"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-pro"
+            ],
+            "name": "deepseek v4 pro"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-pro"
+            ],
+            "name": "deepseek v4 pro 0813"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Coding Agent Index model 'deepseek v4.1 flash 1214' to llm.json model",
+      "route": "update_aa_coding_agents_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+      "subject": "deepseek v4.1 flash 1214",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash",
+          "reason": "exact to deepseek-v4.1-flash-20261214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash-1017",
+          "reason": "exact to deepseek-v4.1-flash-20261214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash-1214",
+          "reason": "exact to deepseek-v4.1-flash-20261214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash-vision",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 452,
+        "mapped": {
+          "deepseek-v4-1-flash": [
+            "deepseek-v4.1-flash-20260910"
+          ],
+          "deepseek-v4-1-flash-1017": [
+            "deepseek-v4.1-flash-20261017"
+          ],
+          "deepseek-v4-flash": [
+            "deepseek-v4-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash"
+            ],
+            "name": "deepseek-v4.1-flash-20260910"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash-1017"
+            ],
+            "name": "deepseek-v4.1-flash-20261017"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-flash"
+            ],
+            "name": "deepseek-v4-flash"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek-v4-flash preview"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek-v3.1"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-pro"
+            ],
+            "name": "deepseek-v4-pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek-v3.1-terminus"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek-v4-pro preview"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Arena model 'deepseek-v4.1-flash-20261214' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "deepseek-v4.1-flash-20261214",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "hy4-flash",
+          "reason": "exact to hy4 flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "reka-flash-3",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-7-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-5-3-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 1 word(s): exact to flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 452,
+        "mapped": {
+          "glm-4-7-flash": [
+            "glm-4.7-flash"
+          ],
+          "glm-5-3-flash": [
+            "glm-5.3-flash"
+          ],
+          "mimo-v2-flash": [
+            "mimo-v2-flash"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Arena model 'hy4 flash' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "hy4 flash",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "deepseek-v4-1-flash-1214",
+          "reason": "exact to DeepSeek V4.1 Flash (1214), exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash",
+          "reason": "exact to DeepSeek V4.1 Flash (1214), most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash-1017",
+          "reason": "exact to DeepSeek V4.1 Flash (1214), most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash-vision",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 42,
+        "mapped": {
+          "deepseek-v4-1-flash": [
+            "DeepSeek V4.1 Flash"
+          ],
+          "deepseek-v4-1-flash-1017": [
+            "DeepSeek V4.1 Flash (1017)"
+          ],
+          "deepseek-v4-flash": [
+            "DeepSeek V4 Flash (0731)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash"
+            ],
+            "name": "DeepSeek V4.1 Flash"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash-1017"
+            ],
+            "name": "DeepSeek V4.1 Flash (1017)"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-flash"
+            ],
+            "name": "DeepSeek V4 Flash (0731)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'DeepSeek V4.1 Flash (1214)' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "DeepSeek V4.1 Flash (1214)",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 471,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "gemini-4-neon"
+            ],
+            "name": "google/gemini-4-neon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-argon"
+            ],
+            "name": "google/gemini-4-argon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-carbon"
+            ],
+            "name": "google/gemini-4-carbon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-hydrogen"
+            ],
+            "name": "google/gemini-4-hydrogen"
+          },
+          {
+            "mapped_to": [
+              "gemma-4-31b"
+            ],
+            "name": "google/gemma-4-31b-it"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "google/lyria-3-pro-preview"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "google/lyria-3-clip-preview"
+          },
+          {
+            "mapped_to": [
+              "gemma-4-26b-a4b"
+            ],
+            "name": "google/gemma-4-26b-a4b-it"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'google/lyria-4' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/google/lyria-4",
+      "subject": "google/lyria-4",
+      "universe": "models"
+    },
+    {
       "candidates": [],
       "default": null,
       "if_previous": null,
