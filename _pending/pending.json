@@ -98,6 +98,110 @@
         {
           "confidence": "exact",
           "option": "gpt-6-3-astra",
+          "reason": "exact to gpt-6.3-astra, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-3-astra-persistent",
+          "reason": "exact to gpt-6.3-astra, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-astra",
+          "reason": "exact to gpt-6.3-astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-astra",
+          "reason": "exact to gpt-6.3-astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 48,
+        "mapped": {
+          "gpt-6-2-astra": [
+            "gpt-6.2-astra"
+          ],
+          "gpt-6-astra": [
+            "gpt-6-astra"
+          ],
+          "gpt-6-sol": [
+            "gpt-6-sol"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "gpt-6-astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-2-astra"
+            ],
+            "name": "gpt-6.2-astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-sol"
+            ],
+            "name": "gpt-6-sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-luna"
+            ],
+            "name": "gpt-6-luna"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6-Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "gpt-5.6-sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-2-sol"
+            ],
+            "name": "gpt-6.2-sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-luna"
+            ],
+            "name": "GPT-5.6-Luna"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Agents' Last Exam model 'gpt-6.3-astra' to llm.json model",
+      "route": "update_agents_last_exam_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://agents-last-exam.org/leaderboard",
+      "subject": "gpt-6.3-astra",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-3-astra",
           "reason": "exact to gpt-6.3 astra, exact match"
         },
         {
