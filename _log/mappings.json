@@ -1,15 +1,4 @@
 {"entries": [
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LiveCodeBench *(24/8~25/5)", "value": "livecodebench"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LongBench-v2", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MCP Atlas (Public)", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MGSM<br>MATH", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MME-Benchmarks/Video-MME-v2", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MathArena/hmmt_feb_2026", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MultiPL-E HumanEval", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MultiPL-E MBPP", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "NIAH-Multi", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "OmniDocBench v1.5", "value": "__unmappable__"},
-{"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "OpenAI-MRCR *(128k)", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "OpenAI-MRCR *(1M)", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "PaddlePaddle/Real5-OmniDocBench (illumination)", "value": "__unmappable__"},
 {"at": "2026-08-11T12:36:27Z", "by": "proposal", "commit": "746f0ad", "previous": null, "route": "update_huggingface_mapping.py", "subject": "PaddlePaddle/Real5-OmniDocBench (overall)", "value": "__unmappable__"},
@@ -3998,5 +3987,16 @@
 {"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_hle_diamond_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "Inkling 2 Small", "value": "inkling-2-small"},
 {"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "qwen/qwen3.8-flash-next", "value": "qwen3-8-flash-next"},
 {"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "scaledown/toolcall-fast", "value": "__unmappable__"},
-{"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "deepseek/deepseek-v4.1-flash-1214", "value": "deepseek-v4-1-flash-1214"}
+{"at": "2026-12-15T21:44:47Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49654972625", "subject": "deepseek/deepseek-v4.1-flash-1214", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_aa_coding_agents_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "deepseek v4.1 flash 1214", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_agents_last_exam_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "gpt-6.3-astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_arc_prize_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "gpt-6.3 astra", "value": "gpt-6-3-astra"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "deepseek-v4.1-flash-20261214", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "hy4 flash", "value": "hy4-flash"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "Gemma 4 31B IT QAT", "value": "gemma-4-31b"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_kernelbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "DeepSeek V4.1 Flash (1214)", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "Gemini 4 Hydrogen (max)", "value": "gemini-4-hydrogen"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "Sonnet 5.5 (max)", "value": "claude-sonnet-5-5"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "Terra 6.1 (max)", "value": "gpt-6-1-terra"},
+{"at": "2026-12-17T06:41:12Z", "by": "admin", "previous": null, "route": "update_tbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/49994040690", "subject": "DeepSeek V4.1 Flash 1214", "value": "deepseek-v4-1-flash-1214"}
 ]}

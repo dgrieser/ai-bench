@@ -11113,6 +11113,7 @@
    "deepseek v4 pro 0813": "deepseek-v4-pro",
    "deepseek v4.1 flash": "deepseek-v4-1-flash",
    "deepseek v4.1 flash 1017": "deepseek-v4-1-flash-1017",
+   "deepseek v4.1 flash 1214": "deepseek-v4-1-flash-1214",
    "ernie 5.5 flash preview": "ernie-5-5-flash-preview",
    "fable 5": "__closed_weights__",
    "fable 5.1": "claude-fable-5-1",
@@ -11202,6 +11203,7 @@
    "gpt-6.1-terra": "gpt-6-1-terra",
    "gpt-6.2-astra": "gpt-6-2-astra",
    "gpt-6.2-sol": "gpt-6-2-sol",
+   "gpt-6.3-astra": "gpt-6-3-astra",
    "grok-3": "__closed_weights__",
    "grok-4-3": "__closed_weights__",
    "grok-4-5": "__closed_weights__",
@@ -11330,6 +11332,7 @@
    "gpt-6.1 sol": "gpt-6-1-sol",
    "gpt-6.2 astra": "gpt-6-2-astra",
    "gpt-6.2 sol": "gpt-6-2-sol",
+   "gpt-6.3 astra": "gpt-6-3-astra",
    "grok 3": "__closed_weights__",
    "grok 3 mini": "__closed_weights__",
    "grok 4": "__closed_weights__",
@@ -11455,6 +11458,7 @@
    "deepseek-v4-pro preview": "__unmappable__",
    "deepseek-v4.1-flash-20260910": "deepseek-v4-1-flash",
    "deepseek-v4.1-flash-20261017": "deepseek-v4-1-flash-1017",
+   "deepseek-v4.1-flash-20261214": "deepseek-v4-1-flash-1214",
    "devstral 2": "devstral-2",
    "devstral medium (2507)": "__closed_weights__",
    "dola seed 2.0 pro": "__closed_weights__",
@@ -11619,6 +11623,7 @@
    "hy3": "hy3",
    "hy3 preview": "__unmappable__",
    "hy4": "hy4",
+   "hy4 flash": "hy4-flash",
    "hy4 preview": "__unmappable__",
    "inkling": "inkling",
    "inkling 2 mini": "inkling-2-mini",
@@ -12260,6 +12265,7 @@
    "Gemma 3 4B": "gemma-3-4b",
    "Gemma 4 26B A4B": "gemma-4-26b-a4b",
    "Gemma 4 31B IT": "gemma-4-31b",
+   "Gemma 4 31B IT QAT": "gemma-4-31b",
    "Granite 4.1 30B": "granite-4-1-30b",
    "Grok 3": "__closed_weights__",
    "Grok 4": "__closed_weights__",
@@ -14588,6 +14594,7 @@
    "DeepSeek V4 Flash (0731)": "deepseek-v4-flash",
    "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
    "DeepSeek V4.1 Flash (1017)": "deepseek-v4-1-flash-1017",
+   "DeepSeek V4.1 Flash (1214)": "deepseek-v4-1-flash-1214",
    "Ergo 1.0": "amazon-ergo",
    "Fable 5": "__unmappable__",
    "Fable 5.1": "claude-fable-5-1",
@@ -16224,6 +16231,7 @@
    "GPT-5.4 Mini": "__closed_weights__",
    "GPT-5.4 Mini (high)": "__closed_weights__",
    "Gemini 3.5 Flash Lite": "__closed_weights__",
+   "Gemini 4 Hydrogen (max)": "gemini-4-hydrogen",
    "Kimi K3": "kimi-k3",
    "Luna 5.6": "gpt-5-6-luna",
    "Luna 5.6 (high)": "gpt-5-6-luna",
@@ -16232,7 +16240,9 @@
    "Opus 5 (xhigh)": "claude-opus-5",
    "Opus 5.5 (xhigh)": "claude-opus-5-5",
    "Sol 5.6 (xhigh)": "gpt-5-6-sol",
-   "Terra 5.6 (xhigh)": "gpt-5-6-terra"
+   "Sonnet 5.5 (max)": "claude-sonnet-5-5",
+   "Terra 5.6 (xhigh)": "gpt-5-6-terra",
+   "Terra 6.1 (max)": "gpt-6-1-terra"
   },
   "update_tbench_mapping.py *": {
    "Amazon Ergo 1.0": "amazon-ergo",
@@ -16242,6 +16252,7 @@
    "DeepSeek V4 Pro 0813": "deepseek-v4-pro",
    "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
    "DeepSeek V4.1 Flash 1017": "deepseek-v4-1-flash-1017",
+   "DeepSeek V4.1 Flash 1214": "deepseek-v4-1-flash-1214",
    "Ember-1": "__unmappable__",
    "Fable 5": "__unmappable__",
    "Fable 5.1": "claude-fable-5-1",
@@ -22395,15 +22406,215 @@
    ],
    "osworld_2_0": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
@@ -23005,6 +23216,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
