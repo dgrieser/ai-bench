@@ -18,6 +18,42 @@
     ],
     "date": "2026-11-24"
   },
+  "mistral-5-0-flash": {
+    "all": [
+      {
+        "op": "starts_with",
+        "value": "mistralai/"
+      },
+      {
+        "op": "contains",
+        "value": "flash"
+      },
+      {
+        "op": "contains",
+        "value": "preview",
+        "not": true
+      }
+    ],
+    "date": "2026-12-17"
+  },
+  "mistral-5-0-nano": {
+    "all": [
+      {
+        "op": "starts_with",
+        "value": "mistralai/"
+      },
+      {
+        "op": "contains",
+        "value": "nano"
+      },
+      {
+        "op": "contains",
+        "value": "preview",
+        "not": true
+      }
+    ],
+    "date": "2026-12-17"
+  },
   "step-5-preview": {
     "all": [
       {
