@@ -14,6 +14,14 @@
           "text": "Artificial Analysis lists mistral-5-0-flash as 'Mistral 5 Flash (Max)', released 2026-12-17 -- no 'preview' in the name"
         },
         {
+          "kind": "mapping",
+          "text": "aa coding agents lists it as 'mistral 5 flash'"
+        },
+        {
+          "kind": "mapping",
+          "text": "openrouter lists it as 'mistralai/mistral-5-flash'"
+        },
+        {
           "kind": "queue",
           "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
         },
@@ -33,7 +41,35 @@
       "hints": [],
       "watch": null,
       "renames": [],
-      "mappings": [],
+      "mappings": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "*",
+          "source": "aa coding agents",
+          "subject": "mistral 5 flash",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "*",
+          "source": "openrouter",
+          "subject": "mistralai/mistral-5-flash",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
+        },
+        {
+          "route": "update_spheron_mapping.py",
+          "route_kind": "*",
+          "source": "spheron",
+          "subject": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "preview": true,
+          "suggest": "keep",
+          "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        }
+      ],
       "scores": [
         {
           "key": "aa_intelligence_index_5_0",
@@ -340,6 +376,14 @@
           "text": "Artificial Analysis lists mistral-5-0-nano as 'Mistral 5 Nano (Max)', released 2026-12-17 -- no 'preview' in the name"
         },
         {
+          "kind": "mapping",
+          "text": "aa coding agents lists it as 'mistral 5 nano'"
+        },
+        {
+          "kind": "mapping",
+          "text": "openrouter lists it as 'mistralai/mistral-5-nano'"
+        },
+        {
           "kind": "queue",
           "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
         },
@@ -359,7 +403,35 @@
       "hints": [],
       "watch": null,
       "renames": [],
-      "mappings": [],
+      "mappings": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "*",
+          "source": "aa coding agents",
+          "subject": "mistral 5 nano",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "*",
+          "source": "openrouter",
+          "subject": "mistralai/mistral-5-nano",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
+        },
+        {
+          "route": "update_spheron_mapping.py",
+          "route_kind": "*",
+          "source": "spheron",
+          "subject": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "preview": true,
+          "suggest": "keep",
+          "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        }
+      ],
       "scores": [
         {
           "key": "aa_intelligence_index_5_0",
