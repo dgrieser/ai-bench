@@ -1,6 +1,48 @@
 {
   "cases": [
     {
+      "name": "mistral-5-0-flash",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "new_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B",
+      "creator": "Mistral",
+      "date_added": "2026-12-17",
+      "reference": false,
+      "released": "2026-12-17",
+      "evidence": [
+        {
+          "kind": "aa",
+          "text": "Artificial Analysis lists mistral-5-0-flash as 'Mistral 5 Flash (Max)', released 2026-12-17 -- no 'preview' in the name"
+        }
+      ],
+      "hints": [],
+      "watch": null,
+      "renames": [],
+      "mappings": [],
+      "scores": [],
+      "queue": []
+    },
+    {
+      "name": "mistral-5-0-nano",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "new_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B",
+      "creator": "Mistral",
+      "date_added": "2026-12-17",
+      "reference": false,
+      "released": "2026-12-17",
+      "evidence": [
+        {
+          "kind": "aa",
+          "text": "Artificial Analysis lists mistral-5-0-nano as 'Mistral 5 Nano (Max)', released 2026-12-17 -- no 'preview' in the name"
+        }
+      ],
+      "hints": [],
+      "watch": null,
+      "renames": [],
+      "mappings": [],
+      "scores": [],
+      "queue": []
+    },
+    {
       "name": "ernie-5-5-flash-preview",
       "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
       "new_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash",
