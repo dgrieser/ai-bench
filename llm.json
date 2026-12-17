@@ -168820,9 +168820,9 @@
       "vision": false,
       "vision_source": "https://huggingface.co/perplexity-ai/hydra-1-flash",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 700,
+        "int8": 350,
+        "int4": 175
       },
       "creator": {
         "name": "Perplexity",
@@ -169270,6 +169270,11 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/perplexity-ai/hydra-1-flash/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/perplexity-ai/hydra-1-flash/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/perplexity-ai/hydra-1-flash/"
       }
     }
   ],
