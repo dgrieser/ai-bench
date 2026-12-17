@@ -9,7 +9,16 @@
       "reference": false,
       "released": null,
       "evidence": [],
-      "hints": [],
+      "hints": [
+        {
+          "kind": "queue",
+          "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "openrouter asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
+        }
+      ],
       "watch": {
         "all": [
           {
@@ -555,7 +564,24 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 flash",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": false
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-flash",
+          "if_previous": null,
+          "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
+          "preview": false
+        }
+      ]
     },
     {
       "name": "nex-n3-flash-preview",
