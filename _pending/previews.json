@@ -20,22 +20,6 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-flash'"
-        },
-        {
-          "kind": "queue",
-          "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "aa coding agents asks about 'mistral 5 nano', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "openrouter asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "openrouter asks about 'mistralai/mistral-5-nano', with this entry as a candidate"
         }
       ],
       "hints": [],
@@ -79,6 +63,21 @@
           "rank": 0,
           "rank_label": "Artificial Analysis",
           "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_coding_agent_index_2_1",
+          "value": 42.8,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/agents/coding-agents",
+          "rank": 1,
+          "rank_label": "AA Coding Agent Index",
+          "route": "update_aa_coding_agents_mapping.py",
           "era": "release",
           "why": "read 2026-12-17, on or after the release on 2026-12-17",
           "suggest": "keep",
@@ -184,6 +183,21 @@
           "rank": 0,
           "rank_label": "Artificial Analysis",
           "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "swe_atlas_qna_aa",
+          "value": 59.1,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/agents/coding-agents",
+          "rank": 1,
+          "rank_label": "AA Coding Agent Index",
+          "route": "update_aa_coding_agents_mapping.py",
           "era": "release",
           "why": "read 2026-12-17, on or after the release on 2026-12-17",
           "suggest": "keep",
@@ -327,40 +341,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistral 5 flash",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": false
-        },
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistral 5 nano",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": false
-        },
-        {
-          "route": "update_openrouter_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/mistral-5-flash",
-          "if_previous": null,
-          "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
-          "preview": false
-        },
-        {
-          "route": "update_openrouter_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/mistral-5-nano",
-          "if_previous": null,
-          "source_url": "https://openrouter.ai/mistralai/mistral-5-nano",
-          "preview": false
-        }
-      ]
+      "queue": []
     },
     {
       "name": "mistral-5-0-nano",
@@ -382,22 +363,6 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-nano'"
-        },
-        {
-          "kind": "queue",
-          "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "aa coding agents asks about 'mistral 5 nano', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "openrouter asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "openrouter asks about 'mistralai/mistral-5-nano', with this entry as a candidate"
         }
       ],
       "hints": [],
@@ -441,6 +406,21 @@
           "rank": 0,
           "rank_label": "Artificial Analysis",
           "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_coding_agent_index_2_1",
+          "value": 31.6,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/agents/coding-agents",
+          "rank": 1,
+          "rank_label": "AA Coding Agent Index",
+          "route": "update_aa_coding_agents_mapping.py",
           "era": "release",
           "why": "read 2026-12-17, on or after the release on 2026-12-17",
           "suggest": "keep",
@@ -531,6 +511,21 @@
           "rank": 0,
           "rank_label": "Artificial Analysis",
           "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "swe_atlas_qna_aa",
+          "value": 49.2,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/agents/coding-agents",
+          "rank": 1,
+          "rank_label": "AA Coding Agent Index",
+          "route": "update_aa_coding_agents_mapping.py",
           "era": "release",
           "why": "read 2026-12-17, on or after the release on 2026-12-17",
           "suggest": "keep",
@@ -674,48 +669,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistral 5 flash",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": false
-        },
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistral 5 nano",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": false
-        },
-        {
-          "route": "update_openrouter_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/mistral-5-flash",
-          "if_previous": null,
-          "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
-          "preview": false
-        },
-        {
-          "route": "update_openrouter_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/mistral-5-nano",
-          "if_previous": null,
-          "source_url": "https://openrouter.ai/mistralai/mistral-5-nano",
-          "preview": false
-        },
-        {
-          "route": "update_spheron_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "if_previous": null,
-          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
-          "preview": true
-        }
-      ]
+      "queue": []
     },
     {
       "name": "ernie-5-5-flash-preview",
@@ -726,16 +680,7 @@
       "reference": false,
       "released": null,
       "evidence": [],
-      "hints": [
-        {
-          "kind": "queue",
-          "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "openrouter asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
-        }
-      ],
+      "hints": [],
       "watch": {
         "all": [
           {
@@ -1281,32 +1226,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_aa_coding_agents_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistral 5 flash",
-          "if_previous": null,
-          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-          "preview": false
-        },
-        {
-          "route": "update_openrouter_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/mistral-5-flash",
-          "if_previous": null,
-          "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
-          "preview": false
-        },
-        {
-          "route": "update_spheron_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "if_previous": null,
-          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
-          "preview": true
-        }
-      ]
+      "queue": []
     },
     {
       "name": "nex-n3-flash-preview",
@@ -1554,16 +1474,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_spheron_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-          "if_previous": null,
-          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
-          "preview": true
-        }
-      ]
+      "queue": []
     },
     {
       "name": "ripple-65b-preview",
@@ -2709,16 +2620,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_spheron_mapping.py",
-          "route_kind": "mapping",
-          "subject": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "if_previous": null,
-          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
-          "preview": true
-        }
-      ]
+      "queue": []
     }
   ],
   "done": [

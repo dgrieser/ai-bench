@@ -169388,9 +169388,9 @@
       "vision": true,
       "vision_source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 920,
+        "int8": 460,
+        "int4": 230
       },
       "creator": {
         "name": "Mistral",
@@ -169414,7 +169414,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": 42.8,
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -169456,7 +169456,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": 59.1,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -169560,7 +169560,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": "2026-12-17",
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -169602,7 +169602,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": "2026-12-17",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -169706,7 +169706,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -169748,7 +169748,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -169847,6 +169847,13 @@
             "source": "https://artificialanalysis.ai/models/mistral-5-0-flash"
           }
         ],
+        "aa_coding_agent_index_2_1": [
+          {
+            "date": "2026-12-17",
+            "score": 42.8,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
         "aa_engineering_index": [
           {
             "date": "2026-12-17",
@@ -169894,6 +169901,13 @@
             "date": "2026-12-17",
             "score": 24.9,
             "source": "https://artificialanalysis.ai/models/mistral-5-0-flash"
+          }
+        ],
+        "swe_atlas_qna_aa": [
+          {
+            "date": "2026-12-17",
+            "score": 59.1,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "terminal_bench_4_1": [
@@ -169996,6 +170010,11 @@
           "of": 7,
           "share": 0.236
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/"
       }
     },
     {
@@ -170007,9 +170026,9 @@
       "vision": true,
       "vision_source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 207,
+        "int8": 104,
+        "int4": 52
       },
       "creator": {
         "name": "Mistral",
@@ -170033,7 +170052,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": 31.6,
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -170075,7 +170094,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": 49.2,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -170179,7 +170198,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": "2026-12-17",
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -170221,7 +170240,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": "2026-12-17",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -170325,7 +170344,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -170367,7 +170386,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -170466,6 +170485,13 @@
             "source": "https://artificialanalysis.ai/models/mistral-5-0-nano"
           }
         ],
+        "aa_coding_agent_index_2_1": [
+          {
+            "date": "2026-12-17",
+            "score": 31.6,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
         "aa_engineering_index": [
           {
             "date": "2026-12-17",
@@ -170506,6 +170532,13 @@
             "date": "2026-12-17",
             "score": 28.2,
             "source": "https://artificialanalysis.ai/models/mistral-5-0-nano"
+          }
+        ],
+        "swe_atlas_qna_aa": [
+          {
+            "date": "2026-12-17",
+            "score": 49.2,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "terminal_bench_4_1": [
@@ -170608,6 +170641,11 @@
           "of": 7,
           "share": 0.236
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/"
       }
     }
   ],
