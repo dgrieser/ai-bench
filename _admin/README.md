@@ -204,6 +204,31 @@ tells you why.
   list, so the batch stays small and the page's copy of the list does not have
   to be current.
 
+  **Hide until reported elsewhere** is for a name only one board lists and
+  that is not worth deciding yet -- OpenRouter's `google/lyria-4`, which no
+  tracked model is and which may or may not ever matter. It sends a
+  `question-hide` record: the runner files the name in
+  `hidden-questions.json` together with every *similar* name the other
+  sources report at that moment, writes no mapping, and the queue leaves the
+  question out. The first time any *other* source reports the same or a
+  similar name that was not filed -- a board's updater queuing it, a mapping
+  file holding it, Artificial Analysis listing it as a new release -- the
+  question is back by itself, with a *back* chip naming who reported what.
+  Hide it again and that name is filed too, so it stays away until the next
+  one. "Similar" is the same rule that pairs a board name with a new release
+  (compared on the last `/` segment: the same name without separators, or one
+  name's words a run inside the other's), and the hidden question's own
+  source never counts. Only for board names answered with a model: Artificial
+  Analysis questions (a new release, or which AA slug a model is) and
+  benchmark labels do not get the button. Mapping the name later takes it off
+  the list. See `_hidden.py`. From a terminal:
+
+  ```sh
+  echo '[{"kind": "question-hide", "route": "update_openrouter_mapping.py",
+          "route_kind": "mapping", "subject": "google/lyria-4"}]' \
+    | ./answer.py --stdin -w
+  ```
+
   **Source ↗** on every Queue card opens where the name was read,
   in a new tab. The asking script records it with the question (`source_url` in
   `_pending/pending.json`, see `_source_pages.py`): the model's own page where

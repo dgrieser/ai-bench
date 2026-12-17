@@ -1552,6 +1552,14 @@ const KEY = (q) => `${q.route} ${q.route_kind} ${q.subject}`;
 const NEW_MODEL_ROUTE = "check_new.py";
 /* _answers.ALL_KNOWN: a candidates-skip over the route's whole list. */
 const ALL_KNOWN = "__all_known__";
+/* A queued board name that came back from hiding: who reported what since
+   (pending_prompts.py's reported_again; see _hidden.py). */
+const reportedAgain = (question) => (Array.isArray(question?.reported_again) ? question.reported_again : [])
+  .filter((r) => r && typeof r.route === "string" && typeof r.name === "string");
+const reportKey = (r) => `${r.route} ${r.name}`;
+/* Only a board's name answered with a model: an Artificial Analysis release
+   or slug question is never hidden this way. */
+const hideable = (question) => question.universe === "models" && question.route !== NEW_MODEL_ROUTE;
 /* check_new.py's kind for a closed-weights release: offered as a reference
    model, never as an open-weight entry. */
 const NEW_CLOSED_KIND = "new-closed-model";
@@ -2546,7 +2554,8 @@ const isRecurring = (key) => key.startsWith(`${NEW_MODEL_ROUTE} `);
 
 /* `skips` is key -> the candidates a "None of these" ruled out. Such a question
    is meant to come back once something new matches it, under the same key, so
-   its lock needs its own way out -- see pruneApplied. */
+   its lock needs its own way out -- see pruneApplied. A hidden question is the
+   same, and its entry is { hidden: [the names it was already back for] }. */
 function rememberApplied(keys, skips = {}) {
   if (!keys.length) return;
   const at = Date.now();
@@ -2555,6 +2564,7 @@ function rememberApplied(keys, skips = {}) {
     ...keys.map((key) => ({
       key, at, recurring: isRecurring(key),
       ...(Array.isArray(skips[key]) ? { skipped: skips[key] } : {}),
+      ...(Array.isArray(skips[key]?.hidden) ? { hidden: skips[key].hidden } : {}),
     })),
   ]);
 }
@@ -2562,8 +2572,13 @@ function rememberApplied(keys, skips = {}) {
 /* A skipped question listed again without any of the candidates it skipped is
    the queue after the run, asking about a new candidate: answerable again. The
    queue before the run still offers the skipped ones, and stays locked. */
-const askedAfresh = (entry, question) => Array.isArray(entry.skipped) && question
-  && !(question.candidates || []).some((c) => entry.skipped.includes(c.option));
+const askedAfresh = (entry, question) => question && (
+  (Array.isArray(entry.skipped)
+    && !(question.candidates || []).some((c) => entry.skipped.includes(c.option)))
+  /* A hidden one listed again for a report it was not hidden over: another
+     source has named it since, which is what it was waiting for. */
+  || (Array.isArray(entry.hidden)
+    && reportedAgain(question).some((r) => !entry.hidden.includes(reportKey(r)))));
 
 /* Whether a scheduled refresh has republished the queue since this answer
    settled. That run collects its questions from the files the answer wrote, so
@@ -3768,6 +3783,12 @@ function renderQuestion(question) {
     /* Back because something new matched: what is listed is what is left. */
     chips.append(chip("ruled out", `${question.ruled_out} earlier`, { prose: true }));
   }
+  const back = reportedAgain(question);
+  if (back.length) {
+    /* Back from hiding: another source reported a name like it. */
+    chips.append(chip("back", back.map((r) => `${r.name} (${r.route === NEW_MODEL_ROUTE ? "Artificial Analysis" : sourceOf({ route: r.route })})`).join(", "),
+      { prose: true, className: "now" }));
+  }
   if (question.universe === "models") {
     chips.append(weightsChip(question.subject, question.weights || null, question.weights_from || null));
   }
@@ -3913,6 +3934,29 @@ function renderQuestion(question) {
           route_kind: question.route_kind,
           subject: question.subject,
           answer: ALL_KNOWN,
+        }),
+      }));
+  }
+  /* Hide until someone else reports it: the question leaves the queue, and
+     the runner files every similar name the other sources report today. It
+     comes back by itself the first time another source -- a board's updater,
+     or Artificial Analysis listing a release -- reports the same or a
+     similar name that was not among them; hiding it then files that one too. */
+  if (hideable(question)) {
+    const hiding = chosen?.kind === "question-hide";
+    options.append(option("Hide until reported elsewhere",
+      hiding
+        ? "left out of the queue; back by itself once another source lists a similar name"
+        : back.length
+          ? "hide again: back once yet another source lists a similar name"
+          : "not now: hide it until another source lists the same or a similar name", {
+        pressed: hiding,
+        className: "decline",
+        onclick: () => choose(hiding ? null : {
+          kind: "question-hide",
+          route: question.route,
+          route_kind: question.route_kind,
+          subject: question.subject,
         }),
       }));
   }
@@ -8560,10 +8604,12 @@ async function send() {
     const asked = new Map(state.questions.map((q) => [KEY(q), q]));
     const skips = Object.fromEntries(answers
       .map((record, i) => [keys[i], record])
-      .filter(([, record]) => record.kind === "candidates-skip")
-      .map(([key, record]) => [key, record.answer === ALL_KNOWN
-        ? (asked.has(key) ? universeFor(asked.get(key)) : [])
-        : record.answer]));
+      .filter(([, record]) => record.kind === "candidates-skip" || record.kind === "question-hide")
+      .map(([key, record]) => [key, record.kind === "question-hide"
+        ? { hidden: reportedAgain(asked.get(key)).map(reportKey) }
+        : record.answer === ALL_KNOWN
+          ? (asked.has(key) ? universeFor(asked.get(key)) : [])
+          : record.answer]));
     writeSent({ at: Date.now(), keys, queued: queueKeys(keys), mode, skips });
     saveDraft();
     /* Nothing is said here: the batch is in flight now, and inFlightNote() is

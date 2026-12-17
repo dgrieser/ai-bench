@@ -25,6 +25,7 @@ from typing import Any
 
 import _matching
 import _openness
+import _hidden
 import _prompts
 import _rejections
 import propose
@@ -118,6 +119,10 @@ def render_json(
     revalidates server-side, which is the check that counts.
     """
     universes = propose.build_universes(llm_path, skip_aa=skip_aa)
+    # Names hidden until another source reports them (_hidden.py), and what
+    # the sources report this run -- read only when something is hidden.
+    hidden = _hidden.load()
+    reported = reported_this_run(entries, carried) if hidden else set()
     aliases = {propose.BENCHMARKS: benchmark_aliases(llm_path)}
     questions = []
     for entry in sorted(
@@ -152,6 +157,11 @@ def render_json(
                 {"option": m.option, "confidence": m.confidence, "reason": m.reason}
                 for m in graded[:MAX_CANDIDATES]
             ]
+            back = _hidden.reported_again(route_name, subject, reported, hidden)
+            if back is not None and not back:
+                # Hidden, and no other source has reported a name like it
+                # since: left out until one does.
+                continue
             previous = _answers_current_value(route, subject)
             context = source_context(
                 route, subject, propose.match_subject(entry, route),
@@ -205,13 +215,19 @@ def render_json(
             # What the source already says about names like this one, for the
             # admin page's collapsed "context" section. Information only.
             questions[-1]["context"] = context
+        if route is not None and back:
+            # Back from hiding: who reported what, so the page can say why.
+            # Only on a returning question, so every other line stays put.
+            questions[-1]["reported_again"] = [
+                {"route": r, "name": n} for r, n in back[:_hidden.MAX_REPORTED]
+            ]
         if ruled_out:
             # How many are ruled out already, so the page can say the ones it
             # shows are what is left. Only when there are any: every other
             # question's line in the committed file stays as it was.
             questions[-1]["ruled_out"] = len(ruled_out)
     if carried:
-        questions.extend(carry_over(carried, questions))
+        questions.extend(carry_over(carried, questions, hidden, reported))
         questions.sort(key=lambda q: (q["route"], q["route_kind"], q["subject"]))
     return (
         json.dumps({"questions": questions}, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
@@ -297,8 +313,22 @@ def benchmark_aliases(llm_path: Path) -> dict[str, list[str]]:
     return out
 
 
+def reported_this_run(
+    entries: list[dict[str, Any]], carried: list[dict[str, Any]] | None
+) -> set[tuple[str, str]]:
+    """Every (route, name) a model source reports now: what it asked this run,
+    what the previous queue carries for it, and what its mapping file holds."""
+    asked = [
+        {"route": propose.script_of(e), "subject": e.get("subject") or ""} for e in entries
+    ]
+    return _hidden.mapped_names() | _hidden.queued_names([*asked, *(carried or [])])
+
+
 def carry_over(
-    carried: list[dict[str, Any]], fresh: list[dict[str, Any]]
+    carried: list[dict[str, Any]],
+    fresh: list[dict[str, Any]],
+    hidden: dict[str, Any] | None = None,
+    reported: set[tuple[str, str]] | None = None,
 ) -> list[dict[str, Any]]:
     """The previous queue's questions for routes that could not ask this run.
 
@@ -318,6 +348,14 @@ def carry_over(
         route = propose.route_for({"command": key[0], "kind": key[1]})
         if route is not None and _answers_current_value(route, key[2]) != question.get("if_previous"):
             continue
+        # Hidden since (_hidden.py): held back like a fresh question would be.
+        back = _hidden.reported_again(key[0], key[2], reported or set(), hidden or {})
+        if back is not None:
+            if not back:
+                continue
+            question = {**question, "reported_again": [
+                {"route": r, "name": n} for r, n in back[:_hidden.MAX_REPORTED]
+            ]}
         # Carried from before an answer ruled some of its candidates out.
         ruled_out = _rejections.rejected(key[0], key[2])
         if ruled_out:

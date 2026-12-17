@@ -33,6 +33,8 @@ on:
       - "*mapping*.json"
       # Candidates ruled out by hand ("none of these"; see _rejections.py).
       - "rejected-candidates.json"
+      # Queued names hidden until another source reports them (see _hidden.py).
+      - "hidden-questions.json"
       # Weight statuses set by hand (open / upcoming / closed; see _openness.py).
       - "weights-overrides.json"
       - "llm.json"

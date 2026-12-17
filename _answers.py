@@ -46,6 +46,7 @@ import _new_models
 import _preview_cleanup
 import _prompts
 import _reference
+import _hidden
 import _rejections
 import _rename
 import derive_indexes
@@ -81,6 +82,11 @@ CANDIDATES_SKIP = "candidates-skip"
 # matches it -- and a list of every model or AA slug would not fit through a
 # workflow_dispatch input anyway.
 ALL_KNOWN = "__all_known__"
+# "Hide until someone else reports it": a queued model name leaves the queue
+# until another source reports the same or a similar name (see _hidden.py).
+# {"kind": "question-hide", "route", "route_kind", "subject"}. Nothing else is
+# written: the name stays unreviewed, and coming back is the queue's doing.
+QUESTION_HIDE = "question-hide"
 NEW_MODEL = "new-model"
 MODEL_ADD = "model-add"
 MODEL_CREATE = "model-create"
@@ -170,6 +176,7 @@ KINDS = frozenset(
         MAPPING,
         AA_IGNORE,
         CANDIDATES_SKIP,
+        QUESTION_HIDE,
         NEW_MODEL,
         MODEL_ADD,
         MODEL_CREATE,
@@ -324,6 +331,8 @@ class Answer:
             return f"{self.route}: {self.subject!r} {' and '.join(parts)}"
         if self.kind == CANDIDATES_SKIP:
             return f"{self.route}: {self.subject!r} is none of {_listed(self.value)}"
+        if self.kind == QUESTION_HIDE:
+            return f"{self.route}: hide {self.subject!r} until another source reports it"
         if self.kind == AA_IGNORE:
             return f"AA suggestions rejected for {self.subject!r}: {', '.join(self.value)}"
         if self.kind == NEW_MODEL:
@@ -738,6 +747,8 @@ def _validate_one(
         return _validate_mapping(index, record, universes, queue, require_queue, created)
     if kind == CANDIDATES_SKIP:
         return _validate_candidates_skip(index, record, universes, queue, require_queue)
+    if kind == QUESTION_HIDE:
+        return _validate_question_hide(index, record, queue, require_queue)
     if kind == MAPPING_EDIT:
         return _validate_mapping_edit(index, record, universes, created, doc)
     if kind == MODEL_HINTS:
@@ -1239,6 +1250,36 @@ def _validate_candidates_skip(
         route=route_name,
         route_kind=route_kind,
         value=sorted(set(options)),
+    )
+
+
+def _validate_question_hide(
+    index: int,
+    record: dict[str, Any],
+    queue: set[tuple[str, str, str]],
+    require_queue: bool,
+) -> Answer:
+    """Hide a queued model name until another source reports one like it.
+
+    Only routes answered with a model name: a benchmark label or an Artificial
+    Analysis slug question has no other source that could bring it back, so
+    hiding one would be burying it.
+    """
+    route_name = record.get("route")
+    route_kind = record.get("route_kind") or "*"
+    resolve_route(route_name, route_kind)
+    if not _hidden.hideable(route_name, route_kind):
+        raise AnswerError(
+            f"{route_name} is not answered with a model name; only those questions can be "
+            "hidden until another source reports them"
+        )
+    subject = _subject_of(record)
+    _require_queued(queue, require_queue, route_name, route_kind, subject, route_name)
+    if "answer" in record and record["answer"] is not None:
+        raise AnswerError("a question-hide carries no 'answer'")
+    return Answer(
+        index=index, kind=QUESTION_HIDE, subject=subject,
+        route=route_name, route_kind=route_kind,
     )
 
 
@@ -2002,6 +2043,8 @@ def touchable_paths(answers: Iterable[Answer], llm_path: Path) -> list[Path]:
         _new_models.DISMISSED_FILE,
         _reference.REFERENCE_MODELS,
         _openness.OVERRIDES_FILE,
+        # A mapping answer takes the name off the hidden list (see _apply_one).
+        _hidden.HIDDEN,
     }
     aa_module = importlib.import_module(AA_MODULE)
     for answer in answers:
@@ -2013,6 +2056,8 @@ def touchable_paths(answers: Iterable[Answer], llm_path: Path) -> list[Path]:
             paths.add(aa_module.AA_MODEL_IGNORES)
         elif answer.kind == CANDIDATES_SKIP:
             paths.add(_rejections.path_for(answer.route))
+        elif answer.kind == QUESTION_HIDE:
+            paths.add(_hidden.HIDDEN)
         elif answer.kind == MODEL_RENAME:
             # A rename walks every mapping file, so the snapshot has to as well:
             # a failure part way through is precisely the half-renamed model
@@ -2088,7 +2133,11 @@ def _apply_one(answer: Answer, llm_path: Path) -> list[str]:
     if answer.kind == MAPPING:
         route = resolve_route(answer.route, answer.route_kind)
         writer_for(route)(answer.subject, answer.value)
-        return [f"{mapping_path(route).name}: {answer.subject!r} -> {answer.value}"]
+        log = [f"{mapping_path(route).name}: {answer.subject!r} -> {answer.value}"]
+        # Answered: a hide filed for it earlier has nothing left to hold back.
+        if _hidden.unhide(answer.route, answer.subject):
+            log.append(f"{_hidden.HIDDEN.name}: {answer.subject!r} no longer hidden (answered)")
+        return log
 
     if answer.kind == MAPPING_EDIT:
         route = resolve_route(answer.route, answer.route_kind)
@@ -2116,6 +2165,12 @@ def _apply_one(answer: Answer, llm_path: Path) -> list[str]:
     if answer.kind == CANDIDATES_SKIP:
         written = _rejections.add(answer.route, answer.subject, list(answer.value))
         return [f"{written.name}: {answer.subject!r} is none of {_listed(answer.value)}"]
+
+    if answer.kind == QUESTION_HIDE:
+        written, seen = _hidden.hide(answer.route, answer.subject)
+        others = sorted({name for _route, name in seen})
+        already = f"; already reported as {_listed(others)}" if others else ""
+        return [f"{written.name}: {answer.subject!r} hidden until another source reports it{already}"]
 
     if answer.kind == AA_IGNORE:
         module = importlib.import_module(AA_MODULE)
