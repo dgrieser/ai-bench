@@ -1,120 +1,17 @@
 {
   "questions": [
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-17 - Mistral - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "question": "Add newly released model 'mistral-5-0-flash' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
-      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "subject": "mistral-5-0-flash",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-17 - Mistral - https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "question": "Add newly released model 'mistral-5-0-nano' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
-      "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "subject": "mistral-5-0-nano",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
-    },
-    {
       "candidates": [
         {
           "confidence": "weak",
-          "option": "gemini-4-carbon",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "mistral-5-0-flash",
+          "reason": "exact to mistral 5 flash, all components match"
         },
         {
           "confidence": "weak",
-          "option": "gemini-4-neon",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "mistral-5-0-nano",
+          "reason": "exact to mistral 5 flash, most components match"
         },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-argon",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-hydrogen",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "claude-opus-5-5",
-          "reason": "the same name without its first 3 word(s): exact to claude-opus-5-5-critic, most components match"
-        }
-      ],
-      "context": {
-        "known": 72,
-        "mapped": {
-          "claude-opus-5-5": [
-            "claude opus 5.5",
-            "opus 5.5"
-          ],
-          "gemini-4-argon": [
-            "gemini 4 argon"
-          ],
-          "gemini-4-carbon": [
-            "gemini 4 carbon"
-          ],
-          "gemini-4-hydrogen": [
-            "gemini 4 hydrogen"
-          ],
-          "gemini-4-neon": [
-            "gemini 4 neon"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gemini-4-carbon"
-            ],
-            "name": "gemini 4 carbon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-neon"
-            ],
-            "name": "gemini 4 neon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-argon"
-            ],
-            "name": "gemini 4 argon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-hydrogen"
-            ],
-            "name": "gemini 4 hydrogen"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Coding Agent Index model 'gemini 4 carbon + claude opus 5.5 critic' to llm.json model",
-      "route": "update_aa_coding_agents_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-      "subject": "gemini 4 carbon + claude opus 5.5 critic",
-      "universe": "models"
-    },
-    {
-      "candidates": [
         {
           "confidence": "weak",
           "option": "mistral-medium-3-5",
@@ -129,26 +26,13 @@
           "confidence": "weak",
           "option": "ernie-5-5-flash-preview",
           "reason": "the same name without its first 1 word(s): exact to 5-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-3-flash",
-          "reason": "the same name without its first 1 word(s): exact to 5-flash, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "hy4-flash",
-          "reason": "the same name without its first 2 word(s): exact to flash, substring match"
         }
       ],
       "context": {
-        "known": 72,
+        "known": 73,
         "mapped": {
           "ernie-5-5-flash-preview": [
             "ernie 5.5 flash preview"
-          ],
-          "glm-5-3-flash": [
-            "glm 5.3 flash"
           ]
         },
         "siblings": []
@@ -165,6 +49,16 @@
     },
     {
       "candidates": [
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-nano",
+          "reason": "exact to mistral 5 nano, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-flash",
+          "reason": "exact to mistral 5 nano, most components match"
+        },
         {
           "confidence": "weak",
           "option": "mistral-medium-3-5",
@@ -195,102 +89,14 @@
       "candidates": [
         {
           "confidence": "weak",
-          "option": "amazon-ergo",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map ARC Prize model 'amazon ergo 1.0' to llm.json model",
-      "route": "update_arc_prize_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://arcprize.org/leaderboard",
-      "subject": "amazon ergo 1.0",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [],
-      "context": {
-        "known": 471,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "gemini-4-neon"
-            ],
-            "name": "google/gemini-4-neon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-argon"
-            ],
-            "name": "google/gemini-4-argon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-carbon"
-            ],
-            "name": "google/gemini-4-carbon"
-          },
-          {
-            "mapped_to": [
-              "gemini-4-hydrogen"
-            ],
-            "name": "google/gemini-4-hydrogen"
-          },
-          {
-            "mapped_to": [
-              "gemma-4-31b"
-            ],
-            "name": "google/gemma-4-31b-it"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "google/lyria-3-pro-preview"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "google/lyria-3-clip-preview"
-          },
-          {
-            "mapped_to": [
-              "gemma-4-26b-a4b"
-            ],
-            "name": "google/gemma-4-26b-a4b-it"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'google/lyria-4' to llm.json model",
-      "route": "update_openrouter_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/google/lyria-4",
-      "subject": "google/lyria-4",
-      "universe": "models"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'juice/juice-1' to llm.json model",
-      "route": "update_openrouter_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/juice/juice-1",
-      "subject": "juice/juice-1",
-      "universe": "models"
-    },
-    {
-      "candidates": [
+          "option": "mistral-5-0-flash",
+          "reason": "the same name without the vendor prefix: exact to mistral-5-flash, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-nano",
+          "reason": "the same name without the vendor prefix: exact to mistral-5-flash, most components match"
+        },
         {
           "confidence": "weak",
           "option": "mistral-medium-3-5",
@@ -305,16 +111,6 @@
           "confidence": "weak",
           "option": "ernie-5-5-flash-preview",
           "reason": "the same name without its first 2 word(s): exact to 5-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-3-flash",
-          "reason": "the same name without its first 2 word(s): exact to 5-flash, all components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "hy4-flash",
-          "reason": "the same name without its first 3 word(s): exact to flash, substring match"
         }
       ],
       "context": {
@@ -322,12 +118,6 @@
         "mapped": {
           "ernie-5-5-flash-preview": [
             "baidu/ernie-5.5-flash-preview"
-          ],
-          "glm-5-3-flash": [
-            "z-ai/glm-5.3-flash"
-          ],
-          "hy4-flash": [
-            "tencent/hy4-flash"
           ],
           "mistral-medium-3-5": [
             "mistralai/mistral-medium-3-5"
@@ -399,6 +189,16 @@
     },
     {
       "candidates": [
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-nano",
+          "reason": "the same name without the vendor prefix: exact to mistral-5-nano, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-flash",
+          "reason": "the same name without the vendor prefix: exact to mistral-5-nano, most components match"
+        },
         {
           "confidence": "weak",
           "option": "mistral-medium-3-5",
@@ -493,499 +293,114 @@
       "candidates": [
         {
           "confidence": "weak",
-          "option": "gpt-6-2-astra",
-          "reason": "exact to Astra 6.2 (high), most components match"
+          "option": "nex-n3-flash-preview",
+          "reason": "the same name without its first 1 word(s): drop size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "gpt-6-astra",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "ernie-5-5-flash-preview",
+          "reason": "the same name without its first 1 word(s): drop size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "gpt-6-3-astra",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "hy4-flash",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix and size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "gpt-6-3-astra-persistent",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "reka-flash-3",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix and size to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "glm-4-7-flash",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix and size to a variant, substring match"
         }
       ],
       "context": {
-        "known": 21,
+        "known": 246,
         "mapped": {
-          "gpt-6-astra": [
-            "Astra 6"
+          "ernie-5-5-flash-preview": [
+            "baidu/ERNIE-5.5-Flash-Preview"
+          ],
+          "glm-4-7-flash": [
+            "zai-org/GLM-4.7-Flash"
+          ],
+          "hy4-flash": [
+            "tencent/Hy4-flash"
+          ],
+          "reka-flash-3": [
+            "RekaAI/reka-flash-3"
           ]
         },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gpt-6-astra"
-            ],
-            "name": "Astra 6"
-          }
-        ]
+        "siblings": []
       },
-      "default": null,
+      "default": "mistral-5-0-flash",
       "if_previous": null,
       "note": null,
-      "question": "Map SWE-sweep model 'Astra 6.2 (high)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
+      "question": "Map Spheron path 'mistralai/NemoChonk-Flash-422B-A24B-Preview' to llm.json model",
+      "route": "update_spheron_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Astra 6.2 (high)",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
+      "subject": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "universe": "models"
     },
     {
       "candidates": [
         {
           "confidence": "weak",
-          "option": "gpt-6-2-astra",
-          "reason": "exact to Astra 6.2 (max), most components match"
+          "option": "mistral-5-0-nano",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix and size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "gpt-6-astra",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "nemotron-3-nano-omni-30b-a3b",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix and size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "gpt-6-3-astra",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "nvidia-nemotron-3-nano-30b-a3b-reasoning",
+          "reason": "the same name without its first 1 word(s): drop descriptor suffix and size to a variant, substring match"
         },
         {
           "confidence": "weak",
-          "option": "gpt-6-3-astra-persistent",
-          "reason": "drop suffix to a variant, most components match"
+          "option": "step-5-preview",
+          "reason": "the same name without its first 2 word(s): drop size to a variant, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "atria-dawn-preview",
+          "reason": "the same name without its first 2 word(s): drop size to a variant, substring match"
         }
       ],
       "context": {
-        "known": 21,
+        "known": 246,
         "mapped": {
-          "gpt-6-astra": [
-            "Astra 6"
+          "atria-dawn-preview": [
+            "internlm/Atria-Dawn-Previe",
+            "internlm/Atria-Dawn-Preview"
+          ],
+          "nemotron-3-nano-omni-30b-a3b": [
+            "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+          ],
+          "nvidia-nemotron-3-nano-30b-a3b-reasoning": [
+            "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+          ],
+          "step-5-preview": [
+            "SHSLab/Step-5-Preview-BF16"
           ]
         },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gpt-6-astra"
-            ],
-            "name": "Astra 6"
-          }
-        ]
+        "siblings": []
       },
-      "default": null,
+      "default": "mistral-5-0-nano",
       "if_previous": null,
       "note": null,
-      "question": "Map SWE-sweep model 'Astra 6.2 (max)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
+      "question": "Map Spheron path 'mistralai/NemoChonk-Nano-95B-A7B-Preview' to llm.json model",
+      "route": "update_spheron_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Astra 6.2 (max)",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
+      "subject": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "claude-fable-5-2",
-          "reason": "exact to Fable 5.2 (high), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "claude-fable-5-1",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "claude-fable-5-1": [
-            "Fable 5.1"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "claude-fable-5-1"
-            ],
-            "name": "Fable 5.1"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'Fable 5.2 (high)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Fable 5.2 (high)",
-      "universe": "models"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "glm-5-3",
-          "reason": "exact to GLM 5.3 (high), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-3-flash",
-          "reason": "exact to GLM 5.3 (high), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-4.5",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-2",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-4",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "glm-5-3-flash": [
-            "GLM 5.3 Flash (high)",
-            "GLM 5.3 Flash (max)"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "glm-5-3-flash"
-            ],
-            "name": "GLM 5.3 Flash (high)"
-          },
-          {
-            "mapped_to": [
-              "glm-5-3-flash"
-            ],
-            "name": "GLM 5.3 Flash (max)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'GLM 5.3 (high)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "GLM 5.3 (high)",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "glm-5-3",
-          "reason": "exact to GLM 5.3 (max), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-3-flash",
-          "reason": "exact to GLM 5.3 (max), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-4.5",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-2",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "glm-5-4",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "glm-5-3-flash": [
-            "GLM 5.3 Flash (high)",
-            "GLM 5.3 Flash (max)"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "glm-5-3-flash"
-            ],
-            "name": "GLM 5.3 Flash (max)"
-          },
-          {
-            "mapped_to": [
-              "glm-5-3-flash"
-            ],
-            "name": "GLM 5.3 Flash (high)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'GLM 5.3 (max)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "GLM 5.3 (max)",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "gemini-4-carbon",
-          "reason": "exact to Gemini 4 Carbon, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-neon",
-          "reason": "exact to Gemini 4 Carbon, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-argon",
-          "reason": "exact to Gemini 4 Carbon, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-hydrogen",
-          "reason": "exact to Gemini 4 Carbon, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "gemini-4-hydrogen": [
-            "Gemini 4 Hydrogen (max)"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gemini-4-hydrogen"
-            ],
-            "name": "Gemini 4 Hydrogen (max)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'Gemini 4 Carbon' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Gemini 4 Carbon",
-      "universe": "models",
-      "weights": "closed",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "gemini-4-neon",
-          "reason": "exact to Gemini 4 Neon, exact match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-argon",
-          "reason": "exact to Gemini 4 Neon, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-carbon",
-          "reason": "exact to Gemini 4 Neon, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-hydrogen",
-          "reason": "exact to Gemini 4 Neon, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "gemini-4-hydrogen": [
-            "Gemini 4 Hydrogen (max)"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gemini-4-hydrogen"
-            ],
-            "name": "Gemini 4 Hydrogen (max)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'Gemini 4 Neon' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Gemini 4 Neon",
-      "universe": "models",
-      "weights": "closed",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "gemini-4-neon",
-          "reason": "exact to Gemini 4 Neon (xhigh), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-argon",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-carbon",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "gemini-4-hydrogen",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "gemini-4-hydrogen": [
-            "Gemini 4 Hydrogen (max)"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "gemini-4-hydrogen"
-            ],
-            "name": "Gemini 4 Hydrogen (max)"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'Gemini 4 Neon (xhigh)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Gemini 4 Neon (xhigh)",
-      "universe": "models",
-      "weights": "closed",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "kimi-k3-1-pro",
-          "reason": "exact to Kimi K3.1 Pro (high), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "kimi-k3",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "kimi-k3": [
-            "Kimi K3"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "kimi-k3"
-            ],
-            "name": "Kimi K3"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'Kimi K3.1 Pro (high)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Kimi K3.1 Pro (high)",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "kimi-k3-1-pro",
-          "reason": "exact to Kimi K3.1 Pro (max), most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "kimi-k3",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 21,
-        "mapped": {
-          "kimi-k3": [
-            "Kimi K3"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "kimi-k3"
-            ],
-            "name": "Kimi K3"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map SWE-sweep model 'Kimi K3.1 Pro (max)' to llm.json model",
-      "route": "update_swe_sweep_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://swesweep.com/",
-      "subject": "Kimi K3.1 Pro (max)",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
     }
   ]
 }

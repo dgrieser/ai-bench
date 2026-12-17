@@ -12,14 +12,319 @@
         {
           "kind": "aa",
           "text": "Artificial Analysis lists mistral-5-0-flash as 'Mistral 5 Flash (Max)', released 2026-12-17 -- no 'preview' in the name"
+        },
+        {
+          "kind": "queue",
+          "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "aa coding agents asks about 'mistral 5 nano', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "openrouter asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "openrouter asks about 'mistralai/mistral-5-nano', with this entry as a candidate"
         }
       ],
       "hints": [],
       "watch": null,
       "renames": [],
       "mappings": [],
-      "scores": [],
-      "queue": []
+      "scores": [
+        {
+          "key": "aa_intelligence_index_5_0",
+          "value": 40,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_engineering_index",
+          "value": 45,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_strategy_ops_index",
+          "value": 55,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_healthcare_index",
+          "value": 46,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_legal_index",
+          "value": 44,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_finance_index",
+          "value": 48,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_economics_index",
+          "value": 45,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "frontiercode_2_0",
+          "value": 24.9,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "terminal_bench_4_1",
+          "value": 44.4,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "terminal_bench_science_0_1",
+          "value": 22.9,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "automation_bench_aa",
+          "value": 71.4,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_briefcase",
+          "value": 1675,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_omniscience_1_1",
+          "value": 8.2,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_omniscience_hallucination_1_1",
+          "value": 45.1,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_omniscience_accuracy_1_1",
+          "value": 36.7,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "critpt_hard_2_0",
+          "value": 53.5,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "mmmu_pro",
+          "value": 81.7,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        }
+      ],
+      "queue": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 flash",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": false
+        },
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 nano",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": false
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-flash",
+          "if_previous": null,
+          "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
+          "preview": false
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-nano",
+          "if_previous": null,
+          "source_url": "https://openrouter.ai/mistralai/mistral-5-nano",
+          "preview": false
+        }
+      ]
     },
     {
       "name": "mistral-5-0-nano",
@@ -33,14 +338,312 @@
         {
           "kind": "aa",
           "text": "Artificial Analysis lists mistral-5-0-nano as 'Mistral 5 Nano (Max)', released 2026-12-17 -- no 'preview' in the name"
+        },
+        {
+          "kind": "queue",
+          "text": "aa coding agents asks about 'mistral 5 flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "aa coding agents asks about 'mistral 5 nano', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "openrouter asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "openrouter asks about 'mistralai/mistral-5-nano', with this entry as a candidate"
         }
       ],
       "hints": [],
       "watch": null,
       "renames": [],
       "mappings": [],
-      "scores": [],
-      "queue": []
+      "scores": [
+        {
+          "key": "aa_intelligence_index_5_0",
+          "value": 36,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_engineering_index",
+          "value": 41,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_strategy_ops_index",
+          "value": 51,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_legal_index",
+          "value": 39,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_finance_index",
+          "value": 46,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_economics_index",
+          "value": 43,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "frontiercode_2_0",
+          "value": 28.2,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "terminal_bench_4_1",
+          "value": 32.8,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "terminal_bench_science_0_1",
+          "value": 18.1,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "automation_bench_aa",
+          "value": 70.2,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_briefcase",
+          "value": 1590,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_omniscience_1_1",
+          "value": 5.5,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_omniscience_hallucination_1_1",
+          "value": 17.6,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "aa_omniscience_accuracy_1_1",
+          "value": 19.7,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "critpt_hard_2_0",
+          "value": 40,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        },
+        {
+          "key": "mmmu_pro",
+          "value": 78.4,
+          "date": "2026-12-17",
+          "source": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+          "rank": 0,
+          "rank_label": "Artificial Analysis",
+          "route": "update_artificialanalysis_mapping.py",
+          "era": "release",
+          "why": "read 2026-12-17, on or after the release on 2026-12-17",
+          "suggest": "keep",
+          "note": null,
+          "recredit_to": null,
+          "follows_url": false
+        }
+      ],
+      "queue": [
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 flash",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": false
+        },
+        {
+          "route": "update_aa_coding_agents_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 nano",
+          "if_previous": null,
+          "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+          "preview": false
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-flash",
+          "if_previous": null,
+          "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
+          "preview": false
+        },
+        {
+          "route": "update_openrouter_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-nano",
+          "if_previous": null,
+          "source_url": "https://openrouter.ai/mistralai/mistral-5-nano",
+          "preview": false
+        },
+        {
+          "route": "update_spheron_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "if_previous": null,
+          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
+          "preview": true
+        }
+      ]
     },
     {
       "name": "ernie-5-5-flash-preview",
@@ -622,6 +1225,14 @@
           "if_previous": null,
           "source_url": "https://openrouter.ai/mistralai/mistral-5-flash",
           "preview": false
+        },
+        {
+          "route": "update_spheron_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "if_previous": null,
+          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
+          "preview": true
         }
       ]
     },
@@ -871,7 +1482,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_spheron_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "if_previous": null,
+          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Flash-422B-A24B-Preview/",
+          "preview": true
+        }
+      ]
     },
     {
       "name": "ripple-65b-preview",
@@ -2017,7 +2637,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_spheron_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "if_previous": null,
+          "source_url": "https://www.spheron.network/tools/gpu-recommender/mistralai/NemoChonk-Nano-95B-A7B-Preview/",
+          "preview": true
+        }
+      ]
     }
   ],
   "done": [
