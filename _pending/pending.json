@@ -77,6 +77,63 @@
       "source_url": "https://openrouter.ai/juice/juice-1",
       "subject": "juice/juice-1",
       "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "hydra-1-flash",
+          "reason": "exact to hydra-1-flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-1-flash",
+          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minimax-m3-1-flash",
+          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash",
+          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-1-flash-1019",
+          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 245,
+        "mapped": {
+          "deepseek-v4-1-flash": [
+            "deepseek-ai/DeepSeek-V4.1-Flash"
+          ],
+          "ling-3-1-flash": [
+            "inclusionAI/Ling-3.1-flash"
+          ],
+          "ling-3-1-flash-1019": [
+            "inclusionAI/Ling-3.1-flash-1019"
+          ],
+          "minimax-m3-1-flash": [
+            "MiniMaxAI/MiniMax-M3.1-Flash",
+            "MiniMaxAI/MiniMax-M3.1-Flash-Preview"
+          ]
+        },
+        "siblings": []
+      },
+      "default": "hydra-1-flash",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'perplexity-ai/hydra-1-flash' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/perplexity-ai/hydra-1-flash/",
+      "subject": "perplexity-ai/hydra-1-flash",
+      "universe": "models"
     }
   ]
 }
