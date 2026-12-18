@@ -3141,18 +3141,37 @@ to find and fix as many of its 4,068 known bugs (100 repositories, 22
 languages) as it can. It is carried as a column only, and is in no derived
 index:
 
-- **It is narrow.** 10 models here have a score, and only 4 of them are
-  open-weight (DeepSeek V4.1 Flash, GLM 5.3 Flash, MiniMax M3.1 Flash, Kimi K3).
-  All 4 sit between 0.57% and 1.65%, where a gap of a few bugs out of 4,068
-  decides the order.
-- **It is one snapshot.** The board holds the model set frozen for the paper
-  (updated November 2, 2026), and public submissions are not open yet.
-- **What argues for it later.** The maintainers run every model themselves,
-  and the board measures discovery as well as repair, which no other member
-  does. On the 10 shared models its Spearman correlation is 0.67 with the
-  Coding index (0.74 with FrontierCode 2.0, 0.73 with Terminal-Bench 4.1), so
-  it is not a copy of anything already in the index. Revisit at about 0.4 once
-  the open-weight field widens.
+- **It was narrow.** At first 10 models here had a score, only 4 of them
+  open-weight, all between 0.57% and 1.65%. By the December 16 board it is 19
+  models, 6 of them open-weight (Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3,
+  GLM 5.3 Flash, MiniMax M3.1 Flash, Kimi K3), and the open field still sits
+  between 0.57% and 2.51%.
+- **What argues for it.** The maintainers run every model themselves, the
+  board measures discovery as well as repair, which no other member does, and
+  it is maintained (13 new rows between November 2 and December 16). On the 18
+  models scored by 2026-12-18 its Spearman correlation is 0.76 with the Coding
+  index (0.84 with FrontierCode 2.0, 0.73 with Terminal-Bench 4.1). A
+  simulated fit puts the ceiling at 0.3: up to there no model loses its index
+  value, and from 0.35 Ling 3.0 Flash Fin falls under the evidence bar.
+
+**One run per model: the highest effort.** The board lists a model once per
+reasoning effort it was run at ("Luna 5.6", "Luna 5.6 (high)", "Luna 5.6
+(xhigh)"). Here, unlike on many boards, a bare label is the model's *default*
+effort, not its max: every model with both scores lower bare (Luna 5.6 0.52%
+against 2.53% at xhigh, Gemini 4 Neon 7.65% against 12.29%), at a fraction of
+the cost. So:
+
+- `fetch_swe_sweep.py` reports each row's `base_model` (the label with a known
+  effort parenthetical removed) and its `effort`, read from the label, else
+  from the row's page address (the board drops the label on some max runs:
+  "Astra 6" is `/model/astra-max/`), else none, meaning the default, which
+  ranks lowest (`EFFORT_ORDER`).
+- The mapping file is keyed by `base_model`, so one answer covers every effort
+  of a model, and a newly published effort needs no new answer.
+- `update.fetch_swe_sweep_data` keeps the highest-effort run of each model,
+  and uses the score only to break a tie at the same effort. That is not
+  "best reported run wins", and the two differ exactly once today: GLM 5.3
+  scores 1.01% at high and 0.93% at max, and 0.93 is stored.
 
 Stored to two decimals (`"decimals": 2`). The score is the cell's `data-val`,
 checked against the printed one-decimal value. The denominator is every bug,

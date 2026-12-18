@@ -2284,17 +2284,42 @@ def fetch_swe_sweep_data(
     for row in payload:
         if not isinstance(row, dict):
             continue
-        swe_sweep_name = row.get("model")
-        if not isinstance(swe_sweep_name, str) or not swe_sweep_name:
+        # The mapping is keyed by the model, effort removed ("Luna 5.6" for
+        # "Luna 5.6 (xhigh)"), so one answer covers every effort it is run at.
+        base_name = row.get("base_model") or row.get("model")
+        if not isinstance(base_name, str) or not base_name:
             continue
-        slug = swe_sweep_to_slug.get(swe_sweep_name)
+        slug = swe_sweep_to_slug.get(base_name)
         if not slug:
             continue
-        # The board publishes a row per effort ("Luna 5.6", "Luna 5.6 (high)",
-        # "Luna 5.6 (xhigh)"), so one slug can collect several; the best
-        # reported run wins, the same rule every other multi-row source follows.
-        keep_best_row(by_slug, slug, row, "score")
+        # One row per effort, and this board's bare label is the model's
+        # default effort, not its max (fetch_swe_sweep.py's docstring), so
+        # "best reported run wins" is not the rule here: the highest-effort
+        # run is kept, and the score only breaks a tie between two runs at the
+        # same effort. GLM 5.3 is the case that tells the two rules apart:
+        # 1.01% at high, 0.93% at max, and max is the one stored.
+        if swe_sweep_outranks(row, by_slug.get(slug)):
+            by_slug[slug] = row
     return by_slug
+
+
+def swe_sweep_outranks(row: dict[str, Any], held: dict[str, Any] | None) -> bool:
+    """Whether `row` should replace `held` as a model's SWE-sweep run."""
+    score = row.get("score")
+    if isinstance(score, bool) or not isinstance(score, (int, float)):
+        return False
+    if held is None:
+        return True
+
+    def key(r: dict[str, Any]) -> tuple[int, float]:
+        rank = r.get("effort_rank")
+        value = r.get("score")
+        return (
+            rank if isinstance(rank, int) and not isinstance(rank, bool) else 0,
+            float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else float("-inf"),
+        )
+
+    return key(row) > key(held)
 
 
 def update_swe_sweep_scores(

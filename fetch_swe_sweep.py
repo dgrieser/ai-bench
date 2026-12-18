@@ -30,12 +30,34 @@ counts as zero bugs resolved for it. That is the number the board ranks by and
 the one stored here; this script does not re-derive a per-evaluated-repository
 rate the maintainers do not publish.
 
-Rows name an effort where the run used one -- "Sol 5.6 (xhigh)", "Luna 5.6
-(high)" beside a bare "Luna 5.6" -- and the label is reported as published.
-The suffix is not stripped: two efforts of one model are two runs, and the
-ingest's own "best reported run wins" rule collapses them onto a slug. The
-model cell also carries the provider under the name ("Astra 6" + "OpenAI");
-that span is dropped from the label and reported as ``provider``.
+**Effort.** Many models appear once per reasoning effort -- "Luna 5.6",
+"Luna 5.6 (high)", "Luna 5.6 (xhigh)" -- and the ingest keeps the
+*highest-effort* run of each model (update.fetch_swe_sweep_data), so every row
+is reported with:
+
+  * ``model``: the label as published, effort included;
+  * ``base_model``: the label with an effort parenthetical removed, which is
+    what the mapping file is keyed by, so one answer covers every effort of a
+    model and a newly published effort needs no new answer;
+  * ``effort``: the effort the run used, read from the label's parenthetical,
+    else from the row's detail-page address (the board drops the label on
+    some max runs: "Astra 6" is ``/model/astra-max/``, "Fable 5.1"
+    ``/model/fable-max/``), else None;
+  * ``effort_rank``: EFFORT_ORDER's position for it.
+
+**A bare label is the model's default effort, and ranks lowest.** It is not
+"max" the way an unlabelled row is on many boards. The board shows it: every
+model with both a bare row and a labelled one scores lower bare and costs a
+fraction as much -- Luna 5.6 0.52% at $4 for the whole run against 1.40%
+(high) and 2.53% (xhigh); GPT-5.4 Mini 0.20% against 0.49% (high); Gemini 4
+Neon 7.65% against 12.29% (xhigh). A model published bare only (Kimi K3,
+Gemini 4 Carbon) was run at its default and nothing else, so that row is all
+there is and it is kept.
+
+An unrecognised parenthetical ("(0528)", "(preview)") is part of the name, not
+an effort, and stays in ``base_model``. The model cell also carries the
+provider under the name ("Astra 6" + "OpenAI"); that span is dropped from the
+label and reported as ``provider``.
 
 The page shares its template with programbench.com (same maintainers): one
 ``<table class="lb-table">`` with the board, rendered server-side. The separate
@@ -95,6 +117,14 @@ _RANK_RE = re.compile(r"^([0-9]+)$")
 # "Sol 5.6 (xhigh)" -> the effort half, kept beside the published label rather
 # than removed from it.
 _EFFORT_RE = re.compile(r"\(([^)]+)\)\s*$")
+# Reasoning efforts, lowest first. None -- a row naming no effort, by label or
+# by page address -- is the model's default and sorts below all of them (see
+# the module docstring for the evidence).
+EFFORT_ORDER = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
+# "/model/astra-max/" -> "max": the effort a detail-page slug ends in.
+_HREF_EFFORT_RE = re.compile(
+    r"-(" + "|".join(EFFORT_ORDER) + r")/?$", re.IGNORECASE
+)
 # "100 repositories · 4.1k bugs · Updated November 2, 2026"
 _UPDATED_RE = re.compile(r"Updated\s+([A-Z][a-z]+\.?\s+[0-9]{1,2},\s*[0-9]{4})")
 _REPOS_RE = re.compile(r"([0-9]+)\s+repositories", re.IGNORECASE)
@@ -218,10 +248,33 @@ def resolved_percent(cell: tuple[str, str]) -> float | None:
     return round(exact, 4)
 
 
-def _effort(model: str) -> str | None:
-    """The effort a row names, if it names one: 'Sol 5.6 (xhigh)' -> 'xhigh'."""
+def split_effort(model: str) -> tuple[str, str | None]:
+    """('Sol 5.6 (xhigh)') -> ('Sol 5.6', 'xhigh').
+
+    Only a parenthetical that is a known effort is split off; anything else
+    ('(0528)') stays part of the name and the effort is None.
+    """
     match = _EFFORT_RE.search(model)
-    return match.group(1).strip() if match else None
+    if match is None:
+        return model.strip(), None
+    effort = match.group(1).strip().lower()
+    if effort not in EFFORT_ORDER:
+        return model.strip(), None
+    return model[: match.start()].strip(), effort
+
+
+def effort_of(model: str, href: str | None) -> str | None:
+    """The run's effort: the label's, else the detail-page slug's, else None."""
+    _, effort = split_effort(model)
+    if effort is not None:
+        return effort
+    match = _HREF_EFFORT_RE.search(href or "")
+    return match.group(1).lower() if match else None
+
+
+def effort_rank(effort: str | None) -> int:
+    """Position in EFFORT_ORDER, 1-based; 0 for the unlabelled default."""
+    return 0 if effort is None else EFFORT_ORDER.index(effort) + 1
 
 
 def board_updated(page_html: str) -> str | None:
@@ -238,8 +291,8 @@ def repository_count(page_html: str) -> int | None:
 def get_scores() -> list[dict]:
     """Return a list of score dicts for the SWE-sweep leaderboard.
 
-    Keys: model (the published label, effort suffix included), effort,
-    provider, agent, score (Bugs resolved %, over all 4,068 bugs), bugs (the
+    Keys: model (the published label, effort suffix included), base_model
+    (the label without it: the mapping key), effort, effort_rank, provider, agent, score (Bugs resolved %, over all 4,068 bugs), bugs (the
     resolved count), rank (the board's own position), page (the row's detail
     page), updated (the board's own date note), repositories.
     """
@@ -260,10 +313,13 @@ def get_scores() -> list[dict]:
             continue
         rank = _RANK_RE.match(_cell_text(row.get("rank")))
         href = row.get("_href")
+        effort = effort_of(model, href)
         scores.append(
             {
                 "model": model,
-                "effort": _effort(model),
+                "base_model": split_effort(model)[0],
+                "effort": effort,
+                "effort_rank": effort_rank(effort),
                 "provider": _provider(row.get("model")),
                 "agent": _cell_text(row.get("agent")) or None,
                 "score": score,
@@ -305,7 +361,8 @@ def main() -> int:
     if args.format == "json":
         print(json.dumps(scores, ensure_ascii=False))
     elif args.format == "names":
-        for name in sorted({entry["model"] for entry in scores}):
+        # The mapping is keyed by model, not by run: one name per model.
+        for name in sorted({entry["base_model"] for entry in scores}):
             print(name)
     else:
         width = max([len("MODEL"), *(len(e["model"]) for e in scores)])
