@@ -1,17 +1,46 @@
 {
  "version": 1,
- "checked_at": "2026-12-16T00:39:59Z",
- "commit": "8e2343ccece900db9af6bf69dec4673b4d035d42",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/49685056929",
+ "checked_at": "2026-12-18T10:44:49Z",
+ "commit": "12aeb2522746633fafd9981f8e253f0d551e0fa2",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/50278415627",
  "python": "3.13.18",
- "duration_s": 164.5,
+ "duration_s": 159.6,
  "totals": {
-  "files": 79,
+  "files": 80,
   "files_broken": 0,
-  "tests": 1883,
-  "failed": 0,
+  "tests": 1895,
+  "failed": 2,
   "skipped": 2,
-  "passed": 1881
+  "passed": 1891
  },
- "failures": []
+ "failures": [
+  {
+   "test": "test_live_sources.TestLiveCards.test_every_card_table_is_read",
+   "kind": "failure",
+   "message": "AssertionError: Lists differ: ['mistral-5-0-flash (mistralai/NemoChonk-F[145 chars]ead'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score table(s), no row read'\n\n+ []\n- ['mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score '\n-  'table(s), no row read',\n-  'mistral-5-0-nano (mistralai/NemoChonk-Nano-95B-A7B-Preview): 3 score '\n-  'table(s), no row read'] : a card's score table is skipped -- map its heading in huggingface-model-column-mapping.json, or list it in UNREAD_CARDS",
+   "traceback": "Traceback (most recent call last):\n  File \"test_live_sources.py\", line 273, in test_every_card_table_is_read\n    self.assertEqual(unread, [], \"a card's score table is skipped -- map its heading in \"\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                 \"huggingface-model-column-mapping.json, or list it in UNREAD_CARDS\")\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['mistral-5-0-flash (mistralai/NemoChonk-F[145 chars]ead'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score table(s), no row read'\n\n+ []\n- ['mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score '\n-  'table(s), no row read',\n-  'mistral-5-0-nano (mistralai/NemoChonk-Nano-95B-A7B-Preview): 3 score '\n-  'table(s), no row read'] : a card's score table is skipped -- map its heading in huggingface-model-column-mapping.json, or list it in UNREAD_CARDS\n",
+   "stdout": "",
+   "stderr": "warning: MiniCPM5-2B: 8 rows match equally well (minicpm5-deploy-arclight, minicpm5-deploy-litert, minicpm5-deploy-lmstudio, minicpm5-deploy-mlx); skipping the table\nwarning: MiniCPM5-2B: 8 rows match equally well (minicpm5-deploy-arclight, minicpm5-deploy-litert, minicpm5-deploy-lmstudio, minicpm5-deploy-mlx); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (minicpm5-finetune-llamafactory, minicpm5-finetune-trl, minicpm5-finetune-unsloth); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (minicpm5-finetune-llamafactory, minicpm5-finetune-trl, minicpm5-finetune-unsloth); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (MiniCPM5-2B-Armv9-FlagOS, MiniCPM5-2B-hygon-FlagOS, MiniCPM5-2B-metax-FlagOS); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (MiniCPM5-2B-Armv9-FlagOS, MiniCPM5-2B-hygon-FlagOS, MiniCPM5-2B-metax-FlagOS); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (MiniCPM5-2B-Armv9-FlagOS, MiniCPM5-2B-hygon-FlagOS, MiniCPM5-2B-metax-FlagOS); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (MiniCPM5-2B-Armv9-FlagOS, MiniCPM5-2B-hygon-FlagOS, MiniCPM5-2B-metax-FlagOS); skipping the table\n",
+   "duration_s": 20.027,
+   "doc": "",
+   "line": 252,
+   "file": "test_live_sources.py",
+   "since": "2026-12-18T10:44:49Z",
+   "since_commit": "12aeb2522746633fafd9981f8e253f0d551e0fa2"
+  },
+  {
+   "test": "test_versions_aggregators.TestArtificialAnalysis.test_every_page_float_field_is_still_on_the_model_pages",
+   "kind": "failure",
+   "message": "AssertionError: Lists differ: ['frontierCode -> frontiercode_1_1', 'fron[92 chars]ore'] != []\n\nFirst list contains 3 additional elements.\nFirst extra element 0:\n'frontierCode -> frontiercode_1_1'\n\n+ []\n- ['frontierCode -> frontiercode_1_1',\n-  'frontierCode20 -> frontiercode_2_0',\n-  'automationBenchPartialScore -> automation_bench_partial_score'] : no AA model page (claude-opus-5, gpt-6-astra) carries: frontierCode -> frontiercode_1_1, frontierCode20 -> frontiercode_2_0, automationBenchPartialScore -> automation_bench_partial_score",
+   "traceback": "Traceback (most recent call last):\n  File \"test_versions_aggregators.py\", line 243, in test_every_page_float_field_is_still_on_the_model_pages\n    self.assertEqual(missing, [], f\"no AA model page ({', '.join(artificialanalysis.AUDIT_SLUGS[:2])}) \"\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                  f\"carries: {', '.join(missing)}\")\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['frontierCode -> frontiercode_1_1', 'fron[92 chars]ore'] != []\n\nFirst list contains 3 additional elements.\nFirst extra element 0:\n'frontierCode -> frontiercode_1_1'\n\n+ []\n- ['frontierCode -> frontiercode_1_1',\n-  'frontierCode20 -> frontiercode_2_0',\n-  'automationBenchPartialScore -> automation_bench_partial_score'] : no AA model page (claude-opus-5, gpt-6-astra) carries: frontierCode -> frontiercode_1_1, frontierCode20 -> frontiercode_2_0, automationBenchPartialScore -> automation_bench_partial_score\n",
+   "stdout": "",
+   "stderr": "",
+   "duration_s": 0.364,
+   "doc": "artificialanalysis._PAGE_FLOAT_FIELDS names the payload keys the\nmodel pages are read by, and a renamed key matches nothing without a\nword -- the column just stops being fed. The same check as\n`artificialanalysis.py --audit-page-fields`, on two of its AUDIT_SLUGS\n(a key counts if either page carries it). On failure: run that audit\nfor the full picture and update the stale names.",
+   "line": 227,
+   "file": "test_versions_aggregators.py",
+   "since": "2026-12-18T10:44:49Z",
+   "since_commit": "12aeb2522746633fafd9981f8e253f0d551e0fa2"
+  }
+ ]
 }
