@@ -3173,6 +3173,17 @@ the cost. So:
   "best reported run wins", and the two differ exactly once today: GLM 5.3
   scores 1.01% at high and 0.93% at max, and 0.93 is stored.
 
+The rule lives in `_effort.py` (`split_effort`, `effort_of`, `effort_rank`,
+`outranks`) and ProgramBench, the same team's board on the same site template,
+follows it too: its bare labels are default runs as well (GPT-5.6 Sol 2.5%
+Almost bare, 15.5% at xhigh), its mapping file is keyed by model, and
+`update.fetch_programbench_data` keeps the highest-effort run. Keying by model
+is also what let Claude Opus 5.5, Claude Fable 5.1 and Muse Wonder map there:
+each has a single row, labelled "(xhigh)", and each had been answered
+unmappable under the old per-run keys. Other boards keep their own rules:
+many leave the label off their *max* run, so the default-ranks-lowest reading
+must not be applied to a board without checking it the same way.
+
 Stored to two decimals (`"decimals": 2`). The score is the cell's `data-val`,
 checked against the printed one-decimal value. The denominator is every bug,
 including bugs in repositories a model was not run on (Astra 6 was run on 93
@@ -4843,6 +4854,7 @@ ai-bench/
 ├── index-calibration.json      # Each index's transfer_ratio, re-measured nightly (calibrate-indexes.yml)
 │
 ├── _scores.py                  # Score rounding grid, timestamps, derived-column helper
+├── _effort.py                  # Reasoning effort per row, and keeping the highest-effort run (SWE-sweep, ProgramBench)
 ├── _revisions.py               # Benchmark revisions: labels, order, and the column each feeds
 ├── _selector.py                # Type-to-search prompt: drawing + Tab completion
 ├── _openness.py                # Model openness classification

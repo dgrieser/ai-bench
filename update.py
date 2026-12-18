@@ -130,6 +130,7 @@ from _deepswe_mapping import load_deepswe_to_slug_mapping
 from _toolathlon_mapping import load_toolathlon_to_slug_mapping
 from _programbench_mapping import load_programbench_to_slug_mapping
 from _swe_sweep_mapping import load_swe_sweep_to_slug_mapping
+from _effort import outranks as effort_outranks
 from _kernelbench_mapping import load_kernelbench_to_slug_mapping
 from _real_swe_mapping import load_real_swe_to_slug_mapping
 from _frontierswe_mapping import load_frontierswe_to_slug_mapping
@@ -2221,16 +2222,19 @@ def fetch_programbench_data(
     for row in payload:
         if not isinstance(row, dict):
             continue
-        programbench_name = row.get("model")
+        # Keyed by the model, effort removed ("GPT-5.6 Sol" for "GPT-5.6 Sol
+        # (xhigh)"), so one answer covers every effort it is run at.
+        programbench_name = row.get("base_model") or row.get("model")
         if not isinstance(programbench_name, str) or not programbench_name:
             continue
         slug = programbench_to_slug.get(programbench_name)
         if not slug:
             continue
-        # The board publishes a row per effort ("GPT-5.6 Sol" beside "GPT-5.6
-        # Sol (xhigh)"), so one slug can collect several; the best reported run
-        # wins, the same rule every other multi-row source follows.
-        keep_best_row(by_slug, slug, row, "score")
+        # One row per effort, and a bare label is the model's default effort,
+        # not its max (fetch_programbench.py), so the highest-effort run is
+        # kept and the score only breaks a tie at the same effort (_effort.py).
+        if effort_outranks(row, by_slug.get(slug)):
+            by_slug[slug] = row
     return by_slug
 
 
@@ -2298,28 +2302,11 @@ def fetch_swe_sweep_data(
         # run is kept, and the score only breaks a tie between two runs at the
         # same effort. GLM 5.3 is the case that tells the two rules apart:
         # 1.01% at high, 0.93% at max, and max is the one stored.
-        if swe_sweep_outranks(row, by_slug.get(slug)):
+        if effort_outranks(row, by_slug.get(slug)):
             by_slug[slug] = row
     return by_slug
 
 
-def swe_sweep_outranks(row: dict[str, Any], held: dict[str, Any] | None) -> bool:
-    """Whether `row` should replace `held` as a model's SWE-sweep run."""
-    score = row.get("score")
-    if isinstance(score, bool) or not isinstance(score, (int, float)):
-        return False
-    if held is None:
-        return True
-
-    def key(r: dict[str, Any]) -> tuple[int, float]:
-        rank = r.get("effort_rank")
-        value = r.get("score")
-        return (
-            rank if isinstance(rank, int) and not isinstance(rank, bool) else 0,
-            float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else float("-inf"),
-        )
-
-    return key(row) > key(held)
 
 
 def update_swe_sweep_scores(

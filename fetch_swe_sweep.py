@@ -43,7 +43,7 @@ is reported with:
     else from the row's detail-page address (the board drops the label on
     some max runs: "Astra 6" is ``/model/astra-max/``, "Fable 5.1"
     ``/model/fable-max/``), else None;
-  * ``effort_rank``: EFFORT_ORDER's position for it.
+  * ``effort_rank``: _effort.EFFORT_ORDER's position for it.
 
 **A bare label is the model's default effort, and ranks lowest.** It is not
 "max" the way an unlabelled row is on many boards. The board shows it: every
@@ -75,6 +75,7 @@ import time
 import urllib.error
 import urllib.request
 
+from _effort import EFFORT_ORDER, effort_of, effort_rank, split_effort  # noqa: F401 (re-exported)
 from _fetch_checks import check_percentages, require_rows
 
 
@@ -117,14 +118,6 @@ _RANK_RE = re.compile(r"^([0-9]+)$")
 # "Sol 5.6 (xhigh)" -> the effort half, kept beside the published label rather
 # than removed from it.
 _EFFORT_RE = re.compile(r"\(([^)]+)\)\s*$")
-# Reasoning efforts, lowest first. None -- a row naming no effort, by label or
-# by page address -- is the model's default and sorts below all of them (see
-# the module docstring for the evidence).
-EFFORT_ORDER = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
-# "/model/astra-max/" -> "max": the effort a detail-page slug ends in.
-_HREF_EFFORT_RE = re.compile(
-    r"-(" + "|".join(EFFORT_ORDER) + r")/?$", re.IGNORECASE
-)
 # "100 repositories · 4.1k bugs · Updated November 2, 2026"
 _UPDATED_RE = re.compile(r"Updated\s+([A-Z][a-z]+\.?\s+[0-9]{1,2},\s*[0-9]{4})")
 _REPOS_RE = re.compile(r"([0-9]+)\s+repositories", re.IGNORECASE)
@@ -246,35 +239,6 @@ def resolved_percent(cell: tuple[str, str]) -> float | None:
             f"data-val is {exact:.4f}% -- the board changed what one of them carries."
         )
     return round(exact, 4)
-
-
-def split_effort(model: str) -> tuple[str, str | None]:
-    """('Sol 5.6 (xhigh)') -> ('Sol 5.6', 'xhigh').
-
-    Only a parenthetical that is a known effort is split off; anything else
-    ('(0528)') stays part of the name and the effort is None.
-    """
-    match = _EFFORT_RE.search(model)
-    if match is None:
-        return model.strip(), None
-    effort = match.group(1).strip().lower()
-    if effort not in EFFORT_ORDER:
-        return model.strip(), None
-    return model[: match.start()].strip(), effort
-
-
-def effort_of(model: str, href: str | None) -> str | None:
-    """The run's effort: the label's, else the detail-page slug's, else None."""
-    _, effort = split_effort(model)
-    if effort is not None:
-        return effort
-    match = _HREF_EFFORT_RE.search(href or "")
-    return match.group(1).lower() if match else None
-
-
-def effort_rank(effort: str | None) -> int:
-    """Position in EFFORT_ORDER, 1-based; 0 for the unlabelled default."""
-    return 0 if effort is None else EFFORT_ORDER.index(effort) + 1
 
 
 def board_updated(page_html: str) -> str | None:
