@@ -82,6 +82,19 @@
       "candidates": [],
       "default": null,
       "if_previous": null,
+      "note": "released 2026-12-18 - Meta",
+      "question": "Carry newly released closed model 'muse-glimmer-1-5' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "muse-glimmer-1-5",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
       "note": "released 2026-12-14 - DeepSeek - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "question": "Add newly released model 'deepseek-v4-1-flash-1214-high' to llm.json?",
       "route": "check_new.py",
@@ -91,6 +104,95 @@
       "universe": null,
       "weights": "open",
       "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Coding Agent Index model 'gemini helium' to llm.json model",
+      "route": "update_aa_coding_agents_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+      "subject": "gemini helium",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "deepseek-v4-1-flash-1214",
+          "reason": "exact to deepseek v4.1 flash 1214, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash",
+          "reason": "exact to deepseek v4.1 flash 1214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash-1017",
+          "reason": "exact to deepseek v4.1 flash 1214, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-flash-vision",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 158,
+        "mapped": {
+          "deepseek-v4-1-flash": [
+            "deepseek v4.1 flash"
+          ],
+          "deepseek-v4-1-flash-1017": [
+            "deepseek v4.1 flash 1017"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash"
+            ],
+            "name": "deepseek v4.1 flash"
+          },
+          {
+            "mapped_to": [
+              "deepseek-v4-1-flash-1017"
+            ],
+            "name": "deepseek v4.1 flash 1017"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek v4 flash 0731"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "deepseek v4 pro 0813"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ARC Prize model 'deepseek v4.1 flash 1214' to llm.json model",
+      "route": "update_arc_prize_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arcprize.org/leaderboard",
+      "subject": "deepseek v4.1 flash 1214",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     },
     {
       "candidates": [
@@ -110,6 +212,24 @@
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "subject": "deepseek-v4-1-flash-1214",
       "universe": "aa-slugs"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "deepseek-v4-1-flash-1214",
+          "reason": "exact to deepseek-1214, all components match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map DeepCVE model 'deepseek-1214' to llm.json model",
+      "route": "update_deepcve_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://deepcve.generalanalysis.com/",
+      "subject": "deepseek-1214",
+      "universe": "models"
     },
     {
       "candidates": [
@@ -179,6 +299,18 @@
       "route": "update_frontiercode_mapping.py",
       "route_kind": "mapping",
       "source_url": "https://cognition.com/frontiercode",
+      "subject": "Gemini Helium",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map FrontierSWE model 'Gemini Helium' to llm.json model",
+      "route": "update_frontierswe_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.frontierswe.com/",
       "subject": "Gemini Helium",
       "universe": "models"
     },
