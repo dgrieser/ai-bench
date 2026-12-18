@@ -8715,7 +8715,7 @@
       "scores": {
         "openbench_index": 42364,
         "coding_index": 30156,
-        "tooling_index": 36934,
+        "tooling_index": 36935,
         "knowledge_index": 58033,
         "vision_index": 56968,
         "trust_index": 54129,
@@ -8818,7 +8818,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -9625,7 +9625,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 36124,
+        "tooling_index": 36125,
         "knowledge_index": 52871,
         "vision_index": 45035,
         "trust_index": 51774,
@@ -9722,7 +9722,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -15702,7 +15702,7 @@
       "scores": {
         "openbench_index": 23839,
         "coding_index": 19860,
-        "tooling_index": 19770,
+        "tooling_index": 19771,
         "knowledge_index": 31216,
         "vision_index": null,
         "trust_index": 29070,
@@ -15798,7 +15798,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -18808,7 +18808,7 @@
       },
       "scores": {
         "openbench_index": 44594,
-        "coding_index": 27917,
+        "coding_index": 27916,
         "tooling_index": 34532,
         "knowledge_index": 57043,
         "vision_index": null,
@@ -18909,7 +18909,7 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
+        "coding_index": "2026-12-18",
         "tooling_index": "2026-12-17",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
@@ -25059,8 +25059,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-6-27b"
       },
       "scores": {
-        "openbench_index": 42317,
-        "coding_index": 26947,
+        "openbench_index": 42316,
+        "coding_index": 26946,
         "tooling_index": 38507,
         "knowledge_index": 53556,
         "vision_index": 44019,
@@ -25154,8 +25154,8 @@
         "terminal_bench_4_1": 0
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
         "tooling_index": "2026-12-17",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
@@ -25769,8 +25769,8 @@
       },
       "scores": {
         "openbench_index": 60303,
-        "coding_index": 56063,
-        "tooling_index": 65661,
+        "coding_index": 56062,
+        "tooling_index": 65664,
         "knowledge_index": 70874,
         "vision_index": null,
         "trust_index": 52617,
@@ -25874,8 +25874,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -26845,7 +26845,7 @@
         "arena_text": 1457,
         "arena_text_non_english": 1443,
         "arena_webdev": 1507,
-        "arena_agent": -10.5,
+        "arena_agent": -10.2,
         "arena_agent_tool_hallucination": -4.1,
         "aa_omniscience_1_0": -18.5,
         "aa_omniscience_accuracy_1_0": 32,
@@ -26945,7 +26945,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-01",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -27484,6 +27484,11 @@
           {
             "date": "2026-12-16",
             "score": -10.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -10.2,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -29407,7 +29412,7 @@
         "arena_text": 1426,
         "arena_text_non_english": 1406,
         "arena_webdev": 1263,
-        "arena_agent": -16.5,
+        "arena_agent": -19.8,
         "arena_agent_tool_hallucination": -5.3,
         "aa_omniscience_1_0": -36.8,
         "aa_omniscience_1_1": -38.7,
@@ -29517,7 +29522,7 @@
         "arena_text": "2026-11-13",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-11-10",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_1_1": "2026-10-28",
@@ -30117,6 +30122,11 @@
           {
             "date": "2026-12-16",
             "score": -16.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -19.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -32873,7 +32883,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 37135,
+        "tooling_index": 37136,
         "knowledge_index": 47902,
         "vision_index": 52841,
         "trust_index": 52135,
@@ -32967,7 +32977,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -34880,8 +34890,8 @@
       },
       "scores": {
         "openbench_index": 62943,
-        "coding_index": 50787,
-        "tooling_index": 60875,
+        "coding_index": 50786,
+        "tooling_index": 60877,
         "knowledge_index": 77174,
         "vision_index": null,
         "trust_index": 71473,
@@ -34973,7 +34983,7 @@
         "arena_text": 1475,
         "arena_text_non_english": 1462,
         "arena_webdev": 1608,
-        "arena_agent": -1.3,
+        "arena_agent": -2.3,
         "arena_agent_tool_hallucination": 1.3,
         "aa_omniscience_1_0": 4.4,
         "aa_omniscience_accuracy_1_0": 24.3,
@@ -34998,8 +35008,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -35089,7 +35099,7 @@
         "arena_text": "2026-10-30",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-12-03",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-07",
         "aa_omniscience_accuracy_1_0": "2026-08-29",
@@ -35784,6 +35794,11 @@
             "date": "2026-12-16",
             "score": -1.3,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -2.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -36106,9 +36121,9 @@
         "source": "https://artificialanalysis.ai/models/minimax-m3"
       },
       "scores": {
-        "openbench_index": 59460,
+        "openbench_index": 59461,
         "coding_index": 52427,
-        "tooling_index": 52781,
+        "tooling_index": 52782,
         "knowledge_index": 71231,
         "vision_index": 66885,
         "trust_index": 68853,
@@ -36200,7 +36215,7 @@
         "arena_text": 1432,
         "arena_text_non_english": 1415,
         "arena_webdev": 1484,
-        "arena_agent": -13.6,
+        "arena_agent": -15.6,
         "arena_agent_tool_hallucination": -0.3,
         "aa_intelligence_index_5_0": 19,
         "aa_omniscience_1_0": 1.4,
@@ -36228,9 +36243,9 @@
         "swe_bench_pro_public": 59
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -36320,7 +36335,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-11-07",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-11-24",
         "aa_omniscience_1_0": "2026-08-01",
@@ -37083,6 +37098,11 @@
           {
             "date": "2026-12-16",
             "score": -13.6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -15.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -66883,7 +66903,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 49704,
+        "coding_index": 49703,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -66969,7 +66989,7 @@
       },
       "scores_updated": {
         "openbench_index": null,
-        "coding_index": "2026-12-17",
+        "coding_index": "2026-12-18",
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -67371,7 +67391,7 @@
         "apex_agents_1_1": 22.7,
         "arena_text": 1427,
         "arena_text_non_english": 1407,
-        "arena_agent": -23.3,
+        "arena_agent": -24.6,
         "arena_agent_tool_hallucination": -0.2,
         "real_swe_1_1": 4.8,
         "aa_intelligence_index_5_0": 12,
@@ -67483,7 +67503,7 @@
         "apex_agents_1_1": "2026-10-30",
         "arena_text": "2026-11-20",
         "arena_text_non_english": "2026-11-20",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -68112,6 +68132,11 @@
             "date": "2026-12-16",
             "score": -23.3,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -24.6,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -68387,7 +68412,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 26776,
+        "tooling_index": 26777,
         "knowledge_index": 29251,
         "vision_index": 28311,
         "trust_index": 31098,
@@ -68478,7 +68503,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -69010,7 +69035,7 @@
         "arena_text": 1442,
         "arena_text_non_english": 1430,
         "arena_webdev": 1414,
-        "arena_agent": -23.5,
+        "arena_agent": -30.4,
         "arena_agent_tool_hallucination": -3.4,
         "real_swe_1_1": 8,
         "aa_intelligence_index_5_0": 13,
@@ -69128,7 +69153,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-11-09",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -69799,6 +69824,11 @@
             "date": "2026-12-16",
             "score": -23.5,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -30.4,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -70156,8 +70186,8 @@
       },
       "scores": {
         "openbench_index": 63737,
-        "coding_index": 63018,
-        "tooling_index": 67377,
+        "coding_index": 63017,
+        "tooling_index": 67380,
         "knowledge_index": 73871,
         "vision_index": null,
         "trust_index": 54150,
@@ -70276,8 +70306,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -73396,7 +73426,7 @@
       "scores": {
         "openbench_index": 56970,
         "coding_index": 42914,
-        "tooling_index": 50231,
+        "tooling_index": 50232,
         "knowledge_index": 75219,
         "vision_index": 62680,
         "trust_index": 70975,
@@ -73501,7 +73531,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -75143,8 +75173,8 @@
       },
       "scores": {
         "openbench_index": 76165,
-        "coding_index": 71221,
-        "tooling_index": 76385,
+        "coding_index": 71218,
+        "tooling_index": 76390,
         "knowledge_index": 85482,
         "vision_index": 76576,
         "trust_index": 76242,
@@ -75238,7 +75268,7 @@
         "arena_text": 1488,
         "arena_text_non_english": 1477,
         "arena_webdev": 1660,
-        "arena_agent": 0.7,
+        "arena_agent": -0.6,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 20,
         "real_swe_1_1": 11.2,
@@ -75263,8 +75293,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -75356,7 +75386,7 @@
         "arena_text": "2026-11-20",
         "arena_text_non_english": "2026-11-13",
         "arena_webdev": "2026-12-03",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-15",
@@ -76089,6 +76119,11 @@
           {
             "date": "2026-12-16",
             "score": 0.7,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -0.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -78524,7 +78559,7 @@
         "arena_text": 1405,
         "arena_text_non_english": 1390,
         "arena_webdev": 1408,
-        "arena_agent": -24.6,
+        "arena_agent": -31.9,
         "arena_agent_tool_hallucination": -2.7,
         "frontiercode_2_0": 4.8,
         "aa_intelligence_index_5_0": 13,
@@ -78639,7 +78674,7 @@
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-10-30",
         "arena_webdev": "2026-12-03",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -79255,6 +79290,11 @@
           {
             "date": "2026-12-16",
             "score": -24.6,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -31.9,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -80046,9 +80086,9 @@
         "source": "https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"
       },
       "scores": {
-        "openbench_index": 73949,
-        "coding_index": 68426,
-        "tooling_index": 74762,
+        "openbench_index": 73950,
+        "coding_index": 68424,
+        "tooling_index": 74766,
         "knowledge_index": 83060,
         "vision_index": 81336,
         "trust_index": 74136,
@@ -80159,9 +80199,9 @@
         "swe_bench_pro_public": 67.7
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -81102,7 +81142,7 @@
       "scores": {
         "openbench_index": 40876,
         "coding_index": 26124,
-        "tooling_index": 35935,
+        "tooling_index": 35936,
         "knowledge_index": 53420,
         "vision_index": null,
         "trust_index": 56981,
@@ -81195,7 +81235,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -84635,9 +84675,9 @@
         "source": "https://artificialanalysis.ai/models/glm-5-3"
       },
       "scores": {
-        "openbench_index": 76070,
-        "coding_index": 71653,
-        "tooling_index": 80970,
+        "openbench_index": 76071,
+        "coding_index": 71651,
+        "tooling_index": 80976,
         "knowledge_index": 80560,
         "vision_index": null,
         "trust_index": 72796,
@@ -84730,7 +84770,7 @@
         "arena_text": 1481,
         "arena_text_non_english": 1467,
         "arena_webdev": 1622,
-        "arena_agent": -0.1,
+        "arena_agent": -0.6,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 37.5,
         "real_swe_1_1": 26.4,
@@ -84764,9 +84804,9 @@
         "swe_sweep": 0.93
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -84857,7 +84897,7 @@
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-09",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-15",
@@ -85770,6 +85810,11 @@
             "date": "2026-12-16",
             "score": -0.1,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -0.6,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -86134,9 +86179,9 @@
         "source": "https://artificialanalysis.ai/models/qwen3-8-27b"
       },
       "scores": {
-        "openbench_index": 58929,
-        "coding_index": 47537,
-        "tooling_index": 63079,
+        "openbench_index": 58930,
+        "coding_index": 47536,
+        "tooling_index": 63081,
         "knowledge_index": 62191,
         "vision_index": 70619,
         "trust_index": 65663,
@@ -86225,7 +86270,7 @@
         "arena_text": 1438,
         "arena_text_non_english": 1424,
         "arena_webdev": 1591,
-        "arena_agent": -6.4,
+        "arena_agent": -6.6,
         "arena_agent_tool_hallucination": -0.6,
         "aa_intelligence_index_5_0": 20,
         "aa_omniscience_1_0": -10,
@@ -86255,9 +86300,9 @@
         "simpleqa_verified": 9.7
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -86344,7 +86389,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-20",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-08-17",
@@ -86998,6 +87043,11 @@
           {
             "date": "2026-12-16",
             "score": -6.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -6.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -87944,7 +87994,7 @@
       "scores": {
         "openbench_index": 41665,
         "coding_index": 20173,
-        "tooling_index": 33932,
+        "tooling_index": 33933,
         "knowledge_index": 64111,
         "vision_index": null,
         "trust_index": 63266,
@@ -88047,7 +88097,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -89853,9 +89903,9 @@
         "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
       },
       "scores": {
-        "openbench_index": 57511,
+        "openbench_index": 57512,
         "coding_index": 47496,
-        "tooling_index": 67808,
+        "tooling_index": 67811,
         "knowledge_index": 65521,
         "vision_index": 48057,
         "trust_index": 52365,
@@ -89945,9 +89995,9 @@
         "terminal_bench_4_1": 11.1
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -90477,9 +90527,9 @@
         "source": "https://artificialanalysis.ai/models/glm-5-3-flash"
       },
       "scores": {
-        "openbench_index": 71270,
-        "coding_index": 56764,
-        "tooling_index": 83523,
+        "openbench_index": 71272,
+        "coding_index": 56763,
+        "tooling_index": 83530,
         "knowledge_index": 74227,
         "vision_index": 62463,
         "trust_index": 72201,
@@ -90572,7 +90622,7 @@
         "arena_text": 1474,
         "arena_text_non_english": 1463,
         "arena_webdev": 1613,
-        "arena_agent": -4.6,
+        "arena_agent": -3.9,
         "arena_agent_tool_hallucination": 1.3,
         "frontiercode_2_0": 17.2,
         "aa_intelligence_index_5_0": 28,
@@ -90600,9 +90650,9 @@
         "swe_sweep": 0.71
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -90693,7 +90743,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-24",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -91473,6 +91523,11 @@
             "date": "2026-12-13",
             "score": -4.6,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -3.9,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -91835,9 +91890,9 @@
         "source": "https://artificialanalysis.ai/models/qwen3-8-flash-next"
       },
       "scores": {
-        "openbench_index": 67735,
-        "coding_index": 63955,
-        "tooling_index": 73093,
+        "openbench_index": 67736,
+        "coding_index": 63954,
+        "tooling_index": 73098,
         "knowledge_index": 68462,
         "vision_index": 71311,
         "trust_index": 65406,
@@ -91918,7 +91973,7 @@
         "simplevqa": null,
         "nl2repo": 48.1,
         "arena_webdev": 1626,
-        "arena_agent": -6.3,
+        "arena_agent": -5.5,
         "arena_agent_tool_hallucination": -1.2,
         "aa_omniscience_1_0": -9.7,
         "aa_omniscience_1_1": -12.2,
@@ -91944,9 +91999,9 @@
         "terminal_bench_4_1": 24.2
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -92025,7 +92080,7 @@
         "simplevqa": null,
         "nl2repo": "2026-10-30",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-08-27",
         "aa_omniscience_1_1": "2026-10-28",
@@ -92602,6 +92657,11 @@
           {
             "date": "2026-12-16",
             "score": -6.3,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -5.5,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -95251,8 +95311,8 @@
       },
       "scores": {
         "openbench_index": 74087,
-        "coding_index": 74114,
-        "tooling_index": 80762,
+        "coding_index": 74112,
+        "tooling_index": 80767,
         "knowledge_index": 80900,
         "vision_index": 49630,
         "trust_index": 61955,
@@ -95335,7 +95395,7 @@
         "apex_agents_1_0": 37.1,
         "nl2repo": 58.9,
         "arena_webdev": 1652,
-        "arena_agent": 5.8,
+        "arena_agent": 4.3,
         "arena_agent_tool_hallucination": 0.5,
         "real_swe_1_1": 33.6,
         "terminal_bench_science_0_1": 12.9,
@@ -95366,8 +95426,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -95448,7 +95508,7 @@
         "apex_agents_1_0": "2026-10-30",
         "nl2repo": "2026-10-30",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "terminal_bench_science_0_1": "2026-11-05",
@@ -96015,6 +96075,11 @@
             "date": "2026-12-16",
             "score": 5.8,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 4.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -96339,9 +96404,9 @@
         "source": "https://artificialanalysis.ai/models/k2-horizon-375b-a23b"
       },
       "scores": {
-        "openbench_index": 57541,
+        "openbench_index": 57542,
         "coding_index": 42019,
-        "tooling_index": 56937,
+        "tooling_index": 56938,
         "knowledge_index": 64328,
         "vision_index": null,
         "trust_index": 72821,
@@ -96443,9 +96508,9 @@
         "terminal_bench_4_1": 1.5
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -97776,9 +97841,9 @@
         "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
       },
       "scores": {
-        "openbench_index": 72948,
-        "coding_index": 77587,
-        "tooling_index": 80443,
+        "openbench_index": 72950,
+        "coding_index": 77585,
+        "tooling_index": 80450,
         "knowledge_index": 77574,
         "vision_index": 65296,
         "trust_index": 55612,
@@ -97903,9 +97968,9 @@
         "aa_healthcare_index": 44
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -99001,7 +99066,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 43962,
+        "tooling_index": 43963,
         "knowledge_index": 57140,
         "vision_index": 70431,
         "trust_index": 63639,
@@ -99088,7 +99153,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -99480,9 +99545,9 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 86920,
-        "coding_index": 92204,
-        "tooling_index": 88270,
+        "openbench_index": 86921,
+        "coding_index": 92203,
+        "tooling_index": 88276,
         "knowledge_index": 94320,
         "vision_index": null,
         "trust_index": 74518,
@@ -99575,7 +99640,7 @@
         "arena_text": 1500,
         "arena_text_non_english": 1492,
         "arena_webdev": 1743,
-        "arena_agent": 16.7,
+        "arena_agent": 16.3,
         "arena_agent_tool_hallucination": 1.1,
         "real_swe_1_0": 45,
         "real_swe_1_1": 45.6,
@@ -99605,9 +99670,9 @@
         "swe_sweep": 2.85
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -99698,7 +99763,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-15",
@@ -100571,6 +100636,11 @@
             "date": "2026-12-16",
             "score": 16.7,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 16.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -100941,8 +101011,8 @@
       },
       "scores": {
         "openbench_index": 61502,
-        "coding_index": 59796,
-        "tooling_index": 62182,
+        "coding_index": 59795,
+        "tooling_index": 62184,
         "knowledge_index": 74949,
         "vision_index": 69156,
         "trust_index": 54665,
@@ -101059,8 +101129,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -102047,9 +102117,9 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 72282,
-        "coding_index": 70425,
-        "tooling_index": 78636,
+        "openbench_index": 72283,
+        "coding_index": 70424,
+        "tooling_index": 78641,
         "knowledge_index": 83346,
         "vision_index": 79192,
         "trust_index": 60246,
@@ -102137,7 +102207,7 @@
         "vending_bench_2": 7343,
         "arena_text": 1468,
         "arena_text_non_english": 1458,
-        "arena_agent": -3.3,
+        "arena_agent": -3.5,
         "arena_agent_tool_hallucination": 1.3,
         "aa_omniscience_1_0": 0.1,
         "aa_omniscience_1_1": -9.3,
@@ -102164,9 +102234,9 @@
         "swe_sweep": 1.55
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -102252,7 +102322,7 @@
         "vending_bench_2": "2026-10-30",
         "arena_text": "2026-11-07",
         "arena_text_non_english": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_omniscience_1_0": "2026-09-11",
         "aa_omniscience_1_1": "2026-10-28",
@@ -102880,6 +102950,11 @@
             "date": "2026-12-16",
             "score": -3.3,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -3.5,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -103237,9 +103312,9 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 75498,
-        "coding_index": 71895,
-        "tooling_index": 81223,
+        "openbench_index": 75499,
+        "coding_index": 71893,
+        "tooling_index": 81228,
         "knowledge_index": 92526,
         "vision_index": 86788,
         "trust_index": 62736,
@@ -103328,7 +103403,7 @@
         "vending_bench_2": 9619,
         "arena_text": 1485,
         "arena_text_non_english": 1475,
-        "arena_agent": 4.6,
+        "arena_agent": 4.1,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 26.3,
         "frontiercode_2_0": 28.9,
@@ -103347,9 +103422,9 @@
         "swe_sweep": 4.7
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -103436,7 +103511,7 @@
         "vending_bench_2": "2026-10-30",
         "arena_text": "2026-10-30",
         "arena_text_non_english": "2026-10-30",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "frontiercode_2_0": "2026-11-13",
@@ -104051,6 +104126,11 @@
             "date": "2026-12-16",
             "score": 4.6,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 4.1,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -104426,9 +104506,9 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 88468,
-        "coding_index": 94152,
-        "tooling_index": 87909,
+        "openbench_index": 88469,
+        "coding_index": 94151,
+        "tooling_index": 87914,
         "knowledge_index": 97431,
         "vision_index": 94329,
         "trust_index": 76940,
@@ -104521,7 +104601,7 @@
         "arena_text": 1478,
         "arena_text_non_english": 1466,
         "arena_webdev": 1766,
-        "arena_agent": 16.1,
+        "arena_agent": 15.6,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_0": 46.3,
         "real_swe_1_1": 56,
@@ -104555,9 +104635,9 @@
         "swe_sweep": 8.92
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -104648,7 +104728,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_0": "2026-09-23",
         "real_swe_1_1": "2026-10-20",
@@ -105489,6 +105569,11 @@
           {
             "date": "2026-12-16",
             "score": 16.1,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 15.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -108221,7 +108306,7 @@
       "scores": {
         "openbench_index": 43027,
         "coding_index": 26847,
-        "tooling_index": 47744,
+        "tooling_index": 47745,
         "knowledge_index": 44940,
         "vision_index": null,
         "trust_index": 55634,
@@ -108322,7 +108407,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -109624,9 +109709,9 @@
         "source": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
       },
       "scores": {
-        "openbench_index": 73888,
-        "coding_index": 67375,
-        "tooling_index": 78967,
+        "openbench_index": 73889,
+        "coding_index": 67373,
+        "tooling_index": 78973,
         "knowledge_index": 80873,
         "vision_index": 68479,
         "trust_index": 71418,
@@ -109714,7 +109799,7 @@
         "arena_text": 1480,
         "arena_text_non_english": 1461,
         "arena_webdev": 1626,
-        "arena_agent": 0,
+        "arena_agent": 0.5,
         "arena_agent_tool_hallucination": 0.2,
         "aa_intelligence_index_5_0": 30,
         "aa_omniscience_1_0": 8.4,
@@ -109739,9 +109824,9 @@
         "vibe_code_bench_1_1_1": 64.8
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -109827,7 +109912,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-09-22",
@@ -110430,6 +110515,11 @@
             "date": "2026-12-13",
             "score": 0,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 0.5,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -110795,8 +110885,8 @@
       },
       "scores": {
         "openbench_index": 66922,
-        "coding_index": 64508,
-        "tooling_index": 74023,
+        "coding_index": 64507,
+        "tooling_index": 74027,
         "knowledge_index": 67048,
         "vision_index": 48890,
         "trust_index": 61220,
@@ -110879,7 +110969,7 @@
         "arena_text": 1450,
         "arena_text_non_english": 1430,
         "arena_webdev": 1635,
-        "arena_agent": -2.2,
+        "arena_agent": -1.5,
         "arena_agent_tool_hallucination": -5.5,
         "aa_intelligence_index_5_0": 27,
         "aa_omniscience_1_0": -12.7,
@@ -110904,8 +110994,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -110986,7 +111076,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-19",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-09-27",
@@ -111603,6 +111693,11 @@
             "date": "2026-12-13",
             "score": -2.2,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -1.5,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -111974,9 +112069,9 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 89859,
+        "openbench_index": 89861,
         "coding_index": 97032,
-        "tooling_index": 88998,
+        "tooling_index": 89004,
         "knowledge_index": 96679,
         "vision_index": 96696,
         "trust_index": 78192,
@@ -112069,7 +112164,7 @@
         "arena_text": 1504,
         "arena_text_non_english": 1495,
         "arena_webdev": 1818,
-        "arena_agent": 26.2,
+        "arena_agent": 27.4,
         "arena_agent_tool_hallucination": 1,
         "real_swe_1_1": 56.8,
         "frontiercode_2_0": 46.9,
@@ -112101,9 +112196,9 @@
         "swe_sweep": 3.61
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -112194,7 +112289,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-19",
         "real_swe_1_1": "2026-10-19",
         "frontiercode_2_0": "2026-11-24",
@@ -113033,6 +113128,11 @@
             "date": "2026-12-16",
             "score": 26.2,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 27.4,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -113449,8 +113549,8 @@
       },
       "scores": {
         "openbench_index": 65656,
-        "coding_index": 60631,
-        "tooling_index": 63422,
+        "coding_index": 60629,
+        "tooling_index": 63424,
         "knowledge_index": 79894,
         "vision_index": 74415,
         "trust_index": 65825,
@@ -113542,7 +113642,7 @@
         "arena_text": 1441,
         "arena_text_non_english": 1430,
         "arena_webdev": 1580,
-        "arena_agent": -0.4,
+        "arena_agent": -1.2,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 10.4,
         "frontiercode_2_0": 25.2,
@@ -113572,8 +113672,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -113663,7 +113763,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -114371,6 +114471,11 @@
             "date": "2026-12-16",
             "score": -0.4,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -1.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -114755,9 +114860,9 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 81457,
+        "openbench_index": 81459,
         "coding_index": 82328,
-        "tooling_index": 80909,
+        "tooling_index": 80915,
         "knowledge_index": 93043,
         "vision_index": 87917,
         "trust_index": 74117,
@@ -114850,7 +114955,7 @@
         "arena_text": 1459,
         "arena_text_non_english": 1445,
         "arena_webdev": 1673,
-        "arena_agent": 8.5,
+        "arena_agent": 7.5,
         "arena_agent_tool_hallucination": 1.3,
         "frontiercode_2_0": 35.6,
         "aa_omniscience_1_0": 27.1,
@@ -114876,9 +114981,9 @@
         "vibe_code_bench_1_1_1": 71.6
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -114969,7 +115074,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-07",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_omniscience_1_0": "2026-09-22",
@@ -115599,6 +115704,11 @@
             "date": "2026-12-16",
             "score": 8.5,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 7.5,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -115979,7 +116089,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 52461,
+        "tooling_index": 52462,
         "knowledge_index": null,
         "vision_index": 71405,
         "trust_index": null,
@@ -116065,7 +116175,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": null,
         "vision_index": "2026-12-17",
         "trust_index": null,
@@ -116380,9 +116490,9 @@
         "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
       },
       "scores": {
-        "openbench_index": 66584,
-        "coding_index": 63243,
-        "tooling_index": 75741,
+        "openbench_index": 66585,
+        "coding_index": 63242,
+        "tooling_index": 75746,
         "knowledge_index": 79139,
         "vision_index": 74238,
         "trust_index": 52072,
@@ -116464,7 +116574,7 @@
         "simplevqa": null,
         "nl2repo": 61.2,
         "arena_webdev": 1582,
-        "arena_agent": -5.5,
+        "arena_agent": -5.8,
         "arena_agent_tool_hallucination": 0.5,
         "aa_intelligence_index_5_0": 29,
         "aa_omniscience_1_0": 15.6,
@@ -116491,9 +116601,9 @@
         "swe_sweep": 0.66
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -116573,7 +116683,7 @@
         "simplevqa": null,
         "nl2repo": "2026-10-30",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-19",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-19",
@@ -117077,6 +117187,11 @@
           {
             "date": "2026-12-16",
             "score": -5.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -5.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -118121,9 +118236,9 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 88759,
+        "openbench_index": 88760,
         "coding_index": 92097,
-        "tooling_index": 94048,
+        "tooling_index": 94050,
         "knowledge_index": 93302,
         "vision_index": null,
         "trust_index": 75682,
@@ -118213,7 +118328,7 @@
         "arena_text": 1473,
         "arena_text_non_english": 1457,
         "arena_webdev": 1771,
-        "arena_agent": 17.8,
+        "arena_agent": 17.7,
         "arena_agent_tool_hallucination": 1.1,
         "real_swe_1_1": 51.2,
         "frontiercode_2_0": 41.9,
@@ -118244,9 +118359,9 @@
         "swe_sweep": 6.15
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -118334,7 +118449,7 @@
         "arena_text": "2026-11-20",
         "arena_text_non_english": "2026-11-13",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-24",
@@ -119135,6 +119250,11 @@
             "date": "2026-12-16",
             "score": 17.8,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 17.7,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -119477,9 +119597,9 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 85477,
-        "coding_index": 89594,
-        "tooling_index": 82588,
+        "openbench_index": 85479,
+        "coding_index": 89593,
+        "tooling_index": 82593,
         "knowledge_index": 96787,
         "vision_index": 95492,
         "trust_index": 77219,
@@ -119568,7 +119688,7 @@
         "arena_text": 1482,
         "arena_text_non_english": 1468,
         "arena_webdev": 1750,
-        "arena_agent": 13.4,
+        "arena_agent": 13,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 47.2,
         "frontiercode_2_0": 40.6,
@@ -119598,9 +119718,9 @@
         "vibe_code_bench_1_1_1": 75.1
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -119687,7 +119807,7 @@
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -120424,6 +120544,11 @@
             "date": "2026-12-16",
             "score": 13.4,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 13,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -121122,8 +121247,8 @@
       },
       "scores": {
         "openbench_index": 90686,
-        "coding_index": 87592,
-        "tooling_index": 92423,
+        "coding_index": 87590,
+        "tooling_index": 92426,
         "knowledge_index": 93843,
         "vision_index": null,
         "trust_index": 90420,
@@ -121213,7 +121338,7 @@
         "arena_text": 1523,
         "arena_text_non_english": 1515,
         "arena_webdev": 1684,
-        "arena_agent": 12.8,
+        "arena_agent": 12.5,
         "arena_agent_tool_hallucination": 0.9,
         "real_swe_1_1": 39.2,
         "frontiercode_2_0": 25.7,
@@ -121244,8 +121369,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -121333,7 +121458,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -122106,6 +122231,11 @@
             "date": "2026-12-16",
             "score": 12.8,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 12.5,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -122406,9 +122536,9 @@
         "source": "https://artificialanalysis.ai/models/ling-3-1-flash"
       },
       "scores": {
-        "openbench_index": 71815,
-        "coding_index": 62857,
-        "tooling_index": 77219,
+        "openbench_index": 71816,
+        "coding_index": 62856,
+        "tooling_index": 77225,
         "knowledge_index": 80110,
         "vision_index": null,
         "trust_index": 71101,
@@ -122509,9 +122639,9 @@
         "terminal_bench_4_1": 33.3
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -123207,9 +123337,9 @@
         "source": "https://artificialanalysis.ai/models/step-5-preview"
       },
       "scores": {
-        "openbench_index": 73723,
-        "coding_index": 60663,
-        "tooling_index": 78456,
+        "openbench_index": 73724,
+        "coding_index": 60662,
+        "tooling_index": 78462,
         "knowledge_index": 83771,
         "vision_index": 58162,
         "trust_index": 77685,
@@ -123296,7 +123426,7 @@
         "arena_text": 1448,
         "arena_text_non_english": 1431,
         "arena_webdev": 1579,
-        "arena_agent": -5.3,
+        "arena_agent": -6.1,
         "arena_agent_tool_hallucination": -3.6,
         "aa_intelligence_index_5_0": 29,
         "aa_omniscience_1_0": 16.4,
@@ -123321,9 +123451,9 @@
         "vibe_code_bench_1_1_1": 56.4
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -123408,7 +123538,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-08",
@@ -124066,6 +124196,11 @@
           {
             "date": "2026-12-16",
             "score": -5.3,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -6.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -124843,9 +124978,9 @@
         "source": "https://artificialanalysis.ai/models/mistral-large-4"
       },
       "scores": {
-        "openbench_index": 65043,
-        "coding_index": 55793,
-        "tooling_index": 66882,
+        "openbench_index": 65044,
+        "coding_index": 55792,
+        "tooling_index": 66885,
         "knowledge_index": 71577,
         "vision_index": 58162,
         "trust_index": 70017,
@@ -124937,7 +125072,7 @@
         "arena_text": 1425,
         "arena_text_non_english": 1409,
         "arena_webdev": 1572,
-        "arena_agent": -8.7,
+        "arena_agent": -8.8,
         "arena_agent_tool_hallucination": 0.4,
         "frontiercode_2_0": 15,
         "aa_intelligence_index_5_0": 26,
@@ -124962,9 +125097,9 @@
         "vibe_code_bench_1_1_1": 63.7
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -125054,7 +125189,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -125816,6 +125951,11 @@
             "date": "2026-12-13",
             "score": -8.7,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -8.8,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -126168,8 +126308,8 @@
       },
       "scores": {
         "openbench_index": 75226,
-        "coding_index": 78851,
-        "tooling_index": 69295,
+        "coding_index": 78848,
+        "tooling_index": 69298,
         "knowledge_index": 84401,
         "vision_index": null,
         "trust_index": 72489,
@@ -126259,7 +126399,7 @@
         "arena_text": 1422,
         "arena_text_non_english": 1406,
         "arena_webdev": 1595,
-        "arena_agent": -0.8,
+        "arena_agent": -0.3,
         "arena_agent_tool_hallucination": -1.3,
         "frontiercode_2_0": 34.9,
         "aa_intelligence_index_5_0": 37,
@@ -126288,8 +126428,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -126377,7 +126517,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-09",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -127082,6 +127222,11 @@
             "date": "2026-12-16",
             "score": -0.8,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -0.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -127424,9 +127569,9 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 84942,
-        "coding_index": 84295,
-        "tooling_index": 85455,
+        "openbench_index": 84943,
+        "coding_index": 84293,
+        "tooling_index": 85459,
         "knowledge_index": 90385,
         "vision_index": null,
         "trust_index": 81837,
@@ -127513,7 +127658,7 @@
         "arena_text": 1513,
         "arena_text_non_english": 1500,
         "arena_webdev": 1642,
-        "arena_agent": 1.9,
+        "arena_agent": 1.2,
         "arena_agent_tool_hallucination": 0.1,
         "real_swe_1_1": 42.4,
         "frontiercode_2_0": 27.9,
@@ -127541,9 +127686,9 @@
         "vibe_code_bench_1_1_1": 67.1
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -127628,7 +127773,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-15",
         "frontiercode_2_0": "2026-11-04",
@@ -128301,6 +128446,11 @@
             "date": "2026-12-16",
             "score": 1.9,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 1.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -128562,9 +128712,9 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 87817,
+        "openbench_index": 87818,
         "coding_index": 86744,
-        "tooling_index": 86429,
+        "tooling_index": 86433,
         "knowledge_index": 93060,
         "vision_index": null,
         "trust_index": 87625,
@@ -128670,9 +128820,9 @@
         "vibe_code_bench_1_1_1": 68.6
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -129457,9 +129607,9 @@
         "url": null
       },
       "scores": {
-        "openbench_index": 78991,
-        "coding_index": 76442,
-        "tooling_index": 78004,
+        "openbench_index": 78992,
+        "coding_index": 76440,
+        "tooling_index": 78010,
         "knowledge_index": 81580,
         "vision_index": null,
         "trust_index": 81681,
@@ -129552,7 +129702,7 @@
         "arena_text": 1442,
         "arena_text_non_english": 1430,
         "arena_webdev": 1641,
-        "arena_agent": 1.9,
+        "arena_agent": 0.1,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 28,
         "frontiercode_2_0": 28.9,
@@ -129581,9 +129731,9 @@
         "vibe_code_bench_1_1_1": 69.1
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -129674,7 +129824,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-20",
         "frontiercode_2_0": "2026-11-24",
@@ -130411,6 +130561,11 @@
           {
             "date": "2026-12-16",
             "score": 1.9,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 0.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -131195,7 +131350,7 @@
         "arena_text": 1415,
         "arena_text_non_english": 1391,
         "arena_webdev": 1404,
-        "arena_agent": -20.4,
+        "arena_agent": -22.3,
         "arena_agent_tool_hallucination": -10.7,
         "aa_intelligence_index_5_0": 14,
         "aa_omniscience_1_0": 4,
@@ -131307,7 +131462,7 @@
         "arena_text": "2026-11-23",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-12-04",
@@ -131912,6 +132067,11 @@
             "date": "2026-12-16",
             "score": -20.4,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -22.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -132228,8 +132388,8 @@
       },
       "scores": {
         "openbench_index": 66315,
-        "coding_index": 51703,
-        "tooling_index": 61059,
+        "coding_index": 51702,
+        "tooling_index": 61061,
         "knowledge_index": 81736,
         "vision_index": 74083,
         "trust_index": 80904,
@@ -132341,8 +132501,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -133191,9 +133351,9 @@
         "source": "https://artificialanalysis.ai/models/reflection-beam"
       },
       "scores": {
-        "openbench_index": 59576,
+        "openbench_index": 59577,
         "coding_index": 46875,
-        "tooling_index": 58580,
+        "tooling_index": 58582,
         "knowledge_index": 73235,
         "vision_index": null,
         "trust_index": 67818,
@@ -133280,7 +133440,7 @@
         "arena_text": 1433,
         "arena_text_non_english": 1419,
         "arena_webdev": 1438,
-        "arena_agent": -10.8,
+        "arena_agent": -13.6,
         "arena_agent_tool_hallucination": -7.5,
         "apex_agents_1_1": 48.8,
         "arc_agi_2": 23.5,
@@ -133310,9 +133470,9 @@
         "swe_bench_pro": 66.1
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -133397,7 +133557,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "apex_agents_1_1": "2026-10-30",
         "arc_agi_2": "2026-10-30",
@@ -134054,6 +134214,11 @@
             "date": "2026-12-16",
             "score": -10.8,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -13.6,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -134354,9 +134519,9 @@
         "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"
       },
       "scores": {
-        "openbench_index": 76653,
-        "coding_index": 78898,
-        "tooling_index": 80674,
+        "openbench_index": 76654,
+        "coding_index": 78897,
+        "tooling_index": 80680,
         "knowledge_index": 78661,
         "vision_index": 75710,
         "trust_index": 67929,
@@ -134448,7 +134613,7 @@
         "ale_bench": 1622,
         "nl2repo": 68.2,
         "arena_webdev": 1656,
-        "arena_agent": -0.4,
+        "arena_agent": -0.1,
         "arena_agent_tool_hallucination": 0,
         "aa_intelligence_index_5_0": 32,
         "aa_omniscience_1_0": 4.7,
@@ -134477,9 +134642,9 @@
         "vibe_code_bench_1_1_1": 74.6
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -134569,7 +134734,7 @@
         "ale_bench": "2026-10-30",
         "nl2repo": "2026-10-30",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_0": "2026-10-19",
@@ -135139,6 +135304,11 @@
           {
             "date": "2026-12-13",
             "score": -0.4,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -0.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -137117,9 +137287,9 @@
         "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
       },
       "scores": {
-        "openbench_index": 70290,
+        "openbench_index": 70291,
         "coding_index": 59102,
-        "tooling_index": 76840,
+        "tooling_index": 76846,
         "knowledge_index": 79585,
         "vision_index": null,
         "trust_index": 70277,
@@ -137219,9 +137389,9 @@
         "critpt_hard_2_0": 38.5
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -137720,9 +137890,9 @@
         "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
       },
       "scores": {
-        "openbench_index": 86246,
-        "coding_index": 82292,
-        "tooling_index": 93597,
+        "openbench_index": 86245,
+        "coding_index": 82290,
+        "tooling_index": 93596,
         "knowledge_index": 89981,
         "vision_index": 94891,
         "trust_index": 79930,
@@ -137740,7 +137910,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": 56.7,
+        "swe_atlas_qna_aa": 57.3,
         "deepswe_1_1": 75.5,
         "deepswe_1_0": null,
         "frontierswe_2_0": null,
@@ -137809,7 +137979,7 @@
         "ale_bench": 1933,
         "apex_agents_1_1": 67.2,
         "arena_webdev": 1683,
-        "arena_agent": 5.5,
+        "arena_agent": 5.3,
         "arena_agent_tool_hallucination": 1.3,
         "real_swe_1_1": 39.2,
         "aa_intelligence_index_5_0": 47,
@@ -137845,9 +138015,9 @@
         "swe_sweep": 2.51
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -137865,7 +138035,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": "2026-11-14",
+        "swe_atlas_qna_aa": "2026-12-18",
         "deepswe_1_1": "2026-10-23",
         "deepswe_1_0": null,
         "frontierswe_2_0": null,
@@ -137932,7 +138102,7 @@
         "ale_bench": "2026-10-30",
         "apex_agents_1_1": "2026-10-30",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "real_swe_1_1": "2026-10-26",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -138330,6 +138500,11 @@
             "date": "2026-11-14",
             "score": 56.7,
             "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 57.3,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "scicode": [
@@ -138644,6 +138819,11 @@
           {
             "date": "2026-12-16",
             "score": 5.5,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 5.3,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -139038,9 +139218,9 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 82579,
-        "coding_index": 82406,
-        "tooling_index": 81715,
+        "openbench_index": 82580,
+        "coding_index": 82405,
+        "tooling_index": 81720,
         "knowledge_index": 93664,
         "vision_index": 91195,
         "trust_index": 77172,
@@ -139127,7 +139307,7 @@
         "ale_bench": 2609,
         "vending_bench_2": 9107,
         "arena_webdev": 1692,
-        "arena_agent": 13.7,
+        "arena_agent": 13.1,
         "arena_agent_tool_hallucination": 1.3,
         "aa_intelligence_index_5_0": 51,
         "aa_omniscience_1_1": 29.6,
@@ -139153,9 +139333,9 @@
         "swe_sweep": 6.17
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -139240,7 +139420,7 @@
         "ale_bench": "2026-10-30",
         "vending_bench_2": "2026-10-30",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_omniscience_1_1": "2026-10-28",
@@ -139852,6 +140032,11 @@
             "date": "2026-12-16",
             "score": 13.7,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 13.1,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -140109,9 +140294,9 @@
         "source": "https://artificialanalysis.ai/models/nanbeige4-3-33b"
       },
       "scores": {
-        "openbench_index": 63622,
-        "coding_index": 54725,
-        "tooling_index": 65681,
+        "openbench_index": 63623,
+        "coding_index": 54724,
+        "tooling_index": 65684,
         "knowledge_index": 64601,
         "vision_index": null,
         "trust_index": 71241,
@@ -140213,9 +140398,9 @@
         "terminal_bench_4_1": 29.3
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -140765,9 +140950,9 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 92883,
-        "coding_index": 92412,
-        "tooling_index": 96439,
+        "openbench_index": 92882,
+        "coding_index": 92411,
+        "tooling_index": 96437,
         "knowledge_index": 97301,
         "vision_index": null,
         "trust_index": 86531,
@@ -140855,7 +141040,7 @@
         "arena_text": 1528,
         "arena_text_non_english": 1519,
         "arena_webdev": 1758,
-        "arena_agent": 21,
+        "arena_agent": 21.1,
         "arena_agent_tool_hallucination": 0.9,
         "frontiercode_2_0": 40.6,
         "aa_intelligence_index_5_0": 60,
@@ -140889,9 +141074,9 @@
         "swe_sweep": 9.12
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -140977,7 +141162,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "frontiercode_2_0": "2026-11-04",
         "aa_intelligence_index_5_0": "2026-12-02",
@@ -141607,6 +141792,11 @@
             "date": "2026-12-16",
             "score": 21,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 21.1,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -141895,7 +142085,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 60650,
+        "tooling_index": 60652,
         "knowledge_index": 70584,
         "vision_index": null,
         "trust_index": 66790,
@@ -141996,7 +142186,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -145003,8 +145193,8 @@
       },
       "scores": {
         "openbench_index": 74969,
-        "coding_index": 72423,
-        "tooling_index": 72278,
+        "coding_index": 72421,
+        "tooling_index": 72282,
         "knowledge_index": 83624,
         "vision_index": 85556,
         "trust_index": 76059,
@@ -145083,7 +145273,7 @@
         "arena_text": 1412,
         "arena_text_non_english": 1397,
         "arena_webdev": 1639,
-        "arena_agent": 0.1,
+        "arena_agent": -0.1,
         "arena_agent_tool_hallucination": 0.1,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -145143,8 +145333,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -145223,7 +145413,7 @@
         "arena_text": "2026-11-09",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -145843,6 +146033,11 @@
             "date": "2026-12-16",
             "score": 0.1,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -0.1,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -146127,7 +146322,7 @@
       "scores": {
         "openbench_index": 92550,
         "coding_index": 98324,
-        "tooling_index": 94871,
+        "tooling_index": 94870,
         "knowledge_index": 99724,
         "vision_index": null,
         "trust_index": 78531,
@@ -146206,7 +146401,7 @@
         "arena_text": 1507,
         "arena_text_non_english": 1496,
         "arena_webdev": 1817,
-        "arena_agent": 33.3,
+        "arena_agent": 34.5,
         "arena_agent_tool_hallucination": 1.3,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -146270,7 +146465,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -146349,7 +146544,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-11-23",
         "arena_webdev": "2026-12-14",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -147033,6 +147228,11 @@
             "date": "2026-12-16",
             "score": 33.3,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 34.5,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -147286,8 +147486,8 @@
       },
       "scores": {
         "openbench_index": 73376,
-        "coding_index": 68026,
-        "tooling_index": 77473,
+        "coding_index": 68024,
+        "tooling_index": 77478,
         "knowledge_index": 82817,
         "vision_index": null,
         "trust_index": 69213,
@@ -147427,8 +147627,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -148181,9 +148381,9 @@
         "source": "https://artificialanalysis.ai/models/ernie-5-5-flash"
       },
       "scores": {
-        "openbench_index": 73213,
-        "coding_index": 68545,
-        "tooling_index": 82275,
+        "openbench_index": 73214,
+        "coding_index": 68544,
+        "tooling_index": 82281,
         "knowledge_index": 79289,
         "vision_index": null,
         "trust_index": 64294,
@@ -148321,9 +148521,9 @@
         "aa_coding_agent_index_2_1": 34.4
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -149562,9 +149762,9 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 89435,
-        "coding_index": 88177,
-        "tooling_index": 90595,
+        "openbench_index": 89395,
+        "coding_index": 88145,
+        "tooling_index": 90495,
         "knowledge_index": 94508,
         "vision_index": null,
         "trust_index": 86509,
@@ -149643,7 +149843,7 @@
         "arena_text": 1495,
         "arena_text_non_english": 1484,
         "arena_webdev": 1701,
-        "arena_agent": 16.7,
+        "arena_agent": 16.2,
         "arena_agent_tool_hallucination": 0.8,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -149705,9 +149905,9 @@
         "swe_sweep": 5.26
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -149786,7 +149986,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -150378,6 +150578,11 @@
             "date": "2026-12-16",
             "score": 16.7,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 16.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -150585,8 +150790,8 @@
       },
       "scores": {
         "openbench_index": 81482,
-        "coding_index": 75494,
-        "tooling_index": 89691,
+        "coding_index": 75493,
+        "tooling_index": 89693,
         "knowledge_index": 87235,
         "vision_index": null,
         "trust_index": 75364,
@@ -150667,7 +150872,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1739,
-        "arena_agent": 5.6,
+        "arena_agent": 6.3,
         "arena_agent_tool_hallucination": 1.2,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -150727,8 +150932,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -150809,7 +151014,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-19",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -151290,6 +151495,11 @@
             "date": "2026-12-16",
             "score": 5.6,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 6.3,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -151456,8 +151666,8 @@
       },
       "scores": {
         "openbench_index": 61024,
-        "coding_index": 60492,
-        "tooling_index": 68765,
+        "coding_index": 60491,
+        "tooling_index": 68768,
         "knowledge_index": 66008,
         "vision_index": 51010,
         "trust_index": 49382,
@@ -151538,7 +151748,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1578,
-        "arena_agent": -4.4,
+        "arena_agent": -4.6,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -151597,8 +151807,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -151679,7 +151889,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-17",
-        "arena_agent": "2026-12-17",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -152020,6 +152230,11 @@
             "date": "2026-12-17",
             "score": -4.4,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -4.6,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "aa_omniscience_1_1": [
@@ -152170,7 +152385,7 @@
       },
       "scores": {
         "openbench_index": 87450,
-        "coding_index": 88915,
+        "coding_index": 88914,
         "tooling_index": 91721,
         "knowledge_index": 98619,
         "vision_index": 98487,
@@ -152252,7 +152467,7 @@
         "arena_text": 1461,
         "arena_text_non_english": 1451,
         "arena_webdev": 1776,
-        "arena_agent": 13.1,
+        "arena_agent": 14.2,
         "arena_agent_tool_hallucination": 1.3,
         "cwe_bench_aa": 65,
         "deepsec_bench_aa": 46.8,
@@ -152314,7 +152529,7 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
+        "coding_index": "2026-12-18",
         "tooling_index": "2026-12-17",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
@@ -152396,7 +152611,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": "2026-11-18",
         "deepsec_bench_aa": "2026-11-18",
@@ -153023,6 +153238,11 @@
             "date": "2026-12-16",
             "score": 13.1,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 14.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -153289,9 +153509,9 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 84475,
-        "coding_index": 88473,
-        "tooling_index": 86257,
+        "openbench_index": 84476,
+        "coding_index": 88472,
+        "tooling_index": 86261,
         "knowledge_index": 95714,
         "vision_index": null,
         "trust_index": 70797,
@@ -153372,7 +153592,7 @@
         "arena_text": 1466,
         "arena_text_non_english": 1455,
         "arena_webdev": 1755,
-        "arena_agent": 7.7,
+        "arena_agent": 11.4,
         "arena_agent_tool_hallucination": 1.3,
         "cwe_bench_aa": 61.7,
         "deepsec_bench_aa": 51.6,
@@ -153431,9 +153651,9 @@
         "vibe_code_bench_1_1_1": 79.5
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -153514,7 +153734,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": "2026-11-18",
         "deepsec_bench_aa": "2026-11-18",
@@ -154078,6 +154298,11 @@
             "date": "2026-12-16",
             "score": 7.7,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 11.4,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -154330,9 +154555,9 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 93357,
-        "coding_index": 93661,
-        "tooling_index": 96158,
+        "openbench_index": 93356,
+        "coding_index": 93660,
+        "tooling_index": 96157,
         "knowledge_index": 97039,
         "vision_index": null,
         "trust_index": 87421,
@@ -154413,7 +154638,7 @@
         "arena_text": 1511,
         "arena_text_non_english": 1505,
         "arena_webdev": 1758,
-        "arena_agent": 23.1,
+        "arena_agent": 24,
         "arena_agent_tool_hallucination": 1.1,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -154474,9 +154699,9 @@
         "swe_sweep": 7.65
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -154557,7 +154782,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -155152,6 +155377,11 @@
             "date": "2026-12-16",
             "score": 23.1,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 24,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "arena_agent_tool_hallucination": [
@@ -155357,8 +155587,8 @@
       },
       "scores": {
         "openbench_index": 54971,
-        "coding_index": 49044,
-        "tooling_index": 57712,
+        "coding_index": 49043,
+        "tooling_index": 57713,
         "knowledge_index": 61430,
         "vision_index": 52129,
         "trust_index": 54917,
@@ -155439,7 +155669,7 @@
         "arena_text": 1366,
         "arena_text_non_english": 1351,
         "arena_webdev": 1560,
-        "arena_agent": -9.8,
+        "arena_agent": -10,
         "arena_agent_tool_hallucination": 1.2,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -155499,8 +155729,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -155581,7 +155811,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -156066,6 +156296,11 @@
           {
             "date": "2026-12-16",
             "score": -9.8,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -10,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -156822,8 +157057,8 @@
       },
       "scores": {
         "openbench_index": 58643,
-        "coding_index": 48281,
-        "tooling_index": 66988,
+        "coding_index": 48280,
+        "tooling_index": 66991,
         "knowledge_index": 66081,
         "vision_index": null,
         "trust_index": 56600,
@@ -156962,8 +157197,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -157486,7 +157721,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 70410,
+        "coding_index": 70409,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -157616,7 +157851,7 @@
       },
       "scores_updated": {
         "openbench_index": null,
-        "coding_index": "2026-12-17",
+        "coding_index": "2026-12-18",
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -158434,8 +158669,8 @@
       },
       "scores": {
         "openbench_index": 78252,
-        "coding_index": 81362,
-        "tooling_index": 78231,
+        "coding_index": 81360,
+        "tooling_index": 78236,
         "knowledge_index": 83414,
         "vision_index": null,
         "trust_index": 71446,
@@ -158521,7 +158756,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1613,
-        "arena_agent": -3.1,
+        "arena_agent": -2.2,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -158579,8 +158814,8 @@
       },
       "scores_updated": {
         "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -158666,7 +158901,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -159159,6 +159394,11 @@
             "date": "2026-12-16",
             "score": -3.1,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -2.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "aa_omniscience_1_1": [
@@ -159329,9 +159569,9 @@
         "url": "https://z.ai/"
       },
       "scores": {
-        "openbench_index": 75032,
-        "coding_index": 68750,
-        "tooling_index": 78631,
+        "openbench_index": 75033,
+        "coding_index": 68749,
+        "tooling_index": 78637,
         "knowledge_index": 85319,
         "vision_index": 73215,
         "trust_index": 72079,
@@ -159417,7 +159657,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1691,
-        "arena_agent": 0.5,
+        "arena_agent": 3.2,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -159474,9 +159714,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -159562,7 +159802,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-13",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -159952,6 +160192,11 @@
             "date": "2026-12-13",
             "score": 0.5,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 3.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "aa_omniscience_1_1": [
@@ -160113,7 +160358,7 @@
       "scores": {
         "openbench_index": 42596,
         "coding_index": 23368,
-        "tooling_index": 38140,
+        "tooling_index": 38141,
         "knowledge_index": 56910,
         "vision_index": null,
         "trust_index": 62427,
@@ -160258,7 +160503,7 @@
       "scores_updated": {
         "openbench_index": "2026-12-17",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -160814,9 +161059,9 @@
         "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
       },
       "scores": {
-        "openbench_index": 61117,
+        "openbench_index": 61118,
         "coding_index": 51454,
-        "tooling_index": 65929,
+        "tooling_index": 65932,
         "knowledge_index": 66285,
         "vision_index": 58162,
         "trust_index": 63839,
@@ -160902,7 +161147,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1565,
-        "arena_agent": -1.5,
+        "arena_agent": -1.4,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -160959,9 +161204,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -161047,7 +161292,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-11",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -161399,6 +161644,11 @@
             "date": "2026-12-16",
             "score": -1.5,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -1.4,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "aa_omniscience_1_1": [
@@ -161563,9 +161813,9 @@
         "url": "https://minimaxi.com/"
       },
       "scores": {
-        "openbench_index": 77221,
+        "openbench_index": 77223,
         "coding_index": 81174,
-        "tooling_index": 79859,
+        "tooling_index": 79864,
         "knowledge_index": 86134,
         "vision_index": 81807,
         "trust_index": 63965,
@@ -161651,7 +161901,7 @@
         "arena_text": 1458,
         "arena_text_non_english": 1453,
         "arena_webdev": 1732,
-        "arena_agent": 8.3,
+        "arena_agent": 10.8,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -161708,9 +161958,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -161796,7 +162046,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -162171,6 +162421,11 @@
           {
             "date": "2026-12-16",
             "score": 8.3,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 10.8,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -162788,9 +163043,9 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 76500,
-        "coding_index": 75843,
-        "tooling_index": 80203,
+        "openbench_index": 76426,
+        "coding_index": 75741,
+        "tooling_index": 80056,
         "knowledge_index": 86821,
         "vision_index": null,
         "trust_index": 66654,
@@ -162876,7 +163131,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1645,
-        "arena_agent": 1.8,
+        "arena_agent": 3.2,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -162933,9 +163188,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
-        "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
+        "coding_index": "2026-12-18",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -163021,7 +163276,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -163372,6 +163627,11 @@
             "date": "2026-12-16",
             "score": 1.8,
             "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 3.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "aa_omniscience_1_1": [
@@ -163509,9 +163769,9 @@
         "url": "https://www.upstage.ai/"
       },
       "scores": {
-        "openbench_index": 62053,
+        "openbench_index": 62054,
         "coding_index": 49965,
-        "tooling_index": 64281,
+        "tooling_index": 64284,
         "knowledge_index": 72844,
         "vision_index": null,
         "trust_index": 67412,
@@ -163654,9 +163914,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -164139,9 +164399,9 @@
         "source": "https://artificialanalysis.ai/models/nanbeige4-3-3b"
       },
       "scores": {
-        "openbench_index": 56541,
+        "openbench_index": 56542,
         "coding_index": 42524,
-        "tooling_index": 60591,
+        "tooling_index": 60593,
         "knowledge_index": 64643,
         "vision_index": null,
         "trust_index": 63640,
@@ -164284,9 +164544,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -165310,9 +165570,9 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 90484,
+        "openbench_index": 90483,
         "coding_index": 98083,
-        "tooling_index": 94692,
+        "tooling_index": 94690,
         "knowledge_index": 98773,
         "vision_index": 96832,
         "trust_index": 71342,
@@ -165398,7 +165658,7 @@
         "arena_text": 1549,
         "arena_text_non_english": 1536,
         "arena_webdev": 1949,
-        "arena_agent": 24,
+        "arena_agent": 29.1,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -165455,9 +165715,9 @@
         "simplevqa": null
       },
       "scores_updated": {
-        "openbench_index": "2026-12-17",
+        "openbench_index": "2026-12-18",
         "coding_index": "2026-12-17",
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -165543,7 +165803,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -165932,6 +166192,11 @@
           {
             "date": "2026-12-16",
             "score": 24,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 29.1,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
@@ -166722,7 +166987,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 68880,
+        "tooling_index": 68884,
         "knowledge_index": 75495,
         "vision_index": null,
         "trust_index": 65320,
@@ -166867,7 +167132,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -167317,7 +167582,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 68563,
+        "tooling_index": 68567,
         "knowledge_index": 68838,
         "vision_index": null,
         "trust_index": 53391,
@@ -167462,7 +167727,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": null,
         "trust_index": "2026-12-17",
@@ -167911,7 +168176,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 76207,
+        "coding_index": 76413,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -167969,7 +168234,7 @@
         "swe_bench_multilingual": null,
         "livecodebench": null,
         "scicode": null,
-        "terminal_bench_4_1": 54,
+        "terminal_bench_4_1": 55.1,
         "terminal_bench_4_0": null,
         "terminal_bench_3_0": null,
         "terminal_bench_2_1": null,
@@ -167998,7 +168263,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": 1710,
-        "arena_agent": null,
+        "arena_agent": 5.2,
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -168056,7 +168321,7 @@
       },
       "scores_updated": {
         "openbench_index": null,
-        "coding_index": "2026-12-17",
+        "coding_index": "2026-12-18",
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -168114,7 +168379,7 @@
         "swe_bench_multilingual": null,
         "livecodebench": null,
         "scicode": null,
-        "terminal_bench_4_1": "2026-12-17",
+        "terminal_bench_4_1": "2026-12-18",
         "terminal_bench_4_0": null,
         "terminal_bench_3_0": null,
         "terminal_bench_2_1": null,
@@ -168143,7 +168408,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "2026-12-17",
-        "arena_agent": null,
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -168288,7 +168553,7 @@
         "arena_text": null,
         "arena_text_non_english": null,
         "arena_webdev": "https://arena.ai/leaderboard/webdev",
-        "arena_agent": null,
+        "arena_agent": "https://arena.ai/leaderboard/agent",
         "arena_agent_tool_hallucination": null,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -168395,6 +168660,11 @@
             "date": "2026-12-17",
             "score": 54,
             "source": "https://artificialanalysis.ai/agents/coding-agents"
+          },
+          {
+            "date": "2026-12-18",
+            "score": 55.1,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "terminal_bench_science_0_1": [
@@ -168409,6 +168679,13 @@
             "date": "2026-12-17",
             "score": 1710,
             "source": "https://arena.ai/leaderboard/webdev"
+          }
+        ],
+        "arena_agent": [
+          {
+            "date": "2026-12-18",
+            "score": 5.2,
+            "source": "https://arena.ai/leaderboard/agent"
           }
         ],
         "osworld_2_0_vendor": [
@@ -169404,7 +169681,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 77191,
+        "tooling_index": 77197,
         "knowledge_index": 88006,
         "vision_index": 83938,
         "trust_index": 61554,
@@ -169550,7 +169827,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
@@ -170052,7 +170329,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 72787,
+        "tooling_index": 72792,
         "knowledge_index": 81485,
         "vision_index": 64699,
         "trust_index": 67743,
@@ -170198,7 +170475,7 @@
       "scores_updated": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": "2026-12-17",
+        "tooling_index": "2026-12-18",
         "knowledge_index": "2026-12-17",
         "vision_index": "2026-12-17",
         "trust_index": "2026-12-17",
