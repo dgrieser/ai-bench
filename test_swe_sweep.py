@@ -251,20 +251,24 @@ class TestSourceIdentity(unittest.TestCase):
 
         self.assertEqual(source_rank(SWE_SWEEP_SOURCE_URL), RANK_BENCHMARK_SITE)
 
-    def test_the_column_is_declared_but_in_no_index(self) -> None:
-        # SWE-sweep is carried as a column only for now: 4 open-weight models,
-        # all near the floor. Joining an index is a separate, deliberate step
-        # (README, "Adding a New Benchmark Source", step 9).
+    def test_the_column_is_in_the_coding_index_at_its_editorial_weight(self) -> None:
+        # 0.8 is an editorial weight (README, "SWE-sweep enters at 0.8"), so a
+        # change to it should be a deliberate edit here too. The index's
+        # description in llm.json restates the weight list and has to agree.
         import json
         from pathlib import Path
 
         import derive_indexes
 
         doc = json.loads(Path(__file__).with_name("llm.json").read_text(encoding="utf-8"))
-        self.assertIn("swe_sweep", doc["benchmarks"])
         self.assertEqual(doc["benchmarks"]["swe_sweep"].get("decimals"), 2)
-        for index in derive_indexes.INDEXES:
-            self.assertNotIn("swe_sweep", dict(index.contributing), index.key)
+        weights = {
+            index.key: dict(index.contributing) for index in derive_indexes.INDEXES
+        }
+        self.assertEqual(weights["coding_index"].get("swe_sweep"), 0.8)
+        others = [key for key, members in weights.items() if key != "coding_index" and "swe_sweep" in members]
+        self.assertEqual(others, [])
+        self.assertIn("SWE-sweep (0.8)", doc["benchmarks"]["coding_index"]["description"])
 
     def test_hugging_face_self_reports_are_not_mapped_onto_the_column(self) -> None:
         # Model cards report SWE-sweep on another harness and scale (the

@@ -2448,6 +2448,8 @@ Since 2026-10-30 FrontierCode enters through 2.0, its rebuilt one-board release,
 
 **Since 2026-11-03 FrontierCode 2.0 carries 1.0**, level with Real-SWE, up from 0.8. Artificial Analysis now runs 2.0 itself and its model pages [outrank](#source-precedence) Cognition's board, which took the column from 20 scored models to **48, 44 of them AA-run**. It is a second, independent run that agrees with Cognition's within about a point at the head (Opus 5.5 46.4 against 45.5, GPT-6 Astra 42.4 against 42.8), with a 5.8-point head and ρ 0.95 against the index. It goes no higher than the top rung because that head is still narrow and it ranks FrontierSWE 2.0's models at 0.93. The total goes 10.3 → 10.5. On the refreshed file the ranked field stays at 86 models, nobody joins or drops, and the mean model moves 0.37 places; inside the top ten only Gemini 4 Carbon and GPT-6.1 Sol trade sixth and seventh. With 2.0 this wide, 6 models still reach FrontierCode only through the 1.1 Extended fallback (×0.414, fitted on 21 models).
 
+**Since 2026-12-18 SWE-sweep joins at 0.8**, an editorial weight set on the maintainer's own experience of the models rather than derived from the numbers. The total goes 10.5 → 11.3. See [SWE-sweep enters at 0.8](#swe-sweep-enters-at-08).
+
 ¹ Both figures rest on one model-card claim, `step-5-preview` at 72.7, 21
 points above the board's best run. On the board's own runs the top is 51.3 and
 the head **8.2**, on 20 tasks where one task is worth 5 points. A first pass
@@ -3133,26 +3135,54 @@ to report as unknown.
 Re-running `--calibrate` after the admission left the coding group's
 [transfer ratio](#how-far-one-benchmark-speaks-for-the-others) at **0.012**.
 
-### SWE-sweep is a column, not yet an index member
+### SWE-sweep enters at 0.8
 
 `swe_sweep` (since 2026-12-14) is read from [swesweep.com](https://swesweep.com/)
 by `fetch_swe_sweep.py`. The agent gets a repository with no issue text and has
 to find and fix as many of its 4,068 known bugs (100 repositories, 22
-languages) as it can. It is carried as a column only, and is in no derived
-index:
+languages) as it can. **Since 2026-12-18 it is in the Coding index at 0.8.**
 
-- **It was narrow.** At first 10 models here had a score, only 4 of them
-  open-weight, all between 0.57% and 1.65%. By the December 16 board it is 19
-  models, 6 of them open-weight (Kimi K3.1 Pro, DeepSeek V4.1 Flash, GLM 5.3,
-  GLM 5.3 Flash, MiniMax M3.1 Flash, Kimi K3), and the open field still sits
-  between 0.57% and 2.51%.
-- **What argues for it.** The maintainers run every model themselves, the
-  board measures discovery as well as repair, which no other member does, and
-  it is maintained (13 new rows between November 2 and December 16). On the 18
-  models scored by 2026-12-18 its Spearman correlation is 0.76 with the Coding
-  index (0.84 with FrontierCode 2.0, 0.73 with Terminal-Bench 4.1). A
-  simulated fit puts the ceiling at 0.3: up to there no model loses its index
-  value, and from 0.35 Ling 3.0 Flash Fin falls under the evidence bar.
+**The weight is an editorial choice.** It was set by this index's maintainer
+because the board's ranking matches their own experience of these models in
+daily use, and it is documented as that rather than as something derived from
+the numbers. Coverage is deliberately not an argument for or against it, here
+or for the board's place in the index: how many models a board has scored is
+a snapshot that changes from one refresh to the next.
+
+What the weight rests on:
+
+- **A construct no other member measures.** Every other coding board hands the
+  agent the task. Here it has to work out what is broken before it can fix it.
+- **Provenance.** Every run is the maintainers' own (the SWE-bench /
+  mini-SWE-agent authors), in one harness, graded by hidden fail-to-pass tests.
+  A patch that breaks the repository's own test suite zeroes the repository.
+- **It separates the frontier.** On 2026-12-18: 12.9% at the top, 8.9% for the
+  fifth.
+- **It is the least redundant member at its rung.** Spearman 0.78 against the
+  Coding index, the same as SWE-Marathon 1.2 and DeepSWE 1.1, where the members
+  weighted 0.85 to 1.0 sit at 0.95 to 0.98.
+
+0.8 is a rung under FrontierSWE 2.0 and ProgramBench (0.9). The group's total
+goes from 10.5 to 11.3, so SWE-sweep is about 7% of it.
+
+**What it moved, measured on 2026-12-18** (with the effort rule below applied):
+
+- The largest move is 6 places, almost all of it among the closed reference
+  rows: GPT-6.2 Astra #10 → #8, GPT-5.6 Luna #47 → #41, Gemini 4 Neon #5 → #4,
+  Claude Opus 5.5 #2 → #3, Claude Fable 5.1 #7 → #9.
+- Among open-weight models MiniMax M3.1 Flash moves #42 → #45, and Kimi K3.1 Pro
+  and Kimi K3 each drop one place.
+- The heavier group pushes Ling 3.0 Flash Fin under the [evidence
+  bar](#why-the-evidence-bar-is-18), the same way any member of 0.35 or more
+  would.
+
+**Weight is not how to make the index follow one board.** The index's order
+moves toward SWE-sweep's only slowly as its weight rises: Spearman against
+SWE-sweep is 0.78 at 0, 0.82 at 0.8, 0.88 at 2.0 and 0.95 at 4.0. Every step up
+also raises the evidence bar for every model, so at 2.0 ten models lose their
+index value. Its order among open-weight models doesn't change at any of those
+weights: the six it scores differ by a few bugs out of 4,068 where the other
+members separate them clearly.
 
 **One run per model: the highest effort.** The board lists a model once per
 reasoning effort it was run at ("Luna 5.6", "Luna 5.6 (high)", "Luna 5.6

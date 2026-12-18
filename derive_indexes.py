@@ -462,6 +462,32 @@ INDEXES: list[IndexDef] = [
             # measures -- but every value is a lab self-report and the harness
             # runs from an in-house loop to Claude Code, so it enters low.
             ("nl2repo", 0.25),
+            # SWE-sweep at 0.8 since 2026-12-18: an editorial weight, set by
+            # the maintainer of this index because the board's ranking matches
+            # their own experience of these models in daily use. It is not
+            # derived from the numbers below, and coverage is deliberately not
+            # an argument either way: how many models a board has scored is a
+            # snapshot that changes from one refresh to the next.
+            #
+            # What the weight rests on. The construct is one no other member
+            # measures: the agent gets a repository and no issue text, and has
+            # to find the bugs before it can fix them. Every run is the
+            # maintainers' own, in one harness (mini-SWE-agent), graded by
+            # hidden fail-to-pass tests, and a patch that breaks the repo's own
+            # test suite zeroes that repository. Its head is wide (12.9% at the
+            # top against 8.9% for the fifth on 2026-12-18), and it is the least
+            # redundant member at that rung: Spearman 0.78 against this index
+            # (the same as SWE-Marathon 1.2 and DeepSWE 1.1), where the members
+            # at 0.85-1.0 sit at 0.95-0.98.
+            #
+            # 0.8 puts it a rung under FrontierSWE 2.0 and ProgramBench (0.9),
+            # level with nothing above it. Measured on 2026-12-18 (the effort
+            # rule in _effort.py applied): the largest move is 6 places, almost
+            # all of it among the closed reference rows (GPT-6.2 Astra #10->#8,
+            # GPT-5.6 Luna #47->#41); among open-weight models MiniMax M3.1
+            # Flash moves #42->#45, and the heavier group pushes Ling 3.0 Flash
+            # Fin under the evidence bar. See README, "SWE-sweep enters at 0.8".
+            ("swe_sweep", 0.8),
         ],
     ),
     IndexDef(
