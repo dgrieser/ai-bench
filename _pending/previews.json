@@ -555,7 +555,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_epoch_mapping.py",
+          "route_kind": "mapping",
+          "subject": "Mistral 5 Flash Preview",
+          "if_previous": null,
+          "source_url": "https://epoch.ai/benchmarks",
+          "preview": true
+        }
+      ]
     },
     {
       "name": "mistral-5-0-flash",
@@ -920,7 +929,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_epoch_mapping.py",
+          "route_kind": "mapping",
+          "subject": "Mistral 5 Flash Preview",
+          "if_previous": null,
+          "source_url": "https://epoch.ai/benchmarks",
+          "preview": true
+        }
+      ]
     },
     {
       "name": "mistral-5-0-nano",
@@ -1270,7 +1288,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_epoch_mapping.py",
+          "route_kind": "mapping",
+          "subject": "Mistral 5 Flash Preview",
+          "if_previous": null,
+          "source_url": "https://epoch.ai/benchmarks",
+          "preview": true
+        }
+      ]
     },
     {
       "name": "nex-n3-flash-preview",
@@ -2664,7 +2691,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_epoch_mapping.py",
+          "route_kind": "mapping",
+          "subject": "Mistral 5 Flash Preview",
+          "if_previous": null,
+          "source_url": "https://epoch.ai/benchmarks",
+          "preview": true
+        }
+      ]
     }
   ],
   "done": [

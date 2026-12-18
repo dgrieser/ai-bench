@@ -147566,7 +147566,7 @@
         "arena_text": 1478,
         "arena_text_non_english": 1468,
         "arena_webdev": 1582,
-        "arena_agent": -1.1,
+        "arena_agent": -0.6,
         "arena_agent_tool_hallucination": -2.6,
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -147707,7 +147707,7 @@
         "arena_text": "2026-12-16",
         "arena_text_non_english": "2026-12-16",
         "arena_webdev": "2026-12-16",
-        "arena_agent": "2026-12-16",
+        "arena_agent": "2026-12-18",
         "arena_agent_tool_hallucination": "2026-11-23",
         "cwe_bench_aa": null,
         "deepsec_bench_aa": null,
@@ -148228,6 +148228,11 @@
           {
             "date": "2026-12-16",
             "score": -1.1,
+            "source": "https://arena.ai/leaderboard/agent"
+          },
+          {
+            "date": "2026-12-18",
+            "score": -0.6,
             "source": "https://arena.ai/leaderboard/agent"
           }
         ],
