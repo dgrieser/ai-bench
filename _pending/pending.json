@@ -4,6 +4,71 @@
       "candidates": [],
       "default": null,
       "if_previous": null,
+      "note": "released 2026-12-18 - Google",
+      "question": "Carry newly released closed model 'gemini-helium' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gemini-helium",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-18 - Google",
+      "question": "Carry newly released closed model 'gemini-helium-high' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gemini-helium-high",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-18 - Google",
+      "question": "Carry newly released closed model 'gemini-helium-low' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gemini-helium-low",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-18 - Google",
+      "question": "Carry newly released closed model 'gemini-helium-medium' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gemini-helium-medium",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-18 - Google",
+      "question": "Carry newly released closed model 'gemini-helium-minimal' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gemini-helium-minimal",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
       "note": "released 2026-12-17 - Thinking Machines",
       "question": "Carry newly released closed model 'inkling-interaction' as a reference model?",
       "route": "check_new.py",
@@ -104,6 +169,223 @@
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map FrontierCode model 'Gemini Helium' to llm.json model",
+      "route": "update_frontiercode_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://cognition.com/frontiercode",
+      "subject": "Gemini Helium",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 473,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "gemini-4-neon"
+            ],
+            "name": "google/gemini-4-neon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-argon"
+            ],
+            "name": "google/gemini-4-argon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-carbon"
+            ],
+            "name": "google/gemini-4-carbon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-hydrogen"
+            ],
+            "name": "google/gemini-4-hydrogen"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "~google/gemini-pro-latest"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-neon"
+            ],
+            "name": "~google/gemini-neon-latest"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "~google/gemini-flash-latest"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-carbon"
+            ],
+            "name": "~google/gemini-carbon-latest"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'google/gemini-helium' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/google/gemini-helium",
+      "subject": "google/gemini-helium",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "minicpm5-2b",
+          "reason": "the same name without its first 3 word(s): exact to ic, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "llama-4-maverick",
+          "reason": "the same name without its first 3 word(s): exact to ic, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minicpm-v4-6-1-3b",
+          "reason": "the same name without its first 3 word(s): exact to ic, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "minicpm5-15b-a2-5b",
+          "reason": "the same name without its first 3 word(s): exact to ic, substring match"
+        }
+      ],
+      "context": {
+        "known": 473,
+        "mapped": {
+          "llama-4-maverick": [
+            "meta-llama/llama-4-maverick"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "nex-n2-6"
+            ],
+            "name": "nex-agi/nex-n2.6"
+          },
+          {
+            "mapped_to": [
+              "nex-n2-5-pro"
+            ],
+            "name": "nex-agi/nex-n2.5-pro"
+          },
+          {
+            "mapped_to": [
+              "nex-n2-5-mini"
+            ],
+            "name": "nex-agi/nex-n2.5-mini"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'nex-agi/nex-ic' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/nex-agi/nex-ic",
+      "subject": "nex-agi/nex-ic",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 473,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "~google/gemini-pro-latest"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-neon"
+            ],
+            "name": "~google/gemini-neon-latest"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "~google/gemini-flash-latest"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-carbon"
+            ],
+            "name": "~google/gemini-carbon-latest"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-hydrogen"
+            ],
+            "name": "~google/gemini-hydrogen-latest"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-neon"
+            ],
+            "name": "google/gemini-4-neon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-argon"
+            ],
+            "name": "google/gemini-4-argon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-carbon"
+            ],
+            "name": "google/gemini-4-carbon"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model '~google/gemini-helium-latest' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/~google/gemini-helium-latest",
+      "subject": "~google/gemini-helium-latest",
+      "universe": "models"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Vals AI path 'google/gemini-helium' to llm.json model",
+      "route": "update_vals_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "subject": "google/gemini-helium",
+      "universe": "models"
     }
   ]
 }
