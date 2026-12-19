@@ -445,7 +445,7 @@ MODEL_PAGE = (
     '"itBenchSre":null,"tau2":null,"tauBanking":0.612371134020619,'
     '"terminalbenchHard":null,'
     '"terminalBench21":0.891385767790262,"terminalBench40":0.48989898989899,'
-    '"frontierCode":0.521731,"frontierCode20":0.464359595959596,'
+    '"frontiercode":0.521731,"frontiercode20":0.464359595959596,'
     '"terminalBenchScience":0.59047619047619,'
     '"critpt":0.317,"critptAgentic":0.777,"critptAgenticHard":0.61,'
     '"scicode":0.563657407407407,"lcr":0.743333333333333,'
@@ -499,7 +499,7 @@ class TestFrontierCodeAndTerminalBenchScienceOnTheModelPages(unittest.TestCase):
         self.assertAlmostEqual(metrics["terminalbench_science"], 0.59047619047619)
 
     def test_the_1_1_and_2_0_fields_stay_apart(self) -> None:
-        # "frontierCode" (AA's 1.1 Main run) sits right before "frontierCode20";
+        # "frontiercode" (AA's 1.1 Main run) sits right before "frontiercode20";
         # a prefix match would read one for the other.
         metrics = self.metrics()
         self.assertAlmostEqual(metrics["frontiercode_1_1"], 0.521731)
@@ -1179,9 +1179,9 @@ class TestVersionGates(unittest.TestCase):
     def test_another_or_no_version_closes_them(self) -> None:
         import update
 
-        blocked = update.aa_blocked_columns({"intelligence_index": "5.1", "omniscience": None})
-        self.assertIn("aa_intelligence_index_5_0", blocked)
-        self.assertIn("version 5.1", blocked["aa_intelligence_index_5_0"])
+        blocked = update.aa_blocked_columns({"intelligence_index": "5.2", "omniscience": None})
+        self.assertIn("aa_intelligence_index_5_1", blocked)
+        self.assertIn("version 5.2", blocked["aa_intelligence_index_5_1"])
         for column in ("aa_omniscience_1_1", "aa_omniscience_accuracy_1_1",
                        "aa_omniscience_hallucination_1_1"):
             self.assertIn("stated no omniscience version", blocked[column])
@@ -1207,12 +1207,12 @@ class TestVersionGates(unittest.TestCase):
                                              "scores_source": {}}]}
         by_slug = {"m": {"slug": "m", "evaluations": {
             "artificial_analysis_intelligence_index": 61.2, "omniscience": 12.0}}}
-        stated = {"intelligence_index": "5.1", "omniscience": "1.1"}
+        stated = {"intelligence_index": "5.2", "omniscience": "1.1"}
         with mock.patch.dict(update.AA_STATED_VERSIONS, stated, clear=True), \
                 mock.patch.object(update._fetch_warnings, "record"):
             update.update_scores(doc, by_slug)
         scores = doc["models"][0]["scores"]
-        self.assertNotIn("aa_intelligence_index_5_0", scores)
+        self.assertNotIn("aa_intelligence_index_5_1", scores)
         self.assertEqual(scores.get("aa_omniscience_1_1"), 12.0)
 
 

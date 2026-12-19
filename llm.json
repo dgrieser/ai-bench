@@ -263,18 +263,37 @@
         "https://github.com/dgrieser/ai-bench#security-index"
       ]
     },
-    "aa_intelligence_index_5_0": {
-      "name": "AA Intelligence Index v5.0",
-      "short_name": "Idx 5.0",
+    "aa_intelligence_index_5_1": {
+      "name": "AA Intelligence Index v5.1",
+      "short_name": "Idx 5.1",
       "category": "Composite Index",
-      "description": "Artificial Analysis composite index of overall model capability, v5.0 since 2026-10-27: nine evaluations in four equally weighted categories — Knowledge Work (AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf), Coding (FrontierCode 2.0, Terminal-Bench 4.0), Science (Terminal-Bench-Science 0.1, CritPt v2 Hard subset) and General (AA-Omniscience v1.1, HLE-Diamond). GDPval-AA, SciCode, AA-LCR and HLE left the index with this version. Scored on Artificial Analysis' index scale rather than as a percentage; written only while AA's API states version 5.0.",
+      "description": "Artificial Analysis composite index of overall model capability, v5.1 since December 2026: v5.0's four equally weighted categories with FrontierPhysics replacing CritPt v2 (Hard subset) at 10% in Science, AutomationBench-AA upgraded to 1.5 (100 private tasks run three times) and GDP.pdf to v1.1 (agentic generation and grading). AA calls the scores not directly comparable with v5.0.2. Scored on Artificial Analysis' index scale rather than as a percentage; written only while AA's API states version 5.1.",
       "settings": [
-        "v5.0",
+        "v5.1",
         "index scale",
         "Artificial Analysis"
       ],
       "excludes": [
-        "v4.x index values, on other components and weights"
+        "v5.0 and v4.x index values, on other components and weights"
+      ],
+      "icon_svg": "icons/artificial-analysis.svg",
+      "urls": [
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      ]
+    },
+    "aa_intelligence_index_5_0": {
+      "name": "AA Intelligence Index v5.0",
+      "short_name": "Idx 5.0",
+      "category": "Composite Index",
+      "description": "Artificial Analysis composite index of overall model capability, v5.0 since 2026-10-27: nine evaluations in four equally weighted categories — Knowledge Work (AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf), Coding (FrontierCode 2.0, Terminal-Bench 4.0), Science (Terminal-Bench-Science 0.1, CritPt v2 Hard subset) and General (AA-Omniscience v1.1, HLE-Diamond). GDPval-AA, SciCode, AA-LCR and HLE left the index with this version. Scored on Artificial Analysis' index scale rather than as a percentage. Archived: the values this table read while AA served v5.0 (2026-10-27 to December 2026, including the 5.0.1 and 5.0.2 regrades); kept for comparison and for the models never scored on v5.1.",
+      "settings": [
+        "v5.0",
+        "index scale",
+        "Artificial Analysis",
+        "archived"
+      ],
+      "excludes": [
+        "every other index version, on other components and weights"
       ],
       "icon_svg": "icons/artificial-analysis.svg",
       "urls": [
@@ -1589,10 +1608,12 @@
       "settings": [
         "partial-credit score",
         "657 held-out tasks",
+        "v1.0.x",
         "Artificial Analysis"
       ],
       "excludes": [
-        "Zapier's own AutomationBench leaderboard and lab-reported AutomationBench pass rates (pass/fail, a different scale)"
+        "Zapier's own AutomationBench leaderboard and lab-reported AutomationBench pass rates (pass/fail, a different scale)",
+        "AutomationBench-AA 1.5 (December 2026: 100 private tasks run three times, not directly comparable; not stored)"
       ],
       "icon_svg": "icons/artificial-analysis.svg",
       "urls": [
