@@ -492,6 +492,7 @@ current address.
 ./artificialanalysis.py --list-models --no-cache     # bypass the cached response
 ./artificialanalysis.py --publish-models _aa/models.json  # the admin page's slug list
 ./artificialanalysis.py --audit-page-fields          # page field names vs. the ones read (no key needed)
+./audit_aa_checkpoints.py [--pages] [-w]             # rows reading another checkpoint's AA slug (no key needed)
 
 # Update model name mappings from source APIs
 ./update_aa_coding_agents_mapping.py
@@ -1270,7 +1271,7 @@ cannot disagree about which column a row belongs in.
 | Benchmark | Columns | What changed between them |
 | --- | --- | --- |
 | **DeepSWE** | `deepswe_1_1`, `deepswe_1_0` | Datacurve serves one JSON artifact per revision and toggles between them. The re-run moved DeepSeek V4 Pro from 7.5 to 62.8, and 1.0 is the only revision that ever scored the dozen models retired before it. |
-| **FrontierCode** | `frontiercode_2_0`, `frontiercode_1_1`, `frontiercode_1_0`, `frontiercode_extended_1_1` | 2.0 (2026-10-27) rebuilt the suite as 132 tasks on one board, with no Main/Extended split, and is served from a file of its own (`/data/frontier-code-2.0/data.json`) that `fetch_frontiercode.py` finds where the page does, in its JavaScript — so a 2.1 is reported, not missed. Artificial Analysis runs 2.0 too, on its own implementation, and its model pages' `frontierCode20` lands in `frontiercode_2_0` above Cognition's number (AA outranks the board, as on Terminal-Bench 4.0): the two agree within a point for most of the head (Opus 5.5 46.4 vs 45.5, GPT-6 Astra 42.4 vs 42.8) and differ by up to nine for a few (DeepSeek V4.1 Flash 1017 28.5 vs 19.3). AA's 1.1 run (`frontierCode`, the 100-task Main set) lands in `frontiercode_1_1` the same way, gated on the "FrontierCode 1.1" its evaluation page's title states; Extended stays Cognition's alone, since AA does not run it. Before it, Cognition's shared payload carried a block per revision, the later one covering only the models it re-ran: GLM 5.2 scores 19.2 at 1.0 and 24.5 at 1.1. It also splits a second way — see [the task subsets](#frontiercodes-second-split-main-and-extended) below; `frontiercode_extended_1_1` is the column the coding index reads. |
+| **FrontierCode** | `frontiercode_2_0`, `frontiercode_1_1`, `frontiercode_1_0`, `frontiercode_extended_1_1` | 2.0 (2026-10-27) rebuilt the suite as 132 tasks on one board, with no Main/Extended split, and is served from a file of its own (`/data/frontier-code-2.0/data.json`) that `fetch_frontiercode.py` finds where the page does, in its JavaScript — so a 2.1 is reported, not missed. Artificial Analysis runs 2.0 too, on its own implementation, and its model pages' `frontiercode20` (`frontierCode20` until December 2026) lands in `frontiercode_2_0` above Cognition's number (AA outranks the board, as on Terminal-Bench 4.0): the two agree within a point for most of the head (Opus 5.5 46.4 vs 45.5, GPT-6 Astra 42.4 vs 42.8) and differ by up to nine for a few (DeepSeek V4.1 Flash 1017 28.5 vs 19.3). AA's 1.1 run (`frontiercode`, the 100-task Main set) lands in `frontiercode_1_1` the same way, gated on the "FrontierCode 1.1" its evaluation page's title states; Extended stays Cognition's alone, since AA does not run it. Before it, Cognition's shared payload carried a block per revision, the later one covering only the models it re-ran: GLM 5.2 scores 19.2 at 1.0 and 24.5 at 1.1. It also splits a second way — see [the task subsets](#frontiercodes-second-split-main-and-extended) below; `frontiercode_extended_1_1` is the column the coding index reads. |
 | **FrontierSWE** | `frontierswe_2_0`, `frontierswe_1_0` | The re-run was numbered V2, and the two do not share a metric: V2 scores 34 tasks as a mean@5 percentage on the root page, V1 ranked 17 tasks by average per-task rank and by dominance — a win rate against a random opponent on a random task — and is kept at `/v1` "preserved as published". The 1.0 column stores that dominance as a percentage, the board's only higher-is-better 0-100 quantity. |
 | **SWE-Marathon** | `swe_marathon_1_2`, `swe_marathon_1_1`, `swe_marathon_1_0` | 1.1 updated all 20 tasks with tighter verification and closed-internet execution. The site states it reuses no 1.0 score for the updated tasks, and its leader sits 21 points above the archive's. 1.2 (November 2026, now the current board; 1.1 is archived) hardened every task again — pass bars raised to sit near the oracle (parameter-golf's val_bpb cap 0.983 → 0.840, trimul-cuda's latency bar 10,400 → 7,600 µs) — replaced slack-clone and stripe-clone with mattermost-clone and one held-out task (19 shown, 20 scored), and scores a model as the mean of its per-task pass rates instead of a share of pooled trials. The 9 models on both 1.1 and 1.2 rank −0.35 Spearman between them. |
 | **SWE-Bench Pro** | `swe_bench_pro_2_0`, `swe_bench_pro_hard_2_0`, `swe_bench_pro_public`, and the unversioned `swe_bench_pro` | Scale's V2 (2026-09-22, co-developed with Reflection) is a refreshed public split, not a re-run: 642 of v1's 731 public tasks, the other 89 dropped as invalid, every instruction, verifier and image rebuilt, and a network-locked protocol in which the sandbox reaches the model endpoint and nothing else. The scales do not meet: V2's board runs 87-99 for current models where Scale's v1 public board tops out at 61.5, so a V2 number filed under `swe_bench_pro` would lead that column by ten points (Flint's 89.7 briefly did). `fetch_swe_bench_pro_v2.py` reads Scale's V2 board, whose page carries the Full set and a 51-task Hard subset as two variant tables; each gets a column, Hard spelled with a subset base as FrontierCode's Extended is. Since 2026-11-27 the original release is split by what a report says it ran: `swe_bench_pro_public` holds the 731-task public split — a card's structured result naming Scale's dataset (`ScaleAI/SWE-bench_Pro`, which *is* the public split), a label saying “public”, or an llm-stats note saying so — and `swe_bench_pro` keeps the reports that name no split. Most cards print both at one value, so `REVISION_FALLBACKS` carries the unnamed ones onto the public split's scale with a factor near 1, and the index reads the public split. Qwen's “refined” public set (Qwen 3.6) is neither and is excluded per card, as is a V2 number filed under the v1 dataset id (DaisyRose-27B). Scale's legacy v1 board (public and the 276-instance commercial set) is not read. Only a label that says V2 reaches the new columns (`SWE-bench Pro v2`, `SWE-Bench Pro V2 Hard`, …), the rule BFCL v4 and Toolathlon-Verified already follow. Hard is in the coding index at 0.35 and Full is not — see [why](#why-swe-bench-pro-v2-hard-enters-at-035). |
@@ -1284,7 +1285,7 @@ cannot disagree about which column a row belongs in.
 | **Terminal-Bench** | `terminal_bench_4_1`, `terminal_bench_4_0`, `terminal_bench_3_0`, `terminal_bench_2_1`, `terminal_bench_2_0` | One board per release on the same API; 3.0 (74 tasks) sat unread between 2.1 and 4.0, which removed 8 of its tasks and recalibrated every budget. 4.1 (2026-11-03) changed only the verifiers and re-graded 4.0's trials (Spearman 0.998 over the 52 runs on both); Artificial Analysis' Intelligence Index v5.0.2 (2026-11) moved its model pages to 4.1 too, re-grading their 4.0 runs; the pages carry both (`terminalBench40`, `terminalBench41`), so since 2026-11-27 4.1 holds 4.0's index weight and 4.0 reaches the index through `REVISION_FALLBACKS`. AA's Coding Agent Index moved to 4.1 on 2026-11-14 under its unchanged `terminal-bench-v4` id; its runs now feed `terminal_bench_4_1` (outranking tbench.ai's board) behind a check of the page's own label. `test_source_versions.py` fails the day AA's pages, Vals or tbench.ai name a newer revision than the one each is read as. Terminal-Bench-Science (`terminal_bench_science_0_1`) is a separate benchmark on the same API and keeps its version in its column name for the same reason; Vals' board for it (`terminal-bench-science`) names no version in its slug, so `fetch_vals.VERSIONS` pins it to 0.1. |
 | **APEX-Agents** | `apex_agents_1_1`, `apex_agents_1_0` | Mercor re-graded its board as 1.1 on 2026-09-08 under the same name: three expert task audits, a new judge that scores noncommittal “scattergunned” answers as zero, and a system prompt telling agents not to hedge (Opus 5 65.8 on 1.1). Epoch's copy follows the current board, so it feeds 1.1. llm-stats' APEX board is read row by row (`fetch_llmstats.apex_revision`): a note naming the revision decides, otherwise the model's announcement date against the switch. A model card's bare “APEX-Agents” is placed by date (`update.HF_DATED_REVISIONS`): into 1.0 for a model added before the switch, and dropped for a later one, since a later card can still print 1.0-era numbers (Step-5-Preview's lists Opus 5 at 41.8). 1.1 holds the index weight; 1.0 reaches it through `REVISION_FALLBACKS`. |
 | **ARC-AGI** | `arc_agi_3`, `arc_agi_2`, `arc_agi_1` | Three benchmarks rather than three runs, on ARC Prize's one board: each version's semi-private set is its own column, read by `fetch_arc_prize.py` from the files the leaderboard hydrates from (with Epoch's copy filling ARC-AGI-2). Provider Adapter runs — the provider's own agent harness, 98.6 for GPT-6 Astra on ARC-AGI-3 against 62.7 in ARC Prize's — are left out, and a new semi-private version is reported. |
-| **AA Intelligence Index**, **AA-Omniscience**, **AA Coding Agent Index** | `aa_intelligence_index_5_0`, `_4_3`, `_4_2`, `_4_1`, `_4_0`; `aa_omniscience{,_accuracy,_hallucination}_1_1` and `_1_0`; archived `aa_coding_index_4_1`, `_4_0` | Artificial Analysis re-versions its evaluations in place and its records carry no version. The index went v4.0 → v4.1 (2026-06-18) → v4.2 (09-04) → v4.3 (09-08) → v5.0 (10-28) in this table, each time on new components, and Omniscience to v1.1 on 10-27; the last two re-scored only the models AA re-ran, leaving 38 index values on v5.0 beside 133 on v4.x. Every version is now a column of its own, restored by replaying llm.json's git history at the dates the values switched (v4.0 46 models, v4.1 132, v4.2 132, v4.3 169, v5.0 39). AA's Coding Index, which AA stopped serving, comes back the same way (v4.0 49, v4.1 72), and its six domain indexes — Finance & Accounting, Strategy & Ops, Legal, Healthcare & Medical, Engineering, Economics — are columns too (`aa_finance_index` and siblings), unversioned because AA states no version for them. `update.py` writes a versioned AA column only while AA states its version (`AA_VERSION_GATES`: the index from the API envelope, Omniscience, GDPval-AA, AA-LCR, AA-Briefcase, Terminal-Bench-Science, CritPt v2 (`critpt_2_0` and `critpt_hard_2_0`) and FrontierCode 1.1 from their evaluation pages' titles); see [Detecting silent version switches](#detecting-silent-version-switches). The Coding Agent Index starts at v2.1 (`aa_coding_agent_index_2_1`, FrontierCode-AA 2.0 + Terminal-Bench 4.1 + SWE-Atlas-QnA-AA); v2.0 was never stored, and `fetch_aa_coding_agents.py` writes the column only while the coding-agents page names v2.1. |
+| **AA Intelligence Index**, **AA-Omniscience**, **AA Coding Agent Index** | `aa_intelligence_index_5_1`, `_5_0`, `_4_3`, `_4_2`, `_4_1`, `_4_0`; `aa_omniscience{,_accuracy,_hallucination}_1_1` and `_1_0`; archived `aa_coding_index_4_1`, `_4_0` | Artificial Analysis re-versions its evaluations in place and its records carry no version. The index went v4.0 → v4.1 (2026-06-18) → v4.2 (09-04) → v4.3 (09-08) → v5.0 (10-28) → v5.1 (December 2026: FrontierPhysics for CritPt v2 Hard, AutomationBench-AA 1.5, GDP.pdf v1.1) in this table, each time on new components, and Omniscience to v1.1 on 10-27; the last two re-scored only the models AA re-ran, leaving 38 index values on v5.0 beside 133 on v4.x. AutomationBench-AA 1.5 itself is not stored: `automation_bench_aa` keeps its 1.0.x values, since the model pages' renamed field now carries 1.5 numbers AA calls not directly comparable. Every version is now a column of its own, restored by replaying llm.json's git history at the dates the values switched (v4.0 46 models, v4.1 132, v4.2 132, v4.3 169, v5.0 39). AA's Coding Index, which AA stopped serving, comes back the same way (v4.0 49, v4.1 72), and its six domain indexes — Finance & Accounting, Strategy & Ops, Legal, Healthcare & Medical, Engineering, Economics — are columns too (`aa_finance_index` and siblings), unversioned because AA states no version for them. `update.py` writes a versioned AA column only while AA states its version (`AA_VERSION_GATES`: the index from the API envelope, Omniscience, GDPval-AA, AA-LCR, AA-Briefcase, Terminal-Bench-Science, CritPt v2 (`critpt_2_0` and `critpt_hard_2_0`) and FrontierCode 1.1 from their evaluation pages' titles); see [Detecting silent version switches](#detecting-silent-version-switches). The Coding Agent Index starts at v2.1 (`aa_coding_agent_index_2_1`, FrontierCode-AA 2.0 + Terminal-Bench 4.1 + SWE-Atlas-QnA-AA); v2.0 was never stored, and `fetch_aa_coding_agents.py` writes the column only while the coding-agents page names v2.1. |
 
 A benchmark that keeps only its current revision as a column still spells that
 column the same way — `terminal_bench_4_0`, `cyberbench_1_1` — because the
@@ -1807,7 +1808,8 @@ instead of a single slug:
 `update.py` reads every slug in the list and merges their evaluations per
 benchmark: the first slug decides every value it measured, later ones only fill
 the gaps it leaves. The model's own slug leads unless the list places it
-somewhere else. The extra slugs are an ingestion detail — they never reach
+somewhere else, or another row's entry claims it (see [When Artificial Analysis
+moves a slug to another checkpoint](#when-artificial-analysis-moves-a-slug-to-another-checkpoint)). The extra slugs are an ingestion detail — they never reach
 `llm.json`, `llm.html` or `llm-cli`, and `check_new.py` does not offer them as
 new models.
 
@@ -1893,6 +1895,63 @@ fails if `gpqa_diamond` comes back or a type is added or renamed.
 AA reports an untested benchmark as null. A `0` is a measurement — CritPt and
 ZeroBench floors are real — and is written like any other score, so a
 fill-only self-report cannot take its cell.
+
+### When Artificial Analysis moves a slug to another checkpoint
+
+AA reuses slugs. When a model gets a dated re-release, AA sometimes gives the
+new checkpoint a slug of its own (`deepseek-v4-1-flash-1017`), and sometimes
+moves the *bare* slug onto it and parks the old checkpoint under a dated one:
+on 2026-12-14 `deepseek-v4-1-flash` went from the 0910 release to the 1214 one,
+and the original became `deepseek-v4-1-flash-0910`. Ling 3.1 Flash did the same
+(`ling-3-1-flash` became the 1019 checkpoint, the original `ling-3-1-flash-1001`,
+and the `ling-3-1-flash-1019` slug the 1019 row read went away). Nothing in the
+slug changes, so the row named after it silently took the newer checkpoint's
+scores, and the row added for the newer checkpoint got none.
+
+What does change is the name AA gives the slug: "DeepSeek V4.1 Flash 1214
+(Max)" in the API listing, "DeepSeek V4.1 Flash 1214 - Intelligence, …" as the
+model page's title, and "DeepSeek V4.1 Flash 1214" as the release on the page's
+own record. `_aa_checkpoints.py` reads the four-digit checkpoint tag off that
+name and compares it with the row's (the row name's trailing `-MMDD`, else its
+Hugging Face repo's). A row is flagged when:
+
+- it carries a tag and reads an AA slug named with a different one;
+- it carries none and reads an AA slug whose tag another row of the same family
+  carries (`deepseek-v4-1-flash` reading "… 1214" beside a
+  `deepseek-v4-1-flash-1214` row);
+- it carries a tag, reads nothing, and AA lists that checkpoint under some slug
+  of the family.
+
+A row without a tag and without tagged siblings is a deliberate fold
+(`deepseek-v4-pro` follows the 0813 checkpoint) and is left alone. A flagged
+row is pointed at the highest-effort run of its own checkpoint's slugs; one
+with no such slug, or whose target another row keeps reading, is only reported.
+Rows a reviewer marked `__unmappable__` (or closed) are not touched.
+
+`update.py` runs the check on every refresh, twice:
+
+1. **Before reading anything**, against the listing (`--list-models -o json`
+   now carries AA's name for each slug). Fixes are written to
+   `model-name-mapping-llm-to-artificialanalysis.json` -- even in collect mode,
+   since nobody is asked anything -- and the slugs are resolved again, so the
+   same run reads the right pages. The workflow's mapping log records the
+   change as `auto`. A dry run fixes a scratch copy instead.
+2. **After reading the pages**, against what each page says it is
+   (`page_identity` on the AA record: its record name, else its title). Where
+   the page states another checkpoint than the listing, the page wins: a row
+   that then reads another checkpoint gets no AA scores this run, and its
+   mapping is fixed for the next.
+
+`resolve_aa_slugs()` no longer reads a row's own name off AA when another row's
+entry claims that slug, so once `deepseek-v4-1-flash-1214` maps to
+`deepseek-v4-1-flash`, the `deepseek-v4-1-flash` row stops reading it -- by
+default and ahead of its own entry alike. Scores a row read from a page it no
+longer reads are cleared on the next refresh (`drop_other_variant_score`).
+
+`./audit_aa_checkpoints.py` runs the same check by hand against the committed
+`_aa/models.json` (no key; `--pages` also reads the model pages, `-w` writes
+the fixes), and `test_aa_checkpoints.py` fails if the committed mapping leaves
+any row on another checkpoint.
 
 ### A hand-added model meets Artificial Analysis
 
