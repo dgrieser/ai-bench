@@ -14,20 +14,6 @@
       "weights_from": "source"
     },
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-14 - DeepSeek - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "question": "Add newly released model 'deepseek-v4-1-flash-1214-high' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
-      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "subject": "deepseek-v4-1-flash-1214-high",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
-    },
-    {
       "candidates": [
         {
           "confidence": "weak",
