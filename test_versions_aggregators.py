@@ -54,8 +54,11 @@ HERE = Path(__file__).resolve().parent
 # The latest entry in AA's Intelligence Index Version History that this
 # repository has caught up with. 5.0.1 regraded CritPt v2 in place and 5.0.2
 # moved Terminal-Bench 4.0 -> 4.1 and regraded FrontierCode-AA 2.0, all under
-# the 5.0 the gate holds. Bump it once a new patch's regrades are dealt with.
-AA_INDEX_CHANGELOG_LATEST = "5.0.2"
+# the 5.0 the gate held. 5.1 (December 2026) is a new index -- FrontierPhysics
+# for CritPt v2 Hard, AutomationBench-AA 1.5, GDP.pdf v1.1 -- with a column of
+# its own, aa_intelligence_index_5_1; AutomationBench-AA 1.5 is no longer read
+# into the 1.0 column. Bump it once a new patch's regrades are dealt with.
+AA_INDEX_CHANGELOG_LATEST = "5.1"
 AA_METHODOLOGY_URL = "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
 
 # "<strong>Version 5.0.2</strong></p><p ...>November 2026 to current</p>"
@@ -149,12 +152,12 @@ class TestArtificialAnalysis(Live):
         return entries
 
     def test_current_intelligence_index_version_is_the_gated_one(self):
-        """update.py writes aa_intelligence_index_5_0 only while
+        """update.py writes aa_intelligence_index_5_1 only while
         version_label(the API envelope's intelligence_index_version) equals
-        AA_VERSION_GATES["intelligence_index"] ("5.0"). The methodology page's
+        AA_VERSION_GATES["intelligence_index"] ("5.1"). The methodology page's
         Version History marks AA's current version "... to current". A patch
-        (5.0.2) is a regrade within the version the column is named for and is
-        the next test's business; a new major.minor (5.1, 6.0) is a new index
+        (5.1.1) is a regrade within the version the column is named for and is
+        the next test's business; a new major.minor (5.2, 6.0) is a new index
         that needs a column of its own. On failure: add the
         aa_intelligence_index_X_Y column, move SCORE_MAPPINGS and the gate to
         it, archive the old column as it stands."""

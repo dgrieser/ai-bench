@@ -445,9 +445,11 @@ MODEL_PAGE = (
     '"itBenchSre":null,"tau2":null,"tauBanking":0.612371134020619,'
     '"terminalbenchHard":null,'
     '"terminalBench21":0.891385767790262,"terminalBench40":0.48989898989899,'
-    '"frontierCode":0.521731,"frontierCode20":0.464359595959596,'
+    '"frontiercode":0.521731,"frontiercode20":0.464359595959596,'
     '"terminalBenchScience":0.59047619047619,'
     '"critpt":0.317,"critptAgentic":0.777,"critptAgenticHard":0.61,'
+    '"frontierphysics":0.030965391925190332,"gdpPdfAllPass":0.388,'
+    '"automationbenchPartialScore":0.7577336123026779,'
     '"scicode":0.563657407407407,"lcr":0.743333333333333,'
     '"hle":0.548656163113994,"gpqa":0.912121212121212}}'
 )
@@ -499,7 +501,7 @@ class TestFrontierCodeAndTerminalBenchScienceOnTheModelPages(unittest.TestCase):
         self.assertAlmostEqual(metrics["terminalbench_science"], 0.59047619047619)
 
     def test_the_1_1_and_2_0_fields_stay_apart(self) -> None:
-        # "frontierCode" (AA's 1.1 Main run) sits right before "frontierCode20";
+        # "frontiercode" (AA's 1.1 Main run) sits right before "frontiercode20";
         # a prefix match would read one for the other.
         metrics = self.metrics()
         self.assertAlmostEqual(metrics["frontiercode_1_1"], 0.521731)
@@ -512,6 +514,58 @@ class TestFrontierCodeAndTerminalBenchScienceOnTheModelPages(unittest.TestCase):
             aa._enrich_structured_metrics([model])
         self.assertAlmostEqual(model["evaluations"]["frontiercode_2_0"], 0.464359595959596)
         self.assertAlmostEqual(model["evaluations"]["terminalbench_science"], 0.59047619047619)
+
+
+class TestIntelligenceIndex51EvaluationsOnTheModelPages(unittest.TestCase):
+    """The three evaluations AA's Intelligence Index v5.1 brought in (December
+    2026), each read off the model page into a column of its own."""
+
+    def metrics(self) -> dict:
+        return aa._parse_metrics_block(aa._normalize_page_text(MODEL_PAGE), "claude-opus-5")
+
+    def test_read_under_the_names_the_page_uses(self) -> None:
+        metrics = self.metrics()
+        self.assertAlmostEqual(metrics["automation_bench_1_5_partial_score"], 0.7577336123026779)
+        self.assertAlmostEqual(metrics["frontierphysics"], 0.030965391925190332)
+        self.assertAlmostEqual(metrics["gdp_pdf_all_pass"], 0.388)
+        # The 1.0.x key is gone from the pages; 1.5 must never land under it.
+        self.assertNotIn("automation_bench_partial_score", metrics)
+
+    def test_each_lands_in_its_own_column_behind_its_gate(self) -> None:
+        import update
+
+        model = {"slug": "claude-opus-5"}
+        with mock.patch.object(aa, "_fetch_page_metrics", return_value=self.metrics()):
+            aa._enrich_structured_metrics([model])
+
+        def run(stated):
+            doc = {"benchmarks": {}, "models": [{"name": "m", "scores": {}, "scores_updated": {},
+                                                 "scores_source": {}}]}
+            by_slug = {"m": dict(model, slug="m")}
+            with mock.patch.dict(update.AA_STATED_VERSIONS, stated, clear=True), \
+                    mock.patch.object(update._fetch_warnings, "record"):
+                update.update_scores(doc, by_slug)
+            return doc["models"][0]["scores"]
+
+        scores = run({"automationbench": "1.5", "gdp_pdf": "1.1"})
+        self.assertEqual(scores.get("automation_bench_aa_1_5"), 75.8)
+        self.assertEqual(scores.get("gdp_pdf_1_1"), 38.8)
+        self.assertEqual(scores.get("frontierphysics"), 3.1)
+        self.assertIsNone(scores.get("automation_bench_aa"))
+        # Another version stated, or none: the gated two are not written.
+        scores = run({"automationbench": "1.6", "gdp_pdf": None})
+        self.assertNotIn("automation_bench_aa_1_5", scores)
+        self.assertNotIn("gdp_pdf_1_1", scores)
+        self.assertEqual(scores.get("frontierphysics"), 3.1)
+
+    def test_the_evaluation_pages_state_their_versions(self) -> None:
+        import update
+
+        ab = ('AutomationBench-AA 1.0.6 -> 1.5: now runs 100 private tasks ... '
+              'AutomationBench-AA 1.5 ... AutomationBench-AA v1.5')
+        self.assertEqual(update.aa_page_version("automationbench", lambda url: ab), "1.5")
+        gp = ('"children":"GDP.pdf v1.1 Benchmark | Artificial Analysis"... GDP.pdf v1.0 -> v1.1')
+        self.assertEqual(update.aa_page_version("gdp_pdf", lambda url: gp), "1.1")
 
 
 class TestCritPtV2HardOnTheModelPages(unittest.TestCase):
@@ -1179,9 +1233,9 @@ class TestVersionGates(unittest.TestCase):
     def test_another_or_no_version_closes_them(self) -> None:
         import update
 
-        blocked = update.aa_blocked_columns({"intelligence_index": "5.1", "omniscience": None})
-        self.assertIn("aa_intelligence_index_5_0", blocked)
-        self.assertIn("version 5.1", blocked["aa_intelligence_index_5_0"])
+        blocked = update.aa_blocked_columns({"intelligence_index": "5.2", "omniscience": None})
+        self.assertIn("aa_intelligence_index_5_1", blocked)
+        self.assertIn("version 5.2", blocked["aa_intelligence_index_5_1"])
         for column in ("aa_omniscience_1_1", "aa_omniscience_accuracy_1_1",
                        "aa_omniscience_hallucination_1_1"):
             self.assertIn("stated no omniscience version", blocked[column])
@@ -1207,12 +1261,12 @@ class TestVersionGates(unittest.TestCase):
                                              "scores_source": {}}]}
         by_slug = {"m": {"slug": "m", "evaluations": {
             "artificial_analysis_intelligence_index": 61.2, "omniscience": 12.0}}}
-        stated = {"intelligence_index": "5.1", "omniscience": "1.1"}
+        stated = {"intelligence_index": "5.2", "omniscience": "1.1"}
         with mock.patch.dict(update.AA_STATED_VERSIONS, stated, clear=True), \
                 mock.patch.object(update._fetch_warnings, "record"):
             update.update_scores(doc, by_slug)
         scores = doc["models"][0]["scores"]
-        self.assertNotIn("aa_intelligence_index_5_0", scores)
+        self.assertNotIn("aa_intelligence_index_5_1", scores)
         self.assertEqual(scores.get("aa_omniscience_1_1"), 12.0)
 
 

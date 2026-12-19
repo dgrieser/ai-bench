@@ -14,6 +14,8 @@ from urllib.parse import urlparse
 import argcomplete
 import requests
 from tabulate import tabulate
+
+import _aa_checkpoints
 import yaml
 
 from _context import format_context_tokens, snap_context_tokens
@@ -697,12 +699,14 @@ _PAGE_FLOAT_FIELDS = [
     ("terminalBench21", "terminalbench_v2_1"),
     ("terminalbenchHard", "terminalbench_hard"),
     # AA's own runs of two outside boards, both on every model page since
-    # 2026-10. FrontierCode 2.0's field names its revision (frontierCode20);
-    # the bare "frontierCode" beside it is AA's 1.1 run on the 100-task Main
+    # 2026-10. FrontierCode 2.0's field names its revision (frontiercode20);
+    # the bare "frontiercode" beside it is AA's 1.1 run on the 100-task Main
     # set, and like Terminal-Bench-Science's it names no version, so update.py
-    # gates both on the version their evaluation pages state.
-    ("frontierCode", "frontiercode_1_1"),
-    ("frontierCode20", "frontiercode_2_0"),
+    # gates both on the version their evaluation pages state. Spelled
+    # "frontierCode"/"frontierCode20" until December 2026, when the payload
+    # lower-cased both.
+    ("frontiercode", "frontiercode_1_1"),
+    ("frontiercode20", "frontiercode_2_0"),
     # CritPt v2's hard subset (40 of the 70 challenges, with a code-execution
     # tool), the Intelligence Index v5.0 component. The bare "critpt" is v1.
     # The full-set "critptAgentic" is not on the model pages; it is read off
@@ -729,7 +733,23 @@ _PAGE_FLOAT_FIELDS = [
     # the payload flattened it onto the record itself.
     ("omniscienceAccuracy", "omniscience_accuracy"),
     ("omniscienceHallucinationRate", "omniscience_hallucination_rate"),
-    ("automationBenchPartialScore", "automation_bench_partial_score"),
+    # AutomationBench-AA 1.5. The 1.0.x field, "automationBenchPartialScore"
+    # (657 tasks run once), fed automation_bench_aa; with Intelligence Index
+    # v5.1 (December 2026) AA moved the evaluation to 1.5 -- 100 private tasks
+    # run three times, "not directly comparable" in AA's own words -- and the
+    # field came back lower-cased, carrying the 1.5 numbers. So it gets a key
+    # of its own: update.py files it under automation_bench_aa_1_5, gated on
+    # the 1.5 the evaluation page states, and the 1.0 column keeps what it holds.
+    ("automationbenchPartialScore", "automation_bench_1_5_partial_score"),
+    # The two other evaluations Intelligence Index v5.1 brought in, December
+    # 2026. FrontierPhysics (BenchFlow's agentic physics-research tasks,
+    # scored by verifier and reviewer rubric) took CritPt v2 Hard's 10% in
+    # Science; its field names no version and AA states none. GDP.pdf v1.1's
+    # headline is All-pass, the share of attempts that pass every criterion;
+    # the field names no version either, so update.py gates it on the "GDP.pdf
+    # v1.1" its evaluation page's title states.
+    ("frontierphysics", "frontierphysics"),
+    ("gdpPdfAllPass", "gdp_pdf_all_pass"),
     ("enterpriseOpsGym", "enterprise_ops_gym"),
     ("intelligenceIndex", "intelligence_index"),
     ("livecodebench", "livecodebench"),
@@ -834,6 +854,34 @@ def _parse_metrics_block(text: str, slug: str):
                     result[result_key] = caster(float(val))
 
     return result
+
+
+def _parse_page_identity(text: str, slug: str) -> dict:
+    """What the page says it is: its title's model name, and its own record's
+    name and release.
+
+    AA moves slugs between checkpoints (the page for ``deepseek-v4-1-flash``
+    turned from the 0910 release into the 1214 one overnight) and these are the
+    only places the page names the checkpoint it serves today: "DeepSeek V4.1
+    Flash 1214" in the title and as the record's release, "DeepSeek V4.1 Flash
+    1214 (Max)" as the record's name. update.py checks them against the row
+    reading the page (_aa_checkpoints). Empty where the page states none.
+    """
+    normalized = _normalize_page_text(text)
+    identity = {}
+    title = _aa_checkpoints.page_title_name(normalized)
+    if title:
+        identity["title"] = title
+    start = _current_model_start(normalized, slug)
+    if start != -1:
+        record = normalized[start : start + _RECORD_HEADER_MAX]
+        m = re.search(r'"slug":"' + re.escape(slug) + r'","name":' + _JSON_STRING, record)
+        if m:
+            identity["name"] = m.group(1)
+        m = re.search(r'"release":\{"slug":' + _JSON_STRING + r',"name":' + _JSON_STRING, record)
+        if m:
+            identity["release_slug"], identity["release"] = m.group(1), m.group(2)
+    return identity
 
 
 def _fetch_page_text(slug: str):
@@ -972,6 +1020,7 @@ def _fetch_page_metrics(slug: str, creator_name: str = ""):
     result["hugging_face_url"] = _parse_hugging_face_url(text)
     result["license"] = _parse_license(text, slug)
     result["creator"] = _parse_creator(text, creator_name, slug)
+    result["page_identity"] = _parse_page_identity(text, slug)
     metrics = _parse_metrics_block(text, slug)
     result.update(metrics)
     result["page_read"] = bool(metrics)
@@ -985,8 +1034,16 @@ def _fetch_page_metrics(slug: str, creator_name: str = ""):
 # Slugs --audit-page-fields reads when none are named. A handful of frontier
 # models from different creators, because AA runs a new evaluation on those
 # first: a field absent from every one of them is absent from the schema, not
-# merely unrun on the model that happened to be checked.
-AUDIT_SLUGS = ("claude-opus-5", "gpt-6-astra", "gemini-3-8-flash", "glm-5-3", "kimi-k3")
+# merely unrun on the model that happened to be checked. Current and earlier
+# frontier models alike, and the first two from both eras (test_versions_
+# aggregators reads only those): AA runs a new evaluation on current models
+# and retires old ones from them -- Intelligence Index v5.1's AutomationBench-AA
+# 1.5 and GDP.pdf v1.1 are on Fable 5.2 and not on Opus 5, EnterpriseOps-Gym
+# the other way round.
+AUDIT_SLUGS = (
+    "claude-fable-5-2", "claude-opus-5", "gpt-6-3-astra", "gpt-6-astra",
+    "gemini-3-8-flash", "glm-5-3", "kimi-k3",
+)
 # Structural and non-benchmark keys in the block: cost and token breakdowns,
 # per-prompt-type latencies, pricing, and the identity fields. The object
 # blocks' own sub-keys are not listed here -- they are derived from
@@ -1169,7 +1226,6 @@ _PAGE_EVALS = [
     "critpt_agentic_hard",
     "apex_agents",
     "harvey_lab",
-    "automation_bench_partial_score",
     "enterprise_ops_gym",
     "tau2",
     "tau_banking",
@@ -1187,6 +1243,9 @@ _PAGE_EVALS = [
     "livecodebench",
     "scicode",
     "aime_25",
+    "automation_bench_1_5_partial_score",
+    "frontierphysics",
+    "gdp_pdf_all_pass",
 ]
 
 _PAGE_META_KEYS = [
@@ -1283,6 +1342,8 @@ def _enrich_structured_metrics(models):
 
         m["evaluations"] = evals
         m["page_read"] = bool(page_metrics.get("page_read"))
+        if page_metrics.get("page_identity"):
+            m["page_identity"] = page_metrics["page_identity"]
 
         for key in _PAGE_META_KEYS:
             if m.get(key) is None:
@@ -1627,6 +1688,12 @@ def main():
         return _write_published_models(models, args.publish_models)
 
     if args.list_models:
+        if args.output == "json":
+            # The listing with what each slug is today -- AA's name and release
+            # date -- which update.py checks the mapping against before it
+            # reads anything (_aa_checkpoints).
+            print(json.dumps(_published_models(models)["models"], ensure_ascii=False))
+            return 0
         for m in models:
             slug = m.get("slug")
             if slug:

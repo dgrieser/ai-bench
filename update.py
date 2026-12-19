@@ -147,7 +147,13 @@ from _llmstats_mapping import (
     load_llmstats_to_slug_mapping,
     load_llmstats_benchmark_to_key_mapping,
 )
-from _artificialanalysis_mapping import load_llm_to_aa_slugs
+from _artificialanalysis_mapping import (
+    apply_checkpoint_fixes,
+    load_llm_to_aa_slugs,
+    load_raw_llm_to_aa,
+)
+from _openness import PENDING, SENTINELS
+import _aa_checkpoints
 
 AA_SCRIPT = Path(__file__).resolve().with_name("artificialanalysis.py")
 AA_CODING_AGENTS_SCRIPT = Path(__file__).resolve().with_name("fetch_aa_coding_agents.py")
@@ -326,7 +332,19 @@ SCORE_MAPPINGS: dict[str, tuple[tuple[str, ...], Callable[[Any], Any]]] = {
     # v4.3 (2026-09-07): Zapier's business-workflow benchmark on AA's held-out
     # set, scored with partial credit. Not Zapier's own pass rate, which labs
     # quote under the bare name "AutomationBench" on a different scale.
+    # AutomationBench-AA 1.0.x only. AA moved the evaluation to 1.5 in place
+    # (December 2026, "not directly comparable"), and the model pages no longer
+    # carry the 1.0 field, so nothing feeds this any more: the column keeps the
+    # 1.0.x values it holds (see artificialanalysis._PAGE_FLOAT_FIELDS).
     "automation_bench_aa": (("automation_bench_partial_score",), to_percent),
+    # ... and 1.5 (100 private tasks, three runs each) in a column of its own,
+    # gated on the version the evaluation page states.
+    "automation_bench_aa_1_5": (("automation_bench_1_5_partial_score",), to_percent),
+    # The other two evaluations Intelligence Index v5.1 brought in (December
+    # 2026), off the model pages. FrontierPhysics states no version; GDP.pdf's
+    # All-pass is gated on the v1.1 its evaluation page's title names.
+    "frontierphysics": (("frontierphysics",), to_percent),
+    "gdp_pdf_1_1": (("gdp_pdf_all_pass",), to_percent),
     # AA's independent ITBench implementation; the page reports the SRE track.
     "itbench_aa": (("it_bench_sre",), to_percent),
     "gdpval_aa": (("gdpval",), to_index),
@@ -362,9 +380,10 @@ SCORE_MAPPINGS: dict[str, tuple[tuple[str, ...], Callable[[Any], Any]]] = {
     "scicode": (("scicode",), to_percent),
     "hle": (("hle",), to_percent),
     # The index is re-versioned in place as well (v4.3 on 2026-09-07, v5.0 on
-    # 2026-10-27, each on new components); the API envelope states which
-    # version it serves, and only the matching column is written.
-    "aa_intelligence_index_5_0": (("artificial_analysis_intelligence_index",), lambda v: v),
+    # 2026-10-27, v5.1 in December 2026, each on new components); the API
+    # envelope states which version it serves, and only the matching column is
+    # written. aa_intelligence_index_5_0 is archived as it stands.
+    "aa_intelligence_index_5_1": (("artificial_analysis_intelligence_index",), lambda v: v),
     # AA's six domain indexes, published per model beside the Intelligence
     # Index on its own scale. AA states no version for them, so no gate holds
     # them; a re-versioning shows up in _switch_detector's report instead.
@@ -692,7 +711,9 @@ def unique_names(models: list[dict[str, Any]]) -> list[str]:
 
 
 def build_list_models_cmd(aa_script: Path) -> list[str]:
-    return [sys.executable, str(aa_script), "--list-models"]
+    # JSON, so the listing carries what each slug is today (AA's name for it),
+    # which check_aa_checkpoints() needs before anything is read.
+    return [sys.executable, str(aa_script), "--list-models", "-o", "json"]
 
 
 def build_fetch_data_cmd(aa_script: Path, slugs: list[str]) -> list[str]:
@@ -828,12 +849,39 @@ def run_fetch(cmd: list[str], label: str | None = None) -> subprocess.CompletedP
         print(f"  {name}: {time.monotonic() - started:.1f}s", file=sys.stderr)
 
 
+# AA slug -> the name AA lists it under this run, filled by
+# fetch_available_slugs(). Empty until then, or when the listing came as bare
+# slugs; load_aa_model_names() (yesterday's published list) stands in.
+AA_LISTED_NAMES: dict[str, str] = {}
+
+
+def parse_model_listing(stdout: str) -> tuple[set[str], dict[str, str]]:
+    """(slugs, slug -> name) out of ``--list-models``, JSON or one slug a line."""
+    text = stdout.strip()
+    if text.startswith("["):
+        slugs: set[str] = set()
+        names: dict[str, str] = {}
+        for entry in json.loads(text):
+            if not isinstance(entry, dict):
+                continue
+            slug, name = entry.get("slug"), entry.get("name")
+            if isinstance(slug, str) and slug:
+                slugs.add(slug)
+                if isinstance(name, str) and name:
+                    names[slug] = name
+        return slugs, names
+    return {line.strip() for line in text.splitlines() if line.strip()}, {}
+
+
 def fetch_available_slugs(aa_script: Path) -> set[str]:
     cmd = build_list_models_cmd(aa_script)
     proc = run_fetch(cmd, "artificialanalysis.py --list-models")
     if proc.returncode != 0:
         raise RuntimeError(f"artificialanalysis.py --list-models failed ({proc.returncode}): {proc.stderr.strip()}")
-    return {line.strip() for line in proc.stdout.splitlines() if line.strip()}
+    slugs, names = parse_model_listing(proc.stdout)
+    AA_LISTED_NAMES.clear()
+    AA_LISTED_NAMES.update(names)
+    return slugs
 
 
 # Columns AA re-versions in place, and how this run learns which version AA is
@@ -848,7 +896,7 @@ def fetch_available_slugs(aa_script: Path) -> set[str]:
 # own, and the old one is archived as it stands.
 AA_VERSION_GATES: dict[str, tuple[str, tuple[str, ...]]] = {
     # gate name -> (the version the columns hold, the columns)
-    "intelligence_index": ("5.0", ("aa_intelligence_index_5_0",)),
+    "intelligence_index": ("5.1", ("aa_intelligence_index_5_1",)),
     "omniscience": ("1.1", (
         "aa_omniscience_1_1", "aa_omniscience_accuracy_1_1", "aa_omniscience_hallucination_1_1",
     )),
@@ -865,6 +913,10 @@ AA_VERSION_GATES: dict[str, tuple[str, tuple[str, ...]]] = {
     "terminal_bench_science": ("0.1", ("terminal_bench_science_0_1",)),
     "critpt": ("2.0", ("critpt_2_0", "critpt_hard_2_0")),
     "frontiercode": ("1.1", ("frontiercode_1_1",)),
+    # Both moved in place with Intelligence Index v5.1 (December 2026), and the
+    # model pages' fields name neither version.
+    "automationbench": ("1.5", ("automation_bench_aa_1_5",)),
+    "gdp_pdf": ("1.1", ("gdp_pdf_1_1",)),
 }
 # Gates read off an evaluation page's text rather than the API: gate name ->
 # (the page, the pattern its version label follows).
@@ -901,6 +953,18 @@ AA_PAGE_VERSIONS: dict[str, tuple[str, re.Pattern[str]]] = {
     "frontiercode": (
         "https://artificialanalysis.ai/evaluations/frontiercode",
         re.compile(r"FrontierCode (\d+\.\d+) Benchmark \| Artificial Analysis"),
+    ),
+    # The title names no version; the methodology and changelog do, "1.5"
+    # most often (the "1.0.6 -> 1.5" changelog line cites the old one once).
+    "automationbench": (
+        "https://artificialanalysis.ai/evaluations/automationbench-aa",
+        re.compile(r"AutomationBench-AA v?(\d+\.\d+(?:\.\d+)?)(?![\d.])"),
+    ),
+    # The title: "GDP.pdf v1.1 Benchmark | Artificial Analysis". The changelog
+    # text names v1.0 too.
+    "gdp_pdf": (
+        "https://artificialanalysis.ai/evaluations/gdp-pdf",
+        re.compile(r"GDP\.pdf v(\d+\.\d+) Benchmark \| Artificial Analysis"),
     ),
 }
 AA_OMNISCIENCE_URL = AA_PAGE_VERSIONS["omniscience"][0]
@@ -1089,24 +1153,122 @@ def resolve_aa_slugs(
 
     A model without an entry reads its own slug, or -- when AA also runs it
     another way -- whichever run pick_aa_variant() chooses.
+
+    Except where another row's entry claims that slug: AA moves a bare slug
+    onto a model's newest checkpoint (``deepseek-v4-1-flash`` became the 1214
+    release), and the row for that checkpoint is then mapped onto it. The row
+    that shares the slug's name is another checkpoint and must not read it as
+    well -- not by default, and not ahead of its own entry.
     """
     llm_to_aa = load_llm_to_aa_slugs(mapping_path)
-    claimed = set(slugs)
+    taken = {
+        aa_slug for name, aa_slugs in llm_to_aa.items() for aa_slug in aa_slugs
+    }
+
+    def claimed_elsewhere(slug: str) -> bool:
+        return slug in taken and slug not in llm_to_aa.get(slug, [])
+
+    claimed = set(slugs) | taken
     names = aa_names or {}
     resolved: dict[str, list[str]] = {}
     for slug in slugs:
         if slug not in llm_to_aa:
-            if slug in available_slugs:
-                resolved[slug] = [pick_aa_variant(slug, available_slugs, claimed, names)]
+            if slug in available_slugs and not claimed_elsewhere(slug):
+                resolved[slug] = [pick_aa_variant(slug, available_slugs, claimed - {slug}, names)]
             continue
         candidates = [
             mapped for mapped in llm_to_aa[slug] if mapped in available_slugs
         ]
-        if slug in available_slugs and slug not in candidates:
+        if slug in available_slugs and slug not in candidates and not claimed_elsewhere(slug):
             candidates.insert(0, slug)
         if candidates:
             resolved[slug] = candidates
     return resolved
+
+
+def settled_by_hand(mapping_path: Path) -> set[str]:
+    """Rows a reviewer marked rather than mapped (``__unmappable__``, closed
+    weights): the checkpoint check leaves them alone. A parked ``__pending__``
+    is not a decision."""
+    return {
+        name
+        for name, value in load_raw_llm_to_aa(mapping_path).items()
+        if any(v in SENTINELS and v != PENDING for v in ([value] if isinstance(value, str) else value))
+    }
+
+
+def check_aa_checkpoints(
+    doc: dict[str, Any],
+    resolved: dict[str, list[str]],
+    aa_names: dict[str, str],
+    mapping_path: Path,
+    *,
+    write: bool = True,
+) -> list[_aa_checkpoints.Finding]:
+    """Rows reading another checkpoint than their own; fixed in the mapping.
+
+    AA moves slugs between checkpoints without notice -- the bare
+    ``deepseek-v4-1-flash`` turned from the 0910 release into the 1214 one --
+    and only the name AA gives the slug says so. _aa_checkpoints compares that
+    name with each row, and every finding it can resolve is written to the
+    mapping, so the caller resolves again and reads the right slugs this run.
+    """
+    findings = _aa_checkpoints.audit(
+        doc.get("models", []),
+        {row: slugs[0] for row, slugs in resolved.items() if slugs},
+        aa_names,
+        skip=settled_by_hand(mapping_path),
+        effort=aa_name_effort,
+    )
+    fixes = {f.row: f.target for f in findings if f.fixable}
+    for finding in findings:
+        print(f"  AA checkpoint: {finding.describe()}", file=sys.stderr)
+    if fixes and write:
+        for row, (old, new) in apply_checkpoint_fixes(fixes, mapping_path).items():
+            print(f"  AA checkpoint: mapped {row} -> {new} (was {old})", file=sys.stderr)
+    return findings
+
+
+def verify_aa_pages(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    resolved: dict[str, list[str]],
+    aa_names: dict[str, str],
+    mapping_path: Path,
+) -> set[str]:
+    """Hold back the rows whose model page states another checkpoint.
+
+    The listing can lag the page: AA has served a page that already names the
+    new checkpoint while the API still lists the slug under the old name. The
+    page is what the scores are read from, so what it says it is -- its record's
+    name, else its title -- overrides the listing here. A row that then reads
+    another checkpoint gets no AA scores this run, and its mapping is fixed for
+    the next one. Returns the rows held back.
+    """
+    stated = dict(aa_names)
+    for row, record in by_slug.items():
+        lead = (resolved.get(row) or [None])[0]
+        identity = record.get("page_identity") or {}
+        says = identity.get("name") or identity.get("title")
+        if not lead or record.get("slug") != lead or not isinstance(says, str):
+            continue
+        listed = aa_names.get(lead)
+        if _aa_checkpoints.name_tag(says) != _aa_checkpoints.name_tag(listed):
+            print(
+                f"  AA checkpoint: the page for {lead} states {says!r}, the listing {listed!r}",
+                file=sys.stderr,
+            )
+        stated[lead] = says
+    if stated == aa_names:
+        return set()
+    held = {
+        f.row for f in check_aa_checkpoints(doc, resolved, stated, mapping_path)
+        if f.lead is not None and f.row in by_slug
+    }
+    for row in sorted(held):
+        by_slug.pop(row, None)
+        print(f"  AA checkpoint: {row} gets no AA scores this run", file=sys.stderr)
+    return held
 
 
 def aa_value_missing(value: Any) -> bool:
@@ -4428,10 +4590,28 @@ def main() -> int:
             fetch_failures.append(f"artificialanalysis: {exc}".splitlines()[0])
             _fetch_warnings.record("update.py", str(exc), source="artificialanalysis")
             print(f"error: artificialanalysis failed and is skipped this run:\n{exc}", file=sys.stderr)
-    if aa_ok:
-        aa_slug_by_model = resolve_aa_slugs(
-            slugs, available_slugs, aa_model_mapping_path, load_aa_model_names()
+    # The mapping the AA slugs are resolved from. The checkpoint check below
+    # rewrites it; a dry run does that to a scratch copy, so the run reads what
+    # a written one would and the file stays as it was.
+    aa_resolve_path = aa_model_mapping_path
+    if aa_ok and not args.write:
+        scratch = tempfile.NamedTemporaryFile(
+            "w", suffix=".json", prefix="aa-mapping-", delete=False, encoding="utf-8"
         )
+        scratch.write(aa_model_mapping_path.read_text(encoding="utf-8") if aa_model_mapping_path.exists() else "{}")
+        scratch.close()
+        aa_resolve_path = Path(scratch.name)
+    if aa_ok:
+        aa_names = {**load_aa_model_names(), **AA_LISTED_NAMES}
+        aa_slug_by_model = resolve_aa_slugs(
+            slugs, available_slugs, aa_resolve_path, aa_names
+        )
+        if not args.fill_source_urls and any(
+            f.fixable for f in check_aa_checkpoints(doc, aa_slug_by_model, aa_names, aa_resolve_path)
+        ):
+            aa_slug_by_model = resolve_aa_slugs(
+                slugs, available_slugs, aa_resolve_path, aa_names
+            )
         existing_slugs = list(
             dict.fromkeys(
                 aa_slug
@@ -4449,6 +4629,10 @@ def main() -> int:
             records = [by_aa_slug[aa_slug] for aa_slug in aa_slugs if aa_slug in by_aa_slug]
             if records:
                 by_slug[slug] = merge_aa_models(records)
+        if not args.fill_source_urls:
+            verify_aa_pages(doc, by_slug, aa_slug_by_model, aa_names, aa_resolve_path)
+        if aa_resolve_path != aa_model_mapping_path:
+            aa_resolve_path.unlink(missing_ok=True)
         matched, aa_updated, seen_eval_keys, aa_changes = source_update(
             failed_sources, (0, 0, set(), []),
             "update_scores",

@@ -201,3 +201,37 @@ def add_ignored_aa_suggestions(
     ignored = load_ignored_aa_suggestions(path)
     ignored.setdefault(llm_name, set()).update(slugs)
     write_ignored_aa_suggestions(ignored, path)
+
+
+def apply_checkpoint_fixes(
+    fixes: dict[str, str], path: Path = AA_MODEL_MAPPING
+) -> dict[str, tuple[Any, str]]:
+    """Point each row at the AA slug of its own checkpoint: row -> slug.
+
+    Written even in collect mode, unlike an answer: nobody is asked anything.
+    AA moved a slug onto another checkpoint, and _aa_checkpoints read off AA's
+    own names which slug is the row's checkpoint now. Holding that back until
+    someone answers would leave the row collecting another model's scores in
+    the meantime, which is the silent failure this exists to stop. The refresh
+    workflow's mapping log records the change (--by auto), so it is visible.
+
+    A single-slug entry is replaced; in a multi-slug entry the new slug takes
+    the lead and the old lead is dropped, since it is the other checkpoint.
+    Returns row -> (old value, new slug) for what changed.
+    """
+    mapping = _load_raw_mapping(path)
+    changed: dict[str, tuple[Any, str]] = {}
+    for row, slug in sorted(fixes.items()):
+        old = mapping.get(row)
+        existing = _slug_list(old)
+        if existing[:1] == [slug]:
+            continue
+        rest = [s for s in existing[1:] if s != slug and s not in SENTINELS]
+        mapping[row] = [slug, *rest] if rest else slug
+        changed[row] = (old, slug)
+    if changed:
+        path.write_text(
+            json.dumps(mapping, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+    return changed

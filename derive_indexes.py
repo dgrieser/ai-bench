@@ -505,7 +505,15 @@ INDEXES: list[IndexDef] = [
             # longer run for new models (none added since 2026-09-22 has it),
             # so it stays, at 0.5 below, as frozen coverage for the 96 it
             # scored.
-            ("automation_bench_aa", 1.0),
+            #
+            # 1.5 since 2026-12-19, in 1.0's place: Intelligence Index v5.1
+            # moved AutomationBench-AA to 1.5 (100 private tasks, three runs
+            # each, "not directly comparable" with 1.0.x) and the model pages
+            # carry only 1.5 now. 65 tracked models on 1.5, 63 of them on 1.0
+            # too, ranking them alike (0.95 Spearman), so a model on 1.0
+            # alone reaches it through REVISION_FALLBACKS. A 6.9-point head
+            # against 1.0's 9.0, 0.90 with this index.
+            ("automation_bench_aa_1_5", 1.0),
             # Level with the anchor, as in the coding group: 85 scored models,
             # 84 AA-run, with a live 7.5-point head on AA's own harness. 2.1, saturated, is coverage at 0.2.
             # 4.1 since 2026-11-27, in 4.0's place: see the coding group.
@@ -571,6 +579,15 @@ INDEXES: list[IndexDef] = [
             # scored over more tasks (0.99 Spearman), on 26 models with an
             # 83-point top, so it takes no slot of its own.
             ("critpt_hard_2_0", 0.7),
+            # FrontierPhysics, the agentic physics-research tasks that replaced
+            # CritPt v2 Hard in AA's Intelligence Index v5.1 (December 2026).
+            # 45 tracked models, 44 of them on CritPt v2 Hard too (0.92
+            # Spearman), an 11.3-point head but a median of 3.1: below the
+            # frontier nearly every open model sits on the floor, so it sorts
+            # the top and says little under it. 0.3 on that thin evidence,
+            # beside CritPt v2 Hard, which AA still reports for the models it
+            # runs; raise it, and lower CritPt v2 Hard, as AA re-runs the field.
+            ("frontierphysics", 0.3),
             # CritPt v1 (no tools), which AA no longer runs: 0.3 since
             # 2026-11-03, from 0.6, kept as frozen coverage for the 123 models
             # it scored that v2 has not -- the way Terminal-Bench 2.1 sits
@@ -1036,6 +1053,11 @@ REVISION_FALLBACKS: dict[str, str] = {
     # AA re-graded its 4.0 runs, so nearly every model sits on both and the
     # factor lands close to 1; it covers the few on 4.0 alone.
     "terminal_bench_4_1": "terminal_bench_4_0",
+    # AutomationBench-AA: 1.0.x (657 tasks, run once) onto 1.5 (100 private
+    # tasks, three runs). Not a re-grade but a new task set, which AA calls not
+    # directly comparable -- yet the 63 models on both rank alike (0.95
+    # Spearman at 2026-12-19), so a ratio carries the ~70 on 1.0 alone.
+    "automation_bench_aa_1_5": "automation_bench_aa",
     # APEX-Agents: 1.0's self-reports onto 1.1, Mercor's re-graded board (new
     # judge, re-audited tasks). A model on 1.0 alone -- most of the open
     # models that self-reported before 2026-09-08 -- keeps its evidence.
