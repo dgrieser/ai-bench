@@ -1,12 +1,4 @@
 {"entries": [
-{"at": "2026-08-13T21:30:36Z", "by": "proposal", "commit": "00472a3", "previous": null, "route": "update_frontiercode_mapping.py", "subject": "Gemini 3.7 Flash", "value": "__unmappable__"},
-{"at": "2026-08-13T21:30:36Z", "by": "proposal", "commit": "00472a3", "previous": null, "route": "update_llmstats_mapping.py", "subject": "deepseek-v4-pro-0813", "value": "deepseek-v4-pro"},
-{"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": null, "route": "update_deepswe_mapping.py", "subject": "gemini-3-5-flash[high]", "value": "__closed_weights__"},
-{"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": "qwen3-8-max", "route": "update_deepswe_mapping.py", "subject": "qwen3-8-max[xhigh]", "value": "qwen3-8-2-4t-a95b"},
-{"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": null, "route": "update_frontierswe_mapping.py", "subject": "GLM-5.3", "value": "glm-5-3"},
-{"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": null, "route": "update_frontierswe_mapping.py", "subject": "Grok 4.6", "value": "__closed_weights__"},
-{"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": null, "route": "update_llmstats_mapping.py", "subject": "gemini-3.7-flash", "value": "__closed_weights__"},
-{"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": null, "route": "update_llmstats_mapping.py", "subject": "mai-code-1.1-flash", "value": "__closed_weights__"},
 {"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": "qwen3-8-max", "route": "update_llmstats_mapping.py", "subject": "qwen3.8-max", "value": "qwen3-8-2-4t-a95b"},
 {"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": null, "route": "update_spheron_mapping.py", "subject": "Qwen/Qwen3.8-2.4T-A95B", "value": "qwen3-8-2-4t-a95b"},
 {"at": "2026-08-14T04:58:58Z", "by": "hand", "commit": "8aea251", "previous": "qwen3-8-max", "route": "update_spheron_mapping.py", "subject": "Qwen/Qwen3.8-max", "value": "qwen3-8-2-4t-a95b"},
@@ -3998,5 +3990,13 @@
 {"at": "2026-12-19T09:26:44Z", "by": "hand", "commit": "a9f4c41", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Terra 5.6", "value": "gpt-5-6-terra"},
 {"at": "2026-12-19T09:26:44Z", "by": "hand", "commit": "a9f4c41", "previous": "gpt-5-6-terra", "route": "update_swe_sweep_mapping.py", "subject": "Terra 5.6 (xhigh)", "value": null},
 {"at": "2026-12-19T09:26:44Z", "by": "hand", "commit": "a9f4c41", "previous": null, "route": "update_swe_sweep_mapping.py", "subject": "Terra 6.1", "value": "gpt-6-1-terra"},
-{"at": "2026-12-19T09:26:44Z", "by": "hand", "commit": "a9f4c41", "previous": "gpt-6-1-terra", "route": "update_swe_sweep_mapping.py", "subject": "Terra 6.1 (max)", "value": null}
+{"at": "2026-12-19T09:26:44Z", "by": "hand", "commit": "a9f4c41", "previous": "gpt-6-1-terra", "route": "update_swe_sweep_mapping.py", "subject": "Terra 6.1 (max)", "value": null},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_arc_prize_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "deepseek v4.1 flash 1214", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "mistral 5 flash", "value": "mistral-5-0-flash"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_arena_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "mistral 5 nano", "value": "mistral-5-0-nano"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_deepcve_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "deepseek-1214", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "Mistral 5 Flash Preview", "value": "mistral-5-0-flash"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "meta/muse-glimmer-1.5", "value": "muse-glimmer-1-5"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "~google/gemini-helium-latest", "value": "gemini-helium"},
+{"at": "2026-12-19T09:33:27Z", "by": "admin", "previous": null, "route": "update_swe_marathon_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471222274", "subject": "GPT-6.3 Astra", "value": "gpt-6-3-astra"}
 ]}
