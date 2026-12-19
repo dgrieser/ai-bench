@@ -9,7 +9,12 @@
       "reference": false,
       "released": null,
       "evidence": [],
-      "hints": [],
+      "hints": [
+        {
+          "kind": "queue",
+          "text": "arena asks about 'mistral 5 flash', with this entry as a candidate"
+        }
+      ],
       "watch": {
         "all": [
           {
@@ -557,6 +562,14 @@
       ],
       "queue": [
         {
+          "route": "update_arena_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 flash",
+          "if_previous": null,
+          "source_url": "https://arena.ai/leaderboard/agent",
+          "preview": false
+        },
+        {
           "route": "update_epoch_mapping.py",
           "route_kind": "mapping",
           "subject": "Mistral 5 Flash Preview",
@@ -587,6 +600,14 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-flash'"
+        },
+        {
+          "kind": "queue",
+          "text": "arena asks about 'mistral 5 flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "arena asks about 'mistral 5 nano', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -931,6 +952,22 @@
       ],
       "queue": [
         {
+          "route": "update_arena_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 flash",
+          "if_previous": null,
+          "source_url": "https://arena.ai/leaderboard/agent",
+          "preview": false
+        },
+        {
+          "route": "update_arena_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 nano",
+          "if_previous": null,
+          "source_url": "https://arena.ai/leaderboard/agent",
+          "preview": false
+        },
+        {
           "route": "update_epoch_mapping.py",
           "route_kind": "mapping",
           "subject": "Mistral 5 Flash Preview",
@@ -961,6 +998,14 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-nano'"
+        },
+        {
+          "kind": "queue",
+          "text": "arena asks about 'mistral 5 flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "arena asks about 'mistral 5 nano', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -1289,6 +1334,22 @@
         }
       ],
       "queue": [
+        {
+          "route": "update_arena_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 flash",
+          "if_previous": null,
+          "source_url": "https://arena.ai/leaderboard/agent",
+          "preview": false
+        },
+        {
+          "route": "update_arena_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistral 5 nano",
+          "if_previous": null,
+          "source_url": "https://arena.ai/leaderboard/agent",
+          "preview": false
+        },
         {
           "route": "update_epoch_mapping.py",
           "route_kind": "mapping",
@@ -2332,8 +2393,8 @@
         },
         {
           "key": "arena_webdev",
-          "value": 1579,
-          "date": "2026-12-16",
+          "value": 1580,
+          "date": "2026-12-19",
           "source": "https://arena.ai/leaderboard/webdev",
           "rank": 2,
           "rank_label": "the benchmark's own board",
@@ -2347,8 +2408,8 @@
         },
         {
           "key": "arena_agent",
-          "value": -6.1,
-          "date": "2026-12-18",
+          "value": -5.8,
+          "date": "2026-12-19",
           "source": "https://arena.ai/leaderboard/agent",
           "rank": 2,
           "rank_label": "the benchmark's own board",
