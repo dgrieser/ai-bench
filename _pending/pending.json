@@ -473,6 +473,90 @@
       "candidates": [
         {
           "confidence": "weak",
+          "option": "muse-glimmer",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "muse-ember-1-1",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 473,
+        "mapped": {
+          "muse-ember-1-1": [
+            "meta/muse-ember-1.1"
+          ],
+          "muse-glimmer": [
+            "meta/muse-glimmer-30b"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "muse-ember-1-1"
+            ],
+            "name": "meta/muse-ember-1.1"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "meta/muse-spark-1.1"
+          },
+          {
+            "mapped_to": [
+              "muse-glimmer"
+            ],
+            "name": "meta/muse-glimmer-30b"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "meta/muse-spark-1.2"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "meta/muse-spark-1.3"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "meta/muse-spark-1.2-contributor"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "meta/muse-spark-1.3-contributor"
+          },
+          {
+            "mapped_to": [
+              "muse-ember"
+            ],
+            "name": "meta/muse-ember"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'meta/muse-glimmer-1.5' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/meta/muse-glimmer-1.5",
+      "subject": "meta/muse-glimmer-1.5",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
           "option": "minicpm5-2b",
           "reason": "the same name without its first 3 word(s): exact to ic, substring match"
         },

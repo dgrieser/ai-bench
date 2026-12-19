@@ -267,6 +267,9 @@
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_0",
     "real_swe_1_1"
@@ -292,7 +295,6 @@
    ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
-    "programbench_almost",
     "livecodebench",
     "cyberbench_1_1",
     "mmlu_pro",
@@ -381,6 +383,9 @@
    ],
    "update_swe_marathon_mapping.py *": [
     "swe_marathon_1_2"
+   ],
+   "update_swe_sweep_mapping.py *": [
+    "swe_sweep"
    ],
    "update_vals_mapping.py *": [
     "programbench_almost",
@@ -582,6 +587,9 @@
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
    ],
@@ -600,7 +608,6 @@
    ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
-    "programbench_almost",
     "terminal_bench_2_1",
     "cyberbench_1_1",
     "vibe_code_bench_1_1_1"
@@ -8330,9 +8337,6 @@
    ]
   },
   "muse-wonder": {
-   "other": [
-    "programbench_almost"
-   ],
    "update_aa_coding_agents_mapping.py *": [
     "swe_atlas_qna_aa",
     "aa_coding_agent_index_2_1"
@@ -8395,6 +8399,9 @@
    "update_llmstats_mapping.py llmstats-model": [
     "deepswe_1_1",
     "osworld_2_0_vendor"
+   ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -15788,32 +15795,28 @@
    "uitars-72b-dpo": "__unmappable__"
   },
   "update_programbench_mapping.py *": {
-   "Claude Fable 5.1 (xhigh)": "__unmappable__",
+   "Claude Fable 5.1": "claude-fable-5-1",
    "Claude Haiku 4.5": "__closed_weights__",
    "Claude Opus 4.6": "__closed_weights__",
    "Claude Opus 4.7": "__closed_weights__",
-   "Claude Opus 4.7 (xhigh)": "__closed_weights__",
-   "Claude Opus 4.8 (xhigh)": "__closed_weights__",
-   "Claude Opus 5 (xhigh)": "claude-opus-5",
-   "Claude Opus 5.5 (xhigh)": "__unmappable__",
+   "Claude Opus 4.8": "__closed_weights__",
+   "Claude Opus 5": "claude-opus-5",
+   "Claude Opus 5.5": "claude-opus-5-5",
    "Claude Sonnet 4.6": "__closed_weights__",
    "GLM-5.2": "glm-5-2",
    "GPT 5 mini": "__closed_weights__",
    "GPT 5.4": "__closed_weights__",
    "GPT 5.4 mini": "__closed_weights__",
    "GPT 5.5": "__closed_weights__",
-   "GPT 5.5 (high)": "__closed_weights__",
-   "GPT 5.5 (xhigh)": "__closed_weights__",
-   "GPT 6 Astra (max)": "gpt-6-astra",
+   "GPT 6 Astra": "gpt-6-astra",
    "GPT-5.6 Sol": "gpt-5-6-sol",
-   "GPT-5.6 Sol (xhigh)": "gpt-5-6-sol",
    "Gemini 3 Flash": "__closed_weights__",
    "Gemini 3.1 Pro": "__closed_weights__",
    "Gemini 3.5 Flash": "__closed_weights__",
    "Gemini 3.6 Flash": "__closed_weights__",
    "Gemini 3.7 Flash": "__closed_weights__",
-   "Muse Spark 1.2 (xhigh)": "__unmappable__",
-   "Muse Wonder (xhigh)": "__unmappable__",
+   "Muse Spark 1.2": "__unmappable__",
+   "Muse Wonder": "muse-wonder",
    "Muse Wonder Full": "muse-wonder-full"
   },
   "update_real_swe_mapping.py *": {
@@ -16354,36 +16357,27 @@
   },
   "update_swe_sweep_mapping.py *": {
    "Astra 6": "gpt-6-astra",
-   "Astra 6.2 (high)": "__unmappable__",
-   "Astra 6.2 (max)": "gpt-6-2-astra",
-   "DeepSeek V4.1 Flash (high)": "deepseek-v4-1-flash",
-   "DeepSeek V4.1 Flash (max)": "deepseek-v4-1-flash",
+   "Astra 6.2": "gpt-6-2-astra",
+   "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
    "Fable 5.1": "claude-fable-5-1",
-   "Fable 5.2 (high)": "__unmappable__",
-   "GLM 5.3 (high)": "__unmappable__",
-   "GLM 5.3 (max)": "glm-5-3",
-   "GLM 5.3 Flash (high)": "glm-5-3-flash",
-   "GLM 5.3 Flash (max)": "glm-5-3-flash",
+   "Fable 5.2": "claude-fable-5-2",
+   "GLM 5.3": "glm-5-3",
+   "GLM 5.3 Flash": "glm-5-3-flash",
    "GPT-5.4 Mini": "__closed_weights__",
-   "GPT-5.4 Mini (high)": "__closed_weights__",
    "Gemini 3.5 Flash Lite": "__closed_weights__",
    "Gemini 4 Carbon": "gemini-4-carbon",
-   "Gemini 4 Hydrogen (max)": "gemini-4-hydrogen",
+   "Gemini 4 Hydrogen": "gemini-4-hydrogen",
    "Gemini 4 Neon": "gemini-4-neon",
-   "Gemini 4 Neon (xhigh)": "__unmappable__",
    "Kimi K3": "kimi-k3",
-   "Kimi K3.1 Pro (high)": "__unmappable__",
-   "Kimi K3.1 Pro (max)": "kimi-k3-1-pro",
+   "Kimi K3.1 Pro": "kimi-k3-1-pro",
    "Luna 5.6": "gpt-5-6-luna",
-   "Luna 5.6 (high)": "gpt-5-6-luna",
-   "Luna 5.6 (xhigh)": "gpt-5-6-luna",
-   "MiniMax M3.1 Flash (max)": "minimax-m3-1-flash",
-   "Opus 5 (xhigh)": "claude-opus-5",
-   "Opus 5.5 (xhigh)": "claude-opus-5-5",
-   "Sol 5.6 (xhigh)": "gpt-5-6-sol",
-   "Sonnet 5.5 (max)": "claude-sonnet-5-5",
-   "Terra 5.6 (xhigh)": "gpt-5-6-terra",
-   "Terra 6.1 (max)": "gpt-6-1-terra"
+   "MiniMax M3.1 Flash": "minimax-m3-1-flash",
+   "Opus 5": "claude-opus-5",
+   "Opus 5.5": "claude-opus-5-5",
+   "Sol 5.6": "gpt-5-6-sol",
+   "Sonnet 5.5": "claude-sonnet-5-5",
+   "Terra 5.6": "gpt-5-6-terra",
+   "Terra 6.1": "gpt-6-1-terra"
   },
   "update_tbench_mapping.py *": {
    "Amazon Ergo 1.0": "amazon-ergo",
@@ -16788,20 +16782,12 @@
    [
     "update_osworld_mapping.py *",
     "claude-fable-5[1m]"
-   ],
-   [
-    "update_programbench_mapping.py *",
-    "Claude Fable 5.1 (xhigh)"
    ]
   ],
   "claude-opus-5-5": [
    [
     "update_aa_coding_agents_mapping.py *",
     "claude opus 5.5 max + gpt 6 luna high"
-   ],
-   [
-    "update_programbench_mapping.py *",
-    "Claude Opus 5.5 (xhigh)"
    ],
    [
     "update_vals_mapping.py *",
@@ -16934,10 +16920,6 @@
    [
     "update_aa_coding_agents_mapping.py *",
     "gemini 4 neon medium + gpt 6.2 sol high"
-   ],
-   [
-    "update_swe_sweep_mapping.py *",
-    "Gemini 4 Neon (xhigh)"
    ]
   ],
   "gemma-3-27b": [
@@ -16982,10 +16964,6 @@
    [
     "update_openrouter_mapping.py *",
     "z-ai/glm-5.3-prime"
-   ],
-   [
-    "update_swe_sweep_mapping.py *",
-    "GLM 5.3 (high)"
    ]
   ],
   "glm-5-3-flash": [
@@ -17122,12 +17100,6 @@
     "kimi k2 thinking turbo"
    ]
   ],
-  "kimi-k3-1-pro": [
-   [
-    "update_swe_sweep_mapping.py *",
-    "Kimi K3.1 Pro (high)"
-   ]
-  ],
   "ling-3-0-flash": [
    [
     "update_openrouter_mapping.py *",
@@ -17158,12 +17130,6 @@
    [
     "update_vals_mapping.py *",
     "mistralai/mistral-large-4"
-   ]
-  ],
-  "muse-wonder": [
-   [
-    "update_programbench_mapping.py *",
-    "Muse Wonder (xhigh)"
    ]
   ],
   "phi-4": [
@@ -22573,215 +22539,15 @@
    ],
    "osworld_2_0": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
@@ -23383,90 +23149,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ],
    "zerobench_tools": [
