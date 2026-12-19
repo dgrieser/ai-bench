@@ -733,13 +733,23 @@ _PAGE_FLOAT_FIELDS = [
     # the payload flattened it onto the record itself.
     ("omniscienceAccuracy", "omniscience_accuracy"),
     ("omniscienceHallucinationRate", "omniscience_hallucination_rate"),
-    # Not read any more: "automationBenchPartialScore" fed automation_bench_aa
-    # (AutomationBench-AA 1.0.x, 657 tasks run once). With Intelligence Index
+    # AutomationBench-AA 1.5. The 1.0.x field, "automationBenchPartialScore"
+    # (657 tasks run once), fed automation_bench_aa; with Intelligence Index
     # v5.1 (December 2026) AA moved the evaluation to 1.5 -- 100 private tasks
     # run three times, "not directly comparable" in AA's own words -- and the
-    # field came back as "automationbenchPartialScore" carrying the 1.5
-    # numbers. Following the rename would have written 1.5 scores into the 1.0
-    # column, so the column keeps what it holds until 1.5 gets one of its own.
+    # field came back lower-cased, carrying the 1.5 numbers. So it gets a key
+    # of its own: update.py files it under automation_bench_aa_1_5, gated on
+    # the 1.5 the evaluation page states, and the 1.0 column keeps what it holds.
+    ("automationbenchPartialScore", "automation_bench_1_5_partial_score"),
+    # The two other evaluations Intelligence Index v5.1 brought in, December
+    # 2026. FrontierPhysics (BenchFlow's agentic physics-research tasks,
+    # scored by verifier and reviewer rubric) took CritPt v2 Hard's 10% in
+    # Science; its field names no version and AA states none. GDP.pdf v1.1's
+    # headline is All-pass, the share of attempts that pass every criterion;
+    # the field names no version either, so update.py gates it on the "GDP.pdf
+    # v1.1" its evaluation page's title states.
+    ("frontierphysics", "frontierphysics"),
+    ("gdpPdfAllPass", "gdp_pdf_all_pass"),
     ("enterpriseOpsGym", "enterprise_ops_gym"),
     ("intelligenceIndex", "intelligence_index"),
     ("livecodebench", "livecodebench"),
@@ -1024,8 +1034,16 @@ def _fetch_page_metrics(slug: str, creator_name: str = ""):
 # Slugs --audit-page-fields reads when none are named. A handful of frontier
 # models from different creators, because AA runs a new evaluation on those
 # first: a field absent from every one of them is absent from the schema, not
-# merely unrun on the model that happened to be checked.
-AUDIT_SLUGS = ("claude-opus-5", "gpt-6-astra", "gemini-3-8-flash", "glm-5-3", "kimi-k3")
+# merely unrun on the model that happened to be checked. Current and earlier
+# frontier models alike, and the first two from both eras (test_versions_
+# aggregators reads only those): AA runs a new evaluation on current models
+# and retires old ones from them -- Intelligence Index v5.1's AutomationBench-AA
+# 1.5 and GDP.pdf v1.1 are on Fable 5.2 and not on Opus 5, EnterpriseOps-Gym
+# the other way round.
+AUDIT_SLUGS = (
+    "claude-fable-5-2", "claude-opus-5", "gpt-6-3-astra", "gpt-6-astra",
+    "gemini-3-8-flash", "glm-5-3", "kimi-k3",
+)
 # Structural and non-benchmark keys in the block: cost and token breakdowns,
 # per-prompt-type latencies, pricing, and the identity fields. The object
 # blocks' own sub-keys are not listed here -- they are derived from
@@ -1225,6 +1243,9 @@ _PAGE_EVALS = [
     "livecodebench",
     "scicode",
     "aime_25",
+    "automation_bench_1_5_partial_score",
+    "frontierphysics",
+    "gdp_pdf_all_pass",
 ]
 
 _PAGE_META_KEYS = [

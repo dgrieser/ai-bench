@@ -448,6 +448,8 @@ MODEL_PAGE = (
     '"frontiercode":0.521731,"frontiercode20":0.464359595959596,'
     '"terminalBenchScience":0.59047619047619,'
     '"critpt":0.317,"critptAgentic":0.777,"critptAgenticHard":0.61,'
+    '"frontierphysics":0.030965391925190332,"gdpPdfAllPass":0.388,'
+    '"automationbenchPartialScore":0.7577336123026779,'
     '"scicode":0.563657407407407,"lcr":0.743333333333333,'
     '"hle":0.548656163113994,"gpqa":0.912121212121212}}'
 )
@@ -512,6 +514,58 @@ class TestFrontierCodeAndTerminalBenchScienceOnTheModelPages(unittest.TestCase):
             aa._enrich_structured_metrics([model])
         self.assertAlmostEqual(model["evaluations"]["frontiercode_2_0"], 0.464359595959596)
         self.assertAlmostEqual(model["evaluations"]["terminalbench_science"], 0.59047619047619)
+
+
+class TestIntelligenceIndex51EvaluationsOnTheModelPages(unittest.TestCase):
+    """The three evaluations AA's Intelligence Index v5.1 brought in (December
+    2026), each read off the model page into a column of its own."""
+
+    def metrics(self) -> dict:
+        return aa._parse_metrics_block(aa._normalize_page_text(MODEL_PAGE), "claude-opus-5")
+
+    def test_read_under_the_names_the_page_uses(self) -> None:
+        metrics = self.metrics()
+        self.assertAlmostEqual(metrics["automation_bench_1_5_partial_score"], 0.7577336123026779)
+        self.assertAlmostEqual(metrics["frontierphysics"], 0.030965391925190332)
+        self.assertAlmostEqual(metrics["gdp_pdf_all_pass"], 0.388)
+        # The 1.0.x key is gone from the pages; 1.5 must never land under it.
+        self.assertNotIn("automation_bench_partial_score", metrics)
+
+    def test_each_lands_in_its_own_column_behind_its_gate(self) -> None:
+        import update
+
+        model = {"slug": "claude-opus-5"}
+        with mock.patch.object(aa, "_fetch_page_metrics", return_value=self.metrics()):
+            aa._enrich_structured_metrics([model])
+
+        def run(stated):
+            doc = {"benchmarks": {}, "models": [{"name": "m", "scores": {}, "scores_updated": {},
+                                                 "scores_source": {}}]}
+            by_slug = {"m": dict(model, slug="m")}
+            with mock.patch.dict(update.AA_STATED_VERSIONS, stated, clear=True), \
+                    mock.patch.object(update._fetch_warnings, "record"):
+                update.update_scores(doc, by_slug)
+            return doc["models"][0]["scores"]
+
+        scores = run({"automationbench": "1.5", "gdp_pdf": "1.1"})
+        self.assertEqual(scores.get("automation_bench_aa_1_5"), 75.8)
+        self.assertEqual(scores.get("gdp_pdf_1_1"), 38.8)
+        self.assertEqual(scores.get("frontierphysics"), 3.1)
+        self.assertIsNone(scores.get("automation_bench_aa"))
+        # Another version stated, or none: the gated two are not written.
+        scores = run({"automationbench": "1.6", "gdp_pdf": None})
+        self.assertNotIn("automation_bench_aa_1_5", scores)
+        self.assertNotIn("gdp_pdf_1_1", scores)
+        self.assertEqual(scores.get("frontierphysics"), 3.1)
+
+    def test_the_evaluation_pages_state_their_versions(self) -> None:
+        import update
+
+        ab = ('AutomationBench-AA 1.0.6 -> 1.5: now runs 100 private tasks ... '
+              'AutomationBench-AA 1.5 ... AutomationBench-AA v1.5')
+        self.assertEqual(update.aa_page_version("automationbench", lambda url: ab), "1.5")
+        gp = ('"children":"GDP.pdf v1.1 Benchmark | Artificial Analysis"... GDP.pdf v1.0 -> v1.1')
+        self.assertEqual(update.aa_page_version("gdp_pdf", lambda url: gp), "1.1")
 
 
 class TestCritPtV2HardOnTheModelPages(unittest.TestCase):

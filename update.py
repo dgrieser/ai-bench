@@ -337,6 +337,14 @@ SCORE_MAPPINGS: dict[str, tuple[tuple[str, ...], Callable[[Any], Any]]] = {
     # carry the 1.0 field, so nothing feeds this any more: the column keeps the
     # 1.0.x values it holds (see artificialanalysis._PAGE_FLOAT_FIELDS).
     "automation_bench_aa": (("automation_bench_partial_score",), to_percent),
+    # ... and 1.5 (100 private tasks, three runs each) in a column of its own,
+    # gated on the version the evaluation page states.
+    "automation_bench_aa_1_5": (("automation_bench_1_5_partial_score",), to_percent),
+    # The other two evaluations Intelligence Index v5.1 brought in (December
+    # 2026), off the model pages. FrontierPhysics states no version; GDP.pdf's
+    # All-pass is gated on the v1.1 its evaluation page's title names.
+    "frontierphysics": (("frontierphysics",), to_percent),
+    "gdp_pdf_1_1": (("gdp_pdf_all_pass",), to_percent),
     # AA's independent ITBench implementation; the page reports the SRE track.
     "itbench_aa": (("it_bench_sre",), to_percent),
     "gdpval_aa": (("gdpval",), to_index),
@@ -905,6 +913,10 @@ AA_VERSION_GATES: dict[str, tuple[str, tuple[str, ...]]] = {
     "terminal_bench_science": ("0.1", ("terminal_bench_science_0_1",)),
     "critpt": ("2.0", ("critpt_2_0", "critpt_hard_2_0")),
     "frontiercode": ("1.1", ("frontiercode_1_1",)),
+    # Both moved in place with Intelligence Index v5.1 (December 2026), and the
+    # model pages' fields name neither version.
+    "automationbench": ("1.5", ("automation_bench_aa_1_5",)),
+    "gdp_pdf": ("1.1", ("gdp_pdf_1_1",)),
 }
 # Gates read off an evaluation page's text rather than the API: gate name ->
 # (the page, the pattern its version label follows).
@@ -941,6 +953,18 @@ AA_PAGE_VERSIONS: dict[str, tuple[str, re.Pattern[str]]] = {
     "frontiercode": (
         "https://artificialanalysis.ai/evaluations/frontiercode",
         re.compile(r"FrontierCode (\d+\.\d+) Benchmark \| Artificial Analysis"),
+    ),
+    # The title names no version; the methodology and changelog do, "1.5"
+    # most often (the "1.0.6 -> 1.5" changelog line cites the old one once).
+    "automationbench": (
+        "https://artificialanalysis.ai/evaluations/automationbench-aa",
+        re.compile(r"AutomationBench-AA v?(\d+\.\d+(?:\.\d+)?)(?![\d.])"),
+    ),
+    # The title: "GDP.pdf v1.1 Benchmark | Artificial Analysis". The changelog
+    # text names v1.0 too.
+    "gdp_pdf": (
+        "https://artificialanalysis.ai/evaluations/gdp-pdf",
+        re.compile(r"GDP\.pdf v(\d+\.\d+) Benchmark \| Artificial Analysis"),
     ),
 }
 AA_OMNISCIENCE_URL = AA_PAGE_VERSIONS["omniscience"][0]
