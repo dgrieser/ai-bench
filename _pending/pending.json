@@ -1,19 +1,6 @@
 {
   "questions": [
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-17 - Thinking Machines",
-      "question": "Carry newly released closed model 'inkling-interaction' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "inkling-interaction",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
       "candidates": [
         {
           "confidence": "weak",
