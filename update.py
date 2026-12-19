@@ -130,6 +130,7 @@ from _deepswe_mapping import load_deepswe_to_slug_mapping
 from _toolathlon_mapping import load_toolathlon_to_slug_mapping
 from _programbench_mapping import load_programbench_to_slug_mapping
 from _swe_sweep_mapping import load_swe_sweep_to_slug_mapping
+from _effort import outranks as effort_outranks
 from _kernelbench_mapping import load_kernelbench_to_slug_mapping
 from _real_swe_mapping import load_real_swe_to_slug_mapping
 from _frontierswe_mapping import load_frontierswe_to_slug_mapping
@@ -2221,16 +2222,19 @@ def fetch_programbench_data(
     for row in payload:
         if not isinstance(row, dict):
             continue
-        programbench_name = row.get("model")
+        # Keyed by the model, effort removed ("GPT-5.6 Sol" for "GPT-5.6 Sol
+        # (xhigh)"), so one answer covers every effort it is run at.
+        programbench_name = row.get("base_model") or row.get("model")
         if not isinstance(programbench_name, str) or not programbench_name:
             continue
         slug = programbench_to_slug.get(programbench_name)
         if not slug:
             continue
-        # The board publishes a row per effort ("GPT-5.6 Sol" beside "GPT-5.6
-        # Sol (xhigh)"), so one slug can collect several; the best reported run
-        # wins, the same rule every other multi-row source follows.
-        keep_best_row(by_slug, slug, row, "score")
+        # One row per effort, and a bare label is the model's default effort,
+        # not its max (fetch_programbench.py), so the highest-effort run is
+        # kept and the score only breaks a tie at the same effort (_effort.py).
+        if effort_outranks(row, by_slug.get(slug)):
+            by_slug[slug] = row
     return by_slug
 
 
@@ -2284,17 +2288,25 @@ def fetch_swe_sweep_data(
     for row in payload:
         if not isinstance(row, dict):
             continue
-        swe_sweep_name = row.get("model")
-        if not isinstance(swe_sweep_name, str) or not swe_sweep_name:
+        # The mapping is keyed by the model, effort removed ("Luna 5.6" for
+        # "Luna 5.6 (xhigh)"), so one answer covers every effort it is run at.
+        base_name = row.get("base_model") or row.get("model")
+        if not isinstance(base_name, str) or not base_name:
             continue
-        slug = swe_sweep_to_slug.get(swe_sweep_name)
+        slug = swe_sweep_to_slug.get(base_name)
         if not slug:
             continue
-        # The board publishes a row per effort ("Luna 5.6", "Luna 5.6 (high)",
-        # "Luna 5.6 (xhigh)"), so one slug can collect several; the best
-        # reported run wins, the same rule every other multi-row source follows.
-        keep_best_row(by_slug, slug, row, "score")
+        # One row per effort, and this board's bare label is the model's
+        # default effort, not its max (fetch_swe_sweep.py's docstring), so
+        # "best reported run wins" is not the rule here: the highest-effort
+        # run is kept, and the score only breaks a tie between two runs at the
+        # same effort. GLM 5.3 is the case that tells the two rules apart:
+        # 1.01% at high, 0.93% at max, and max is the one stored.
+        if effort_outranks(row, by_slug.get(slug)):
+            by_slug[slug] = row
     return by_slug
+
+
 
 
 def update_swe_sweep_scores(

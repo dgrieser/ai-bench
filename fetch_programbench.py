@@ -44,9 +44,15 @@ in its own name which of the two it stores. See README, "Why ProgramBench enters
 at 0.35".
 
 Rows name an effort where the run used one -- "Claude Opus 5 (xhigh)", "GPT 5.5
-(high)" beside a bare "GPT 5.5" -- and the label is reported as published. The
-suffix is not stripped: two efforts of one model are two runs, and the ingest's
-own "best reported run wins" rule is what collapses them onto a slug.
+(high)" beside a bare "GPT 5.5" -- and the label is reported as published,
+beside ``base_model`` (the label with the effort removed: the mapping key, so
+one answer covers every effort of a model), ``effort`` and ``effort_rank``.
+**A bare label is the model's default effort, not its max**: every model shown
+both ways scores lower bare and costs less (GPT-5.6 Sol 2.5% Almost at $1.02 a
+task, 15.5% at xhigh for $6.08; GPT 5.5 1.5% bare, 5.0% high, 13.5% xhigh). The
+ingest keeps each model's highest-effort run (_effort.py). Every run's page
+slug here ends in the same effort its label prints, so the label is read and
+the address is not needed.
 """
 
 from __future__ import annotations
@@ -60,6 +66,7 @@ import time
 import urllib.error
 import urllib.request
 
+from _effort import effort_of, effort_rank, split_effort
 from _fetch_checks import check_percentages, require_rows
 
 
@@ -100,9 +107,6 @@ _MOBILE_LABEL_RE = re.compile(
 # the root, so the percent sign is read after the markup is stripped.
 _PERCENT_RE = re.compile(r"(-?[0-9]+(?:\.[0-9]+)?)\s*%")
 _RANK_RE = re.compile(r"^([0-9]+)$")
-# "Claude Opus 5 (xhigh)" -> the effort half, kept beside the published label
-# rather than removed from it.
-_EFFORT_RE = re.compile(r"\(([^)]+)\)\s*$")
 # "Evaluated with mini-SWE-agent - 200 tasks - Updated Sep. 9, 2026"
 _TASK_COUNT_RE = re.compile(r"([0-9]+)\s+tasks", re.IGNORECASE)
 
@@ -196,14 +200,14 @@ def _percent(cell_markup: str) -> float | None:
 
 def _effort(model: str) -> str | None:
     """The effort a row names, if it names one: 'Claude Opus 5 (xhigh)' -> 'xhigh'."""
-    match = _EFFORT_RE.search(model)
-    return match.group(1).strip() if match else None
+    return effort_of(model)
 
 
 def get_scores() -> list[dict]:
     """Return a list of score dicts for the ProgramBench leaderboard.
 
-    Keys: model (the published label, effort suffix included), effort, agent,
+    Keys: model (the published label, effort suffix included), base_model (the
+    label without it: the mapping key), effort, effort_rank, agent,
     score (Almost Resolved %), resolved (the strict Resolved %, reported but not
     scored), cost_per_task, calls_per_task, tasks, rank (the board's own
     position).
@@ -227,7 +231,9 @@ def get_scores() -> list[dict]:
         scores.append(
             {
                 "model": model,
+                "base_model": split_effort(model)[0],
                 "effort": _effort(model),
+                "effort_rank": effort_rank(_effort(model)),
                 "agent": _text(row.get("agent", "")) or None,
                 "score": almost,
                 "resolved": _percent(row.get("resolved", "")),
@@ -269,7 +275,8 @@ def main() -> int:
     if args.format == "json":
         print(json.dumps(scores, ensure_ascii=False))
     elif args.format == "names":
-        for name in sorted({entry["model"] for entry in scores}):
+        # The mapping is keyed by model, not by run: one name per model.
+        for name in sorted({entry["base_model"] for entry in scores}):
             print(name)
     else:
         width = max([len("MODEL"), *(len(e["model"]) for e in scores)])

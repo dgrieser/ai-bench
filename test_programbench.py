@@ -147,6 +147,9 @@ class TestParsing(unittest.TestCase):
             entries = pb.get_scores()
         self.assertEqual([e["model"] for e in entries], ["GPT 5.5 (xhigh)", "GPT 5.5"])
         self.assertEqual([e["effort"] for e in entries], ["xhigh", None])
+        # The mapping key is the model, and a bare label ranks below any effort.
+        self.assertEqual([e["base_model"] for e in entries], ["GPT 5.5", "GPT 5.5"])
+        self.assertGreater(entries[0]["effort_rank"], entries[1]["effort_rank"])
 
     def test_cost_and_calls_are_read_when_present(self) -> None:
         with stub(page(row(1, "A", "4.5%", "37.0%", cost="$51.04", calls="259"))):
@@ -170,6 +173,64 @@ class TestParsing(unittest.TestCase):
         )
         with stub(body):
             self.assertEqual(pb.get_scores()[0]["score"], 37.0)
+
+
+class TestHighestEffortWins(unittest.TestCase):
+    """update.fetch_programbench_data keeps a model's highest-effort run."""
+
+    @staticmethod
+    def board_row(model: str, score: float) -> dict:
+        from _effort import effort_of, effort_rank, split_effort
+
+        return {
+            "model": model, "base_model": split_effort(model)[0],
+            "effort": effort_of(model), "effort_rank": effort_rank(effort_of(model)),
+            "score": score,
+        }
+
+    def ingest(self, rows: list[dict]) -> dict:
+        import json
+        import tempfile
+        from pathlib import Path
+
+        import update
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mapping = Path(tmp) / "mapping.json"
+            mapping.write_text(json.dumps({"GPT-5.6 Sol": "gpt-5-6-sol"}))
+            proc = mock.Mock(returncode=0, stdout=json.dumps(rows), stderr="")
+            with mock.patch.object(update, "run_fetch", return_value=proc):
+                return update.fetch_programbench_data(Path("fetch_programbench.py"), mapping)
+
+    def test_the_bare_default_loses_to_the_named_effort(self) -> None:
+        # The board: GPT-5.6 Sol 2.5% Almost bare, 15.5% at xhigh.
+        rows = [self.board_row("GPT-5.6 Sol", 2.5), self.board_row("GPT-5.6 Sol (xhigh)", 15.5)]
+        for order in (rows, list(reversed(rows))):
+            with self.subTest(first=order[0]["model"]):
+                self.assertEqual(self.ingest(order)["gpt-5-6-sol"]["score"], 15.5)
+
+    def test_a_higher_effort_wins_over_a_higher_score(self) -> None:
+        rows = [self.board_row("GPT-5.6 Sol (high)", 20.0), self.board_row("GPT-5.6 Sol (max)", 18.0)]
+        for order in (rows, list(reversed(rows))):
+            with self.subTest(first=order[0]["model"]):
+                self.assertEqual(self.ingest(order)["gpt-5-6-sol"]["model"], "GPT-5.6 Sol (max)")
+
+    def test_a_single_labelled_run_maps_through_its_model(self) -> None:
+        # The case that left Claude Opus 5.5 unmapped: its only row is "(xhigh)".
+        by_slug = self.ingest([self.board_row("GPT-5.6 Sol (xhigh)", 15.5)])
+        self.assertEqual(by_slug["gpt-5-6-sol"]["score"], 15.5)
+
+    def test_the_mapping_file_is_keyed_by_model_not_by_run(self) -> None:
+        import json
+        from pathlib import Path
+
+        from _effort import split_effort
+
+        mapping = json.loads(
+            Path(__file__).with_name("model-name-mapping-programbench-to-artificialanalysis.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual([k for k in mapping if split_effort(k)[1] is not None], [])
 
 
 class TestSourceIdentity(unittest.TestCase):

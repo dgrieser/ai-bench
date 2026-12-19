@@ -126,18 +126,41 @@ class TestParsing(unittest.TestCase):
         self.assertEqual([e["model"] for e in entries], ["A", "B"])
         self.assertEqual(entries[1]["score"], 0.0)
 
-    def test_the_effort_suffix_is_kept_and_reported(self) -> None:
-        # Two efforts of one model are two runs; the ingest collapses them onto
-        # a slug with "best reported run wins", which it can only do while the
-        # published labels stay distinct.
+    def test_the_effort_is_split_off_into_the_base_model(self) -> None:
+        # The mapping is keyed by base_model, so every effort of a model needs
+        # one answer; the published label stays on the row as it was printed.
         body = page(
-            row(1, "Luna 5.6 (xhigh)", 103 / 4068, pct(103))
-            + row(2, "Luna 5.6", 21 / 4068, pct(21))
+            row(1, "Luna 5.6 (xhigh)", 103 / 4068, pct(103), href="/model/luna-5-6-xhigh/")
+            + row(2, "Luna 5.6", 21 / 4068, pct(21), href="/model/luna-5-6/")
         )
         with stub(body):
             entries = sw.get_scores()
         self.assertEqual([e["model"] for e in entries], ["Luna 5.6 (xhigh)", "Luna 5.6"])
+        self.assertEqual([e["base_model"] for e in entries], ["Luna 5.6", "Luna 5.6"])
         self.assertEqual([e["effort"] for e in entries], ["xhigh", None])
+
+    def test_an_unlabelled_max_run_is_read_off_its_page_address(self) -> None:
+        # "Astra 6" and "Fable 5.1" print no effort, but their pages are
+        # /model/astra-max/ and /model/fable-max/.
+        with stub(page(row(1, "Astra 6", 363 / 4068, pct(363), href="/model/astra-max/"))):
+            entry = sw.get_scores()[0]
+        self.assertEqual((entry["base_model"], entry["effort"]), ("Astra 6", "max"))
+        self.assertEqual(entry["effort_rank"], sw.effort_rank("max"))
+
+    def test_a_bare_label_is_the_default_and_ranks_lowest(self) -> None:
+        self.assertEqual(sw.effort_of("Kimi K3", "/model/kimi-k3/"), None)
+        self.assertEqual(sw.effort_rank(None), 0)
+        ranks = [sw.effort_rank(e) for e in sw.EFFORT_ORDER]
+        self.assertEqual(ranks, sorted(ranks))
+        self.assertGreater(min(ranks), sw.effort_rank(None))
+
+    def test_a_version_in_the_slug_is_not_an_effort(self) -> None:
+        # "/model/glm-5-3/" ends in a number, not an effort word.
+        self.assertIsNone(sw.effort_of("GLM 5.3", "/model/glm-5-3/"))
+
+    def test_an_unknown_parenthetical_stays_in_the_name(self) -> None:
+        self.assertEqual(sw.split_effort("DeepSeek R1 (0528)"), ("DeepSeek R1 (0528)", None))
+        self.assertEqual(sw.split_effort("GLM 5.3 (Max)"), ("GLM 5.3", "max"))
 
     def test_rank_page_and_board_note_are_read(self) -> None:
         with stub(page(row(3, "A", 0.01, pct(41), href="/model/a-max/"))):
@@ -159,6 +182,65 @@ class TestParsing(unittest.TestCase):
             sw.get_scores()
 
 
+class TestHighestEffortWins(unittest.TestCase):
+    """update.fetch_swe_sweep_data keeps a model's highest-effort run."""
+
+    def ingest(self, rows: list[dict]) -> dict:
+        import json
+        import tempfile
+        from pathlib import Path
+
+        import update
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mapping = Path(tmp) / "mapping.json"
+            mapping.write_text(json.dumps({"GLM 5.3": "glm-5-3", "Luna 5.6": "gpt-5-6-luna"}))
+            proc = mock.Mock(returncode=0, stdout=json.dumps(rows), stderr="")
+            with mock.patch.object(update, "run_fetch", return_value=proc):
+                return update.fetch_swe_sweep_data(Path("fetch_swe_sweep.py"), mapping)
+
+    @staticmethod
+    def board_row(model: str, score: float, href: str = "/model/x/") -> dict:
+        base, _ = sw.split_effort(model)
+        effort = sw.effort_of(model, href)
+        return {
+            "model": model, "base_model": base, "effort": effort,
+            "effort_rank": sw.effort_rank(effort), "score": score,
+        }
+
+    def test_max_is_kept_even_where_a_lower_effort_scored_higher(self) -> None:
+        # GLM 5.3 on the board: 1.01% at high, 0.93% at max.
+        rows = [self.board_row("GLM 5.3 (high)", 1.0079), self.board_row("GLM 5.3 (max)", 0.9341)]
+        for order in (rows, list(reversed(rows))):
+            with self.subTest(first=order[0]["model"]):
+                self.assertEqual(self.ingest(order)["glm-5-3"]["model"], "GLM 5.3 (max)")
+
+    def test_the_bare_default_loses_to_any_named_effort(self) -> None:
+        rows = [
+            self.board_row("Luna 5.6", 0.52, "/model/luna-5-6/"),
+            self.board_row("Luna 5.6 (high)", 1.40),
+            self.board_row("Luna 5.6 (xhigh)", 2.53),
+        ]
+        for order in (rows, list(reversed(rows))):
+            with self.subTest(first=order[0]["model"]):
+                self.assertEqual(self.ingest(order)["gpt-5-6-luna"]["model"], "Luna 5.6 (xhigh)")
+
+    def test_a_model_run_at_its_default_only_keeps_that_run(self) -> None:
+        by_slug = self.ingest([self.board_row("Luna 5.6", 0.52, "/model/luna-5-6/")])
+        self.assertEqual(by_slug["gpt-5-6-luna"]["score"], 0.52)
+
+    def test_the_mapping_file_is_keyed_by_model_not_by_run(self) -> None:
+        import json
+        from pathlib import Path
+
+        mapping = json.loads(
+            Path(__file__).with_name("model-name-mapping-swe-sweep-to-artificialanalysis.json")
+            .read_text(encoding="utf-8")
+        )
+        with_effort = [k for k in mapping if sw.split_effort(k)[1] is not None]
+        self.assertEqual(with_effort, [], "map the base name; the effort is chosen by the ingest")
+
+
 class TestSourceIdentity(unittest.TestCase):
     def test_the_leaderboard_is_the_single_agent_board(self) -> None:
         self.assertEqual(sw.LEADERBOARD_URL, "https://swesweep.com/")
@@ -169,20 +251,24 @@ class TestSourceIdentity(unittest.TestCase):
 
         self.assertEqual(source_rank(SWE_SWEEP_SOURCE_URL), RANK_BENCHMARK_SITE)
 
-    def test_the_column_is_declared_but_in_no_index(self) -> None:
-        # SWE-sweep is carried as a column only for now: 4 open-weight models,
-        # all near the floor. Joining an index is a separate, deliberate step
-        # (README, "Adding a New Benchmark Source", step 9).
+    def test_the_column_is_in_the_coding_index_at_its_editorial_weight(self) -> None:
+        # 0.8 is an editorial weight (README, "SWE-sweep enters at 0.8"), so a
+        # change to it should be a deliberate edit here too. The index's
+        # description in llm.json restates the weight list and has to agree.
         import json
         from pathlib import Path
 
         import derive_indexes
 
         doc = json.loads(Path(__file__).with_name("llm.json").read_text(encoding="utf-8"))
-        self.assertIn("swe_sweep", doc["benchmarks"])
         self.assertEqual(doc["benchmarks"]["swe_sweep"].get("decimals"), 2)
-        for index in derive_indexes.INDEXES:
-            self.assertNotIn("swe_sweep", dict(index.contributing), index.key)
+        weights = {
+            index.key: dict(index.contributing) for index in derive_indexes.INDEXES
+        }
+        self.assertEqual(weights["coding_index"].get("swe_sweep"), 0.8)
+        others = [key for key, members in weights.items() if key != "coding_index" and "swe_sweep" in members]
+        self.assertEqual(others, [])
+        self.assertIn("SWE-sweep (0.8)", doc["benchmarks"]["coding_index"]["description"])
 
     def test_hugging_face_self_reports_are_not_mapped_onto_the_column(self) -> None:
         # Model cards report SWE-sweep on another harness and scale (the

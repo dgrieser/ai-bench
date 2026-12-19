@@ -153,7 +153,7 @@
         0,
         100000
       ],
-      "description": "Weighted Bradley–Terry fit with coverage shrinkage; index = expected win rate against ranked models × 100,000. Weights: Real-SWE 1.1 (1), DeepSWE 1.1 (0.35), FrontierSWE 2.0 (0.9), FrontierCode 2.0 (1), SWE-Marathon 1.1 (0.5), Terminal-Bench 4.0 (0.85), Terminal-Bench 2.1 (0.25), Vibe Code Bench 1.1 (0.5), SWE-bench Pro (0.3), SWE-Bench Pro V2 Hard (0.35), LiveCodeBench (0.25), SciCode (0.35), SWE-bench Multilingual (0.3), SWE Atlas: Codebase Q&A (0.55), SWE Atlas: Refactoring (0.6), SWE Atlas: Test Writing (0.4), ProgramBench: Almost Resolved (0.9), KernelBench Hard (0.4), SWE-bench Verified (0.1), ALE-Bench (0.4), NL2Repo (0.25).",
+      "description": "Weighted Bradley–Terry fit with coverage shrinkage; index = expected win rate against ranked models × 100,000. Weights: Real-SWE 1.1 (1), DeepSWE 1.1 (0.35), FrontierSWE 2.0 (0.9), FrontierCode 2.0 (1), SWE-Marathon 1.2 (0.5), Terminal-Bench 4.1 (0.85), Terminal-Bench 2.1 (0.25), Vibe Code Bench 1.1.1 (0.5), SWE-bench Pro (public split) (0.3), SWE-Bench Pro V2 Hard (0.35), LiveCodeBench (0.25), SciCode (0.35), SWE-bench Multilingual (0.3), SWE Atlas 1.1: Codebase Q&A (0.55), SWE Atlas 1.1: Refactoring (0.6), SWE Atlas 1.1: Test Writing (0.4), ProgramBench: Almost Resolved (0.9), KernelBench Hard (0.4), SWE-bench Verified (0.1), ALE-Bench (0.4), NL2Repo (0.25), SWE-sweep (0.8).",
       "settings": [
         "derived",
         "index scale"
