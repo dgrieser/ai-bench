@@ -1,14 +1,4 @@
 {"entries": [
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Multidisciplinary reasoning HLE", "value": "hle"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Multimodal software engineering SWE-MM", "value": "__pending__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Multimodal tool use ClawEval-MM", "value": "__unmappable__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Professional job tasks JobBench", "value": "__unmappable__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Real-world perception RealWorldQA", "value": "__unmappable__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Repo-level code generation NL2Repo-Bench", "value": "__unmappable__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Scientific chart analysis CharXiv (RQ)", "value": "__unmappable__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Scientific reasoning GPQA Diamond", "value": "gpqa_diamond"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Software engineering QwenSWEBench", "value": "__unmappable__"},
-{"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Visual math problem solving MathVision", "value": "__unmappable__"},
 {"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Visual web development Vision2Web", "value": "__unmappable__"},
 {"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_artificialanalysis_mapping.py", "subject": "qwen3-8-27b", "value": "__pending__"},
 {"at": "2026-08-15T04:54:05Z", "by": "proposal", "commit": "b78ef30", "previous": null, "route": "update_spheron_mapping.py", "subject": "Qwen/Qwen3.8-27B", "value": "qwen3-8-27b"},
@@ -3998,5 +3988,15 @@
 {"at": "2026-12-19T09:43:18Z", "by": "admin", "previous": null, "route": "update_frontierswe_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471696822", "subject": "Gemini Helium", "value": "gemini-helium"},
 {"at": "2026-12-19T09:43:18Z", "by": "admin", "previous": null, "route": "update_openrouter_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471696822", "subject": "google/gemini-helium", "value": "gemini-helium"},
 {"at": "2026-12-19T09:43:18Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471696822", "subject": "meta-models/Muse-Glimmer-1.5-30B", "value": "muse-glimmer-1-5"},
-{"at": "2026-12-19T09:43:18Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471696822", "subject": "google/gemini-helium", "value": "gemini-helium"}
+{"at": "2026-12-19T09:43:18Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50471696822", "subject": "google/gemini-helium", "value": "gemini-helium"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_huggingface_mapping.py", "subject": "AutomationBench (AA) v1.5", "value": "automation_bench_aa_1_5"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_huggingface_mapping.py", "subject": "AutomationBench-AA 1.5", "value": "automation_bench_aa_1_5"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_huggingface_mapping.py", "subject": "AutomationBench-AA v1.5", "value": "automation_bench_aa_1_5"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_huggingface_mapping.py", "subject": "FrontierPhysics (AA)", "value": "frontierphysics"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_huggingface_mapping.py", "subject": "GDP.pdf v1.1", "value": "gdp_pdf_1_1"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_huggingface_mapping.py", "subject": "GDP.pdf v1.1 (AA)", "value": "gdp_pdf_1_1"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_artificialanalysis_mapping.py", "subject": "deepseek-v4-1-flash", "value": "deepseek-v4-1-flash-0910"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_artificialanalysis_mapping.py", "subject": "deepseek-v4-1-flash-1214", "value": "deepseek-v4-1-flash"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_artificialanalysis_mapping.py", "subject": "ling-3-1-flash", "value": "ling-3-1-flash-1001"},
+{"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_artificialanalysis_mapping.py", "subject": "ling-3-1-flash-1019", "value": "ling-3-1-flash"}
 ]}
