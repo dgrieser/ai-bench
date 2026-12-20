@@ -30,7 +30,7 @@
         "describe": "a Hugging Face repo whose id contains 'baidu/ERNIE-5.5-Flash' and does not contain 'preview' and does not contain 'base'",
         "lookup_owner": "baidu",
         "date": "2026-11-24",
-        "hub": "checked",
+        "hub": "carried over",
         "matched": [],
         "own_matches": false
       },
@@ -663,7 +663,7 @@
         "describe": "a Hugging Face repo whose id starts with 'mistralai/' and contains 'flash' and does not contain 'preview'",
         "lookup_owner": "mistralai",
         "date": "2026-12-17",
-        "hub": "checked",
+        "hub": "carried over",
         "matched": [],
         "own_matches": false
       },
@@ -1062,6 +1062,21 @@
           "follows_url": false
         },
         {
+          "key": "hle_diamond",
+          "value": 32.7,
+          "date": "2026-12-20",
+          "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "rank": 8,
+          "rank_label": "a model card (fill-only)",
+          "route": null,
+          "era": "preview",
+          "why": "credited to a preview page",
+          "suggest": "recredit",
+          "note": "a fill-only source never replaces a number credited to another of its pages; crediting the release's page lets the release's number replace this one when it is read",
+          "recredit_to": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B",
+          "follows_url": true
+        },
+        {
           "key": "mmmu_pro",
           "value": 81.7,
           "date": "2026-12-17",
@@ -1185,7 +1200,7 @@
         "describe": "a Hugging Face repo whose id starts with 'mistralai/' and contains 'nano' and does not contain 'preview'",
         "lookup_owner": "mistralai",
         "date": "2026-12-17",
-        "hub": "checked",
+        "hub": "carried over",
         "matched": [],
         "own_matches": false
       },
@@ -1498,6 +1513,21 @@
           "note": null,
           "recredit_to": null,
           "follows_url": false
+        },
+        {
+          "key": "hle_diamond",
+          "value": 24.6,
+          "date": "2026-12-20",
+          "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "rank": 8,
+          "rank_label": "a model card (fill-only)",
+          "route": null,
+          "era": "preview",
+          "why": "credited to a preview page",
+          "suggest": "recredit",
+          "note": "a fill-only source never replaces a number credited to another of its pages; crediting the release's page lets the release's number replace this one when it is read",
+          "recredit_to": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B",
+          "follows_url": true
         },
         {
           "key": "mmmu_pro",
@@ -2111,7 +2141,7 @@
         "describe": "a Hugging Face repo whose id starts with 'SHSLab/Step-5' and does not contain 'preview'",
         "lookup_owner": "SHSLab",
         "date": "2026-11-30",
-        "hub": "checked",
+        "hub": "carried over",
         "matched": [],
         "own_matches": false
       },

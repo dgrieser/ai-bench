@@ -1,3 +1,842 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_accuracy_1_1",
+          "reason": "the same name spelled without punctuation, as 'AA-Omniscience v1.1 Accuracy'"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_accuracy_1_0",
+          "reason": "exact to AA-Omniscience v1.1 Accuracy, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_hallucination_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "aa_omniscience_1_0": [
+            "AA Omniscience (index)",
+            "AA-Omni-Public Index",
+            "AA-Omni. Index",
+            "AA-Omniscience",
+            "AA-Omniscience (public)",
+            "AA-Omniscience Index",
+            "AA-Omniscience Index (public set)",
+            "AA-Omniscience index"
+          ],
+          "aa_omniscience_1_1": [
+            "AA-Omniscience v1.1 score"
+          ],
+          "aa_omniscience_accuracy_1_0": [
+            "AA-Omni. Accuracy",
+            "AA-Omniscience (accuracy)",
+            "AA-Omniscience Accuracy",
+            "AA-Omniscience Accuracy (public set)",
+            "AA-Omniscience Accuracy Factual accuracy",
+            "AA-Omniscience accuracy",
+            "AA-Omniscience accuracy (public)"
+          ],
+          "aa_omniscience_accuracy_1_1": [
+            "OmniScience — Accuracy"
+          ],
+          "aa_omniscience_hallucination_1_1": [
+            "AA-Omniscience v1.1 non-hallucination rate",
+            "OmniScience — Non-Hallucination"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "AA-Omniscience v1.1 (AA)"
+          },
+          {
+            "mapped_to": [
+              "aa_omniscience_1_1"
+            ],
+            "name": "AA-Omniscience v1.1 score"
+          },
+          {
+            "mapped_to": [
+              "aa_omniscience_hallucination_1_1"
+            ],
+            "name": "AA-Omniscience v1.1 non-hallucination rate"
+          },
+          {
+            "mapped_to": [
+              "aa_lcr"
+            ],
+            "name": "AA-LCR v1.1"
+          },
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase v1.1"
+          },
+          {
+            "mapped_to": [
+              "gdp_pdf_1_1"
+            ],
+            "name": "GDP.pdf v1.1 (AA)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "AA-Briefcase v1.1 (AA) (Elo)"
+          },
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase v1.1 (Elo-score)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AA-Omniscience v1.1 Accuracy' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "AA-Omniscience v1.1 Accuracy",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_accuracy_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_hallucination_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_accuracy_1_0",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "aa_omniscience_1_0": [
+            "AA Omniscience (index)",
+            "AA-Omni-Public Index",
+            "AA-Omni. Index",
+            "AA-Omniscience",
+            "AA-Omniscience (public)",
+            "AA-Omniscience Index",
+            "AA-Omniscience Index (public set)",
+            "AA-Omniscience index"
+          ],
+          "aa_omniscience_1_1": [
+            "AA-Omniscience v1.1 score"
+          ],
+          "aa_omniscience_accuracy_1_0": [
+            "AA-Omni. Accuracy",
+            "AA-Omniscience (accuracy)",
+            "AA-Omniscience Accuracy",
+            "AA-Omniscience Accuracy (public set)",
+            "AA-Omniscience Accuracy Factual accuracy",
+            "AA-Omniscience accuracy",
+            "AA-Omniscience accuracy (public)"
+          ],
+          "aa_omniscience_accuracy_1_1": [
+            "OmniScience — Accuracy"
+          ],
+          "aa_omniscience_hallucination_1_1": [
+            "AA-Omniscience v1.1 non-hallucination rate",
+            "OmniScience — Non-Hallucination"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "aa_omniscience_hallucination_1_1"
+            ],
+            "name": "AA-Omniscience v1.1 non-hallucination rate"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "AA-Omniscience Non-Hallucination Rate (1 − Hallucination Rate, public set)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "AA-Omniscience v1.1 (AA)"
+          },
+          {
+            "mapped_to": [
+              "aa_omniscience_1_1"
+            ],
+            "name": "AA-Omniscience v1.1 score"
+          },
+          {
+            "mapped_to": [
+              "aa_lcr"
+            ],
+            "name": "AA-LCR v1.1"
+          },
+          {
+            "mapped_to": [
+              "aa_briefcase"
+            ],
+            "name": "AA-Briefcase v1.1"
+          },
+          {
+            "mapped_to": [
+              "gdp_pdf_1_1"
+            ],
+            "name": "GDP.pdf v1.1 (AA)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "AA-Briefcase v1.1 (AA) (Elo)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'AA-Omniscience v1.1 Non-hallucination' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "AA-Omniscience v1.1 Non-hallucination",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "cwe_bench_aa",
+          "reason": "exact to CWE-Bench-AA, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "itbench_aa",
+          "reason": "the same name without its first 1 word(s): exact to bench-aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepsec_bench_aa",
+          "reason": "the same name without its first 1 word(s): exact to bench-aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "automation_bench_aa",
+          "reason": "the same name without its first 1 word(s): exact to bench-aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "automation_bench_aa_1_5",
+          "reason": "the same name without its first 1 word(s): exact to bench-aa, substring match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "automation_bench_aa": [
+            "Automation Bench-AA",
+            "AutomationBench (AA)",
+            "AutomationBench-AA v1.0.6"
+          ],
+          "automation_bench_aa_1_5": [
+            "AutomationBench (AA) v1.5",
+            "AutomationBench-AA 1.5",
+            "AutomationBench-AA v1.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "collinear-ai/cwe-bench (resolve_rate)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'CWE-Bench-AA' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "CWE-Bench-AA",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_coding_agent_index_2_1",
+          "reason": "exact to Coding Agent Index total, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_coding_index_4_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_coding_index_4_1",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Coding Agent Index total' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "Coding Agent Index total",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "critpt_hard_2_0",
+          "reason": "the same name spelled without punctuation, as 'CritPt v2 Hard'"
+        },
+        {
+          "confidence": "weak",
+          "option": "critpt",
+          "reason": "the first 1 word(s) of the label"
+        },
+        {
+          "confidence": "weak",
+          "option": "critpt_2_0",
+          "reason": "the first 1 word(s) of the label: exact to critpt, substring match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "critpt": [
+            "CritPt",
+            "CritPt (no tools)",
+            "CritPt Frontier physics reasoning"
+          ],
+          "critpt_hard_2_0": [
+            "CritPt v2 Full / Hard"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "critpt_hard_2_0"
+            ],
+            "name": "CritPt v2 Full / Hard"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'CritPt v2 Hard' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "CritPt v2 Hard",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_cyber_index",
+          "reason": "exact to Cyber Index total, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "cybergym",
+          "reason": "the first 1 word(s) of the label: exact to cyber, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "cyberbench_1_0",
+          "reason": "the first 1 word(s) of the label: exact to cyber, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "cyberbench_1_1",
+          "reason": "the first 1 word(s) of the label: exact to cyber, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "cybergym_e2e_aa",
+          "reason": "the first 1 word(s) of the label: exact to cyber, substring match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "cybergym": [
+            "CyberGym",
+            "CyberGym (Pass@1)",
+            "Cybergym"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Cyber Index total' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "Cyber Index total",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "cybergym_e2e_aa",
+          "reason": "exact to CyberGym-E2E-AA, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_lcr",
+          "reason": "the same name without its first 2 word(s): exact to aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gdpval_aa",
+          "reason": "the same name without its first 2 word(s): exact to aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "itbench_aa",
+          "reason": "the same name without its first 2 word(s): exact to aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_briefcase",
+          "reason": "the same name without its first 2 word(s): exact to aa, substring match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "aa_briefcase": [
+            "AA-Briefcase",
+            "AA-Briefcase (Elo)",
+            "AA-Briefcase v1.1",
+            "AA-Briefcase v1.1 (Elo-score)",
+            "Briefcase-AA 1.1 Elo"
+          ],
+          "aa_lcr": [
+            "AA LCR",
+            "AA-LCR",
+            "AA-LCR Long-context reasoning",
+            "AA-LCR v1.1",
+            "AA.LCR"
+          ],
+          "gdpval_aa": [
+            "GDPVal v2",
+            "GDPVal-AA Real-world professional tasks (Elo)",
+            "GDPVal-AA v2",
+            "GDPVal-AA v2.1",
+            "GDPval-AA 2.1",
+            "GDPval-AA v2",
+            "GDPval-AA v2 (Elo)",
+            "GDPval-AA v2.1 (Elo-score)",
+            "GDPval-AA-V2",
+            "GDPval-AA-V2 (Elo)"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'CyberGym-E2E-AA' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "CyberGym-E2E-AA",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "deepsec_bench_aa",
+          "reason": "the same name without the parenthetical"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_lcr",
+          "reason": "the same name without its first 1 word(s): exact to aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gdpval_aa",
+          "reason": "the same name without its first 1 word(s): exact to aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "itbench_aa",
+          "reason": "the same name without its first 1 word(s): exact to aa, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_briefcase",
+          "reason": "the same name without its first 1 word(s): exact to aa, substring match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "aa_briefcase": [
+            "AA-Briefcase",
+            "AA-Briefcase (Elo)",
+            "AA-Briefcase v1.1",
+            "AA-Briefcase v1.1 (Elo-score)",
+            "Briefcase-AA 1.1 Elo"
+          ],
+          "aa_lcr": [
+            "AA LCR",
+            "AA-LCR",
+            "AA-LCR Long-context reasoning",
+            "AA-LCR v1.1",
+            "AA.LCR"
+          ],
+          "gdpval_aa": [
+            "GDPVal v2",
+            "GDPVal-AA Real-world professional tasks (Elo)",
+            "GDPVal-AA v2",
+            "GDPVal-AA v2.1",
+            "GDPval-AA 2.1",
+            "GDPval-AA v2",
+            "GDPval-AA v2 (Elo)",
+            "GDPval-AA v2.1 (Elo-score)",
+            "GDPval-AA-V2",
+            "GDPval-AA-V2 (Elo)"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'DeepsecBench-AA (F2)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "DeepsecBench-AA (F2)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "frontiercode_2_0",
+          "reason": "exact to FrontierCode 2.0, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_0",
+          "reason": "exact to FrontierCode 2.0, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_1",
+          "reason": "the first 1 word(s) of the label: exact to frontiercode, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_extended_1_1",
+          "reason": "the first 1 word(s) of the label: exact to frontiercode, substring match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "frontiercode_2_0": [
+            "FrontierCode v2.0 stirrup v0.2.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "FrontierCode-AA 2.0 (AA)"
+          },
+          {
+            "mapped_to": [
+              "frontiercode_2_0"
+            ],
+            "name": "FrontierCode v2.0 stirrup v0.2.1"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'FrontierCode 2.0' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "FrontierCode 2.0",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "frontiercode_2_0",
+          "reason": "exact to FrontierCode 2.0-AA, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontiercode_1_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "critpt_2_0",
+          "reason": "the same name without its first 1 word(s): exact to 2-0-aa, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "frontierswe_2_0",
+          "reason": "the same name without its first 1 word(s): exact to 2-0-aa, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "critpt_hard_2_0",
+          "reason": "the same name without its first 1 word(s): exact to 2-0-aa, most components match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "critpt_hard_2_0": [
+            "CritPt v2 Full / Hard"
+          ],
+          "frontiercode_2_0": [
+            "FrontierCode v2.0 stirrup v0.2.1"
+          ],
+          "frontierswe_2_0": [
+            "FrontierSWE v2 Score"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "FrontierCode-AA 2.0 (AA)"
+          },
+          {
+            "mapped_to": [
+              "frontiercode_2_0"
+            ],
+            "name": "FrontierCode v2.0 stirrup v0.2.1"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'FrontierCode 2.0-AA' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "FrontierCode 2.0-AA",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_4_0",
+          "reason": "exact to Intelligence Index total, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_4_1",
+          "reason": "exact to Intelligence Index total, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_4_2",
+          "reason": "exact to Intelligence Index total, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_4_3",
+          "reason": "exact to Intelligence Index total, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_5_0",
+          "reason": "exact to Intelligence Index total, most components match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {
+          "aa_intelligence_index_4_1": [
+            "AA Index (v4.1)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Artificial Analysis Intelligence Index (v5.0.2)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Intelligence Index total' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "Intelligence Index total",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "swe_atlas_qna_aa",
+          "reason": "exact to SWE-Atlas-QnA-AA, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_atlas_qna_1_1",
+          "reason": "exact to SWE-Atlas-QnA-AA, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_atlas_qna_1_0",
+          "reason": "exact to SWE-Atlas-QnA-AA, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_atlas_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_atlas_rf_1_1",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 1897,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE-Atlas-QnA"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE Atlas - QnA"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE Atlas Codebase QnA"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE Atlas - Codebase QnA"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE-Atlas-QnA (strict) Repo-level code Q&A"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE Atlas - RF"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE Atlas - TW"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE Atlas - Refactoring"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'SWE-Atlas-QnA-AA' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "subject": "SWE-Atlas-QnA-AA",
+      "universe": "benchmarks"
+    }
+  ]
 }
