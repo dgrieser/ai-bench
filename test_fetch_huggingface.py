@@ -26,6 +26,8 @@ The fixtures pin the model-card shapes that used to lose or misalign scores:
     out -- was read;
   * a parameter count rounded differently in the heading than in the repo name
     ("Solar Open (102B)" for Solar-Open-100B);
+  * a size caption under the model's name ("Mistral 5 Flash Preview<br>422.1B
+    total, 24.1B active"), read as part of the name, so no column matched;
   * a model derived from the repo sitting in the repo's own table
     ("DeepSeek-R1-0528-Qwen3-8B"), whose numbers landed on the 685B model;
   * "Pass@1 20.4" read as 1, "1st" read as 1, "63,1" read as 63, and a model
@@ -348,6 +350,37 @@ class TestModelNaming(unittest.TestCase):
             fh.parse_markdown_tables(md), "Qwen/Qwen3.5-9B"
         )
         self.assertEqual(scores, {})
+
+    def test_a_size_caption_under_the_name_is_not_part_of_the_name(self):
+        # Mistral's 5.0 preview cards put each model's size under its name, and
+        # read as name those words matched no column at all.
+        md = md_table(
+            "| Benchmark | Example 30B (Max)<br>30.4B total, 3.1B active "
+            "| Rival Flash (Max)<br>552B total, 8B active (prefill) / 16B (decode) |",
+            "| --- | ---: | ---: |",
+            "| GPQA | 71.2 | 80.1 |",
+        )
+        scores = fh.extract_scores_from_tables(fh.parse_markdown_tables(md), REPO)
+        self.assertEqual(scores, {"GPQA": 71.2})
+
+    def test_a_caption_naming_another_size_is_another_model(self):
+        # Two siblings under one family name: only the caption tells them apart.
+        md = md_table(
+            "| Benchmark | Example<br>120B total, 12B active | Example<br>30B total, 3B active |",
+            "| --- | ---: | ---: |",
+            "| GPQA | 80.5 | 71.2 |",
+        )
+        scores = fh.extract_scores_from_tables(
+            fh.parse_markdown_tables(md), "example-org/Example-30B-A3B"
+        )
+        self.assertEqual(scores, {"GPQA": 71.2})
+
+    def test_a_size_in_the_name_is_not_a_caption(self):
+        self.assertEqual(fh._split_param_caption("Qwen3 8B"), ("Qwen3 8B", set()))
+        self.assertEqual(
+            fh._split_param_caption("Amazon Ergo 1.1T total, 55B active"),
+            ("Amazon Ergo", {"1.1t", "a55b"}),
+        )
 
     def test_the_same_words_spaced_differently_still_match(self):
         # Olmo's table heads its released model "Olmo3 Instruct 7B" and the
