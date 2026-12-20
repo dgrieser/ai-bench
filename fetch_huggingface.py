@@ -792,8 +792,79 @@ def _tier_floor(score: int) -> int:
     return (score // 100) * 100
 
 
+# A parameter-count caption under a column's name: "422.1B total, 24.1B
+# active", "552B total, 8B active (prefill) / 16B (decode)", "35B params".
+# Each count must say what it counts -- total, active, params, or the
+# prefill/decode phase an active count belongs to -- so a bare "8B" that is
+# part of a name ("Qwen3 8B") is never taken for a caption.
+_PARAM_CAPTION_RE = re.compile(
+    r"(?<![\w.])(?P<n>\d+(?:\.\d+)?)\s*(?P<unit>[bmt])\b"
+    r"(?:\s+(?P<kind>total|active|params?|parameters)\b)?"
+    r"(?:\s*\((?P<phase>prefill|decode)\))?",
+    re.IGNORECASE,
+)
+_ACTIVE_CAPTION_WORDS = {"active", "prefill", "decode"}
+
+
+def _split_param_caption(candidate: str) -> tuple[str, set[str]]:
+    """(the name with its size caption taken out, the counts the caption gives).
+
+    Cards increasingly put a model's size under its name in the column heading
+    ("Mistral 5 Flash Preview (Max)<br>422.1B total, 24.1B active"), and read as
+    part of the name those words are a dozen tokens no spelling of the repo
+    carries: every column of such a table went unmatched. The caption is not
+    name, it is evidence -- the counts come back as size tokens ("422.1b",
+    "a24.1b") for the caller to check against the repo's own.
+    """
+    sizes: set[str] = set()
+
+    def take(match: re.Match[str]) -> str:
+        kind = (match.group("kind") or "").lower()
+        phase = (match.group("phase") or "").lower()
+        if not kind and not phase:
+            return match.group(0)  # a size inside the name, not a caption
+        token = f"{match.group('n')}{match.group('unit').lower()}"
+        sizes.add(f"a{token}" if {kind, phase} & _ACTIVE_CAPTION_WORDS else token)
+        return " "
+
+    rest = _PARAM_CAPTION_RE.sub(take, candidate)
+    if not sizes:
+        return candidate, sizes
+    # The commas and slashes that joined the counts are left with nothing to join.
+    rest = re.sub(r"(?:\s*[,/;·|]\s*)+(?=\s|$)", " ", rest)
+    rest = re.sub(r"\s+", " ", rest).strip(" ,/;·|-")
+    return rest, sizes
+
+
+def _caption_fits(caption_sizes: set[str], model_sizes: set[str]) -> bool:
+    """False when a caption's counts contradict the repo's, kind for kind.
+
+    Laxer than _sizes_agree on purpose: a caption giving only the total for a
+    repo that names only its active count says nothing either way, and a
+    caption is rounded more freely than a name ("422.1B" for -422B-).
+    """
+    for active in (False, True):
+        c_sizes = [_param_size(t) for t in caption_sizes if t.startswith("a") == active]
+        m_sizes = [_param_size(t) for t in model_sizes if t.startswith("a") == active]
+        c_sizes = [s for s in c_sizes if s]
+        m_sizes = [s for s in m_sizes if s]
+        if c_sizes and m_sizes and not any(
+            abs(c - m) / max(c, m) <= _SIZE_TOLERANCE for c in c_sizes for m in m_sizes
+        ):
+            return False
+    return True
+
+
 def _name_match_score(candidate: str, model: ModelNames) -> int | None:
     """Score how well `candidate` names the model (lower = better; None = no match)."""
+    name, caption_sizes = _split_param_caption(candidate)
+    if caption_sizes and name:
+        # A caption naming another size is another model, whatever the name
+        # says: it is what tells "Mistral 5 Nano Preview (95.2B total)" from a
+        # sibling heading the same family name with a different count.
+        if not _caption_fits(caption_sizes, model.sizes):
+            return None
+        return _name_match_score(name, model)
     c_norm = _norm_for_match(candidate)
     if not c_norm:
         return None
