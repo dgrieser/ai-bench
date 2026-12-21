@@ -278,6 +278,42 @@
       "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "subject": "AA-Omniscience v1.1 Non-hallucination",
       "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+      "subject": "cyberplayground-bench/cyberplayground (verified_recall)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall_memory)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+      "subject": "cyberplayground-bench/cyberplayground (verified_recall_memory)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall_web)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
+      "subject": "cyberplayground-bench/cyberplayground (verified_recall_web)",
+      "universe": "benchmarks"
     }
   ]
 }
