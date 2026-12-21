@@ -1,15 +1,4 @@
 {"entries": [
-{"at": "2026-08-16T15:12:27Z", "by": "hand", "commit": "e467ee7", "previous": "__unmappable__", "route": "update_huggingface_mapping.py", "subject": "Frontier agentic tasks Agents", "value": null},
-{"at": "2026-08-16T15:12:27Z", "by": "hand", "commit": "e467ee7", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Frontier agentic tasks Agents' Last Exam", "value": "__unmappable__"},
-{"at": "2026-08-17T05:51:13Z", "by": "proposal", "commit": "d09bdbe", "previous": null, "route": "update_huggingface_mapping.py", "subject": "llamaindex/ExtractBench (long)", "value": "__unmappable__"},
-{"at": "2026-08-17T05:51:13Z", "by": "proposal", "commit": "d09bdbe", "previous": null, "route": "update_huggingface_mapping.py", "subject": "llamaindex/ExtractBench (mean)", "value": "__unmappable__"},
-{"at": "2026-08-17T05:51:13Z", "by": "proposal", "commit": "d09bdbe", "previous": null, "route": "update_huggingface_mapping.py", "subject": "llamaindex/ExtractBench (medium)", "value": "__unmappable__"},
-{"at": "2026-08-17T05:51:13Z", "by": "proposal", "commit": "d09bdbe", "previous": null, "route": "update_huggingface_mapping.py", "subject": "llamaindex/ExtractBench (short)", "value": "__unmappable__"},
-{"at": "2026-08-17T08:08:01Z", "by": "proposal", "commit": "f96ab6c", "previous": null, "route": "update_evals_report_mapping.py", "subject": "Kimi K2.7", "value": "kimi-k2-7-code"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Apex", "value": "__unmappable__"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Apex-shortlist", "value": "__unmappable__"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "BrowseComp (≤10 searches)", "value": "browsecomp"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "CLIcK", "value": "__unmappable__"},
 {"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Humanity’s Last Exam", "value": "hle"},
 {"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "KMO26 (1st round)", "value": "__unmappable__"},
 {"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "KoBALT", "value": "__unmappable__"},
@@ -3998,5 +3987,16 @@
 {"at": "2026-12-19T12:20:34Z", "by": "hand", "commit": "8988149", "previous": null, "route": "update_artificialanalysis_mapping.py", "subject": "ling-3-1-flash-1019", "value": "ling-3-1-flash"},
 {"at": "2026-12-20T10:24:14Z", "by": "admin", "previous": null, "route": "update_aa_coding_agents_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50613007497", "subject": "muse glimmer 1.5", "value": "muse-glimmer-1-5"},
 {"at": "2026-12-20T10:24:14Z", "by": "admin", "previous": null, "route": "update_tbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50613007497", "subject": "Gemini Helium", "value": "gemini-helium"},
-{"at": "2026-12-20T17:40:04Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50658007729", "subject": "meta/muse-glimmer-1.5-30b", "value": "muse-glimmer-1-5"}
+{"at": "2026-12-20T17:40:04Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50658007729", "subject": "meta/muse-glimmer-1.5-30b", "value": "muse-glimmer-1-5"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "AA-Omniscience v1.1 Accuracy", "value": "aa_omniscience_accuracy_1_1"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "CWE-Bench-AA", "value": "cwe_bench_aa"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "Coding Agent Index total", "value": "__unmappable__"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "CritPt v2 Hard", "value": "critpt_hard_2_0"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "Cyber Index total", "value": "__unmappable__"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "CyberGym-E2E-AA", "value": "cybergym_e2e_aa"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "DeepsecBench-AA (F2)", "value": "deepsec_bench_aa"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "FrontierCode 2.0", "value": "__unmappable__"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "FrontierCode 2.0-AA", "value": "frontiercode_2_0"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "Intelligence Index total", "value": "__unmappable__"},
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "SWE-Atlas-QnA-AA", "value": "swe_atlas_qna_aa"}
 ]}
