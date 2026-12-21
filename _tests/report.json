@@ -1,32 +1,17 @@
 {
  "version": 1,
- "checked_at": "2026-12-19T12:42:15Z",
- "commit": "6b57e35a373f8ff86812d75a6e9fe9c5e4b132fd",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/50488495124",
+ "checked_at": "2026-12-21T12:11:44Z",
+ "commit": "9a64c48d6ee87e780de36c28af5e0464f2cd259b",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/50797345659",
  "python": "3.13.18",
- "duration_s": 120.6,
+ "duration_s": 126.2,
  "totals": {
   "files": 81,
   "files_broken": 0,
-  "tests": 1931,
-  "failed": 1,
+  "tests": 1934,
+  "failed": 0,
   "skipped": 2,
-  "passed": 1928
+  "passed": 1932
  },
- "failures": [
-  {
-   "test": "test_live_sources.TestLiveCards.test_every_card_table_is_read",
-   "kind": "failure",
-   "message": "AssertionError: Lists differ: ['mistral-5-0-flash (mistralai/NemoChonk-F[145 chars]ead'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score table(s), no row read'\n\n+ []\n- ['mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score '\n-  'table(s), no row read',\n-  'mistral-5-0-nano (mistralai/NemoChonk-Nano-95B-A7B-Preview): 3 score '\n-  'table(s), no row read'] : a card's score table is skipped -- map its heading in huggingface-model-column-mapping.json, or list it in UNREAD_CARDS",
-   "traceback": "Traceback (most recent call last):\n  File \"test_live_sources.py\", line 273, in test_every_card_table_is_read\n    self.assertEqual(unread, [], \"a card's score table is skipped -- map its heading in \"\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                 \"huggingface-model-column-mapping.json, or list it in UNREAD_CARDS\")\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['mistral-5-0-flash (mistralai/NemoChonk-F[145 chars]ead'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score table(s), no row read'\n\n+ []\n- ['mistral-5-0-flash (mistralai/NemoChonk-Flash-422B-A24B-Preview): 3 score '\n-  'table(s), no row read',\n-  'mistral-5-0-nano (mistralai/NemoChonk-Nano-95B-A7B-Preview): 3 score '\n-  'table(s), no row read'] : a card's score table is skipped -- map its heading in huggingface-model-column-mapping.json, or list it in UNREAD_CARDS\n",
-   "stdout": "",
-   "stderr": "warning: MiniCPM5-2B: 8 rows match equally well (minicpm5-deploy-arclight, minicpm5-deploy-litert, minicpm5-deploy-lmstudio, minicpm5-deploy-mlx); skipping the table\nwarning: MiniCPM5-2B: 8 rows match equally well (minicpm5-deploy-arclight, minicpm5-deploy-litert, minicpm5-deploy-lmstudio, minicpm5-deploy-mlx); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (minicpm5-finetune-llamafactory, minicpm5-finetune-trl, minicpm5-finetune-unsloth); skipping the table\nwarning: MiniCPM5-2B: 3 rows match equally well (minicpm5-finetune-llamafactory, minicpm5-finetune-trl, minicpm5-finetune-unsloth); skipping the table\n",
-   "duration_s": 9.639,
-   "doc": "",
-   "line": 252,
-   "file": "test_live_sources.py",
-   "since": "2026-12-19T12:42:15Z",
-   "since_commit": "6b57e35a373f8ff86812d75a6e9fe9c5e4b132fd"
-  }
- ]
+ "failures": []
 }
