@@ -1,3 +1,70 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gemini-helium",
+          "reason": "exact to Gemini Helium, exact match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'Gemini Helium' to llm.json model",
+      "route": "update_epoch_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://epoch.ai/benchmarks",
+      "subject": "Gemini Helium",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to Sonnet 5.6, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to Sonnet 5.6, most components match"
+        }
+      ],
+      "context": {
+        "known": 43,
+        "mapped": {
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5",
+            "Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Claude Sonnet 5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Sonnet 5.6' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Sonnet 5.6",
+      "universe": "models"
+    }
+  ]
 }
