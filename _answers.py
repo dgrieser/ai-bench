@@ -41,6 +41,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+import _inverse
 import _matching
 import _new_models
 import _preview_cleanup
@@ -815,6 +816,20 @@ def _check_previous(record: dict[str, Any], actual: list[str] | None) -> None:
         )
 
 
+def _check_polarity(subject: str, value: str, universes: dict[str, list[str]]) -> None:
+    """Refuse a label that prints a column's complement as the column itself.
+
+    Six "non-hallucination" labels were filed under the hallucination rate that
+    way, which stored the best models' numbers as the worst.
+    """
+    inverse = _inverse.PREFIX + value
+    if inverse in (universes.get(propose.INVERSE) or []) and _inverse.prints_inverse(subject, value):
+        raise AnswerError(
+            f"{subject!r} prints the opposite of {value!r}; map it onto {inverse!r}, "
+            "which stores 100 minus the printed number"
+        )
+
+
 def _validate_mapping(
     index: int,
     record: dict[str, Any],
@@ -851,7 +866,7 @@ def _validate_mapping(
     # A model this batch creates is as good as one llm.json already has: see
     # batch_created_models(). Only for a route whose answers are model names.
     if value not in HUMAN_SENTINELS and not (route.universe == propose.MODELS and value in created):
-        options = universes.get(route.universe) or []
+        options = propose.options_for(route, universes)
         if not options:
             # Never fall back to the queue's own candidate list the way
             # propose.py does: that is graceful degradation for a suggestion and
@@ -870,6 +885,7 @@ def _validate_mapping(
         if subject not in (universes.get(propose.MODELS) or []):
             raise AnswerError(f"{subject!r} is not a model in llm.json")
 
+    _check_polarity(subject, value, universes)
     _check_previous(record, current_value(route, subject))
     return Answer(
         index=index,
@@ -967,7 +983,7 @@ def _validate_mapping_edit(
                 "hand; use __unmappable__ to decline a name"
             )
         if value not in HUMAN_SENTINELS and not (route.universe == propose.MODELS and value in created):
-            options = universes.get(route.universe) or []
+            options = propose.options_for(route, universes)
             if not options:
                 raise AnswerError(
                     f"the {route.universe} list is empty (its source was unreachable), "
@@ -976,6 +992,7 @@ def _validate_mapping_edit(
             if value not in options:
                 raise AnswerError(f"{value!r} is not one of the known {route.universe}")
         if route.universe in (propose.MODELS, propose.BENCHMARKS) and value not in SENTINELS:
+            _check_polarity(subject, value, universes)
             # The options test_propose.py replays against: every model, or
             # every column key -- the derived ones included, as there.
             options = (
@@ -1218,7 +1235,7 @@ def _validate_candidates_skip(
         )
     options = record.get("answer")
     route = resolve_route(route_name, route_kind)
-    known = universes.get(route.universe) or []
+    known = propose.options_for(route, universes)
     if options == ALL_KNOWN:
         if not known:
             raise AnswerError(

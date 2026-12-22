@@ -42,6 +42,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import _inverse
 import _matching
 import _new_models
 import _prompts
@@ -55,6 +56,9 @@ ADD_SCRIPT = HERE / "add.py"
 MODELS = "models"
 BENCHMARKS = "benchmarks"
 AA_SLUGS = "aa-slugs"
+# Columns a card label may be mapped onto upside down (see _inverse.py). Kept
+# apart from BENCHMARKS: only the Hugging Face route takes them.
+INVERSE = "inverse-benchmarks"
 
 
 @dataclass(frozen=True)
@@ -277,6 +281,7 @@ def build_universes(llm_path: Path, skip_aa: bool) -> dict[str, list[str]]:
         # a source score mapped onto one would be overwritten by the next
         # derivation, so it must never be proposed as a mapping target.
         BENCHMARKS: sorted(editable_benchmarks(doc)),
+        INVERSE: _inverse.targets(doc),
         AA_SLUGS: [],
     }
     if not skip_aa:
@@ -287,6 +292,14 @@ def build_universes(llm_path: Path, skip_aa: bool) -> dict[str, list[str]]:
         except Exception as exc:  # noqa: BLE001 - a dead source must not sink the run
             print(f"warning: no Artificial Analysis slugs ({exc})", file=sys.stderr)
     return universes
+
+
+def options_for(route: Route, universes: dict[str, list[str]]) -> list[str]:
+    """Every value an answer on this route may have."""
+    options = list(universes.get(route.universe) or [])
+    if options and route.module == "_huggingface_mapping":
+        options += universes.get(INVERSE) or []
+    return options
 
 
 def recorded_value(path: Path, key: str) -> str | None:

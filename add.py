@@ -77,6 +77,7 @@ from _swe_marathon_mapping import (
     fetch_swe_marathon_model_names,
     load_swe_marathon_to_slug_mapping,
 )
+import _inverse
 from _spheron_mapping import (
     add_spheron_mapping,
     hf_path_from_url,
@@ -718,7 +719,8 @@ def maybe_add_huggingface_mapping(doc: dict[str, Any], interactive: bool) -> Non
     if not interactive:
         return
 
-    benchmark_keys = sorted(editable_benchmarks(doc).keys())
+    # A card may print a column's complement; see _inverse.py.
+    benchmark_keys = [*sorted(editable_benchmarks(doc).keys()), *_inverse.targets(doc)]
 
     try:
         hf_labels = fetch_huggingface_benchmark_names()

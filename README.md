@@ -2022,10 +2022,19 @@ others, `SWE-Bench (Codex)`/`(OpenCode)`/`(OpenHands)` and a bare
 these name none of them), `Terminal Bench 2.1 (best harness)`, `SWE-bench Pro
 (Public Dataset)` and `(strict)`, `MCP Atlas (Public)`, `MMMU/MMMU_Pro
 (mmmu_pro_vision)`, `Charxiv RQ (original / with python)`, `HLE-Full` and
-`HLE w/ CoT`. `AA-Omni-Public Non-hallu` is parked for a sharper reason: it is
-the *inverse* of `aa_omniscience_hallucination_1_0`, which is a hallucination rate
-where lower is better, so mapping it wrote a model's best number into the
-column as its worst.
+`HLE w/ CoT`.
+
+A label may also print a column's *complement*. `AA-Omni-Public Non-hallu` is
+100 minus the hallucination rate `aa_omniscience_hallucination_1_0` holds, and
+mapping it straight wrote a model's best number into the column as its worst.
+Such a label maps onto `inverse:<column>` instead, and the ingest stores 100
+minus the printed value (`_inverse.py`). Only a Hugging Face label onto a
+lower-is-better percentage column can; `answer.py` refuses a label that says
+"non-", "1 −" or "-free" about a column's metric when it is mapped straight.
+The queue finds these by itself: it reads the label's words and version, and
+compares what the cards print under it with scores the columns already have
+from another source, so the mapping it offers first (tagged "detected") is
+usually the answer. Nothing detected is written without a person choosing it.
 
 SWE-bench Verified is the exception to the harness rule. Its column already
 says "harness varies" -- labs run it in whatever agent they ship with, and the

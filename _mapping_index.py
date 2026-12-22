@@ -44,6 +44,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import _inverse
 import _matching
 import _precedence as P
 import _rejections
@@ -387,8 +388,10 @@ def received(
         by_key: dict[str, list[str]] = {}
         for label, value in (files.get(rid) or {}).items():
             if isinstance(value, str) and value not in SENTINELS:
-                by_key.setdefault(value, []).append(label)
+                by_key.setdefault(_inverse.split(value)[0], []).append(label)
         got: dict[str, list[list[Any]]] = {}
+        # The number a card prints under a label, as its column stores it.
+        as_stored = lambda label, printed: _inverse.read(files[rid][label], printed)
         for key, labels in by_key.items():
             for model in models:
                 value = (model.get("scores") or {}).get(key)
@@ -404,7 +407,7 @@ def received(
                         # number. None -- a number the card no longer prints, left
                         # over from an earlier read -- is no label's.
                         printed = crawl[name]
-                        which = [l for l in labels if l in printed and abs(printed[l] - value) <= VALUE_SLACK]
+                        which = [l for l in labels if l in printed and abs(as_stored(l, printed[l]) - value) <= VALUE_SLACK]
                     elif rid in prior:
                         # The last index that knew; it left the score out if no
                         # label delivered it, and so does this one.

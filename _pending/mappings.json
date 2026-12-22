@@ -6464,8 +6464,7 @@
    "card": [
     "bfcl_v4",
     "aa_omniscience_1_0",
-    "aa_omniscience_accuracy_1_0",
-    "aa_omniscience_hallucination_1_0"
+    "aa_omniscience_accuracy_1_0"
    ],
    "update_artificialanalysis_mapping.py *": [
     "scicode",
@@ -6478,6 +6477,7 @@
     "aime_2026",
     "gpqa_diamond",
     "hle",
+    "aa_omniscience_hallucination_1_0",
     "aa_intelligence_index_4_1",
     "aa_intelligence_index_4_2",
     "aa_intelligence_index_4_3",
@@ -8979,8 +8979,7 @@
   "nemotron-3-5-bolt": {
    "card": [
     "terminal_bench_2_1",
-    "aa_omniscience_accuracy_1_0",
-    "aa_omniscience_hallucination_1_0"
+    "aa_omniscience_accuracy_1_0"
    ],
    "update_artificialanalysis_mapping.py *": [
     "scicode",
@@ -8992,6 +8991,7 @@
     "critpt",
     "hle",
     "aa_omniscience_1_0",
+    "aa_omniscience_hallucination_1_0",
     "aa_intelligence_index_4_3",
     "terminal_bench_4_1",
     "license"
@@ -13370,10 +13370,10 @@
    "AA-LCR v1.1": "aa_lcr",
    "AA-Omni-Public Acc": "__unmappable__",
    "AA-Omni-Public Index": "aa_omniscience_1_0",
-   "AA-Omni-Public Non-hallu": "__unmappable__",
+   "AA-Omni-Public Non-hallu": "inverse:aa_omniscience_hallucination_1_0",
    "AA-Omni. Accuracy": "aa_omniscience_accuracy_1_0",
    "AA-Omni. Index": "aa_omniscience_1_0",
-   "AA-Omni. Non-Halluc.": "aa_omniscience_hallucination_1_0",
+   "AA-Omni. Non-Halluc.": "inverse:aa_omniscience_hallucination_1_0",
    "AA-Omniscience": "aa_omniscience_1_0",
    "AA-Omniscience (accuracy)": "aa_omniscience_accuracy_1_0",
    "AA-Omniscience (public)": "aa_omniscience_1_0",
@@ -13382,18 +13382,19 @@
    "AA-Omniscience Accuracy Factual accuracy": "aa_omniscience_accuracy_1_0",
    "AA-Omniscience Index": "aa_omniscience_1_0",
    "AA-Omniscience Index (public set)": "aa_omniscience_1_0",
-   "AA-Omniscience Non-Hallucination Non-hallucination rate": "__unmappable__",
-   "AA-Omniscience Non-Hallucination Rate": "aa_omniscience_hallucination_1_0",
-   "AA-Omniscience Non-Hallucination Rate (1 − Hallucination Rate, public set)": "__unmappable__",
+   "AA-Omniscience Non-Hallucination Non-hallucination rate": "inverse:aa_omniscience_hallucination_1_0",
+   "AA-Omniscience Non-Hallucination Rate": "inverse:aa_omniscience_hallucination_1_0",
+   "AA-Omniscience Non-Hallucination Rate (1 − Hallucination Rate, public set)": "inverse:aa_omniscience_hallucination_1_0",
    "AA-Omniscience accuracy": "aa_omniscience_accuracy_1_0",
    "AA-Omniscience accuracy (public)": "aa_omniscience_accuracy_1_0",
    "AA-Omniscience hallucination rate": "__unmappable__",
    "AA-Omniscience index": "aa_omniscience_1_0",
-   "AA-Omniscience non-hallucination": "aa_omniscience_hallucination_1_0",
-   "AA-Omniscience non-hallucination (public)": "aa_omniscience_hallucination_1_0",
+   "AA-Omniscience non-hallucination": "inverse:aa_omniscience_hallucination_1_0",
+   "AA-Omniscience non-hallucination (public)": "inverse:aa_omniscience_hallucination_1_0",
    "AA-Omniscience v1.1 (AA)": "__unmappable__",
    "AA-Omniscience v1.1 Accuracy": "aa_omniscience_accuracy_1_1",
-   "AA-Omniscience v1.1 non-hallucination rate": "aa_omniscience_hallucination_1_1",
+   "AA-Omniscience v1.1 Non-hallucination": "inverse:aa_omniscience_hallucination_1_1",
+   "AA-Omniscience v1.1 non-hallucination rate": "inverse:aa_omniscience_hallucination_1_1",
    "AA-Omniscience v1.1 score": "aa_omniscience_1_1",
    "AA-Omniscience-Public": "__unmappable__",
    "AA.LCR": "aa_lcr",
@@ -14502,7 +14503,7 @@
    "OmniScience Accuracy": "__unmappable__",
    "OmniScience Non-Hallucination": "__unmappable__",
    "OmniScience — Accuracy": "aa_omniscience_accuracy_1_1",
-   "OmniScience — Non-Hallucination": "aa_omniscience_hallucination_1_1",
+   "OmniScience — Non-Hallucination": "inverse:aa_omniscience_hallucination_1_1",
    "Omnilingual GAIA: en": "__unmappable__",
    "Omnilingual GAIA: non-en": "__unmappable__",
    "Open Weights Flash": "__unmappable__",
@@ -17806,13 +17807,6 @@
      0
     ]
    ],
-   "AA-Omni. Non-Halluc.": [
-    [
-     "lfm2-5-8b-a1b",
-     63.5,
-     0
-    ]
-   ],
    "AA-Omniscience": [
     [
      "a-x-k2",
@@ -17870,13 +17864,6 @@
      0
     ]
    ],
-   "AA-Omniscience Non-Hallucination Rate": [
-    [
-     "lfm2-5-8b-a1b",
-     63.5,
-     0
-    ]
-   ],
    "AA-Omniscience accuracy": [
     [
      "nemotron-3-5-bolt",
@@ -17903,17 +17890,10 @@
      0
     ]
    ],
-   "AA-Omniscience non-hallucination": [
-    [
-     "nemotron-3-5-bolt",
-     61.3,
-     0
-    ]
-   ],
    "AA-Omniscience non-hallucination (public)": [
     [
      "lfm3-1-7b",
-     92.9,
+     7.1,
      0
     ]
    ],
@@ -20132,7 +20112,7 @@
    "OmniScience — Non-Hallucination": [
     [
      "motif-3",
-     71.6,
+     28.4,
      0
     ]
    ],

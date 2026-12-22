@@ -3150,6 +3150,35 @@ const benchmarks = () => [...new Set([
   ...batchCreatedBenchmarks(),
 ])].sort();
 
+/* A card label may print a column's complement -- "non-hallucination" for a
+   hallucination rate. Its target is then "inverse:<column>", and the ingest
+   stores 100 minus the printed number (_inverse.py, which these four mirror;
+   test_inverse.py holds printsInverse to its Python twin). Only the Hugging
+   Face labels, and only a lower-is-better percentage column. */
+const INVERSE = "inverse:";
+const HF_LABELS = "update_huggingface_mapping.py";
+const columnOf = (target) => (String(target).startsWith(INVERSE) ? target.slice(INVERSE.length) : target);
+const isInverse = (target) => String(target).startsWith(INVERSE);
+const inverseTargets = (route) => (route !== HF_LABELS ? [] : Object.entries(state.llm?.benchmarks || {})
+  .filter(([, b]) => b?.lower_is_better === true && b.derived !== true
+    && (!b.range || (b.range[0] === 0 && b.range[1] === 100)))
+  .map(([key]) => INVERSE + key).sort());
+const labelTargets = (route) => [...benchmarks(), ...inverseTargets(route)];
+function printsInverse(label, key) {
+  const negated = /(?:\bnon[-\s]?|\b(?:no|without)[-\s]+|(?:^|[^\w.])1(?:00)?\s*%?\s*[-\u2212\u2013]\s*)([a-z]{5,})|\b([a-z]{5,})[-\s]free\b/gi;
+  return [...String(label).matchAll(negated)].some((m) => {
+    const stem = (m[1] || m[2]).toLowerCase().slice(0, 5);
+    return key.split("_").some((token) => token.startsWith(stem));
+  });
+}
+/* The runner refuses a complement filed as the column itself. */
+const polarityClash = (route, label, target) => (inverseTargets(route).includes(INVERSE + target)
+  && printsInverse(label, target) ? INVERSE + target : "");
+const targetName = (target) => {
+  const name = state.llm?.benchmarks?.[columnOf(target)]?.name;
+  return isInverse(target) ? `100 minus the value, into ${name || columnOf(target)}` : name;
+};
+
 /* What a benchmark column actually holds -- which metric, which subset,
    whether tools were allowed, which harness -- and what must not be filed in
    it. The queue asks "is this label that column?", and llm.json is the only
@@ -3157,7 +3186,8 @@ const benchmarks = () => [...new Set([
    split or the tool mode, and the labels that turn up here
    ("CharXiv (descriptive)", "HLE w/ tools", "Terminal Bench 2.1 (best
    harness)") differ from the column by exactly that. */
-function benchNote(key) {
+function benchNote(target) {
+  const key = columnOf(target);
   const bench = state.llm?.benchmarks?.[key];
   if (!bench) return null;
   const settings = Array.isArray(bench.settings)
@@ -3181,6 +3211,9 @@ function benchNote(key) {
   }, settings.length || excludes.length ? "edit" : "add hints");
   return el("div", { className: "bench-note" }, [
     bench.name ? el("span", { className: "bench-note-name" }, bench.name) : null,
+    isInverse(target)
+      ? el("span", { className: "bench-tags" }, el("span", { className: "bench-tag" }, "flipped: stores 100 minus the card's value"))
+      : null,
     settings.length
       ? el("span", { className: "bench-tags" },
           settings.map((tag) => el("span", { className: "bench-tag" }, tag.trim())))
@@ -3253,6 +3286,7 @@ const universeNoun = (question, plural = false) =>
   (UNIVERSE_NOUNS[question.universe] || UNIVERSE_NOUNS.models)[plural ? 1 : 0];
 
 function universeFor(question) {
+  if (question.universe === "benchmarks") return labelTargets(question.route);
   const build = UNIVERSES[question.universe];
   return build ? build() : [];
 }
@@ -3812,10 +3846,12 @@ function renderQuestion(question) {
   for (const candidate of question.candidates || []) {
     const pressed = chosen?.answer === candidate.option;
     const exact = candidate.confidence === "exact";
+    /* Read off the label's words or the cards' numbers (_inverse.py). */
+    const detected = candidate.confidence === "detected";
     options.append(option(candidate.option, candidate.reason, {
       pressed,
-      className: exact ? "exact" : "",
-      tag: exact ? "best match" : "",
+      className: exact || detected ? "exact" : "",
+      tag: exact ? "best match" : detected ? "detected" : "",
       note: question.universe === "benchmarks" ? benchNote(candidate.option)
         : question.universe === "models" ? modelNote(candidate.option) : null,
       onclick: () => choose(pressed ? null : mappingRecord(question, candidate.option)),
@@ -3983,6 +4019,8 @@ function renderQuestion(question) {
   const universe = offeredNew.length
     ? [...new Set([...universeFor(question), ...offeredNew])].sort()
     : universeFor(question);
+  const clashOf = (value) => (question.universe === "benchmarks"
+    ? polarityClash(question.route, question.subject, value) : "");
   const isNewRelease = (value) => offeredNew.includes(value) && !models().includes(value);
   if (universe.length) {
     const freeform = chosen
@@ -4003,7 +4041,7 @@ function renderQuestion(question) {
       min: 2,
       detail: question.universe === "aa-slugs" ? aaSlugDetail
         : question.universe === "benchmarks" ? (key) => {
-          const name = state.llm?.benchmarks?.[key]?.name;
+          const name = targetName(key);
           return name && name !== key ? ` (${name})` : "";
         } : (name) => (isNewRelease(name) ? " (new on AA: picking it adds it)"
           : addedHere.includes(name) ? " (being added in this batch)" : ""),
@@ -4018,7 +4056,8 @@ function renderQuestion(question) {
     const field = el("div", { className: "field picker" }, [list, picked]);
     const drawPicked = () => {
       const value = input.value.trim();
-      const known = universe.includes(value);
+      const clash = clashOf(value);
+      const known = universe.includes(value) && !clash;
       field.classList.toggle("is-picked", known);
       // Half-typed is neither an answer nor an error; only a finished word
       // that names nothing is worth flagging.
@@ -4028,10 +4067,14 @@ function renderQuestion(question) {
         : question.universe === "benchmarks" ? benchNote(value)
           : question.universe === "models" ? modelNote(value) : null;
       if (note) picked.append(note);
+      if (clash) {
+        picked.append(el("p", { className: "note-text bad-text" },
+          `This label prints the opposite of ${value}: pick ${clash} instead.`));
+      }
     };
     input.oninput = () => {
       const value = input.value.trim();
-      const known = universe.includes(value);
+      const known = universe.includes(value) && !clashOf(value);
       /* Typing here is choosing another answer, so an open "New model" form
          goes -- taken out of the card by hand, since a render would replace
          the box being typed into. */
@@ -6613,6 +6656,8 @@ const PICK_HINT = {
 const LABEL_PICK_HINT = {
   park: "Park: the line stays in the file, set to __unmappable__. The label stops filling any column "
     + "and the queue does not ask about it again.",
+  flip: "Flip: the card prints this column's complement (or, flipped back, the column itself). The next "
+    + "refresh reads its value as 100 minus the printed number.",
   remove: "Remove: the line is deleted. The label stops filling this column and the queue asks about "
     + "it again on the next run.",
 };
@@ -7006,7 +7051,8 @@ function labelDraftCount(key) {
     if (record.kind !== "mapping-edit") continue;
     const rid = `${record.route} ${record.route_kind}`;
     if (!isLabelRoute(mapRoute(rid))) continue;
-    if (record.answer === key || (mapFileValue(rid, record.subject) || []).includes(key)) n += 1;
+    if (columnOf(record.answer) === key
+      || (mapFileValue(rid, record.subject) || []).some((v) => columnOf(v) === key)) n += 1;
   }
   return n;
 }
@@ -7050,11 +7096,11 @@ function labelMappingsBlock(key) {
   }
   const groups = labelRoutes().map((route) => {
     const file = doc.files[route.id] || {};
-    const labels = Object.entries(file).filter(([, value]) => value === key)
-      .map(([label]) => ({ label, value: [key] }));
+    const labels = Object.entries(file).filter(([, value]) => columnOf(value) === key)
+      .map(([label, value]) => ({ label, value: [value] }));
     /* Labels this batch moves onto the column, listed so Undo is where they are. */
     for (const record of state.answers.values()) {
-      if (record.kind === "mapping-edit" && record.answer === key
+      if (record.kind === "mapping-edit" && columnOf(record.answer) === key
         && `${record.route} ${record.route_kind}` === route.id
         && !labels.some((l) => l.label === record.subject)) {
         labels.push({ label: record.subject, value: mapFileValue(route.id, record.subject), added: true });
@@ -7081,7 +7127,8 @@ function labelMappingsBlock(key) {
     + "delivers now -- only where that score is still the one stored: a number Artificial Analysis "
     + "or another board has replaced gets no pill. ≈ marks a score the source could have read from "
     + "several of these labels, where which one is not known. Move files a label under "
-    + "another column, Park stops it being read, Remove has the Queue ask about it again."));
+    + "another column, Flip reads the label as this column's complement (stored as 100 minus the "
+    + "printed value) or back, Park stops it being read, Remove has the Queue ask about it again."));
   const redraw = () => render();
   for (const g of groups) {
     if (!g.labels.length) continue;
@@ -7107,16 +7154,27 @@ function labelRow(rid, line, key, redraw) {
   const current = !record ? (state.mapMoving.has(editKey) ? "move" : "keep")
     : record.answer === null ? "remove"
       : record.answer === "__unmappable__" ? "park"
-        : record.answer === key ? "keep" : "move";
+        : columnOf(record.answer) === key ? "flip" : "move";
+  const held = line.value?.[0];
+  const route = mapRoute(rid)?.route;
+  /* Not where the label itself says which way round it reads: the runner
+     refuses a "non-hallucination" filed as the rate. */
+  const flippable = inverseTargets(route).includes(INVERSE + key)
+    && !(isInverse(held) && printsInverse(line.label, key));
   const now = line.value ? line.value.join(", ") : "not in the file yet";
   row.append(el("label", {}, [
     el("span", { className: "mono" }, line.label),
     line.added ? el("span", { className: "good-text" }, ` (added in this batch; now ${now})`) : null,
+    isInverse(record?.answer ?? held)
+      ? el("span", { className: "bench-tag", title: "The card prints this column's complement; the ingest flips it" }, "100 − value")
+      : null,
   ]));
   const choices = line.added ? [["keep", "Undo"]]
-    : [["keep", "Keep"], ["move", "Move"], ["park", "Park"], ["remove", "Remove"]];
+    : [["keep", "Keep"], ...(flippable ? [["flip", "Flip"]] : []),
+      ["move", "Move"], ["park", "Park"], ["remove", "Remove"]];
   row.append(segChoice(choices, line.added ? "" : current, (value) => {
-    if (value === "keep") setMapEdit(rid, line.label, line.added ? undefined : key);
+    if (value === "keep") setMapEdit(rid, line.label, line.added ? undefined : held);
+    else if (value === "flip") setMapEdit(rid, line.label, isInverse(held) ? key : INVERSE + key);
     else if (value === "park") setMapEdit(rid, line.label, "__unmappable__");
     else if (value === "remove") setMapEdit(rid, line.label, null);
     else { state.answers.delete(editKey); state.mapMoving.add(editKey); }
@@ -7131,15 +7189,17 @@ function labelRow(rid, line, key, redraw) {
   }
   if (current === "move") {
     const problem = el("p", { className: "note-text bad-text map-problem" });
-    const pool = () => benchmarks().filter((k) => k !== key);
+    const pool = () => labelTargets(route).filter((k) => columnOf(k) !== key);
     const input = slugInput({ placeholder: "the column it really is...", value: record?.answer || "", disabled: sent });
     input.oninput = () => {
       const value = input.value.trim();
       const known = pool().includes(value);
       const clash = known ? exactClash(rid, line.label, value) : "";
-      input.classList.toggle("unknown", Boolean(value) && (!known || Boolean(clash)));
-      problem.textContent = clash ? `${line.label} normalizes to exactly ${clash}; the runner would refuse this move.` : "";
-      if (known && !clash) setMapEdit(rid, line.label, value);
+      const opposite = known ? polarityClash(route, line.label, value) : "";
+      input.classList.toggle("unknown", Boolean(value) && (!known || Boolean(clash || opposite)));
+      problem.textContent = clash ? `${line.label} normalizes to exactly ${clash}; the runner would refuse this move.`
+        : opposite ? `${line.label} prints the opposite of ${value}: pick ${opposite} instead.` : "";
+      if (known && !clash && !opposite) setMapEdit(rid, line.label, value);
       else state.answers.delete(editKey);
       row.classList.toggle("changed", state.answers.has(editKey));
       refreshFooter();
@@ -7147,7 +7207,7 @@ function labelRow(rid, line, key, redraw) {
     row.append(el("div", { className: "field picker map-move" }, comboBox(input, pool, {
       min: 2,
       detail: (k) => {
-        const name = state.llm?.benchmarks?.[k]?.name;
+        const name = targetName(k);
         return name && name !== k ? ` (${name})` : "";
       },
     })), problem);
@@ -7164,6 +7224,8 @@ function addLabelForm(key, redraw) {
   const problem = el("p", { className: "note-text" });
   const input = slugInput({ placeholder: "the label as the source prints it...", value: draft.name });
   const button = el("button", { type: "button", className: "btn ghost tiny" }, `File under ${key}`);
+  /* A label naming the column's complement is filed flipped, without asking. */
+  const targetFor = (rid, label) => polarityClash(mapRoute(rid)?.route, label, key) || key;
   const check = () => {
     const rid = draft.route;
     const label = input.value.trim();
@@ -7176,10 +7238,11 @@ function addLabelForm(key, redraw) {
       const queued = state.questions.some((q) => q.route === mapRoute(rid).route
         && (q.route_kind === mapRoute(rid).route_kind || mapRoute(rid).route_kind === "*") && q.subject === label);
       if (clash) { ok = false; why = `normalizes to exactly ${clash}; only that column can take it`; }
-      else if (before && before.length === 1 && before[0] === key) { ok = false; why = "already filed under this column"; }
+      else if (before && before.length === 1 && columnOf(before[0]) === key) { ok = false; why = "already filed under this column"; }
       else if (queued) { ok = false; why = "the Queue is asking about this label: answer it there"; }
       else if (before) why = `now ${before.join(", ")}; this moves it here`;
       else why = "not in the file: written as a new line (it only matters if the source prints this exact label)";
+      if (ok && targetFor(rid, label) !== key) why += "; it names this column's complement, so it is stored as 100 minus the value";
     }
     button.disabled = !ok;
     problem.textContent = why;
@@ -7187,7 +7250,7 @@ function addLabelForm(key, redraw) {
   };
   input.oninput = check;
   button.onclick = () => {
-    setMapEdit(draft.route, input.value.trim(), key);
+    setMapEdit(draft.route, input.value.trim(), targetFor(draft.route, input.value.trim()));
     state.labelAdd = { route: draft.route, name: "" };
     redraw();
   };
@@ -8537,7 +8600,8 @@ function danglingMappings() {
   return [...state.answers.entries()].filter(([key, record]) => record.kind === "mapping"
     && known[byKey.get(key)?.universe]
     && record.answer !== "__unmappable__"
-    && !known[byKey.get(key).universe].has(record.answer))
+    && !known[byKey.get(key).universe].has(record.answer)
+    && !inverseTargets(record.route).includes(record.answer))
     .map(([, record]) => record);
 }
 

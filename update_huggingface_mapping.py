@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import _inverse
 import _prompts
 from add import find_matches, prompt_select_or_new
 from _scores import editable_benchmarks
@@ -85,7 +86,8 @@ def main() -> int:
     args = parse_args()
     llm_path = Path(args.json_file)
     doc = load_doc(llm_path)
-    benchmark_keys = sorted(editable_benchmarks(doc).keys())
+    # A card may print a column's complement; see _inverse.py.
+    benchmark_keys = [*sorted(editable_benchmarks(doc).keys()), *_inverse.targets(doc)]
 
     # The quick run names the models its batch touched (see update-all
     # --mappings-only). Only their cards can carry a label nobody has reviewed
