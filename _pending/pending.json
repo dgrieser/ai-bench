@@ -4,167 +4,11 @@
       "candidates": [],
       "default": null,
       "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-opus-5-6' as a reference model?",
+      "note": "released 2026-12-21 - Kimi",
+      "question": "Carry newly released closed model 'kimi-k3-2-flash' as a reference model?",
       "route": "check_new.py",
       "route_kind": "new-closed-model",
-      "subject": "claude-opus-5-6",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-opus-5-6-high' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-opus-5-6-high",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-opus-5-6-low' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-opus-5-6-low",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-opus-5-6-medium' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-opus-5-6-medium",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-opus-5-6-xhigh' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-opus-5-6-xhigh",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-sonnet-5-6' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-sonnet-5-6",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-sonnet-5-6-high' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-sonnet-5-6-high",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-sonnet-5-6-low' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-sonnet-5-6-low",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-sonnet-5-6-medium' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-sonnet-5-6-medium",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-21 - Anthropic",
-      "question": "Carry newly released closed model 'claude-sonnet-5-6-xhigh' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "claude-sonnet-5-6-xhigh",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-11 - OpenAI",
-      "question": "Carry newly released closed model 'gpt-6-3-astra-default-system-prompt' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "gpt-6-3-astra-default-system-prompt",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-08 - Meta",
-      "question": "Carry newly released closed model 'muse-ember-1-1-high' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "muse-ember-1-1-high",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-08 - Meta",
-      "question": "Carry newly released closed model 'muse-ember-1-1-xhigh' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "muse-ember-1-1-xhigh",
+      "subject": "kimi-k3-2-flash",
       "universe": null,
       "weights": "closed",
       "weights_from": "source"
@@ -185,225 +29,908 @@
     {
       "candidates": [
         {
-          "confidence": "weak",
-          "option": "mistral-5-0-nano",
-          "reason": "exact to Mistral 5 Nano Preview, most components match"
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude opus 5.6, exact match"
         },
         {
           "confidence": "weak",
-          "option": "mistral-5-0-flash",
+          "option": "claude-opus-5-5",
+          "reason": "exact to claude opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "mistral-medium-3-5",
+          "option": "claude-sonnet-5-5",
           "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "step-5-preview",
-          "reason": "the same name without its first 1 word(s): exact to 5-nano-preview, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ernie-5-5-flash-preview",
-          "reason": "the same name without its first 1 word(s): exact to 5-nano-preview, most components match"
         }
       ],
       "context": {
-        "known": 325,
+        "known": 78,
         "mapped": {
-          "mistral-5-0-flash": [
-            "Mistral 5 Flash Preview"
+          "claude-haiku-5-5": [
+            "claude haiku 5.5",
+            "haiku 5.5"
           ],
-          "mistral-medium-3-5": [
-            "Mistral Medium 3.5"
+          "claude-opus-5-5": [
+            "claude opus 5.5",
+            "opus 5.5"
           ],
-          "step-5-preview": [
-            "Step 5 Preview"
+          "claude-sonnet-5-5": [
+            "claude sonnet 5.5",
+            "sonnet 5.5"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "mistral-5-0-flash"
+              "__unmappable__"
             ],
-            "name": "Mistral 5 Flash Preview"
+            "name": "claude opus 5.5 max + gpt 6 luna high"
           },
           {
             "mapped_to": [
-              "mistral-medium-3-5"
+              "claude-opus-5-5"
             ],
-            "name": "Mistral Medium 3.5"
+            "name": "claude opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "gemini 4 carbon + claude opus 5.5 critic"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "claude haiku 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "claude sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "claude fable 5.1"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "claude fable 5.2"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude fable 5.1 xhigh + swe 2 medium"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Epoch AI model 'Mistral 5 Nano Preview' to llm.json model",
-      "route": "update_epoch_mapping.py",
+      "question": "Map Coding Agent Index model 'claude opus 5.6' to llm.json model",
+      "route": "update_aa_coding_agents_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://epoch.ai/benchmarks",
-      "subject": "Mistral 5 Nano Preview",
+      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+      "subject": "claude opus 5.6",
       "universe": "models",
-      "weights": "open",
+      "weights": "closed",
       "weights_from": "sources"
     },
     {
       "candidates": [
         {
           "confidence": "exact",
-          "option": "muse-glimmer-1-5",
-          "reason": "exact to Muse Glimmer 1.5, exact match"
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude sonnet 5.6, exact match"
         },
         {
           "confidence": "weak",
-          "option": "muse-glimmer",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to claude sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "muse-ember-1-1",
+          "option": "claude-haiku-5-5",
           "reason": "drop suffix to a variant, most components match"
         }
       ],
       "context": {
-        "known": 325,
+        "known": 78,
         "mapped": {
-          "muse-ember-1-1": [
-            "Muse Ember 1.1"
+          "claude-haiku-5-5": [
+            "claude haiku 5.5",
+            "haiku 5.5"
           ],
-          "muse-glimmer": [
-            "Muse Glimmer"
+          "claude-opus-5-5": [
+            "claude opus 5.5",
+            "opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "claude sonnet 5.5",
+            "sonnet 5.5"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "muse-glimmer"
+              "claude-sonnet-5-5"
             ],
-            "name": "Muse Glimmer"
+            "name": "claude sonnet 5.5"
           },
           {
             "mapped_to": [
-              "muse-ember-1-1"
+              "__unmappable__"
             ],
-            "name": "Muse Ember 1.1"
+            "name": "claude opus 5.5 max + gpt 6 luna high"
           },
           {
             "mapped_to": [
-              "__closed_weights__"
+              "claude-opus-5-5"
             ],
-            "name": "Muse Spark 1.1"
+            "name": "claude opus 5.5"
           },
           {
             "mapped_to": [
-              "__closed_weights__"
+              "claude-haiku-5-5"
             ],
-            "name": "Muse Spark 1.2"
+            "name": "claude haiku 5.5"
           },
           {
             "mapped_to": [
-              "__closed_weights__"
+              "claude-fable-5-1"
             ],
-            "name": "Muse Spark 1.3"
+            "name": "claude fable 5.1"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "claude fable 5.2"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "gemini 4 carbon + claude opus 5.5 critic"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude fable 5.1 xhigh + swe 2 medium"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Epoch AI model 'Muse Glimmer 1.5' to llm.json model",
-      "route": "update_epoch_mapping.py",
+      "question": "Map Coding Agent Index model 'claude sonnet 5.6' to llm.json model",
+      "route": "update_aa_coding_agents_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://epoch.ai/benchmarks",
-      "subject": "Muse Glimmer 1.5",
+      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
+      "subject": "claude sonnet 5.6",
       "universe": "models",
-      "weights": "open",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude opus 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to claude opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 159,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "claude haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "claude opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "claude sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "claude opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 4.6 (120k, low)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 4.6 (120k, max)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 4.6 (120k, high)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 4.6 (120k, medium)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 4"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude fable 5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ARC Prize model 'claude opus 5.6' to llm.json model",
+      "route": "update_arc_prize_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arcprize.org/leaderboard",
+      "subject": "claude opus 5.6",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude sonnet 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to claude sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 159,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "claude haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "claude opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "claude sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "claude sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.6"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5 (thinking 1k)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5 (thinking 8k)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5 (thinking 16k)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5 (thinking 32k)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ARC Prize model 'claude sonnet 5.6' to llm.json model",
+      "route": "update_arc_prize_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arcprize.org/leaderboard",
+      "subject": "claude sonnet 5.6",
+      "universe": "models",
+      "weights": "closed",
       "weights_from": "sources"
     },
     {
       "candidates": [
         {
           "confidence": "weak",
-          "option": "muse-glimmer-1-5",
-          "reason": "the same name without the packaging suffix"
-        },
-        {
-          "confidence": "weak",
-          "option": "muse-glimmer",
+          "option": "kimi-k3",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "muse-ember-1-1",
+          "option": "kimi-k3-1-pro",
           "reason": "drop suffix to a variant, most components match"
         },
         {
           "confidence": "weak",
-          "option": "ornith-1-5-9b",
-          "reason": "the same name without its first 2 word(s): exact to 1-5-int4, most components match"
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
         },
         {
           "confidence": "weak",
-          "option": "ornith-1-5-397b",
-          "reason": "the same name without its first 2 word(s): exact to 1-5-int4, most components match"
+          "option": "mai-code-2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-flash-2-0",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, all components match"
         }
       ],
       "context": {
-        "known": 325,
+        "known": 458,
         "mapped": {
-          "muse-ember-1-1": [
-            "Muse Ember 1.1"
+          "kimi-k3": [
+            "kimi k3"
           ],
-          "muse-glimmer": [
-            "Muse Glimmer"
+          "kimi-k3-1-pro": [
+            "kimi k3.1 pro"
+          ],
+          "ling-flash-2-0": [
+            "ling-flash-2.0"
+          ],
+          "mimo-v2-flash": [
+            "mimo-v2-flash"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "muse-glimmer"
+              "kimi-k3"
             ],
-            "name": "Muse Glimmer"
+            "name": "kimi k3"
           },
           {
             "mapped_to": [
-              "muse-ember-1-1"
+              "kimi-k3-1-pro"
             ],
-            "name": "Muse Ember 1.1"
-          },
-          {
-            "mapped_to": [
-              "__closed_weights__"
-            ],
-            "name": "Muse Spark 1.1"
-          },
-          {
-            "mapped_to": [
-              "__closed_weights__"
-            ],
-            "name": "Muse Spark 1.2"
-          },
-          {
-            "mapped_to": [
-              "__closed_weights__"
-            ],
-            "name": "Muse Spark 1.3"
+            "name": "kimi k3.1 pro"
           }
         ]
       },
       "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Epoch AI model 'Muse Glimmer 1.5 INT4' to llm.json model",
+      "question": "Map Arena model 'kimi k3.2 flash' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/webdev",
+      "subject": "kimi k3.2 flash",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to Claude Opus 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to Claude Opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to Claude Opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 328,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "Claude Haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 4.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 4.6"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude 3 Opus"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 4"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "Claude Sonnet 5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'Claude Opus 5.6' to llm.json model",
       "route": "update_epoch_mapping.py",
       "route_kind": "mapping",
       "source_url": "https://epoch.ai/benchmarks",
-      "subject": "Muse Glimmer 1.5 INT4",
+      "subject": "Claude Opus 5.6",
       "universe": "models",
-      "weights": "open",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to Claude Sonnet 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to Claude Sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to Claude Sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 328,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "Claude Haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "Claude Sonnet 5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Claude Sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude 3.5 Sonnet"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Sonnet 4.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Sonnet 4.6"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude 3.5 Sonnet (October 2024)"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'Claude Sonnet 5.6' to llm.json model",
+      "route": "update_epoch_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://epoch.ai/benchmarks",
+      "subject": "Claude Sonnet 5.6",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to Claude Opus 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to Claude Opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to Claude Opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 71,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "Claude Haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 4.6"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "Claude Sonnet 5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "Claude Haiku 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Claude Sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 4.7"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map FrontierCode model 'Claude Opus 5.6' to llm.json model",
+      "route": "update_frontiercode_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://cognition.com/frontiercode",
+      "subject": "Claude Opus 5.6",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to Claude Sonnet 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to Claude Sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to Claude Sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 71,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "Claude Haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "Claude Sonnet 5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Claude Sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Sonnet 4.6"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Fable 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "Claude Haiku 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "Claude Fable 5.1"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map FrontierCode model 'Claude Sonnet 5.6' to llm.json model",
+      "route": "update_frontiercode_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://cognition.com/frontiercode",
+      "subject": "Claude Sonnet 5.6",
+      "universe": "models",
+      "weights": "closed",
       "weights_from": "sources"
     },
     {
@@ -530,64 +1057,212 @@
       "universe": "benchmarks"
     },
     {
-      "candidates": [],
-      "default": null,
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude-opus-5-6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to claude-opus-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude-opus-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 379,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "claude-haiku-5-5"
+          ],
+          "claude-opus-5-5": [
+            "claude-opus-5-5"
+          ],
+          "claude-sonnet-5-5": [
+            "claude-sonnet-5-5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "claude-opus-5-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-opus-4-6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-opus-4-5-20251101"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-fable-5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "claude-haiku-5-5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "claude-sonnet-5-5"
+          }
+        ]
+      },
+      "default": "claude-opus-5-6",
       "if_previous": null,
       "note": null,
-      "question": "Map HF label 'artemsnegirev/razvilka (short_text)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
-      "subject": "artemsnegirev/razvilka (short_text)",
-      "universe": "benchmarks"
+      "question": "Which llm.json model is llm-stats id 'claude-opus-5-6'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/claude-opus-5-6",
+      "subject": "claude-opus-5-6",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
     },
     {
-      "candidates": [],
-      "default": null,
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude-sonnet-5-6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to claude-sonnet-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude-sonnet-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 379,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "claude-haiku-5-5"
+          ],
+          "claude-opus-5-5": [
+            "claude-opus-5-5"
+          ],
+          "claude-sonnet-5-5": [
+            "claude-sonnet-5-5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "claude-sonnet-5-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-sonnet-4-6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-3-5-sonnet-20240620"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-3-5-sonnet-20241022"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-sonnet-4-5-20250929"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "claude-fable-5"
+          }
+        ]
+      },
+      "default": "claude-sonnet-5-6",
       "if_previous": null,
       "note": null,
-      "question": "Map HF label 'couto/petrobras-bench (petrobras-2022-02-20)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/google/gemma-4-31B-it",
-      "subject": "couto/petrobras-bench (petrobras-2022-02-20)",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
-      "subject": "cyberplayground-bench/cyberplayground (verified_recall)",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall_memory)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
-      "subject": "cyberplayground-bench/cyberplayground (verified_recall_memory)",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall_web)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/zai-org/GLM-5.3",
-      "subject": "cyberplayground-bench/cyberplayground (verified_recall_web)",
-      "universe": "benchmarks"
+      "question": "Which llm.json model is llm-stats id 'claude-sonnet-5-6'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/claude-sonnet-5-6",
+      "subject": "claude-sonnet-5-6",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
     },
     {
       "candidates": [],
@@ -599,95 +1274,6 @@
       "route_kind": "llmstats-model",
       "source_url": "https://llm-stats.com/models/intellect-4",
       "subject": "intellect-4",
-      "universe": "models",
-      "weights": "open",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "muse-glimmer-1-5",
-          "reason": "exact to muse-glimmer-1.5-30b, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "muse-glimmer",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "muse-ember-1-1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ornith-1-5-9b",
-          "reason": "the same name without its first 2 word(s): exact to 1-5-30b, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "granite-4-1-30b",
-          "reason": "the same name without its first 2 word(s): exact to 1-5-30b, most components match"
-        }
-      ],
-      "context": {
-        "known": 378,
-        "mapped": {
-          "muse-ember-1-1": [
-            "muse-ember-1.1"
-          ],
-          "muse-glimmer": [
-            "muse-glimmer-30b"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "muse-ember-1-1"
-            ],
-            "name": "muse-ember-1.1"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "muse-spark-1.1"
-          },
-          {
-            "mapped_to": [
-              "muse-glimmer"
-            ],
-            "name": "muse-glimmer-30b"
-          },
-          {
-            "mapped_to": [
-              "muse-ember"
-            ],
-            "name": "muse-ember-1.0"
-          },
-          {
-            "mapped_to": [
-              "muse-wonder"
-            ],
-            "name": "muse-wonder-1.0"
-          },
-          {
-            "mapped_to": [
-              "muse-wonder-full"
-            ],
-            "name": "muse-wonder-full-1.0"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Which llm.json model is llm-stats id 'muse-glimmer-1.5-30b'?",
-      "route": "update_llmstats_mapping.py",
-      "route_kind": "llmstats-model",
-      "source_url": "https://llm-stats.com/models/muse-glimmer-1.5-30b",
-      "subject": "muse-glimmer-1.5-30b",
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
@@ -721,7 +1307,7 @@
         }
       ],
       "context": {
-        "known": 378,
+        "known": 379,
         "mapped": {
           "nemotron-labs-dory-1-0": [
             "nemotron-labs-dory-1.0-4b"
@@ -755,6 +1341,210 @@
       "weights_from": "sources"
     },
     {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "the same name without the vendor prefix"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "the same name without the vendor prefix: exact to claude-opus-5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "the same name without the vendor prefix: exact to claude-opus-5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 476,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5.5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "anthropic/claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "anthropic/claude-opus-5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4.6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-fable-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-mythos-5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "anthropic/claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "anthropic/claude-haiku-5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'anthropic/claude-opus-5.6' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "subject": "anthropic/claude-opus-5.6",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "the same name without the vendor prefix"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "the same name without the vendor prefix: exact to claude-sonnet-5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "the same name without the vendor prefix: exact to claude-sonnet-5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 476,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5.5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-sonnet-5"
+            ],
+            "name": "anthropic/claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "anthropic/claude-sonnet-5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-sonnet-4.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-sonnet-4.6"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "anthropic/claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-fable-5"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-mythos-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "anthropic/claude-opus-5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'anthropic/claude-sonnet-5.6' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "subject": "anthropic/claude-sonnet-5.6",
+      "universe": "models"
+    },
+    {
       "candidates": [],
       "default": null,
       "if_previous": null,
@@ -773,6 +1563,210 @@
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude-opus-5-6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to claude-opus-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude-opus-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 239,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5-5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5-5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5-5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "anthropic/claude-opus-5-5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4-6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-opus-5-5-range"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4-5-20251101"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4-6-thinking"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-4-5-20251101-thinking"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-fable-5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Vals AI path 'anthropic/claude-opus-5-6' to llm.json model",
+      "route": "update_vals_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "subject": "anthropic/claude-opus-5-6",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude-sonnet-5-6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to claude-sonnet-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude-sonnet-5-6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 239,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "anthropic/claude-haiku-5-5"
+          ],
+          "claude-opus-5-5": [
+            "anthropic/claude-opus-5-5"
+          ],
+          "claude-sonnet-5-5": [
+            "anthropic/claude-sonnet-5-5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-sonnet-5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "anthropic/claude-sonnet-5-5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-sonnet-4-6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-sonnet-5-range"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-3-5-sonnet-20241022"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "anthropic/claude-sonnet-4-6-claude-code"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-sonnet-4-5-20250929-thinking"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "anthropic/claude-opus-5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Vals AI path 'anthropic/claude-sonnet-5-6' to llm.json model",
+      "route": "update_vals_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "subject": "anthropic/claude-sonnet-5-6",
+      "universe": "models"
     }
   ]
 }
