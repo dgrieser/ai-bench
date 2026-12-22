@@ -1,6 +1,256 @@
 {
   "questions": [
     {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-opus-5-6' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-opus-5-6",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-opus-5-6-high' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-opus-5-6-high",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-opus-5-6-low' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-opus-5-6-low",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-opus-5-6-medium' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-opus-5-6-medium",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-opus-5-6-xhigh' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-opus-5-6-xhigh",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-sonnet-5-6' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-sonnet-5-6",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-sonnet-5-6-high' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-sonnet-5-6-high",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-sonnet-5-6-low' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-sonnet-5-6-low",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-sonnet-5-6-medium' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-sonnet-5-6-medium",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Anthropic",
+      "question": "Carry newly released closed model 'claude-sonnet-5-6-xhigh' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "claude-sonnet-5-6-xhigh",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-11 - OpenAI",
+      "question": "Carry newly released closed model 'gpt-6-3-astra-default-system-prompt' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gpt-6-3-astra-default-system-prompt",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-08 - Meta",
+      "question": "Carry newly released closed model 'muse-ember-1-1-high' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "muse-ember-1-1-high",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-08 - Meta",
+      "question": "Carry newly released closed model 'muse-ember-1-1-xhigh' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "muse-ember-1-1-xhigh",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-21 - Subquadratic",
+      "question": "Carry newly released closed model 'subq-savant-1-5' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "subq-savant-1-5",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-nano",
+          "reason": "exact to Mistral 5 Nano Preview, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mistral-5-0-flash",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mistral-medium-3-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "step-5-preview",
+          "reason": "the same name without its first 1 word(s): exact to 5-nano-preview, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ernie-5-5-flash-preview",
+          "reason": "the same name without its first 1 word(s): exact to 5-nano-preview, most components match"
+        }
+      ],
+      "context": {
+        "known": 325,
+        "mapped": {
+          "mistral-5-0-flash": [
+            "Mistral 5 Flash Preview"
+          ],
+          "mistral-medium-3-5": [
+            "Mistral Medium 3.5"
+          ],
+          "step-5-preview": [
+            "Step 5 Preview"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "mistral-5-0-flash"
+            ],
+            "name": "Mistral 5 Flash Preview"
+          },
+          {
+            "mapped_to": [
+              "mistral-medium-3-5"
+            ],
+            "name": "Mistral Medium 3.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'Mistral 5 Nano Preview' to llm.json model",
+      "route": "update_epoch_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://epoch.ai/benchmarks",
+      "subject": "Mistral 5 Nano Preview",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
       "candidates": [
         {
           "confidence": "exact",
@@ -284,6 +534,30 @@
       "default": null,
       "if_previous": null,
       "note": null,
+      "question": "Map HF label 'artemsnegirev/razvilka (short_text)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "subject": "artemsnegirev/razvilka (short_text)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'couto/petrobras-bench (petrobras-2022-02-20)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/google/gemma-4-31B-it",
+      "subject": "couto/petrobras-bench (petrobras-2022-02-20)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
       "question": "Map HF label 'cyberplayground-bench/cyberplayground (verified_recall)' to llm.json benchmark",
       "route": "update_huggingface_mapping.py",
       "route_kind": "mapping",
@@ -314,6 +588,191 @@
       "source_url": "https://huggingface.co/zai-org/GLM-5.3",
       "subject": "cyberplayground-bench/cyberplayground (verified_recall_web)",
       "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Which llm.json model is llm-stats id 'intellect-4'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/intellect-4",
+      "subject": "intellect-4",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "muse-glimmer-1-5",
+          "reason": "exact to muse-glimmer-1.5-30b, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "muse-glimmer",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "muse-ember-1-1",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ornith-1-5-9b",
+          "reason": "the same name without its first 2 word(s): exact to 1-5-30b, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "granite-4-1-30b",
+          "reason": "the same name without its first 2 word(s): exact to 1-5-30b, most components match"
+        }
+      ],
+      "context": {
+        "known": 378,
+        "mapped": {
+          "muse-ember-1-1": [
+            "muse-ember-1.1"
+          ],
+          "muse-glimmer": [
+            "muse-glimmer-30b"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "muse-ember-1-1"
+            ],
+            "name": "muse-ember-1.1"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "muse-spark-1.1"
+          },
+          {
+            "mapped_to": [
+              "muse-glimmer"
+            ],
+            "name": "muse-glimmer-30b"
+          },
+          {
+            "mapped_to": [
+              "muse-ember"
+            ],
+            "name": "muse-ember-1.0"
+          },
+          {
+            "mapped_to": [
+              "muse-wonder"
+            ],
+            "name": "muse-wonder-1.0"
+          },
+          {
+            "mapped_to": [
+              "muse-wonder-full"
+            ],
+            "name": "muse-wonder-full-1.0"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Which llm.json model is llm-stats id 'muse-glimmer-1.5-30b'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/muse-glimmer-1.5-30b",
+      "subject": "muse-glimmer-1.5-30b",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "nemotron-labs-dory-1-0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-30b-a3b-2507-reasoning",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "nemotron-3-nano-omni-30b-a3b",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "nvidia-nemotron-3-nano-30b-a3b-reasoning",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-coder-30b-a3b-instruct",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, most components match"
+        }
+      ],
+      "context": {
+        "known": 378,
+        "mapped": {
+          "nemotron-labs-dory-1-0": [
+            "nemotron-labs-dory-1.0-4b"
+          ],
+          "nvidia-nemotron-3-nano-30b-a3b-reasoning": [
+            "nemotron-3-nano-30b-a3b"
+          ],
+          "qwen3-30b-a3b-2507-reasoning": [
+            "qwen3-30b-a3b"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "nemotron-labs-dory-1-0"
+            ],
+            "name": "nemotron-labs-dory-1.0-4b"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Which llm.json model is llm-stats id 'nemotron-labs-cascade-3-30b-a3b'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/nemotron-labs-cascade-3-30b-a3b",
+      "subject": "nemotron-labs-cascade-3-30b-a3b",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'prime-intellect/intellect-4' to llm.json model",
+      "reported_again": [
+        {
+          "name": "intellect-4",
+          "route": "update_llmstats_mapping.py"
+        }
+      ],
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/prime-intellect/intellect-4",
+      "subject": "prime-intellect/intellect-4",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     }
   ]
 }

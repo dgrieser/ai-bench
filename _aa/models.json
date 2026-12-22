@@ -1,5 +1,5 @@
 {
-  "count": 812,
+  "count": 826,
   "models": [
     {
       "creator": "SK Telecom",
@@ -375,6 +375,36 @@
     },
     {
       "creator": "Anthropic",
+      "name": "Claude Opus 5.6 (Max, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-opus-5-6"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Opus 5.6 (High, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-opus-5-6-high"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Opus 5.6 (Low, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-opus-5-6-low"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Opus 5.6 (Medium, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-opus-5-6-medium"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Opus 5.6 (Xhigh, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-opus-5-6-xhigh"
+    },
+    {
+      "creator": "Anthropic",
       "name": "Claude Opus 5 (High)",
       "release_date": "2026-07-24",
       "slug": "claude-opus-5-high"
@@ -450,6 +480,36 @@
       "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
       "release_date": "2026-09-28",
       "slug": "claude-sonnet-5-5-xhigh"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Max, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-sonnet-5-6"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Sonnet 5.6 (High, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-sonnet-5-6-high"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Low, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-sonnet-5-6-low"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Medium, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-sonnet-5-6-medium"
+    },
+    {
+      "creator": "Anthropic",
+      "name": "Claude Sonnet 5.6 (Xhigh, Default Fallback)",
+      "release_date": "2026-12-21",
+      "slug": "claude-sonnet-5-6-xhigh"
     },
     {
       "creator": "Anthropic",
@@ -2115,6 +2175,12 @@
     },
     {
       "creator": "OpenAI",
+      "name": "GPT-6.3 Astra (Max, Default System Prompt)",
+      "release_date": "2026-12-11",
+      "slug": "gpt-6-3-astra-default-system-prompt"
+    },
+    {
+      "creator": "OpenAI",
       "name": "GPT-6.3 Astra (High)",
       "release_date": "2026-12-11",
       "slug": "gpt-6-3-astra-high"
@@ -3633,6 +3699,18 @@
     },
     {
       "creator": "Meta",
+      "name": "Muse Ember 1.1 (High)",
+      "release_date": "2026-12-08",
+      "slug": "muse-ember-1-1-high"
+    },
+    {
+      "creator": "Meta",
+      "name": "Muse Ember 1.1 (Xhigh)",
+      "release_date": "2026-12-08",
+      "slug": "muse-ember-1-1-xhigh"
+    },
+    {
+      "creator": "Meta",
       "name": "Muse Ember (Xhigh)",
       "release_date": "2026-11-09",
       "slug": "muse-ember-xhigh"
@@ -4830,6 +4908,12 @@
       "name": "Step 5 Preview",
       "release_date": "2026-09-18",
       "slug": "step-5-preview"
+    },
+    {
+      "creator": "Subquadratic",
+      "name": "SubQ Savant 1.5",
+      "release_date": "2026-12-21",
+      "slug": "subq-savant-1-5"
     },
     {
       "creator": "Tencent",
