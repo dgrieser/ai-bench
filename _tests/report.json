@@ -1,17 +1,32 @@
 {
  "version": 1,
- "checked_at": "2026-12-21T12:11:44Z",
- "commit": "9a64c48d6ee87e780de36c28af5e0464f2cd259b",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/50797345659",
+ "checked_at": "2026-12-22T11:57:39Z",
+ "commit": "7223627558aa5a531a5ffce743154fe61b484570",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/51050980881",
  "python": "3.13.18",
- "duration_s": 126.2,
+ "duration_s": 137.7,
  "totals": {
   "files": 81,
   "files_broken": 0,
   "tests": 1934,
-  "failed": 0,
+  "failed": 1,
   "skipped": 2,
-  "passed": 1932
+  "passed": 1931
  },
- "failures": []
+ "failures": [
+  {
+   "test": "test_versions_aggregators.TestOpenRouter.test_model_pages_still_carry_what_they_did_at_retirement",
+   "kind": "failure",
+   "message": "AssertionError: unexpectedly None : https://openrouter.ai/xiaomi/mimo-v2.6-flash has no benchmarkScores query",
+   "traceback": "Traceback (most recent call last):\n  File \"test_versions_aggregators.py\", line 357, in test_model_pages_still_carry_what_they_did_at_retirement\n    self.assertIsNotNone(query, f\"{url} has no benchmarkScores query\")\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: unexpectedly None : https://openrouter.ai/xiaomi/mimo-v2.6-flash has no benchmarkScores query\n",
+   "stdout": "",
+   "stderr": "",
+   "duration_s": 0.233,
+   "doc": "OpenRouter stopped publishing gpqa_diamond in November 2026; its\npages carry fetch_openrouter.CARRIED_AT_RETIREMENT instead\n(\"gpqa_diamond_unsat\", an undocumented ~93-question subset, and two\nrouting signals), and update.py no longer reads the source\n(OPENROUTER_RETIRED). Fails when the probed pages carry anything else.\n\nOn failure: if BENCHMARK (\"gpqa_diamond\") is back, check it is the\n198-question set again before setting OPENROUTER_RETIRED to False. If\na type was added or renamed, read what it is (the page bundle's label\nmap, OpenRouter's docs) -- a documented benchmark may deserve a column\n-- then re-pin CARRIED_AT_RETIREMENT.",
+   "line": 341,
+   "file": "test_versions_aggregators.py",
+   "since": "2026-12-22T11:57:39Z",
+   "since_commit": "7223627558aa5a531a5ffce743154fe61b484570"
+  }
+ ]
 }
