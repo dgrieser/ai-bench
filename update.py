@@ -125,6 +125,7 @@ from _hle_diamond_mapping import load_hle_diamond_to_slug_mapping
 from _openrouter_mapping import load_openrouter_to_slug_mapping
 from _epoch_mapping import load_epoch_to_slug_mapping
 from _osworld_mapping import load_osworld_to_slug_mapping
+import _inverse
 from _huggingface_mapping import load_hf_card_exclusions, load_hf_to_key_mapping
 from _deepswe_mapping import load_deepswe_to_slug_mapping
 from _toolathlon_mapping import load_toolathlon_to_slug_mapping
@@ -2063,7 +2064,7 @@ def dated_revision_key(key: str, model: dict[str, Any]) -> str | None:
 
 
 def fetch_huggingface_data(
-    script: Path, mapping_path: Path
+    script: Path, mapping_path: Path, lower_is_better: frozenset[str] = frozenset()
 ) -> dict[str, dict[str, Any]]:
     cmd = build_fetch_huggingface_cmd(script)
     proc = run_fetch(cmd)
@@ -2078,6 +2079,10 @@ def fetch_huggingface_data(
     excluded = load_hf_card_exclusions()
     # slug -> {benchmark_key -> (best score, model-card URL it came from)}
     by_slug: dict[str, dict[str, tuple[Any, str]]] = {}
+
+    def better(key: str, new: Any, old: Any) -> bool:
+        return new < old if key in lower_is_better else new > old
+
     for row in payload:
         if not isinstance(row, dict):
             continue
@@ -2097,9 +2102,13 @@ def fetch_huggingface_data(
         mapped: dict[str, tuple[int, int, Any, str]] = {}
         ruled_out = excluded.get(repo.casefold(), set())
         for label, value in scores.items():
-            key = hf_to_key.get(label)
-            if not key or value is None or label in ruled_out:
+            target = hf_to_key.get(label)
+            if not target or value is None or label in ruled_out:
                 continue
+            # A card printing a column's complement ("non-hallucination") is
+            # flipped here, before anything compares it (see _inverse.py).
+            key, _ = _inverse.split(target)
+            value = _inverse.read(target, value)
             if key in HF_DATED_REVISIONS and not _NAMES_A_REVISION_RE.search(label):
                 key += _DATED_SUFFIX
             # Several card labels can alias one llm.json benchmark, and they do
@@ -2124,7 +2133,7 @@ def fetch_huggingface_data(
             old = mapped.get(key)
             if old is None or (rank, channel) < old[:2] or (
                 (rank, channel) == old[:2]
-                and (not is_number(old[2]) or (is_number(value) and value > old[2]))
+                and (not is_number(old[2]) or (is_number(value) and better(key, value, old[2])))
             ):
                 mapped[key] = (rank, channel, value, url)
         if not mapped:
@@ -2132,7 +2141,7 @@ def fetch_huggingface_data(
         merged = by_slug.setdefault(slug, {})
         for key, (rank, channel, value, source) in mapped.items():
             old = merged.get(key)
-            if old is None or not is_number(old[0]) or (is_number(value) and value > old[0]):
+            if old is None or not is_number(old[0]) or (is_number(value) and better(key, value, old[0])):
                 merged[key] = (value, source)
     return by_slug
 
@@ -4732,7 +4741,8 @@ def main() -> int:
     hf_license_filled = 0
     if not args.skip_huggingface:
         huggingface_by_slug = source_data(
-            fetch_failures, fetch_huggingface_data, huggingface_path, huggingface_mapping_path
+            fetch_failures, fetch_huggingface_data, huggingface_path, huggingface_mapping_path,
+            frozenset(_inverse.lower_is_better(doc)),
         )
         hf_matched, hf_updated, hf_changes = source_update(
             failed_sources, (0, 0, []),

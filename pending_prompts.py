@@ -23,9 +23,11 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any
 
+import _hidden
+import _inverse
+import _mapping_index
 import _matching
 import _openness
-import _hidden
 import _prompts
 import _rejections
 import propose
@@ -33,6 +35,11 @@ import propose
 # Enough to choose from without the tail reshuffling every time a model is
 # added: grade() returns a total order, so a fixed cut is stable.
 MAX_CANDIDATES = 5
+
+# A candidate _inverse found by the label's words or by its numbers, and only
+# one: not the matcher's EXACT, so nothing commits it unseen, but the page may
+# mark it as the best match.
+DETECTED = "detected"
 
 # How many of the source's other names the admin page lists under a question.
 MAX_SIBLINGS = 8
@@ -124,6 +131,7 @@ def render_json(
     hidden = _hidden.load()
     reported = reported_this_run(entries, carried) if hidden else set()
     aliases = {propose.BENCHMARKS: benchmark_aliases(llm_path)}
+    cards: tuple[dict[str, Any], dict[str, dict[str, float]]] | None = None
     questions = []
     for entry in sorted(
         entries,
@@ -148,6 +156,14 @@ def render_json(
                 )
                 if m.option not in ruled_out
             ]
+            if route.module == "_huggingface_mapping":
+                if cards is None:
+                    cards = card_scores(llm_path)
+                graded = detect_label(
+                    subject, graded,
+                    [t for t in universes.get(propose.INVERSE) or [] if t not in ruled_out],
+                    *cards,
+                )
             if ruled_out and not graded:
                 # Every match has been ruled out: nothing to ask until the
                 # matcher finds one that has not been. The name stays
@@ -232,6 +248,58 @@ def render_json(
     return (
         json.dumps({"questions": questions}, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
     )
+
+
+def card_scores(llm_path: Path) -> tuple[dict[str, Any], dict[str, dict[str, float]]]:
+    """(llm.json, what each model's card prints), the latter as this refresh's
+    crawl cached it -- empty when there is none."""
+    try:
+        doc = json.loads(Path(llm_path).read_text(encoding="utf-8"))
+        return doc, _mapping_index.hf_crawl(doc) or {}
+    except (OSError, ValueError):
+        return {}, {}
+
+
+def detect_label(
+    label: str,
+    graded: list[_matching.Match],
+    inverse: list[str],
+    doc: dict[str, Any],
+    crawl: dict[str, dict[str, float]],
+) -> list[_matching.Match]:
+    """`graded` for a card label, with what the label means put first.
+
+    First whatever the numbers bear out, then the inverse columns the label
+    names, then the matcher's own order. A column whose complement the label
+    says it prints is not offered as itself: picking it stores the number
+    upside down. The rest of the inverse columns are only offered on evidence.
+    """
+    named = _inverse.detect(label, inverse)
+    graded = [
+        m for m in graded
+        if not (_inverse.PREFIX + m.option in inverse and _inverse.prints_inverse(label, m.option))
+    ]
+    # Inverse columns of what the matcher found, too, whatever the label says.
+    offered = {m.option for m in graded}
+    flipped = [t for t in inverse if t in named or _inverse.split(t)[0] in offered]
+    borne_out = _inverse.evidence(label, [*(m.option for m in graded), *flipped], doc, crawl)
+    first: list[_matching.Match] = []
+    sure = len(borne_out) == 1 or (not borne_out and len(named) == 1)
+    for option in [*borne_out, *(t for t in named if t not in borne_out)]:
+        why = []
+        if option in named:
+            why.append("the label prints this column's complement: stored as 100 minus the value")
+        if option in borne_out:
+            model, printed, stored = borne_out[option]
+            shown = f"100 - {printed:g}" if _inverse.split(option)[1] else f"{printed:g}"
+            why.append(f"{model}'s card agrees with its stored score ({shown} = {stored:g})")
+        known = next((m for m in graded if m.option == option), None)
+        confidence = known.confidence if known and known.confidence == _matching.EXACT else (
+            DETECTED if sure and option in (borne_out or named) else _matching.WEAK)
+        first.append(_matching.Match(option, confidence, "; ".join(why)))
+    taken = {m.option for m in first}
+    exact = [m for m in graded if m.confidence == _matching.EXACT and m.option not in taken]
+    return [*exact, *first, *(m for m in graded if m.option not in taken and m not in exact)]
 
 
 def source_context(

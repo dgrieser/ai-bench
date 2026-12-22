@@ -582,7 +582,13 @@ tells you why.
   scores are not cached. All of it is `received` in `_pending/mappings.json`.
 
   Each label is **kept**, **moved** to another column, **parked** or
-  **removed** (the Queue asks about it again), and **File a label under this
+  **removed** (the Queue asks about it again) -- or **flipped**, on a
+  lower-is-better column, where a card may print the complement
+  ("non-hallucination"): the line becomes `inverse:<column>`, marked
+  *100 − value*, and the ingest stores 100 minus the printed number. The Queue
+  tags such a target *detected* when the label's words or the cards' own
+  numbers point to it, and a label that names the complement cannot be filed
+  straight. **File a label under this
   column** adds or moves one -- the same `mapping-edit` record the Models tab
   sends, held to the same rules: the column must exist (or be created in the
   batch) and not be derived, and a label normalizing to exactly one column's
