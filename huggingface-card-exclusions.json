@@ -92,5 +92,11 @@
   },
   "Qwen/Qwen3.5-4B": {
     "BabyVision": "same footnote as Qwen3.5-27B: BabyVision is \"with CI / without CI\", CI first"
+  },
+  "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16": {
+    "AA-Omniscience": "the accuracy, not the Index: the row's Qwen3.6-35B-A3B and Gemma 4 26B values (19.47, 22.17) are the ones the Nemotron-3.5-Bolt card prints as 'AA-Omniscience accuracy', and AA's Index for this model is -17.7"
+  },
+  "skt/A.X-K2": {
+    "AA-Omniscience": "not the Index: the card says 39.6 (a percentage, credited to AA) where AA's own page has -8.2; which metric it prints instead is not stated"
   }
 }

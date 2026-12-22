@@ -5,8 +5,7 @@
     "livecodebench",
     "tau2_bench_telecom",
     "ifbench",
-    "aime_2026",
-    "aa_omniscience_1_0"
+    "aime_2026"
    ],
    "update_artificialanalysis_mapping.py *": [
     "scicode",
@@ -20,6 +19,7 @@
     "critpt",
     "gpqa_diamond",
     "hle",
+    "aa_omniscience_1_0",
     "aa_omniscience_accuracy_1_0",
     "aa_omniscience_hallucination_1_0",
     "aa_intelligence_index_4_1",
@@ -9007,8 +9007,7 @@
   "nemotron-3-5-lightning": {
    "card": [
     "swe_bench_multilingual",
-    "mmlu_pro",
-    "aa_omniscience_1_0"
+    "mmlu_pro"
    ],
    "update_arena_mapping.py *": [
     "arena_text",
@@ -9027,6 +9026,7 @@
     "gpqa_diamond",
     "hle",
     "aa_intelligence_index_5_0",
+    "aa_omniscience_1_0",
     "aa_omniscience_1_1",
     "aa_omniscience_accuracy_1_0",
     "aa_omniscience_accuracy_1_1",
@@ -17809,18 +17809,8 @@
    ],
    "AA-Omniscience": [
     [
-     "a-x-k2",
-     39.6,
-     0
-    ],
-    [
      "lfm-2-5-24b-a2b",
      -24.9,
-     0
-    ],
-    [
-     "nemotron-3-5-lightning",
-     17.5,
      0
     ]
    ],
