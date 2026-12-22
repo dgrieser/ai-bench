@@ -633,6 +633,48 @@
     "zerobench_tools"
    ]
   },
+  "claude-opus-5-6": {
+   "update_aa_coding_agents_mapping.py *": [
+    "aa_coding_agent_index_2_1",
+    "swe_atlas_qna_aa"
+   ],
+   "update_arc_prize_mapping.py *": [
+    "arc_agi_3",
+    "arc_agi_2",
+    "arc_agi_1"
+   ],
+   "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_1",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_healthcare_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa_1_5",
+    "gdpval_aa",
+    "gdp_pdf_1_1",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "frontierphysics",
+    "critpt_hard_2_0"
+   ],
+   "update_epoch_mapping.py *": [
+    "simpleqa_verified"
+   ],
+   "update_llmstats_mapping.py llmstats-model": [
+    "osworld_2_0_vendor"
+   ],
+   "update_vals_mapping.py *": [
+    "programbench_almost",
+    "vibe_code_bench_1_1_1"
+   ]
+  },
   "claude-sonnet-5-5": {
    "other": [
     "exploitgym"
@@ -739,6 +781,48 @@
     "programbench_almost",
     "terminal_bench_2_1",
     "cyberbench_1_1",
+    "vibe_code_bench_1_1_1"
+   ]
+  },
+  "claude-sonnet-5-6": {
+   "update_aa_coding_agents_mapping.py *": [
+    "aa_coding_agent_index_2_1",
+    "swe_atlas_qna_aa"
+   ],
+   "update_arc_prize_mapping.py *": [
+    "arc_agi_3",
+    "arc_agi_2",
+    "arc_agi_1"
+   ],
+   "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_1",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_healthcare_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa_1_5",
+    "gdpval_aa",
+    "gdp_pdf_1_1",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "frontierphysics",
+    "critpt_hard_2_0"
+   ],
+   "update_epoch_mapping.py *": [
+    "simpleqa_verified"
+   ],
+   "update_llmstats_mapping.py llmstats-model": [
+    "osworld_2_0_vendor"
+   ],
+   "update_vals_mapping.py *": [
+    "programbench_almost",
     "vibe_code_bench_1_1_1"
    ]
   },
@@ -2143,6 +2227,7 @@
    "update_artificialanalysis_mapping.py *": [
     "aa_engineering_index",
     "aa_strategy_ops_index",
+    "aa_healthcare_index",
     "aa_legal_index",
     "aa_finance_index",
     "aa_economics_index",
@@ -5410,6 +5495,12 @@
     "vibe_code_bench_1_1_1"
    ]
   },
+  "intellect-4": {
+   "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
+    "apex_agents_1_1"
+   ]
+  },
   "jamba-1-7-large": {
    "update_artificialanalysis_mapping.py *": [
     "livecodebench",
@@ -6221,6 +6312,32 @@
    ],
    "update_zerobench_mapping.py *": [
     "zerobench_tools"
+   ]
+  },
+  "kimi-k3-2-flash": {
+   "update_arena_mapping.py *": [
+    "arena_webdev",
+    "arena_agent"
+   ],
+   "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_1",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa_1_5",
+    "gdp_pdf_1_1",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "frontierphysics",
+    "critpt_hard_2_0",
+    "mmmu_pro"
    ]
   },
   "kimi-linear-48b-a3b-instruct": {
@@ -7911,6 +8028,9 @@
     "swe_atlas_qna_aa"
    ],
    "update_arena_mapping.py *": [
+    "arena_text",
+    "arena_text_non_english",
+    "arena_webdev",
     "arena_agent"
    ],
    "update_artificialanalysis_mapping.py *": [
@@ -7959,6 +8079,9 @@
     "swe_atlas_qna_aa"
    ],
    "update_arena_mapping.py *": [
+    "arena_text",
+    "arena_text_non_english",
+    "arena_webdev",
     "arena_agent"
    ],
    "update_artificialanalysis_mapping.py *": [
@@ -7983,6 +8106,11 @@
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
     "license"
+   ],
+   "update_epoch_mapping.py *": [
+    "simpleqa_verified",
+    "frontiermath_tiers_1_3",
+    "gpqa_diamond"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -8493,6 +8621,12 @@
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
     "license"
+   ],
+   "update_epoch_mapping.py *": [
+    "simpleqa_verified",
+    "frontiermath_tier_4",
+    "frontiermath_tiers_1_3",
+    "gpqa_diamond"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -9043,6 +9177,20 @@
    ],
    "update_spheron_mapping.py *": [
     "vram"
+   ]
+  },
+  "nemotron-labs-cascade-3-30b-a3b": {
+   "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
+    "nl2repo",
+    "swe_bench_pro",
+    "swe_bench_verified",
+    "swe_bench_multilingual",
+    "livecodebench",
+    "browsecomp",
+    "cybergym",
+    "gpqa_diamond",
+    "hle"
    ]
   },
   "nemotron-labs-dory-1-0": {
@@ -11451,6 +11599,27 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
     "vibe_code_bench_1_1_1"
+   ]
+  },
+  "subq-savant-1-5": {
+   "update_artificialanalysis_mapping.py *": [
+    "aa_intelligence_index_5_1",
+    "aa_engineering_index",
+    "aa_strategy_ops_index",
+    "aa_healthcare_index",
+    "aa_legal_index",
+    "aa_finance_index",
+    "aa_economics_index",
+    "frontiercode_2_0",
+    "terminal_bench_4_1",
+    "terminal_bench_science_0_1",
+    "automation_bench_aa_1_5",
+    "gdp_pdf_1_1",
+    "aa_briefcase",
+    "aa_omniscience_1_1",
+    "aa_omniscience_hallucination_1_1",
+    "aa_omniscience_accuracy_1_1",
+    "frontierphysics"
    ]
   },
   "trinity-large-thinking": {
@@ -22146,6 +22315,11 @@
      0
     ],
     [
+     "intellect-4",
+     64.3,
+     0
+    ],
+    [
      "kimi-k3-1-pro",
      67.2,
      0
@@ -22347,6 +22521,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     70.5,
+     0
+    ],
+    [
      "nvidia-nemotron-3-super-120b-a12b",
      31.3,
      0
@@ -22454,6 +22633,11 @@
      "minimax-m3-1-flash",
      82.2,
      0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     74.5,
+     0
     ]
    ],
    "deepswe_1_1": [
@@ -22503,6 +22687,11 @@
      0
     ],
     [
+     "intellect-4",
+     58,
+     0
+    ],
+    [
      "longcat-2-5",
      64.6,
      0
@@ -22535,6 +22724,11 @@
     [
      "muse-wonder-full",
      79,
+     0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     55.4,
      0
     ],
     [
@@ -22709,6 +22903,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     84.8,
+     0
+    ],
+    [
      "nemotron-labs-dory-1-0",
      72.4,
      0
@@ -22738,6 +22937,11 @@
     [
      "longcat-flash-thinking",
      25.2,
+     0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     15.4,
      0
     ],
     [
@@ -22792,6 +22996,11 @@
     [
      "nemotron-3-5-super-vl",
      88.2,
+     0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     84.2,
      0
     ]
    ],
@@ -22961,6 +23170,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     55.6,
+     0
+    ],
+    [
      "qwen3-6-27b",
      36.2,
      0
@@ -23005,15 +23219,235 @@
    ],
    "osworld_2_0": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
@@ -23172,6 +23606,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     73.1,
+     0
+    ],
+    [
      "qwen3-coder-480b-a35b-instruct",
      54.7,
      0
@@ -23321,6 +23760,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     59.4,
+     0
+    ],
+    [
      "north-mini-code",
      40.2,
      0
@@ -23440,6 +23884,11 @@
     [
      "nemotron-3-5-super-vl",
      71.1,
+     0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     75.7,
      0
     ],
     [
@@ -23615,6 +24064,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
