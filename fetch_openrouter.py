@@ -29,6 +29,10 @@ What the pages carry instead:
                               not a model benchmark.
   * ``vgi_bench``             "VGI-Bench", hidden by the page's own filter.
 
+By 2026-12-22 the pages had dropped those too: the ``benchmarkScores`` query is
+gone, and the only benchmark data left is three mirrors of other sites
+(PAGE_BENCHMARK_SOURCES).
+
 The fetcher now refuses to read that as "no model has a score": when none of
 the pages read carries ``gpqa_diamond`` it raises, naming what they carry
 (get_scores). The description below is what it read while the source was live.
@@ -76,6 +80,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 
 from _fetch_checks import check_fractions
@@ -90,10 +95,11 @@ MODELS_PAGE_URL = f"{SITE_URL}/models"
 MODEL_PAGE_URL = SITE_URL + "/{model}"
 
 BENCHMARK = "gpqa_diamond"
-# What the model pages carried when the source was retired (2026-11-27), none
-# of them BENCHMARK. test_versions_aggregators.TestOpenRouter pins it, so
-# gpqa_diamond returning, or a type being added or renamed, is noticed.
-CARRIED_AT_RETIREMENT = ("gpqa_diamond_unsat", "toolcall_schema_fuzz", "vgi_bench")
+# The benchmark data the model pages carry since OpenRouter dropped its own runs
+# (seen 2026-12-22): mirrors of other sites, under ["model-benchmarks", <source>].
+# test_versions_aggregators.TestOpenRouter pins it, so OpenRouter publishing runs
+# of its own again, or a source being added or renamed, is noticed.
+PAGE_BENCHMARK_SOURCES = ("artificialAnalysis", "designArena", "valsAi")
 # OpenRouter's own router: a run through whichever endpoint it picked, so a
 # repeat of one of the endpoint rows rather than a deployment of its own.
 ROUTER_PROVIDER = "auto-routing"
@@ -236,8 +242,8 @@ def flight_text(page_html: str) -> str:
     return "".join(json.loads(chunk) for chunk in _FLIGHT_RE.findall(page_html))
 
 
-def benchmark_query(page_html: str) -> dict | None:
-    """The dehydrated benchmarkScores query, or None when the page has none."""
+def dehydrated_queries(page_html: str) -> Iterator[dict]:
+    """Every dehydrated React Query on the page that has a list for a key."""
     text = flight_text(page_html)
     decoder = json.JSONDecoder()
     for match in _QUERY_START_RE.finditer(text):
@@ -245,10 +251,25 @@ def benchmark_query(page_html: str) -> dict | None:
             query, _ = decoder.raw_decode(text, match.start())
         except ValueError:
             continue
-        key = query.get("queryKey") if isinstance(query, dict) else None
-        if isinstance(key, list) and key[:2] == _QUERY_KEY:
+        if isinstance(query, dict) and isinstance(query.get("queryKey"), list):
+            yield query
+
+
+def benchmark_query(page_html: str) -> dict | None:
+    """The dehydrated benchmarkScores query, or None when the page has none."""
+    for query in dehydrated_queries(page_html):
+        if query["queryKey"][:2] == _QUERY_KEY:
             return query
     return None
+
+
+def page_benchmark_sources(page_html: str) -> list[str]:
+    """The sites whose benchmark numbers the page mirrors, sorted."""
+    return sorted({
+        query["queryKey"][1] for query in dehydrated_queries(page_html)
+        if query["queryKey"][:1] == ["model-benchmarks"]
+        and len(query["queryKey"]) > 1 and isinstance(query["queryKey"][1], str)
+    })
 
 
 def benchmark_types(query: dict) -> list[str]:

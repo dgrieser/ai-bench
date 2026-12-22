@@ -19,7 +19,7 @@ Covered here, one or two requests a test:
 * llm-stats -- every fetch_llmstats.BOARD_FIELDS board answering, and no
   APEX-Agents note naming a revision newer than the ones it splits into.
 * OpenRouter -- retired as a GPQA Diamond source; the model pages still
-  carrying exactly fetch_openrouter.CARRIED_AT_RETIREMENT, and not BENCHMARK.
+  publishing no runs of its own, only fetch_openrouter.PAGE_BENCHMARK_SOURCES.
 
 Each test's docstring says why it exists and what to do when it fails. A host
 that cannot be reached skips; an HTTP error fails, since a page that moved is
@@ -338,35 +338,36 @@ class TestLlmStats(Live):
 
 
 class TestOpenRouter(Live):
-    def test_model_pages_still_carry_what_they_did_at_retirement(self):
-        """OpenRouter stopped publishing gpqa_diamond in November 2026; its
-        pages carry fetch_openrouter.CARRIED_AT_RETIREMENT instead
-        ("gpqa_diamond_unsat", an undocumented ~93-question subset, and two
-        routing signals), and update.py no longer reads the source
-        (OPENROUTER_RETIRED). Fails when the probed pages carry anything else.
+    def test_model_pages_still_carry_no_runs_of_their_own(self):
+        """OpenRouter stopped publishing gpqa_diamond in November 2026, and by
+        2026-12-22 had dropped its own benchmark runs altogether: the pages
+        only mirror other sites (fetch_openrouter.PAGE_BENCHMARK_SOURCES), and
+        update.py no longer reads the source (OPENROUTER_RETIRED). Fails when
+        the benchmarkScores query is back or the mirrors change.
 
-        On failure: if BENCHMARK ("gpqa_diamond") is back, check it is the
-        198-question set again before setting OPENROUTER_RETIRED to False. If
-        a type was added or renamed, read what it is (the page bundle's label
-        map, OpenRouter's docs) -- a documented benchmark may deserve a column
-        -- then re-pin CARRIED_AT_RETIREMENT."""
-        carried: dict[str, list[str]] = {}
+        On failure: if the query is back and carries BENCHMARK
+        ("gpqa_diamond"), check it is the 198-question set again before
+        setting OPENROUTER_RETIRED to False. If a source was added or renamed,
+        read what it is -- OpenRouter's own runs may have moved there -- then
+        re-pin PAGE_BENCHMARK_SOURCES."""
         for model in OPENROUTER_PROBES:
-            url = fetch_openrouter.MODEL_PAGE_URL.format(model=model)
-            query = fetch_openrouter.benchmark_query(self.body(url))
-            self.assertIsNotNone(query, f"{url} has no benchmarkScores query")
-            carried[url] = fetch_openrouter.benchmark_types(query)
-        seen = {t for types in carried.values() for t in types}
-        self.assertNotIn(
-            fetch_openrouter.BENCHMARK, seen,
-            f"OpenRouter publishes {fetch_openrouter.BENCHMARK!r} again ({carried}); "
-            "the source is retired -- see this test's docstring",
-        )
-        self.assertEqual(
-            seen, set(fetch_openrouter.CARRIED_AT_RETIREMENT),
-            f"OpenRouter's model pages carry {carried}; pinned at retirement: "
-            f"{fetch_openrouter.CARRIED_AT_RETIREMENT}",
-        )
+            with self.subTest(model=model):
+                url = fetch_openrouter.MODEL_PAGE_URL.format(model=model)
+                body = self.body(url)
+                query = fetch_openrouter.benchmark_query(body)
+                self.assertIsNone(
+                    query,
+                    f"{url} publishes OpenRouter's own runs again "
+                    f"({query and fetch_openrouter.benchmark_types(query)}); "
+                    "the source is retired -- see this test's docstring",
+                )
+                # Also what shows the page was parsed: without it, a layout
+                # change would pass as "no benchmarkScores query".
+                self.assertEqual(
+                    fetch_openrouter.page_benchmark_sources(body),
+                    sorted(fetch_openrouter.PAGE_BENCHMARK_SOURCES),
+                    f"{url} mirrors other benchmark sources than the ones pinned",
+                )
 
 
 if __name__ == "__main__":
