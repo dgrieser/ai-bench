@@ -9,7 +9,12 @@
       "reference": false,
       "released": null,
       "evidence": [],
-      "hints": [],
+      "hints": [
+        {
+          "kind": "queue",
+          "text": "vals asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
+        }
+      ],
       "watch": {
         "all": [
           {
@@ -615,7 +620,16 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-flash",
+          "if_previous": null,
+          "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+          "preview": false
+        }
+      ]
     },
     {
       "name": "mistral-5-0-flash",
@@ -642,6 +656,14 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-flash'"
+        },
+        {
+          "kind": "queue",
+          "text": "vals asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "vals asks about 'mistralai/mistral-5-nano', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -1242,7 +1264,24 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-flash",
+          "if_previous": null,
+          "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+          "preview": false
+        },
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-nano",
+          "if_previous": null,
+          "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+          "preview": false
+        }
+      ]
     },
     {
       "name": "mistral-5-0-nano",
@@ -1269,6 +1308,14 @@
         {
           "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-nano'"
+        },
+        {
+          "kind": "queue",
+          "text": "vals asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
+        },
+        {
+          "kind": "queue",
+          "text": "vals asks about 'mistralai/mistral-5-nano', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -1854,7 +1901,24 @@
           "follows_url": false
         }
       ],
-      "queue": []
+      "queue": [
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-flash",
+          "if_previous": null,
+          "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+          "preview": false
+        },
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "mapping",
+          "subject": "mistralai/mistral-5-nano",
+          "if_previous": null,
+          "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+          "preview": false
+        }
+      ]
     },
     {
       "name": "nex-n3-flash-preview",
