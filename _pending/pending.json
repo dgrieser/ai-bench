@@ -1,3 +1,1363 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "detected",
+          "option": "apex_agents_1_1",
+          "reason": "intellect-4's card agrees with its stored score (64.3 = 64.3)"
+        },
+        {
+          "confidence": "weak",
+          "option": "apex_agents_1_0",
+          "reason": "exact to APEX-Agents 1.1 (pass@1), most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_1",
+          "reason": "the same name without its first 1 word(s): exact to agents-1-1, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "agents_last_exam_1_0",
+          "reason": "the same name without its first 1 word(s): exact to agents-1-1, all components match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "agents_last_exam_1_0": [
+            "Agent's Last Exam (Pass@1)",
+            "Agents' Last Exam",
+            "Agents' Last Exam (ALL)",
+            "Agents’ Last Exam",
+            "Frontier agentic tasks Agents' Last Exam",
+            "agents-last-exam/agents-last-exam (overall-pass-rate)"
+          ],
+          "agents_last_exam_1_1": [
+            "Agent's Last Exam (ALE v1.1): pass rate"
+          ],
+          "apex_agents_1_0": [
+            "APEX-Agents",
+            "APEX-Agents 1.0",
+            "APEX-Agents v1",
+            "APEX-Agents v1.0",
+            "Apex-Agents",
+            "Apex-Agents (pass@1) Long-horizon professional workflows",
+            "mercor/apex-agents"
+          ],
+          "apex_agents_1_1": [
+            "APEX-Agents 1.1",
+            "APEX-Agents v1.1",
+            "Apex-Agents 1.1",
+            "Apex-Agents v1.1",
+            "mercor/apex-agents-v1.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "apex_agents_1_0"
+            ],
+            "name": "Apex-Agents (pass@1) Long-horizon professional workflows"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Apex (Pass@1)"
+          },
+          {
+            "mapped_to": [
+              "apex_agents_1_1"
+            ],
+            "name": "APEX-Agents 1.1"
+          },
+          {
+            "mapped_to": [
+              "apex_agents_1_1"
+            ],
+            "name": "Apex-Agents 1.1"
+          },
+          {
+            "mapped_to": [
+              "apex_agents_1_0"
+            ],
+            "name": "APEX-Agents 1.0"
+          },
+          {
+            "mapped_to": [
+              "apex_agents_1_1"
+            ],
+            "name": "APEX-Agents v1.1"
+          },
+          {
+            "mapped_to": [
+              "apex_agents_1_1"
+            ],
+            "name": "Apex-Agents v1.1"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Apex Shortlist (Pass@1)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'APEX-Agents 1.1 (pass@1)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "APEX-Agents 1.1 (pass@1)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "frontiercode_2_0",
+          "reason": "exact to FrontierCode-AA 2.0, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_omniscience_1_0",
+          "reason": "the same name without its first 1 word(s): exact to aa-2-0, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_coding_index_4_0",
+          "reason": "the same name without its first 1 word(s): exact to aa-2-0, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_4_0",
+          "reason": "the same name without its first 1 word(s): exact to aa-2-0, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "aa_intelligence_index_4_2",
+          "reason": "the same name without its first 1 word(s): exact to aa-2-0, most components match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "aa_omniscience_1_0": [
+            "AA Omniscience (index)",
+            "AA-Omni-Public Index",
+            "AA-Omni. Index",
+            "AA-Omniscience",
+            "AA-Omniscience (public)",
+            "AA-Omniscience Index",
+            "AA-Omniscience Index (public set)",
+            "AA-Omniscience index"
+          ],
+          "frontiercode_2_0": [
+            "FrontierCode 2.0-AA",
+            "FrontierCode v2.0 stirrup v0.2.1"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "FrontierCode-AA 2.0 (AA)"
+          },
+          {
+            "mapped_to": [
+              "frontiercode_2_0"
+            ],
+            "name": "FrontierCode 2.0-AA"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "FrontierCode 2.0"
+          },
+          {
+            "mapped_to": [
+              "frontiercode_2_0"
+            ],
+            "name": "FrontierCode v2.0 stirrup v0.2.1"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'FrontierCode-AA 2.0' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "FrontierCode-AA 2.0",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'FutureSim (Brier Skill)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "FutureSim (Brier Skill)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "gdp_pdf_1_1",
+          "reason": "exact to GDP.pdf 1.0, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gdpval_aa",
+          "reason": "the first 1 word(s) of the label: exact to gdp, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "gdp_pdf_1_1": [
+            "GDP.pdf v1.1",
+            "GDP.pdf v1.1 (AA)"
+          ],
+          "gdpval_aa": [
+            "GDPVal v2",
+            "GDPVal-AA Real-world professional tasks (Elo)",
+            "GDPVal-AA v2",
+            "GDPVal-AA v2.1",
+            "GDPval-AA 2.1",
+            "GDPval-AA v2",
+            "GDPval-AA v2 (Elo)",
+            "GDPval-AA v2.1 (Elo-score)",
+            "GDPval-AA-V2",
+            "GDPval-AA-V2 (Elo)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gdp_pdf_1_1"
+            ],
+            "name": "GDP.pdf v1.1"
+          },
+          {
+            "mapped_to": [
+              "gdp_pdf_1_1"
+            ],
+            "name": "GDP.pdf v1.1 (AA)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDP.pdf"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDP.pdf AA"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDP.pdf (AA)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDP.pdf [offline]"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "GDP.pdf w/ python"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'GDP.pdf 1.0' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "GDP.pdf 1.0",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'GameDevBench' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "GameDevBench",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "detected",
+          "option": "hle",
+          "reason": "nemotron-labs-cascade-3-30b-a3b's card agrees with its stored score (15.4 = 15.4)"
+        },
+        {
+          "confidence": "weak",
+          "option": "hle_diamond",
+          "reason": "the same name without the parenthetical: exact to HLE, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "hle": [
+            "HLE",
+            "HLE (Pass@1)",
+            "HLE (Text-only)",
+            "HLE (no tools)",
+            "HLE (text only)",
+            "HLE (text)",
+            "HLE (text-only, no tools)",
+            "HLE (w/o tools)",
+            "HLE (without tools)",
+            "HLE *(no tools)",
+            "HLE Text (AA)",
+            "HLE no tools",
+            "HLE w/o tools",
+            "HLE, text-only",
+            "Humanity's Last Exam",
+            "Humanity's Last Exam (EN)",
+            "Humanity's Last Exam (HLE)",
+            "Humanity's Last Exam (Pass@1)",
+            "Humanity's Last Exam (no tools)",
+            "Humanity’s Last Exam",
+            "Multidisciplinary reasoning HLE",
+            "cais/hle",
+            "cais/hle (default)",
+            "cais/hle (no tools)",
+            "cais/hle (none)"
+          ],
+          "hle_diamond": [
+            "HLE Diamond",
+            "HLE Diamond (AA)",
+            "HLE-Diamond",
+            "HLE-Diamond (no tools)",
+            "HLE-Diamond (w/o tools)",
+            "Humanity's Last Exam Diamond",
+            "Humanity's Last Exam: Diamond",
+            "cais/hle-diamond",
+            "cais/hle-diamond (no tools)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE no tools"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE (no tools)"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE *(no tools)"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "cais/hle (no tools)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "HLE w/ tool"
+          },
+          {
+            "mapped_to": [
+              "hle_diamond"
+            ],
+            "name": "HLE-Diamond (no tools)"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE (text-only, no tools)"
+          },
+          {
+            "mapped_to": [
+              "hle_diamond"
+            ],
+            "name": "cais/hle-diamond (no tools)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'HLE (no tool)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "HLE (no tool)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "hle_diamond",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpqa_diamond",
+          "reason": "the same name without its first 1 word(s): exact to diamond, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "hle",
+          "reason": "the first 1 word(s) of the label"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "gpqa_diamond": [
+            "GPQA (no tools)",
+            "GPQA Diamond",
+            "GPQA Diamond (AA)",
+            "GPQA Diamond (EN)",
+            "GPQA Diamond (Pass@1)",
+            "GPQA Diamond (no tools)",
+            "GPQA Diamond Graduate-level science QA",
+            "GPQA-D",
+            "GPQA-Diamond",
+            "GPQA-Diamond (Mean@16)",
+            "GPQA-Diamond (Pass@1)",
+            "GPQA-Diamond(avg@16)",
+            "GPQA-diamond",
+            "GPQA-diamond (acc)",
+            "GPQA_Diamond",
+            "Idavidrein/gpqa (diamond)",
+            "Idavidrein/gpqa (gpqa_diamond)",
+            "Scientific reasoning GPQA Diamond"
+          ],
+          "hle": [
+            "HLE",
+            "HLE (Pass@1)",
+            "HLE (Text-only)",
+            "HLE (no tools)",
+            "HLE (text only)",
+            "HLE (text)",
+            "HLE (text-only, no tools)",
+            "HLE (w/o tools)",
+            "HLE (without tools)",
+            "HLE *(no tools)",
+            "HLE Text (AA)",
+            "HLE no tools",
+            "HLE w/o tools",
+            "HLE, text-only",
+            "Humanity's Last Exam",
+            "Humanity's Last Exam (EN)",
+            "Humanity's Last Exam (HLE)",
+            "Humanity's Last Exam (Pass@1)",
+            "Humanity's Last Exam (no tools)",
+            "Humanity’s Last Exam",
+            "Multidisciplinary reasoning HLE",
+            "cais/hle",
+            "cais/hle (default)",
+            "cais/hle (no tools)",
+            "cais/hle (none)"
+          ],
+          "hle_diamond": [
+            "HLE Diamond",
+            "HLE Diamond (AA)",
+            "HLE-Diamond",
+            "HLE-Diamond (no tools)",
+            "HLE-Diamond (w/o tools)",
+            "Humanity's Last Exam Diamond",
+            "Humanity's Last Exam: Diamond",
+            "cais/hle-diamond",
+            "cais/hle-diamond (no tools)"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE, text-only"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE (Text-only)"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE (text only)"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE (text-only, no tools)"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE (text)"
+          },
+          {
+            "mapped_to": [
+              "hle_diamond"
+            ],
+            "name": "HLE Diamond"
+          },
+          {
+            "mapped_to": [
+              "hle_diamond"
+            ],
+            "name": "HLE-Diamond"
+          },
+          {
+            "mapped_to": [
+              "hle"
+            ],
+            "name": "HLE Text (AA)"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'HLE-Diamond (text only)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "HLE-Diamond (text only)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "automation_bench_aa",
+          "reason": "the same name without its first 1 word(s): exact to automationbench, substring match, as 'AutomationBench-AA 1.0'"
+        },
+        {
+          "confidence": "weak",
+          "option": "automation_bench_aa_1_5",
+          "reason": "the same name without its first 1 word(s): exact to automationbench, substring match, as 'AutomationBench-AA 1.5'"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "automation_bench_aa": [
+            "Automation Bench-AA",
+            "AutomationBench (AA)",
+            "AutomationBench-AA v1.0.6"
+          ],
+          "automation_bench_aa_1_5": [
+            "AutomationBench (AA) v1.5",
+            "AutomationBench-AA 1.5",
+            "AutomationBench-AA v1.5"
+          ]
+        },
+        "siblings": []
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'PI-AutomationBench' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "PI-AutomationBench",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "context": {
+        "known": 1914,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Terminal Bench v2.1 Inkling 2 Mini in pi v0.83.0"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'PI-OfficeQA v2' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "PI-OfficeQA v2",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "programbench_almost",
+          "reason": "drop suffix to a variant, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "programbench_almost": [
+            "Program Bench (Almost Resolved)",
+            "ProgramBench (Almost Solved)",
+            "ProgramBench (Almost@1)",
+            "ProgramBench Almost resolved"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "programbench_almost"
+            ],
+            "name": "ProgramBench (Almost@1)"
+          },
+          {
+            "mapped_to": [
+              "programbench_almost"
+            ],
+            "name": "ProgramBench (Almost Solved)"
+          },
+          {
+            "mapped_to": [
+              "programbench_almost"
+            ],
+            "name": "ProgramBench Almost resolved"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Program Bench"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "ProgramBench"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'ProgramBench (alm. res.)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "ProgramBench (alm. res.)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'RuneScapeBench (30m log-skill)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+      "subject": "RuneScapeBench (30m log-skill)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "detected",
+          "option": "swe_bench_multilingual",
+          "reason": "nemotron-labs-cascade-3-30b-a3b's card agrees with its stored score (73.1 = 73.1)"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_sweep",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepswe_1_0",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "deepswe_1_1",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "real_swe_1_0",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "deepswe_1_1": [
+            "Agentic coding DeepSWE 1.1",
+            "DeepSWE (v1.1)",
+            "DeepSWE 1.1",
+            "DeepSWE pass@1",
+            "DeepSWE v1.1",
+            "DeepSWE v1.1 (Resolved)",
+            "DeepSWE v1.1 (mini_swe_agent_v2)",
+            "DeepSWE v1.1 mini-swe-agent v2.4.6"
+          ],
+          "swe_bench_multilingual": [
+            "Multilingual software engineering SWE-bench Multilingual",
+            "SWE Bench Multilingual",
+            "SWE Multilingual (Resolved)",
+            "SWE-Bench Multiligual",
+            "SWE-Bench Multilingual",
+            "SWE-bench Multilingual",
+            "SWE-bench/SWE-bench_Multilingual (swe_bench_multilingual_%_resolved)",
+            "SWEBench Multilingual",
+            "SWEBench Multilingual Inkling 2 Mini with bash only"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "swe_bench_multilingual"
+            ],
+            "name": "SWE Multilingual (Resolved)"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_multilingual"
+            ],
+            "name": "SWE Bench Multilingual"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_multilingual"
+            ],
+            "name": "SWE-Bench Multilingual"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_multilingual"
+            ],
+            "name": "SWE-bench Multilingual"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE-bench Multilingual (OpenCode)"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "SWE-Bench Multilingual (OpenHands)"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_multilingual"
+            ],
+            "name": "SWE-bench/SWE-bench_Multilingual (swe_bench_multilingual_%_resolved)"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_multilingual"
+            ],
+            "name": "Multilingual software engineering SWE-bench Multilingual"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'SWE Multilingual' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "SWE Multilingual",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "detected",
+          "option": "swe_bench_pro",
+          "reason": "nemotron-labs-cascade-3-30b-a3b's card agrees with its stored score (59.4 = 59.4)"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_public",
+          "reason": "exact to SWE Pro V1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_2_0",
+          "reason": "exact to SWE Pro V1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_hard_2_0",
+          "reason": "exact to SWE Pro V1, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_sweep",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "swe_bench_pro": [
+            "Agentic coding SWE-bench Pro",
+            "SWE Bench Pro",
+            "SWE Bench Pro v1",
+            "SWE Pro (Resolved)",
+            "SWE-Bench Pro",
+            "SWE-bench Pro",
+            "SWE-bench Pro v1.0"
+          ],
+          "swe_bench_pro_2_0": [
+            "SWE Bench Pro V2",
+            "SWE Bench Pro v2",
+            "SWE-Bench Pro V2",
+            "SWE-Bench Pro v2",
+            "SWE-bench Pro V2",
+            "SWE-bench Pro v2"
+          ],
+          "swe_bench_pro_hard_2_0": [
+            "SWE Bench Pro v2-Hard",
+            "SWE-Bench Pro V2 HARD",
+            "SWE-Bench Pro V2 Hard",
+            "SWE-bench Pro v2 Hard",
+            "SWE-bench Pro v2.0 Hard",
+            "SWEBench Pro v2 (Hard) mini-swe-agent v2.4.6"
+          ],
+          "swe_bench_pro_public": [
+            "SWE-Bench Pro (Public)",
+            "SWE-Bench Pro v1 public set",
+            "SWE-bench Pro (Public Dataset)",
+            "SWE-bench Pro (Public)",
+            "SWE-bench Pro (public)",
+            "SWE-bench Pro public set",
+            "SWEBench Pro (Public)",
+            "SWEBench Pro (public)",
+            "ScaleAI/SWE-bench_Pro"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "swe_bench_pro"
+            ],
+            "name": "SWE Bench Pro v1"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro"
+            ],
+            "name": "SWE-bench Pro v1.0"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_public"
+            ],
+            "name": "SWE-Bench Pro v1 public set"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro"
+            ],
+            "name": "SWE Bench Pro"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro"
+            ],
+            "name": "SWE-Bench Pro"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro"
+            ],
+            "name": "SWE-bench Pro"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro"
+            ],
+            "name": "SWE Pro (Resolved)"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE Bench Pro V2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'SWE Pro V1' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "SWE Pro V1",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro",
+          "reason": "exact to SWE Pro V2, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_public",
+          "reason": "exact to SWE Pro V2, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_2_0",
+          "reason": "exact to SWE Pro V2, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_hard_2_0",
+          "reason": "exact to SWE Pro V2, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_sweep",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "swe_bench_pro": [
+            "Agentic coding SWE-bench Pro",
+            "SWE Bench Pro",
+            "SWE Bench Pro v1",
+            "SWE Pro (Resolved)",
+            "SWE-Bench Pro",
+            "SWE-bench Pro",
+            "SWE-bench Pro v1.0"
+          ],
+          "swe_bench_pro_2_0": [
+            "SWE Bench Pro V2",
+            "SWE Bench Pro v2",
+            "SWE-Bench Pro V2",
+            "SWE-Bench Pro v2",
+            "SWE-bench Pro V2",
+            "SWE-bench Pro v2"
+          ],
+          "swe_bench_pro_hard_2_0": [
+            "SWE Bench Pro v2-Hard",
+            "SWE-Bench Pro V2 HARD",
+            "SWE-Bench Pro V2 Hard",
+            "SWE-bench Pro v2 Hard",
+            "SWE-bench Pro v2.0 Hard",
+            "SWEBench Pro v2 (Hard) mini-swe-agent v2.4.6"
+          ],
+          "swe_bench_pro_public": [
+            "SWE-Bench Pro (Public)",
+            "SWE-Bench Pro v1 public set",
+            "SWE-bench Pro (Public Dataset)",
+            "SWE-bench Pro (Public)",
+            "SWE-bench Pro (public)",
+            "SWE-bench Pro public set",
+            "SWEBench Pro (Public)",
+            "SWEBench Pro (public)",
+            "ScaleAI/SWE-bench_Pro"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE Bench Pro V2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE Bench Pro v2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE-Bench Pro V2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE-Bench Pro v2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE-bench Pro V2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE-bench Pro v2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE Bench Pro v2-Hard"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE-Bench Pro V2 HARD"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'SWE Pro V2' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "SWE Pro V2",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_hard_2_0",
+          "reason": "exact to SWE Pro V2 (Hard), most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_public",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_bench_pro_2_0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "swe_sweep",
+          "reason": "the first 1 word(s) of the label: exact to swe, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "swe_bench_pro": [
+            "Agentic coding SWE-bench Pro",
+            "SWE Bench Pro",
+            "SWE Bench Pro v1",
+            "SWE Pro (Resolved)",
+            "SWE-Bench Pro",
+            "SWE-bench Pro",
+            "SWE-bench Pro v1.0"
+          ],
+          "swe_bench_pro_2_0": [
+            "SWE Bench Pro V2",
+            "SWE Bench Pro v2",
+            "SWE-Bench Pro V2",
+            "SWE-Bench Pro v2",
+            "SWE-bench Pro V2",
+            "SWE-bench Pro v2"
+          ],
+          "swe_bench_pro_hard_2_0": [
+            "SWE Bench Pro v2-Hard",
+            "SWE-Bench Pro V2 HARD",
+            "SWE-Bench Pro V2 Hard",
+            "SWE-bench Pro v2 Hard",
+            "SWE-bench Pro v2.0 Hard",
+            "SWEBench Pro v2 (Hard) mini-swe-agent v2.4.6"
+          ],
+          "swe_bench_pro_public": [
+            "SWE-Bench Pro (Public)",
+            "SWE-Bench Pro v1 public set",
+            "SWE-bench Pro (Public Dataset)",
+            "SWE-bench Pro (Public)",
+            "SWE-bench Pro (public)",
+            "SWE-bench Pro public set",
+            "SWEBench Pro (Public)",
+            "SWEBench Pro (public)",
+            "ScaleAI/SWE-bench_Pro"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE Bench Pro v2-Hard"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE-Bench Pro V2 HARD"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE-Bench Pro V2 Hard"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE-bench Pro v2 Hard"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWE-bench Pro v2.0 Hard"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_hard_2_0"
+            ],
+            "name": "SWEBench Pro v2 (Hard) mini-swe-agent v2.4.6"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE Bench Pro V2"
+          },
+          {
+            "mapped_to": [
+              "swe_bench_pro_2_0"
+            ],
+            "name": "SWE Bench Pro v2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'SWE Pro V2 (Hard)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "SWE Pro V2 (Hard)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "tau3_bench_banking",
+          "reason": "exact to Tau3, substring match"
+        }
+      ],
+      "context": {
+        "known": 1914,
+        "mapped": {
+          "tau3_bench_banking": [
+            "Tau 3 Banking",
+            "Tau3-Bench (Banking)",
+            "TauBench V3 Banking",
+            "tau3-Banking Agentic tool use",
+            "τ³ (banking)",
+            "τ³-Banking",
+            "τ³-Bench Banking",
+            "τ³-Bench* (Banking)",
+            "τ³-bench (Banking)",
+            "τ³-bench banking",
+            "𝛕3-Banking"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "TAU3-Bench"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Tau3-Bench"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Tau3 Banking"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "tau3-bench banking"
+          },
+          {
+            "mapped_to": [
+              "tau3_bench_banking"
+            ],
+            "name": "Tau3-Bench (Banking)"
+          },
+          {
+            "mapped_to": [
+              "tau3_bench_banking"
+            ],
+            "name": "tau3-Banking Agentic tool use"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'Tau3' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "subject": "Tau3",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "intellect-4",
+          "reason": "exact to INTELLECT-4, exact match"
+        }
+      ],
+      "default": "intellect-4",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'PrimeIntellect/INTELLECT-4' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/PrimeIntellect/INTELLECT-4/",
+      "subject": "PrimeIntellect/INTELLECT-4",
+      "universe": "models"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "nemotron-labs-cascade-3-30b-a3b",
+          "reason": "exact to Nemotron-Labs-Cascade-3-30B-A3B, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "nemotron-labs-dory-1-0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "qwen3-30b-a3b-2507-reasoning",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "nemotron-3-nano-omni-30b-a3b",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "nvidia-nemotron-3-nano-30b-a3b-reasoning",
+          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, all components match"
+        }
+      ],
+      "context": {
+        "known": 249,
+        "mapped": {
+          "nemotron-3-nano-omni-30b-a3b": [
+            "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+          ],
+          "nemotron-labs-dory-1-0": [
+            "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+          ],
+          "nvidia-nemotron-3-nano-30b-a3b-reasoning": [
+            "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+          ],
+          "qwen3-30b-a3b-2507-reasoning": [
+            "Qwen/Qwen3-30B-A3B-Thinking-2507"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "nemotron-labs-dory-1-0"
+            ],
+            "name": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+          }
+        ]
+      },
+      "default": "nemotron-labs-cascade-3-30b-a3b",
+      "if_previous": null,
+      "note": null,
+      "question": "Map Spheron path 'nvidia/Nemotron-Labs-Cascade-3-30B-A3B' to llm.json model",
+      "route": "update_spheron_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/",
+      "subject": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "universe": "models"
+    }
+  ]
 }

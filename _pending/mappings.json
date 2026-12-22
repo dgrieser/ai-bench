@@ -816,6 +816,7 @@
     "critpt_hard_2_0"
    ],
    "update_epoch_mapping.py *": [
+    "ale_bench",
     "simpleqa_verified"
    ],
    "update_kernelbench_mapping.py *": [
@@ -5119,14 +5120,6 @@
     "vibe_code_bench_1_1_1"
    ]
   },
-  "hydra-1-flash": {
-   "card": [
-    "license"
-   ],
-   "update_spheron_mapping.py *": [
-    "vram"
-   ]
-  },
   "hyperclova-x-seed-think-32b": {
    "update_artificialanalysis_mapping.py *": [
     "livecodebench",
@@ -5505,6 +5498,10 @@
    ]
   },
   "intellect-4": {
+   "card": [
+    "terminal_bench_2_1",
+    "license"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "deepswe_1_1",
     "apex_agents_1_1"
@@ -9190,6 +9187,14 @@
    ]
   },
   "nemotron-labs-cascade-3-30b-a3b": {
+   "card": [
+    "swe_bench_pro_public",
+    "terminal_bench_4_1",
+    "terminal_bench_4_0",
+    "terminal_bench_2_1",
+    "aime_2026",
+    "license"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "deepswe_1_1",
     "nl2repo",
@@ -18165,6 +18170,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     93.8,
+     0
+    ],
+    [
      "qwen3-6-27b",
      94.1,
      0
@@ -19673,6 +19683,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     93.8,
+     0
+    ],
+    [
      "nvidia-nemotron-3-super-120b-a12b",
      90,
      0
@@ -20962,6 +20977,11 @@
      0
     ],
     [
+     "nemotron-labs-cascade-3-30b-a3b",
+     95.3,
+     0
+    ],
+    [
      "nex-n2-5-pro",
      61.2,
      0
@@ -21467,6 +21487,25 @@
      "daisyrose-27b",
      75.5,
      0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     85.3,
+     0
+    ]
+   ],
+   "Terminal Bench 4.0": [
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     19.1,
+     0
+    ]
+   ],
+   "Terminal Bench 4.1": [
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     18.5,
+     0
     ]
    ],
    "Terminal Bench Core 2.0": [
@@ -21506,6 +21545,11 @@
     [
      "atria-dawn-preview",
      78.3,
+     0
+    ],
+    [
+     "intellect-4",
+     81,
      0
     ],
     [
@@ -21907,6 +21951,18 @@
      "amazon-ergo",
      46.2,
      0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     19.1,
+     0
+    ]
+   ],
+   "harborframework/terminal-bench (terminalbench_4_1)": [
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     18.5,
+     0
     ]
    ],
    "harborframework/terminal-bench-2.0 (terminalbench_2)": [
@@ -21998,6 +22054,11 @@
      0
     ],
     [
+     "intellect-4",
+     81,
+     0
+    ],
+    [
      "kolibri-1",
      27.7,
      0
@@ -22020,6 +22081,11 @@
     [
      "nemotron-3-5-super-vl",
      60.7,
+     0
+    ],
+    [
+     "nemotron-labs-cascade-3-30b-a3b",
+     85.3,
      0
     ],
     [
@@ -23270,15 +23336,235 @@
    ],
    "osworld_2_0": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
@@ -23885,6 +24171,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
