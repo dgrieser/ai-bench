@@ -658,6 +658,10 @@
           "text": "openrouter lists it as 'mistralai/mistral-5-flash'"
         },
         {
+          "kind": "mapping",
+          "text": "vals lists it as 'mistralai/mistral-5-flash'"
+        },
+        {
           "kind": "queue",
           "text": "vals asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
         },
@@ -735,6 +739,15 @@
           "preview": true,
           "suggest": "keep",
           "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        },
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "*",
+          "source": "vals",
+          "subject": "mistralai/mistral-5-flash",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
         }
       ],
       "scores": [
@@ -1310,6 +1323,10 @@
           "text": "openrouter lists it as 'mistralai/mistral-5-nano'"
         },
         {
+          "kind": "mapping",
+          "text": "vals lists it as 'mistralai/mistral-5-nano'"
+        },
+        {
           "kind": "queue",
           "text": "vals asks about 'mistralai/mistral-5-flash', with this entry as a candidate"
         },
@@ -1387,6 +1404,15 @@
           "preview": true,
           "suggest": "keep",
           "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        },
+        {
+          "route": "update_vals_mapping.py",
+          "route_kind": "*",
+          "source": "vals",
+          "subject": "mistralai/mistral-5-nano",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
         }
       ],
       "scores": [
