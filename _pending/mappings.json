@@ -11521,7 +11521,9 @@
    "claude haiku 5.5": "claude-haiku-5-5",
    "claude opus 5.5": "claude-opus-5-5",
    "claude opus 5.5 max + gpt 6 luna high": "__unmappable__",
+   "claude opus 5.6": "claude-opus-5-6",
    "claude sonnet 5.5": "claude-sonnet-5-5",
+   "claude sonnet 5.6": "claude-sonnet-5-6",
    "composer 2.5": "__closed_weights__",
    "composer 2.5 fast": "__closed_weights__",
    "copilot fusion": "__unmappable__",
@@ -11674,6 +11676,7 @@
    "claude opus 4.8": "__closed_weights__",
    "claude opus 5": "__closed_weights__",
    "claude opus 5.5": "claude-opus-5-5",
+   "claude opus 5.6": "claude-opus-5-6",
    "claude sonnet 3.7": "__unmappable__",
    "claude sonnet 3.7 (16k)": "__unmappable__",
    "claude sonnet 3.7 (1k)": "__unmappable__",
@@ -11689,6 +11692,7 @@
    "claude sonnet 4.5 (thinking 8k)": "__closed_weights__",
    "claude sonnet 4.6": "__closed_weights__",
    "claude sonnet 5.5": "claude-sonnet-5-5",
+   "claude sonnet 5.6": "claude-sonnet-5-6",
    "codex mini (latest)": "__closed_weights__",
    "deepseek r1": "__unmappable__",
    "deepseek r1 (05/28)": "deepseek-r1",
@@ -12070,6 +12074,7 @@
    "kimi k2.7 code": "kimi-k2-7-code",
    "kimi k3": "kimi-k3",
    "kimi k3.1 pro": "kimi-k3-1-pro",
+   "kimi k3.2 flash": "kimi-k3-2-flash",
    "koala 13b": "__unmappable__",
    "laguna m.1": "__unmappable__",
    "laguna xs.2": "__unmappable__",
@@ -12574,11 +12579,13 @@
    "Claude Opus 4.8": "__closed_weights__",
    "Claude Opus 5": "claude-opus-5",
    "Claude Opus 5.5": "claude-opus-5-5",
+   "Claude Opus 5.6": "claude-opus-5-6",
    "Claude Sonnet 4": "__closed_weights__",
    "Claude Sonnet 4.5": "__closed_weights__",
    "Claude Sonnet 4.6": "__closed_weights__",
    "Claude Sonnet 5": "claude-sonnet-5",
    "Claude Sonnet 5.5": "claude-sonnet-5-5",
+   "Claude Sonnet 5.6": "claude-sonnet-5-6",
    "Codestral": "__unmappable__",
    "Cogito v2.1": "__unmappable__",
    "Cohere Command A": "__unmappable__",
@@ -13017,9 +13024,11 @@
    "Claude Opus 4.8": "__closed_weights__",
    "Claude Opus 5": "claude-opus-5",
    "Claude Opus 5.5": "claude-opus-5-5",
+   "Claude Opus 5.6": "claude-opus-5-6",
    "Claude Sonnet 4.6": "__closed_weights__",
    "Claude Sonnet 5": "claude-sonnet-5",
    "Claude Sonnet 5.5": "claude-sonnet-5-5",
+   "Claude Sonnet 5.6": "claude-sonnet-5-6",
    "Composer 2.5": "__unmappable__",
    "DeepSeek V4 Flash 0731": "deepseek-v4-flash",
    "DeepSeek V4 Pro": "deepseek-v4-pro",
@@ -15191,11 +15200,13 @@
    "claude-opus-4-8": "__unmappable__",
    "claude-opus-5": "claude-opus-5",
    "claude-opus-5-5": "claude-opus-5-5",
+   "claude-opus-5-6": "claude-opus-5-6",
    "claude-sonnet-4-20250514": "__unmappable__",
    "claude-sonnet-4-5-20250929": "__unmappable__",
    "claude-sonnet-4-6": "__unmappable__",
    "claude-sonnet-5": "claude-sonnet-5",
    "claude-sonnet-5-5": "claude-sonnet-5-5",
+   "claude-sonnet-5-6": "claude-sonnet-5-6",
    "command-a-plus-05-2026": "command-a-plus",
    "daisyrose-27b": "daisyrose-27b",
    "deepseek-r1-0528": "deepseek-r1",
@@ -15352,6 +15363,7 @@
    "inkling-2-mini": "inkling-2-mini",
    "inkling-2-small": "inkling-2-small",
    "inkling-small": "inkling-small",
+   "intellect-4": "intellect-4",
    "jamba-1.5-large": "__unmappable__",
    "jamba-1.5-mini": "__unmappable__",
    "k-exaone-236b-a23b": "__unmappable__",
@@ -15453,6 +15465,7 @@
    "nemotron-3.5-bolt-74b-a9b-24gb": "nemotron-3-5-bolt",
    "nemotron-3.5-lightning-30b-a3b": "nemotron-3-5-lightning",
    "nemotron-3.5-super-vl-120b-a12b": "nemotron-3-5-super-vl",
+   "nemotron-labs-cascade-3-30b-a3b": "nemotron-labs-cascade-3-30b-a3b",
    "nemotron-labs-dory-1.0-4b": "nemotron-labs-dory-1-0",
    "north-mini-code-1.0": "north-mini-code",
    "nova-2-lite": "__unmappable__",
@@ -15655,11 +15668,13 @@
    "anthropic/claude-opus-4.8": "__closed_weights__",
    "anthropic/claude-opus-5": "claude-opus-5",
    "anthropic/claude-opus-5.5": "claude-opus-5-5",
+   "anthropic/claude-opus-5.6": "claude-opus-5-6",
    "anthropic/claude-sonnet-4": "__closed_weights__",
    "anthropic/claude-sonnet-4.5": "__closed_weights__",
    "anthropic/claude-sonnet-4.6": "__closed_weights__",
    "anthropic/claude-sonnet-5": "claude-sonnet-5",
    "anthropic/claude-sonnet-5.5": "claude-sonnet-5-5",
+   "anthropic/claude-sonnet-5.6": "claude-sonnet-5-6",
    "apodex/apodex-1.1-mini": "apodex-1-1-mini",
    "arcee-ai/trinity-large-thinking": "trinity-large-thinking",
    "baidu/ernie-4.5-vl-424b-a47b": "__unmappable__",
@@ -15931,6 +15946,7 @@
    "perplexity/sonar-reasoning-pro": "__unmappable__",
    "poolside/laguna-s-2.1": "__unmappable__",
    "poolside/laguna-xs-2.1": "__unmappable__",
+   "prime-intellect/intellect-4": "intellect-4",
    "prism-ml/ternary-bonsai-2-27b": "__unmappable__",
    "prism-ml/ternary-bonsai-2-9b": "bonsai-2-9b",
    "qwen/qwen-2.5-72b-instruct": "__unmappable__",
@@ -16890,6 +16906,7 @@
    "anthropic/claude-opus-5": "__closed_weights__",
    "anthropic/claude-opus-5-5": "claude-opus-5-5",
    "anthropic/claude-opus-5-5-range": "__unmappable__",
+   "anthropic/claude-opus-5-6": "claude-opus-5-6",
    "anthropic/claude-sonnet-4-20250514": "__closed_weights__",
    "anthropic/claude-sonnet-4-20250514-thinking": "__closed_weights__",
    "anthropic/claude-sonnet-4-5-20250929-thinking": "__closed_weights__",
@@ -16897,6 +16914,7 @@
    "anthropic/claude-sonnet-4-6-claude-code": "__unmappable__",
    "anthropic/claude-sonnet-5": "__closed_weights__",
    "anthropic/claude-sonnet-5-5": "claude-sonnet-5-5",
+   "anthropic/claude-sonnet-5-6": "claude-sonnet-5-6",
    "anthropic/claude-sonnet-5-range": "__unmappable__",
    "arcee-ai/trinity-large-thinking": "trinity-large-thinking",
    "baseten/nemotron-3.5-super-vl-120b-a12b": "nemotron-3-5-super-vl",
@@ -22987,215 +23005,15 @@
    ],
    "osworld_2_0": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
@@ -23797,90 +23615,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ],
    "zerobench_tools": [
