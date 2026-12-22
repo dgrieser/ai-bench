@@ -1,13 +1,4 @@
 {"entries": [
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Humanity’s Last Exam", "value": "hle"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "KMO26 (1st round)", "value": "__unmappable__"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "KoBALT", "value": "__unmappable__"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "LiveCodeBench v6 (Feb–May)", "value": "livecodebench"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Overall", "value": "__unmappable__"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_huggingface_mapping.py", "subject": "τ²-Bench* (Telecom)", "value": "tau2_bench_telecom"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_spheron_mapping.py", "subject": "skt/A.X-K2", "value": "a-x-k2"},
-{"at": "2026-08-17T19:55:15Z", "by": "proposal", "commit": "6c7550c", "previous": null, "route": "update_spheron_mapping.py", "subject": "upstage/Solar-Open2-250B", "value": "solar-open2-250b"},
-{"at": "2026-08-18T07:45:45Z", "by": "hand", "commit": "2cab0c4", "previous": null, "route": "update_huggingface_mapping.py", "subject": "% of Questions Answered", "value": "__unmappable__"},
 {"at": "2026-08-18T07:45:45Z", "by": "hand", "commit": "2cab0c4", "previous": null, "route": "update_huggingface_mapping.py", "subject": "MuSR", "value": "__unmappable__"},
 {"at": "2026-08-18T07:45:45Z", "by": "hand", "commit": "2cab0c4", "previous": "__pending__", "route": "update_huggingface_mapping.py", "subject": "Multimodal software engineering SWE-MM", "value": "__unmappable__"},
 {"at": "2026-08-18T07:45:45Z", "by": "hand", "commit": "2cab0c4", "previous": null, "route": "update_huggingface_mapping.py", "subject": "OBQA", "value": "__unmappable__"},
@@ -3998,5 +3989,14 @@
 {"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "FrontierCode 2.0", "value": "__unmappable__"},
 {"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "FrontierCode 2.0-AA", "value": "frontiercode_2_0"},
 {"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "Intelligence Index total", "value": "__unmappable__"},
-{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "SWE-Atlas-QnA-AA", "value": "swe_atlas_qna_aa"}
+{"at": "2026-12-21T05:17:25Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50733999733", "subject": "SWE-Atlas-QnA-AA", "value": "swe_atlas_qna_aa"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "artemsnegirev/razvilka (short_text)", "value": "__unmappable__"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "couto/petrobras-bench (petrobras-2022-02-20)", "value": "__unmappable__"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "cyberplayground-bench/cyberplayground (verified_recall)", "value": "__unmappable__"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "cyberplayground-bench/cyberplayground (verified_recall_memory)", "value": "__unmappable__"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "cyberplayground-bench/cyberplayground (verified_recall_web)", "value": "__unmappable__"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "Mistral 5 Nano Preview", "value": "mistral-5-0-nano"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "Muse Glimmer 1.5", "value": "muse-glimmer-1-5"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "Muse Glimmer 1.5 INT4", "value": "__unmappable__"},
+{"at": "2026-12-22T07:20:27Z", "by": "admin", "previous": null, "route": "update_llmstats_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/50998854143", "subject": "muse-glimmer-1.5-30b", "value": "muse-glimmer-1-5"}
 ]}

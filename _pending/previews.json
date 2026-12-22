@@ -1288,6 +1288,15 @@
           "why": "names the release"
         },
         {
+          "route": "update_epoch_mapping.py",
+          "route_kind": "*",
+          "source": "epoch",
+          "subject": "Mistral 5 Nano Preview",
+          "preview": true,
+          "suggest": "keep",
+          "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        },
+        {
           "route": "update_openrouter_mapping.py",
           "route_kind": "*",
           "source": "openrouter",
