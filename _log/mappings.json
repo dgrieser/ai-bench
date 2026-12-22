@@ -1,5 +1,4 @@
 {"entries": [
-{"at": "2026-08-21T05:54:22Z", "by": "proposal", "commit": "893464b", "previous": null, "route": "update_deepswe_mapping.py", "subject": "GLM-5.3", "value": "glm-5-3"},
 {"at": "2026-08-21T10:10:07Z", "by": "proposal", "commit": "7e4b616", "previous": null, "route": "update_aa_coding_agents_mapping.py", "subject": "deepseek v4 flash 0731", "value": "deepseek-v4-flash"},
 {"at": "2026-08-21T12:16:39Z", "by": "hand", "commit": "895c874", "previous": null, "route": "update_huggingface_mapping.py", "subject": "ClawEval", "value": "__unmappable__"},
 {"at": "2026-08-21T12:16:39Z", "by": "hand", "commit": "895c874", "previous": null, "route": "update_huggingface_mapping.py", "subject": "Frontier-Bench v0.1", "value": "__unmappable__"},
@@ -3998,5 +3997,6 @@
 {"at": "2026-12-22T13:42:38Z", "by": "hand", "commit": "b5d45ef", "previous": "aa_omniscience_hallucination_1_1", "route": "update_huggingface_mapping.py", "subject": "AA-Omniscience v1.1 non-hallucination rate", "value": "inverse:aa_omniscience_hallucination_1_1"},
 {"at": "2026-12-22T13:42:38Z", "by": "hand", "commit": "b5d45ef", "previous": "aa_omniscience_hallucination_1_1", "route": "update_huggingface_mapping.py", "subject": "OmniScience — Non-Hallucination", "value": "inverse:aa_omniscience_hallucination_1_1"},
 {"at": "2026-12-22T15:10:21Z", "by": "admin", "previous": null, "route": "update_epoch_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/51091759380", "subject": "Gemini Helium", "value": "gemini-helium"},
-{"at": "2026-12-22T15:10:21Z", "by": "admin", "previous": null, "route": "update_kernelbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/51091759380", "subject": "Sonnet 5.6", "value": "claude-sonnet-5-6"}
+{"at": "2026-12-22T15:10:21Z", "by": "admin", "previous": null, "route": "update_kernelbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/51091759380", "subject": "Sonnet 5.6", "value": "claude-sonnet-5-6"},
+{"at": "2026-12-22T19:33:50Z", "by": "admin", "previous": null, "route": "update_tbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/51150303794", "subject": "Opus 5.6", "value": "claude-opus-5-6"}
 ]}
