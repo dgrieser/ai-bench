@@ -1221,6 +1221,10 @@ else:
 A hand entry is the one way a non-Scale number could come back. Don't add
 one. A model belongs in the column once Scale's board lists it.
 
+Scale marked the board deprecated in December 2026. It still serves its rows
+and `fetch_mcp_atlas.py` still reads them, but new models may no longer be
+added. `TestMcpAtlas` fails if another live MCP Atlas board appears beside it.
+
 ### Detecting silent version switches
 
 A benchmark that re-versions in place does not say so on the rows it serves;
@@ -1871,7 +1875,7 @@ Artificial Analysis table the pages mirror is ignored in favour of AA itself.
 #### OpenRouter is retired as a GPQA Diamond source
 
 In November 2026 OpenRouter's model pages stopped carrying `gpqa_diamond`. They
-now carry `gpqa_diamond_unsat` ("GPQA Unsat", "GPQA Diamond (Unsaturated)" in
+then carried `gpqa_diamond_unsat` ("GPQA Unsat", "GPQA Diamond (Unsaturated)" in
 the page bundle), `toolcall_schema_fuzz` ("TCF") and `vgi_bench`. Nothing
 OpenRouter publishes defines the unsat set: its docs, `llms-full.txt` and the
 benchmark API's `benchmark_type` enum still name only `gpqa_diamond`, and
@@ -1889,8 +1893,10 @@ runs it anyway). The five `gpqa_diamond` values it wrote before the switch
 ranked as endpoint runs, so any other source takes them over. Run by hand,
 `fetch_openrouter.py` now fails with a message naming what the pages carry
 rather than reporting every model as unscored.
-`test_versions_aggregators.TestOpenRouter` pins the three types above, so it
-fails if `gpqa_diamond` comes back or a type is added or renamed.
+By 2026-12-22 the three types above were gone as well: the pages have no
+`benchmarkScores` query and only mirror Artificial Analysis, Design Arena and
+Vals AI. `test_versions_aggregators.TestOpenRouter` pins that, so it fails if
+OpenRouter publishes runs of its own again or a mirror is added or renamed.
 
 AA reports an untested benchmark as null. A `0` is a measurement — CritPt and
 ZeroBench floors are real — and is written like any other score, so a

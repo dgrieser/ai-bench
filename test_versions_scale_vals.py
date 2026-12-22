@@ -344,8 +344,12 @@ class TestMcpAtlas(ScaleTestCase):
         April 2026 it swapped the 20-turn cap for a 100-tool-call budget and a
         new judge, and said so in a dated paragraph. A second such paragraph,
         a changed budget, a changed public/held-out split, a revision
-        number, or a second live MCP Atlas board would all leave mcp_atlas
+        number, or another live MCP Atlas board would all leave mcp_atlas
         quietly blending two configurations.
+
+        Scale marked the board itself deprecated in December 2026. It still
+        serves its rows, so it is still read; what matters is that no
+        successor is live beside it.
 
         When it fails: read the page. A new configuration needs either a new
         column or a decision to replace mcp_atlas wholesale (with llm.json's
@@ -389,14 +393,22 @@ class TestMcpAtlas(ScaleTestCase):
         )
         versions = [m.group(0) for m in _MCP_VERSION_RE.finditer(decoded)]
         self.assertEqual(versions, [], f"{url} names an MCP-Atlas revision: {sorted(set(versions))}")
-        live = {
-            b["id"] for b in scale_boards(decoded)
-            if not b["deprecated"] and re.search(r"mcp[-_ ]?atlas", b["name"] + " " + b["id"], re.IGNORECASE)
+        boards = {
+            b["id"]: b["deprecated"] for b in scale_boards(decoded)
+            if re.search(r"mcp[-_ ]?atlas", b["name"] + " " + b["id"], re.IGNORECASE)
         }
+        self.assertIn(
+            fetch_mcp_atlas.BOARD_SLUG, boards,
+            f"{url}: the site's board list no longer names the board fetch_mcp_atlas reads",
+        )
+        successors = sorted(
+            board for board, deprecated in boards.items()
+            if not deprecated and board != fetch_mcp_atlas.BOARD_SLUG
+        )
         self.assertEqual(
-            live, {fetch_mcp_atlas.BOARD_SLUG},
-            f"{url}: the site's live MCP Atlas boards are {sorted(live)}; "
-            f"fetch_mcp_atlas reads {fetch_mcp_atlas.BOARD_SLUG!r}",
+            successors, [],
+            f"{url}: the site lists live MCP Atlas boards {successors} that "
+            f"fetch_mcp_atlas does not read (it reads {fetch_mcp_atlas.BOARD_SLUG!r})",
         )
 
     def test_leaderboard_ranks_the_task_set_the_column_claims(self):

@@ -189,6 +189,17 @@ class TestRetired(unittest.TestCase):
             rows = fo.get_scores(["x/a", "x/b"])
         self.assertEqual({r["model"]: r["score"] for r in rows}, {"x/a": None, "x/b": 80.0})
 
+    def test_mirrored_sources_are_not_runs_of_its_own(self) -> None:
+        payload = json.dumps({"queries": [
+            {"dehydratedAt": 1, "state": {"data": []},
+             "queryKey": ["model-benchmarks", source, {"slug": "x/model-20260101"}]}
+            for source in ("valsAi", "artificialAnalysis")
+        ]})
+        html = f"<script>self.__next_f.push([1,{json.dumps(payload)}])</script>"
+        self.assertEqual(fo.page_benchmark_sources(html), ["artificialAnalysis", "valsAi"])
+        self.assertIsNone(fo.benchmark_query(html))
+        self.assertEqual(fo.page_benchmark_sources(page([])), [])
+
     def test_update_skips_the_source_unless_asked(self) -> None:
         self.assertTrue(update.OPENROUTER_RETIRED)
         for argv, skipped in ((["update.py"], True), (["update.py", "--openrouter"], False)):
