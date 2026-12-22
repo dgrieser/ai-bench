@@ -3,63 +3,6 @@
     {
       "candidates": [
         {
-          "confidence": "exact",
-          "option": "subq-savant-1-5",
-          "reason": "exact to subq savant 1.5, exact match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map Coding Agent Index model 'subq savant 1.5' to llm.json model",
-      "route": "update_aa_coding_agents_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://artificialanalysis.ai/agents/coding-agents",
-      "subject": "subq savant 1.5",
-      "universe": "models",
-      "weights": "closed",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "nemotron-cascade-2-30b-a3b",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "qwen3-30b-a3b-2507",
-          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "qwen3-30b-a3b-instruct",
-          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "qwen3-30b-a3b-2507-reasoning",
-          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "qwen3-30b-a3b-instruct-reasoning",
-          "reason": "the same name without its first 3 word(s): exact to 3-30b-a3b, substring match"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Which Artificial Analysis slug is llm.json model 'nemotron-labs-cascade-3-30b-a3b'?",
-      "route": "update_artificialanalysis_mapping.py",
-      "route_kind": "aa-mapping",
-      "subject": "nemotron-labs-cascade-3-30b-a3b",
-      "universe": "aa-slugs"
-    },
-    {
-      "candidates": [
-        {
           "confidence": "weak",
           "option": "aa_omniscience_1_1",
           "reason": "drop suffix to a variant, most components match"
@@ -179,44 +122,6 @@
       "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "subject": "AA-Omniscience v1.1 Non-hallucination",
       "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "exact",
-          "option": "subq-savant-1-5",
-          "reason": "exact to subq-savant-1.5, exact match"
-        }
-      ],
-      "default": "subq-savant-1-5",
-      "if_previous": null,
-      "note": null,
-      "question": "Which llm.json model is llm-stats id 'subq-savant-1.5'?",
-      "route": "update_llmstats_mapping.py",
-      "route_kind": "llmstats-model",
-      "source_url": "https://llm-stats.com/models/subq-savant-1.5",
-      "subject": "subq-savant-1.5",
-      "universe": "models",
-      "weights": "closed",
-      "weights_from": "sources"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "subq-savant-1-5",
-          "reason": "the same name without the vendor prefix"
-        }
-      ],
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'subquadratic/subq-savant-1.5' to llm.json model",
-      "route": "update_openrouter_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/subquadratic/subq-savant-1.5",
-      "subject": "subquadratic/subq-savant-1.5",
-      "universe": "models"
     }
   ]
 }

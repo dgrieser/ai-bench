@@ -180298,7 +180298,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": 51.3,
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -180340,7 +180340,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": 73.7,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -180448,7 +180448,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": "2026-12-22",
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -180490,7 +180490,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": "2026-12-22",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -180598,7 +180598,7 @@
         "aa_intelligence_index_4_2": null,
         "aa_intelligence_index_4_1": null,
         "aa_intelligence_index_4_0": null,
-        "aa_coding_agent_index_2_1": null,
+        "aa_coding_agent_index_2_1": "https://artificialanalysis.ai/agents/coding-agents",
         "aa_coding_index_4_1": null,
         "aa_coding_index_4_0": null,
         "aa_cyber_index": null,
@@ -180640,7 +180640,7 @@
         "swe_atlas_rf_1_0": null,
         "swe_atlas_tw_1_0": null,
         "swe_atlas_qna_1_0": null,
-        "swe_atlas_qna_aa": null,
+        "swe_atlas_qna_aa": "https://artificialanalysis.ai/agents/coding-agents",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -180742,6 +180742,13 @@
             "source": "https://artificialanalysis.ai/models/subq-savant-1-5"
           }
         ],
+        "aa_coding_agent_index_2_1": [
+          {
+            "date": "2026-12-22",
+            "score": 51.3,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
+          }
+        ],
         "aa_engineering_index": [
           {
             "date": "2026-12-22",
@@ -180789,6 +180796,13 @@
             "date": "2026-12-22",
             "score": 31.9,
             "source": "https://artificialanalysis.ai/models/subq-savant-1-5"
+          }
+        ],
+        "swe_atlas_qna_aa": [
+          {
+            "date": "2026-12-22",
+            "score": 73.7,
+            "source": "https://artificialanalysis.ai/agents/coding-agents"
           }
         ],
         "terminal_bench_4_1": [
