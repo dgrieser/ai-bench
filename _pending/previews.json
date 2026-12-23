@@ -655,6 +655,10 @@
         },
         {
           "kind": "mapping",
+          "text": "llmstats lists it as 'mistral-5-flash'"
+        },
+        {
+          "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-flash'"
         },
         {
@@ -721,6 +725,15 @@
           "preview": true,
           "suggest": "keep",
           "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        },
+        {
+          "route": "update_llmstats_mapping.py",
+          "route_kind": "llmstats-model",
+          "source": "llmstats",
+          "subject": "mistral-5-flash",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
         },
         {
           "route": "update_openrouter_mapping.py",
@@ -1335,6 +1348,10 @@
         },
         {
           "kind": "mapping",
+          "text": "llmstats lists it as 'mistral-5-nano'"
+        },
+        {
+          "kind": "mapping",
           "text": "openrouter lists it as 'mistralai/mistral-5-nano'"
         },
         {
@@ -1401,6 +1418,15 @@
           "preview": true,
           "suggest": "keep",
           "why": "the only row this source lists for the model; keep it until the release appears there (the Queue will ask)"
+        },
+        {
+          "route": "update_llmstats_mapping.py",
+          "route_kind": "llmstats-model",
+          "source": "llmstats",
+          "subject": "mistral-5-nano",
+          "preview": false,
+          "suggest": "keep",
+          "why": "names the release"
         },
         {
           "route": "update_openrouter_mapping.py",

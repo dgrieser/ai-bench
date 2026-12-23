@@ -12072,6 +12072,7 @@
    "claude sonnet 4.6": "__closed_weights__",
    "claude sonnet 5": "__closed_weights__",
    "claude sonnet 5.5": "claude-sonnet-5-5",
+   "claude sonnet 5.6": "claude-sonnet-5-6",
    "code llama 34b instruct": "__unmappable__",
    "code llama 70b instruct": "__unmappable__",
    "command a (03-2025)": "__unmappable__",
@@ -13247,6 +13248,7 @@
    "DeepSeek V4 Pro 0813": "deepseek-v4-pro",
    "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
    "DeepSeek V4.1 Flash 1017": "deepseek-v4-1-flash-1017",
+   "DeepSeek V4.1 Flash 1214": "deepseek-v4-1-flash-1214",
    "GLM 5.2": "glm-5-2",
    "GLM 5.3": "glm-5-3",
    "GLM 5.3 Flash": "glm-5-3-flash",
@@ -13350,6 +13352,7 @@
    "Claude Haiku 5.5": "claude-haiku-5-5",
    "Claude Opus 5": "claude-opus-5",
    "Claude Opus 5.5": "claude-opus-5-5",
+   "Claude Opus 5.6": "claude-opus-5-6",
    "Claude Sonnet 5.5": "claude-sonnet-5-5",
    "DeepSeek V4 Pro": "deepseek-v4-pro",
    "GLM 5.3": "glm-5-3",
@@ -15345,6 +15348,7 @@
    "Neon": "gemini-4-neon",
    "Opus 5": "__unmappable__",
    "Opus 5.5": "claude-opus-5-5",
+   "Opus 5.6": "claude-opus-5-6",
    "Qwen 3.8 Max": "qwen3-8-2-4t-a95b",
    "Qwen 4 Max": "qwen4-max",
    "Qwen4 35B-A3B": "qwen4-35b-a3b",
@@ -15463,6 +15467,7 @@
    "deepseek-v4-pro-max": "deepseek-v4-pro",
    "deepseek-v4.1-flash": "deepseek-v4-1-flash",
    "deepseek-v4.1-flash-1017": "deepseek-v4-1-flash-1017",
+   "deepseek-v4.1-flash-1214": "deepseek-v4-1-flash-1214",
    "deepseek-vl2": "__unmappable__",
    "deepseek-vl2-small": "__unmappable__",
    "deepseek-vl2-tiny": "__unmappable__",
@@ -15662,9 +15667,12 @@
    "minimax-m2.7": "minimax-m2-7",
    "minimax-m3": "minimax-m3",
    "minimax-m3.1-flash": "minimax-m3-1-flash",
+   "minimax-m4": "minimax-m4",
    "ministral-14b-latest": "ministral-3-14b",
    "ministral-3b-latest": "ministral-3-8b",
    "ministral-8b-latest": "__unmappable__",
+   "mistral-5-flash": "mistral-5-0-flash",
+   "mistral-5-nano": "mistral-5-0-nano",
    "mistral-large-3-2509": "__unmappable__",
    "mistral-large-3-675B-instruct-2512-eagle": "mistral-large-3",
    "mistral-large-3-675b-base-2512": "__unmappable__",
@@ -23410,15 +23418,235 @@
    ],
    "osworld_2_0": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
@@ -24025,6 +24253,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
