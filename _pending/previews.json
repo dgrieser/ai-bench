@@ -9,12 +9,7 @@
       "reference": false,
       "released": null,
       "evidence": [],
-      "hints": [
-        {
-          "kind": "queue",
-          "text": "llmstats asks about 'mistral-5-flash', with this entry as a candidate"
-        }
-      ],
+      "hints": [],
       "watch": {
         "all": [
           {
@@ -620,16 +615,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_llmstats_mapping.py",
-          "route_kind": "llmstats-model",
-          "subject": "mistral-5-flash",
-          "if_previous": null,
-          "source_url": "https://llm-stats.com/models/mistral-5-flash",
-          "preview": false
-        }
-      ]
+      "queue": []
     },
     {
       "name": "mistral-5-0-flash",
@@ -664,14 +650,6 @@
         {
           "kind": "mapping",
           "text": "vals lists it as 'mistralai/mistral-5-flash'"
-        },
-        {
-          "kind": "queue",
-          "text": "llmstats asks about 'mistral-5-flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "llmstats asks about 'mistral-5-nano', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -1305,24 +1283,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_llmstats_mapping.py",
-          "route_kind": "llmstats-model",
-          "subject": "mistral-5-flash",
-          "if_previous": null,
-          "source_url": "https://llm-stats.com/models/mistral-5-flash",
-          "preview": false
-        },
-        {
-          "route": "update_llmstats_mapping.py",
-          "route_kind": "llmstats-model",
-          "subject": "mistral-5-nano",
-          "if_previous": null,
-          "source_url": "https://llm-stats.com/models/mistral-5-nano",
-          "preview": false
-        }
-      ]
+      "queue": []
     },
     {
       "name": "mistral-5-0-nano",
@@ -1357,14 +1318,6 @@
         {
           "kind": "mapping",
           "text": "vals lists it as 'mistralai/mistral-5-nano'"
-        },
-        {
-          "kind": "queue",
-          "text": "llmstats asks about 'mistral-5-flash', with this entry as a candidate"
-        },
-        {
-          "kind": "queue",
-          "text": "llmstats asks about 'mistral-5-nano', with this entry as a candidate"
         }
       ],
       "watch": {
@@ -1983,24 +1936,7 @@
           "follows_url": false
         }
       ],
-      "queue": [
-        {
-          "route": "update_llmstats_mapping.py",
-          "route_kind": "llmstats-model",
-          "subject": "mistral-5-flash",
-          "if_previous": null,
-          "source_url": "https://llm-stats.com/models/mistral-5-flash",
-          "preview": false
-        },
-        {
-          "route": "update_llmstats_mapping.py",
-          "route_kind": "llmstats-model",
-          "subject": "mistral-5-nano",
-          "if_previous": null,
-          "source_url": "https://llm-stats.com/models/mistral-5-nano",
-          "preview": false
-        }
-      ]
+      "queue": []
     },
     {
       "name": "nex-n3-flash-preview",
