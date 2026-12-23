@@ -1,3 +1,17 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-11 - OpenAI",
+      "question": "Carry newly released closed model 'gpt-6-3-astra-pre-release' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "gpt-6-3-astra-pre-release",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    }
+  ]
 }
