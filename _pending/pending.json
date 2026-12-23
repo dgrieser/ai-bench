@@ -1,17 +1,258 @@
 {
   "questions": [
     {
-      "candidates": [],
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to claude sonnet 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "exact to claude sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to claude sonnet 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 459,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "claude haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "claude opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "claude sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "claude sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.6"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude 3.5 sonnet (20240620)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude 3.5 sonnet (20241022)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5 (20250929)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude sonnet 4.5 (high, 32k, 20250929)"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "claude opus 5"
+          }
+        ]
+      },
       "default": null,
       "if_previous": null,
-      "note": "released 2026-12-11 - OpenAI",
-      "question": "Carry newly released closed model 'gpt-6-3-astra-pre-release' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "gpt-6-3-astra-pre-release",
-      "universe": null,
+      "note": null,
+      "question": "Map Arena model 'claude sonnet 5.6' to llm.json model",
+      "route": "update_arena_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://arena.ai/leaderboard/agent",
+      "subject": "claude sonnet 5.6",
+      "universe": "models",
       "weights": "closed",
-      "weights_from": "source"
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "claude-opus-5-6",
+          "reason": "exact to Claude Opus 5.6, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to Claude Opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-6",
+          "reason": "exact to Claude Opus 5.6, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-haiku-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-sonnet-5-5",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 27,
+        "mapped": {
+          "claude-haiku-5-5": [
+            "Claude Haiku 5.5"
+          ],
+          "claude-opus-5-5": [
+            "Claude Opus 5.5"
+          ],
+          "claude-sonnet-5-5": [
+            "Claude Sonnet 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "claude-opus-5"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-haiku-5-5"
+            ],
+            "name": "Claude Haiku 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-sonnet-5-5"
+            ],
+            "name": "Claude Sonnet 5.5"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-1"
+            ],
+            "name": "Claude Fable 5.1"
+          },
+          {
+            "mapped_to": [
+              "claude-fable-5-2"
+            ],
+            "name": "Claude Fable 5.2"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HLE-Diamond model 'Claude Opus 5.6' to llm.json model",
+      "route": "update_hle_diamond_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://lastexam.ai/blog/hle-diamond",
+      "subject": "Claude Opus 5.6",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-6",
+          "reason": "exact to Opus 5.6, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "claude-opus-5-5",
+          "reason": "exact to Opus 5.6, most components match"
+        }
+      ],
+      "context": {
+        "known": 44,
+        "mapped": {
+          "claude-opus-5-5": [
+            "Claude Opus 5.5",
+            "Opus 5.5"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Opus 5.5"
+          },
+          {
+            "mapped_to": [
+              "__closed_weights__"
+            ],
+            "name": "Claude Opus 5"
+          },
+          {
+            "mapped_to": [
+              "claude-opus-5-5"
+            ],
+            "name": "Claude Opus 5.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map KernelBench model 'Opus 5.6' to llm.json model",
+      "route": "update_kernelbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://kernelbench.com/",
+      "subject": "Opus 5.6",
+      "universe": "models"
     }
   ]
 }
