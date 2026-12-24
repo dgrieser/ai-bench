@@ -29,10 +29,14 @@ pair's distance is the difference between the two scores in its home cluster.
 How much that distance counts when clusters are linked is a separate number,
 the weight the pair shares, with a second-hand score counting half.
 
-Linking. LINKERS holds the candidate ways to turn pair distances into one
-ranking; "least squares" is the default. It gives every model one position so
-that the differences between positions miss the home-cluster distances by as
-little as possible.
+Linking. Decided 2026-12-24: Elo with lead size (elo_lead_size). Each pair of
+models plays one match, in its home cluster. The lead there decides how much of
+a win it is: no lead is a draw, a small one little more, a large one nearly a
+full win (LEAD_SLOPE). One rating per model is then fitted to all the matches,
+and the value printed is what the published index reports, the share of matches
+the model would win against the ranked field.
+
+LINKERS keeps the alternatives it was chosen over, for --compare and --validate.
 """
 
 from __future__ import annotations
@@ -61,6 +65,13 @@ LOGIT_MARGIN = 2.0
 # Fewest shared models two benchmarks need before their spreads are compared.
 MIN_UNIT_OVERLAP = 6
 BOOTSTRAP_ROUNDS = 200
+# How fast a lead turns into a win: a lead of x counts 1 / (1 + exp(-LEAD_SLOPE * x)).
+# Between the values fitted to how often a lead on some of a pair's shared
+# benchmarks holds on the rest: 3.5 over all ranked models, 4.1 over the top 40.
+# So a lead of 0.1 is worth 59% of a win, 0.4 81%, 0.7 93%. The order barely depends on it
+# (anything from 2 to 8 predicts hidden scores equally well); the size of the
+# gaps between ratings does.
+LEAD_SLOPE = 3.7
 
 
 class Group(NamedTuple):
@@ -311,10 +322,16 @@ def bradley_terry(wins: np.ndarray, link: np.ndarray, prior: float) -> np.ndarra
     return ability
 
 
-def verdict_odds(group: Group, scores: np.ndarray, z: np.ndarray, d: Direct):
-    """Bradley-Terry on who leads each home cluster; the size of the lead is dropped."""
-    lead = np.where(np.abs(d.distance) < 1e-9, 0.5, d.distance > 0)
-    return bradley_terry(d.shared * lead, d.shared, prior=0.1)
+def elo_lead_size(group: Group, scores: np.ndarray, z: np.ndarray, d: Direct):
+    """One match per pair, in its home cluster, won by as much as the lead is worth."""
+    won = 1 / (1 + np.exp(-LEAD_SLOPE * d.distance))
+    return bradley_terry(d.link * won, d.link, prior=0.1)
+
+
+def plain_elo(group: Group, scores: np.ndarray, z: np.ndarray, d: Direct):
+    """The same matches with every lead, however small, a full win."""
+    won = np.where(np.abs(d.distance) < 1e-9, 0.5, d.distance > 0)
+    return bradley_terry(d.link * won, d.link, prior=0.1)
 
 
 def fewest_contradictions(group: Group, scores: np.ndarray, z: np.ndarray, d: Direct):
@@ -370,12 +387,14 @@ def today(group: Group, scores: np.ndarray, z: np.ndarray, d: Direct):
 
 
 Linker = Callable[[Group, np.ndarray, np.ndarray, Direct], np.ndarray]
+DEFAULT = "elo lead size"
 LINKERS: dict[str, Linker] = {
+    DEFAULT: elo_lead_size,
+    "plain elo": plain_elo,
     "least squares": least_squares,
     "every cluster": every_cluster,
     "chain": chain,
     "strongest link": strongest_link,
-    "verdict odds": verdict_odds,
     "fewest contradictions": fewest_contradictions,
     "strongest path": strongest_path,
     "today, no shrinkage": today_unshrunk,
@@ -480,11 +499,11 @@ def validate(group: Group, field: np.ndarray, head: np.ndarray, per_model: int) 
         f"{len(jobs)} trials on {len(set(targets.tolist()))} well-measured models, each "
         "cut down to the\nbenchmarks some thinly measured model has.\n\n"
         "right = on the hidden benchmarks, how often the linked order names the winner\n"
-        f"head  = the same among the top {len(head)}, the +/- being against least squares\n"
+        f"head  = the same among the top {len(head)}, the +/- being against {DEFAULT}\n"
         "moved = places a top model lands from its fully measured rank: median, 90%\n"
     )
-    print(f"{'linker':24}{'right':>7}{'head':>8}{'vs least squares':>20}{'moved':>12}")
-    base = np.array([r["least squares"][1] for _, r in results])
+    print(f"{'linker':24}{'right':>7}{'head':>8}{'vs ' + DEFAULT:>20}{'moved':>12}")
+    base = np.array([r[DEFAULT][1] for _, r in results])
     for name in LINKERS:
         everyone = np.array([r[name][0] for _, r in results])
         top = np.array([np.nan if not h else r[name][1] for h, (_, r) in zip(in_head, results)])
@@ -511,26 +530,29 @@ def report(group: Group, d: Direct, z: np.ndarray, field: np.ndarray, top: int) 
         f"{(direct > 0).mean():.1%} share a benchmark, median shared weight "
         f"{np.median(direct):.0%}\n"
     )
-    positions = least_squares(group, group.scores, z, d)
+    positions = LINKERS[DEFAULT](group, group.scores, z, d)
     rng = np.random.default_rng(0)
     draws = []
     for _ in range(BOOTSTRAP_ROUNDS):
         weight = group.weight * rng.exponential(size=len(group.weight))
         again = home_clusters(group, group.scores, z, weight / weight.sum())
-        place = ranks(least_squares(group, group.scores, z, again), field)
+        place = ranks(LINKERS[DEFAULT](group, group.scores, z, again), field)
         draws.append([place[int(i)] for i in field])
     low, high = np.quantile(np.array(draws), [0.1, 0.9], axis=0)
     spread = {int(i): (low[c], high[c]) for c, i in enumerate(field)}
     now = ranks(group.published, field)
     covered = np.isfinite(group.scores) @ group.weight
-    best = positions[field].max()
-    print("range = ranks under random re-weightings of the benchmarks (10-90%); it cannot")
+    rivals = positions[field].tolist()
+    print("range = the rank in 8 of 10 random re-weightings of the benchmarks; it cannot")
     print("see what a benchmark nobody ran on the model would have said\n")
-    print(f"{'#':>3} {'today':>5}  {'model':30}{'behind #1':>10}{'range':>9}{'boards':>8}{'weight':>8}")
+    print(f"{'#':>3} {'today':>5}  {'model':30}{'points':>10}{'range':>9}{'boards':>8}{'weight':>8}")
     for i, place in list(ranks(positions, field).items())[:top]:
         a, b = spread[i]
+        others = rivals.copy()
+        others.remove(positions[i])
+        points = di.expected_win_rate(positions[i], others) * di.SCALE
         print(
-            f"{place:3} {now[i]:5}  {group.names[i]:30}{best - positions[i]:10.2f}"
+            f"{place:3} {now[i]:5}  {group.names[i]:30}{points:10.0f}"
             f"{f'{a:.0f}-{b:.0f}':>9}{np.isfinite(group.scores[i]).sum():8}{covered[i]:8.0%}"
         )
 
@@ -543,7 +565,7 @@ def compare(group: Group, d: Direct, field: np.ndarray, head: np.ndarray, top: i
     for part in range(2):
         row = [(n.split(" ", 1) + [""])[part][: width - 1] for n in names]
         print(f"{'':30}" + "".join(f"{cell:>{width}}" for cell in row))
-    for i in list(places["least squares"])[:top]:
+    for i in list(places[DEFAULT])[:top]:
         print(f"{group.names[i]:30}" + "".join(f"{places[n][i]:{width}}" for n in names))
     print("\nshare of direct cluster evidence the ranking contradicts")
     for label, rows in (("all ranked", field), (f"top {len(head)}", head)):
@@ -558,10 +580,10 @@ def show_pair(group: Group, d: Direct, z: np.ndarray, first: str, second: str) -
         return 1
     a, b = group.names.index(first), group.names.index(second)
     boards = np.nonzero(np.isfinite(group.scores[a]) & np.isfinite(group.scores[b]))[0]
-    positions = least_squares(group, group.scores, z, d)
-    linked = positions[a] - positions[b]
+    positions = LINKERS[DEFAULT](group, group.scores, z, d)
+    chance = 1 / (1 + math.exp(positions[b] - positions[a]))
     if not len(boards):
-        print(f"No shared benchmark. Linked through others: {first} {linked:+.2f} on {second}")
+        print(f"No shared benchmark. Linked through others: {first} wins {chance:.0%}")
         return 0
     members = np.nonzero(np.isfinite(group.scores[:, boards]).all(axis=1))[0]
     weight = group.weight[boards]
@@ -573,7 +595,8 @@ def show_pair(group: Group, d: Direct, z: np.ndarray, first: str, second: str) -
     for place, m in enumerate(np.argsort(-score, kind="stable"), 1):
         mark = "  <--" if members[m] in (a, b) else ""
         print(f"  {place:3} {group.names[members[m]]:30}{score[m] - score.max():8.2f}{mark}")
-    print(f"\n{first} against {second}: {d.distance[a, b]:+.2f} direct, {linked:+.2f} after linking")
+    print(f"\n{first} against {second}: {d.distance[a, b]:+.2f} in this cluster; "
+          f"wins {chance:.0%} after linking all clusters")
     return 0
 
 
