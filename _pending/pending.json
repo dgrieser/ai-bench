@@ -1,6 +1,19 @@
 {
   "questions": [
     {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-22 - depthfirst",
+      "question": "Carry newly released closed model 'dfs-flash1' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "dfs-flash1",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
+    },
+    {
       "candidates": [
         {
           "confidence": "exact",
@@ -186,7 +199,9 @@
       "route_kind": "mapping",
       "source_url": "https://openrouter.ai/tencent/hy4.1-flash",
       "subject": "tencent/hy4.1-flash",
-      "universe": "models"
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     },
     {
       "candidates": [
