@@ -14,6 +14,20 @@
       "weights_from": "source"
     },
     {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": "released 2026-12-25 - InclusionAI - https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "question": "Add newly released model 'ling-3-3-flash' to llm.json?",
+      "route": "check_new.py",
+      "route_kind": "new-model",
+      "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "subject": "ling-3-3-flash",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    },
+    {
       "candidates": [
         {
           "confidence": "weak",
@@ -77,6 +91,105 @@
       "route_kind": "aa-mapping",
       "subject": "hy4-1-flash",
       "universe": "aa-slugs"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-2-flash",
+          "reason": "the same name without the vendor prefix"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-1-pro",
+          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 3 word(s): exact to 2-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mai-code-2-flash",
+          "reason": "the same name without its first 3 word(s): exact to 2-flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 481,
+        "mapped": {
+          "kimi-k3": [
+            "moonshotai/kimi-k3"
+          ],
+          "kimi-k3-1-pro": [
+            "moonshotai/kimi-k3.1-pro"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "kimi-k3"
+            ],
+            "name": "moonshotai/kimi-k3"
+          },
+          {
+            "mapped_to": [
+              "kimi-k3-1-pro"
+            ],
+            "name": "moonshotai/kimi-k3.1-pro"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "moonshotai/kimi-k2"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "~moonshotai/kimi-latest"
+          },
+          {
+            "mapped_to": [
+              "kimi-k2-5"
+            ],
+            "name": "moonshotai/kimi-k2.5"
+          },
+          {
+            "mapped_to": [
+              "kimi-k2-6"
+            ],
+            "name": "moonshotai/kimi-k2.6"
+          },
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "moonshotai/kimi-k2-0905"
+          },
+          {
+            "mapped_to": [
+              "kimi-k2-thinking"
+            ],
+            "name": "moonshotai/kimi-k2-thinking"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map OpenRouter model 'moonshotai/kimi-k3.2-flash' to llm.json model",
+      "route": "update_openrouter_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "subject": "moonshotai/kimi-k3.2-flash",
+      "universe": "models"
     }
   ]
 }
