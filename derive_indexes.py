@@ -29,11 +29,8 @@ they share:
     board only frontier models sit cannot inflate its own gaps.
   * The size of the lead decides how much of a win it is. No lead is a draw, a
     small one a little more than half a win, a large one nearly a whole one:
-    1 / (1 + exp(-lead_slope * lead)). How fast that rises is measured, not
-    chosen: it is how often a lead on half of a pair's benchmarks holds on the
-    other half (calibrate(), nightly). On a group whose members agree a small
-    lead already says a lot; on Trust, whose members measure different things,
-    it says little and the column is flatter for it.
+    1 / (1 + exp(-LEAD_SLOPE * lead)). One constant serves every index, because
+    it sets how far apart the values are and hardly their order.
   * A match counts by the share of the index's weight the two models share, so a
     pair compared on eight benchmarks outweighs one compared on a single one. A
     benchmark where either score is second-hand -- a model card, an aggregator,
@@ -127,26 +124,25 @@ from _timing import report
 DEFAULT_LLM_JSON = Path(__file__).resolve().parent / "llm.json"
 JSON_DUMP_KWARGS = {"indent": 2, "ensure_ascii": False}
 
-# What a lead is worth on an index too small to measure it, and what a small
-# sample is blended toward (see calibrate()). The indexes with plenty of pairs
-# whose members measure one thing come out between 2.7 and 4.
-DEFAULT_LEAD_SLOPE = 3.0
+# How fast a lead turns into a win: a lead of one unit, about how far a typical
+# benchmark spreads the field, counts as 1 / (1 + exp(-3)) = 95% of one, half a
+# unit as 82%. Asked how often leads on half of an index's benchmarks held on the
+# other half, the four capability indexes answered 2.7 to 3.9. The order hardly
+# depends on it -- 2 and 8 predict hidden Coding scores equally well -- so it is a
+# constant rather than something to re-measure. Trust answered 0.8: its members
+# disagree, so its gaps read as more certain here than they are. See README, "How
+# far one benchmark speaks for the others".
+LEAD_SLOPE = 3.0
 
 
 class IndexDef(NamedTuple):
     """One derived column: the key it fills, the page a value cites when
     llm.json declares no URL for the column (there is no leaderboard behind a
     derived score, so the source is the README section documenting the method),
-    the contributing benchmarks with their reliability weights, and how much a
-    lead on them is worth. Weights are relative, so only their ratios matter;
-    scale them all and the ranking does not move, because live_benchmarks()
-    divides them by their own total before anything reads them.
-
-    `lead_slope` is how fast a lead turns into a win on this index: the share of
-    a win a lead of one unit is worth is 1 / (1 + exp(-lead_slope)). It is
-    measured rather than chosen: ./derive_indexes.py --calibrate -w re-derives it
-    into CALIBRATION_JSON, which a nightly workflow does, and INDEXES picks the
-    stored value up at import.
+    and the contributing benchmarks with their reliability weights. Weights are
+    relative, so only their ratios matter; scale them all and the ranking does not
+    move, because live_benchmarks() divides them by their own total before
+    anything reads them.
 
     `min_scored_fraction` overrides MIN_SCORED_FRACTION for this index alone,
     where its coverage clusters fall elsewhere (see evidence_bar()). None, the
@@ -156,7 +152,6 @@ class IndexDef(NamedTuple):
     key: str
     fallback_source_url: str
     contributing: list[tuple[str, float]]
-    lead_slope: float = DEFAULT_LEAD_SLOPE
     min_scored_fraction: float | None = None
 
 
@@ -443,7 +438,7 @@ INDEXES: list[IndexDef] = [
             # is scored on a contest performance rating rather than pass/fail,
             # so it does not saturate: 51 tracked models, 38 open, read off
             # Epoch's copy of Sakana's board, 0.88 with this index. 0.4, the
-            # weight KernelBench Hard entered at, until the calibration sees it.
+            # weight KernelBench Hard entered at.
             ("ale_bench", 0.4),
             # Building a whole library from a spec, which nothing else here
             # measures -- but every value is a lab self-report and the harness
@@ -828,48 +823,6 @@ INDEXES: list[IndexDef] = [
     ),
 ]
 
-# Where each index's measured lead_slope is kept. It is data rather than a
-# constant in INDEXES because it is a measurement of llm.json and moves when
-# llm.json does; typed into the source it would go stale between hand re-runs.
-# The nightly "calibrate indexes" workflow re-measures it with
-# `--calibrate --write` and commits this file together with the llm.json the
-# new values produce.
-CALIBRATION_JSON = Path(__file__).resolve().parent / "index-calibration.json"
-
-
-def load_calibration(path: Path = CALIBRATION_JSON) -> dict[str, float]:
-    """index key -> stored lead_slope. A missing or malformed file, or entry,
-    yields nothing for that index, which leaves it at DEFAULT_LEAD_SLOPE rather
-    than failing the whole refresh."""
-    try:
-        stored = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    if not isinstance(stored, dict):
-        return {}
-    slopes: dict[str, float] = {}
-    for key, entry in stored.items():
-        slope = entry.get("lead_slope") if isinstance(entry, dict) else None
-        if isinstance(slope, (int, float)) and not isinstance(slope, bool) and slope > 0:
-            slopes[key] = float(slope)
-    return slopes
-
-
-def calibrated(
-    indexes: list[IndexDef], slopes: dict[str, float]
-) -> list[IndexDef]:
-    """`indexes` with each lead_slope taken from `slopes` where it has one."""
-    return [
-        index._replace(lead_slope=slopes[index.key])
-        if index.key in slopes
-        else index
-        for index in indexes
-    ]
-
-
-INDEXES = calibrated(INDEXES, load_calibration())
-
-
 class CompositeDef(NamedTuple):
     """The overall column: a fixed weighted mean of some of the fitted indexes.
 
@@ -941,47 +894,6 @@ def composite_declared(doc: dict[str, Any], composite: CompositeDef = OPENBENCH_
     every column is: a file (or a test fixture) without the declaration simply
     carries no composite, and the fitted indexes are unaffected."""
     return isinstance((doc.get("benchmarks") or {}).get(composite.key), dict)
-
-
-def write_calibration(
-    results: dict[str, tuple[float, int]], path: Path = CALIBRATION_JSON
-) -> bool:
-    """Store freshly measured slopes, keeping the previous entry for an index
-    that could not be measured this time; returns whether the file changed.
-
-    Rounded to one place: finer than that is noise in the measurement, and
-    writing it would churn the file and llm.json every night for no change
-    anyone could read. An entry whose rounded slope holds is kept as it was,
-    sample and date included, so "calibrated" is the date the slope last moved.
-    """
-    try:
-        previous = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        previous = {}
-    if not isinstance(previous, dict):
-        previous = {}
-    stored: dict[str, Any] = {}
-    for index in INDEXES:
-        if index.key in results:
-            slope, sample = results[index.key]
-            old = previous.get(index.key)
-            # Only a change in the slope itself is news: the sample grows with
-            # every model added, and recording that alone would commit every
-            # night for a file whose effect on the ranking had not moved.
-            if isinstance(old, dict) and old.get("lead_slope") == round(slope, 1):
-                stored[index.key] = old
-                continue
-            stored[index.key] = {
-                "lead_slope": round(slope, 1),
-                "sample": sample,
-                "calibrated": time.strftime("%Y-%m-%d", time.gmtime()),
-            }
-        elif index.key in previous:
-            stored[index.key] = previous[index.key]
-    if stored == previous:
-        return False
-    path.write_text(json.dumps(stored, **JSON_DUMP_KWARGS) + "\n", encoding="utf-8")
-    return True
 
 
 # A benchmark that has re-run itself keeps a column per revision, because the
@@ -1177,19 +1089,6 @@ LOGIT_MARGIN = 2.0
 # How many models two benchmarks must share before their spreads are compared
 # (common_units). Below that the ratio of two standard deviations is a guess.
 MIN_UNIT_OVERLAP = 6
-
-# --calibrate only. Each round splits an index's benchmarks in two at random and
-# asks how often the leads on one half hold on the other, over the pairs that
-# share at least this much of the index's weight on both.
-CALIBRATION_SPLITS = 200
-CALIBRATION_MIN_SHARE = 0.10
-# How many pairs of DEFAULT_LEAD_SLOPE the measurement is blended with. It
-# decides nothing where a split offers thousands of pairs (Coding 1,700, Trust
-# 12,000) and keeps an index with a handful from being set by them: Security's
-# own reading runs from 0 to 0.8 depending on which half of its models is asked.
-CALIBRATION_PRIOR_PAIRS = 100
-# A field that agrees perfectly has no finite slope.
-MAX_LEAD_SLOPE = 20.0
 
 # Rank ranges (index_notes): how many random re-weightings of the benchmarks are
 # ranked, and the band of the resulting ranks that is reported.
@@ -1447,8 +1346,8 @@ def common_units(table: ScoreTable) -> np.ndarray:
             values[:, column] /= own.std()
 
     measured = np.isfinite(values)
-    # The first row only settles the overall size, which nothing depends on:
-    # lead_slope is measured in whatever unit this returns.
+    # The first row only settles the overall size, which the rates between
+    # benchmarks leave open: it keeps a typical unit at one benchmark's spread.
     rows, rates = [np.full(count, 1e-3)], [0.0]
     for a in range(count):
         for b in range(a + 1, count):
@@ -1493,14 +1392,16 @@ def play_matches(
     return Matches(lead, weight)
 
 
-def win_share(lead: np.ndarray, slope: float) -> np.ndarray:
+def _logistic(value: np.ndarray) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(np.clip(-value, -700, 700)))
+
+
+def win_share(lead: np.ndarray) -> np.ndarray:
     """How much of a win a lead is worth: 0.5 for none, toward 1 as it grows."""
-    return 1.0 / (1.0 + np.exp(np.clip(-slope * lead, -700, 700)))
+    return _logistic(LEAD_SLOPE * lead)
 
 
-def elo(
-    matches: Matches, slope: float, start: np.ndarray | None = None
-) -> np.ndarray:
+def elo(matches: Matches, start: np.ndarray | None = None) -> np.ndarray:
     """One rating per model, as a log-odds with zero at the middle of the field.
 
     A rating says model a takes 1 / (1 + exp(rating_b - rating_a)) of a match
@@ -1522,7 +1423,7 @@ def elo(
     if size < 2:
         return np.zeros(size)
     weight = matches.weight / (size - 1)
-    taken = weight * win_share(matches.lead, slope)
+    taken = weight * win_share(matches.lead)
     won = taken.sum(axis=1)
 
     def objective(at: np.ndarray) -> float:
@@ -1533,8 +1434,8 @@ def elo(
 
     best = objective(rating)
     for _ in range(ELO_MAX_STEPS):
-        expected = win_share(rating[:, None] - rating[None, :], 1.0)
-        middle = win_share(rating, 1.0)
+        expected = _logistic(rating[:, None] - rating[None, :])
+        middle = _logistic(rating)
         gradient = won - (weight * expected).sum(axis=1)
         gradient += ELO_PRIOR * (1.0 - 2.0 * middle)
         curve = weight * expected * (1.0 - expected)
@@ -1602,7 +1503,7 @@ def rate_index(
         factors = revision_factors(models)
     table = score_table(models, doc, index, factors)
     units = common_units(table)
-    rating = elo(play_matches(table, units), index.lead_slope)
+    rating = elo(play_matches(table, units))
     # The bar is a share, so a model sitting exactly on it must not be cut by
     # the last bit of a sum.
     ranked = np.nonzero(table.covered() >= evidence_bar(index) - 1e-12)[0]
@@ -1646,7 +1547,7 @@ def _place(own: float, others: np.ndarray) -> int:
     return 1 + int((others > own).sum())
 
 
-def rank_ranges(fit: Ratings, slope: float) -> dict[int, tuple[int, int]]:
+def rank_ranges(fit: Ratings) -> dict[int, tuple[int, int]]:
     """Ranked row -> the ranks it holds in RANGE_BAND of RANGE_ROUNDS random
     re-weightings of the benchmarks.
 
@@ -1672,7 +1573,7 @@ def rank_ranges(fit: Ratings, slope: float) -> dict[int, tuple[int, int]]:
     for turn in range(RANGE_ROUNDS):
         share = table.share * draws[:, turn]
         matches = play_matches(table, fit.units, share / share.sum())
-        rating = elo(matches, slope, start=fit.rating)[fit.ranked]
+        rating = elo(matches, start=fit.rating)[fit.ranked]
         places[turn] = 1 + (rating[None, :] > rating[:, None]).sum(axis=1)
     places.sort(axis=0)
     low, high = (places[round(edge * (RANGE_ROUNDS - 1))] for edge in RANGE_BAND)
@@ -1813,7 +1714,7 @@ def index_notes(
     if not len(fit.ranked):
         return {}
     published = np.array([values[fit.table.names[row]] for row in fit.ranked])
-    ranges = rank_ranges(fit, index.lead_slope)
+    ranges = rank_ranges(fit)
     columns = outside_columns(models, doc, index, fit)
     margin = max(OUTSIDE_PLACES, round(OUTSIDE_FIELD_SHARE * len(fit.ranked)))
     covered = fit.table.covered()
@@ -1887,90 +1788,6 @@ def index_coverage(
             record["second_hand"] = second_hand
         result[name] = record
     return result
-
-
-def fit_lead_slope(leads: np.ndarray, held: np.ndarray) -> float:
-    """The slope at which 1 / (1 + exp(-slope * lead)) best matches how often
-    leads of each size held: a logistic regression through the origin, kept
-    inside 0..MAX_LEAD_SLOPE."""
-    slope = 1.0
-    for _ in range(100):
-        expected = win_share(leads, slope)
-        curve = (expected * (1.0 - expected) * leads * leads).sum()
-        if curve <= 0:
-            break
-        step = ((held - expected) * leads).sum() / curve
-        moved = min(max(slope + step, 0.0), MAX_LEAD_SLOPE)
-        if abs(moved - slope) < 1e-6:
-            return moved
-        slope = moved
-    return slope
-
-
-def calibrate(
-    models: list[dict[str, Any]],
-    doc: dict[str, Any],
-    index: IndexDef,
-) -> tuple[float, int] | None:
-    """Measure `index.lead_slope`: how often a lead of a given size holds on
-    benchmarks it was not read from.
-
-    The index's benchmarks are split in two at random, many times over. For
-    every pair of ranked models that shares enough on both sides, the lead on
-    one half is a claim and the other half is the test of it: the model ahead is
-    ahead there too, or it is not. The slope is the curve through those answers.
-    Held out rather than read in place, because a lead agrees perfectly with the
-    benchmarks it was computed from.
-
-    A small sample is blended toward DEFAULT_LEAD_SLOPE as if that had been seen
-    on CALIBRATION_PRIOR_PAIRS pairs, so an index crossing some minimum size
-    cannot jump from one regime to the other overnight.
-
-    Returns (slope, pairs per split), or None when the index is too small to be
-    split at all.
-    """
-    factors = revision_factors(models)
-    table = score_table(models, doc, index, factors)
-    if len(table.keys) < 3:
-        return None
-    ranked = np.nonzero(table.covered() >= evidence_bar(index) - 1e-12)[0]
-    pairs = np.triu_indices(len(ranked), 1)
-    units = common_units(table)[ranked]
-    has = np.isfinite(units).astype(float)
-    value = np.where(has > 0, units, 0.0)
-
-    def half(share: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        shared = (has * share) @ has.T
-        total = (value * share) @ has.T
-        lead = np.divide(
-            total - total.T, shared, out=np.zeros_like(shared), where=shared > 0
-        )
-        return lead[pairs], shared[pairs]
-
-    # Seeded, so a night on which llm.json did not move measures the same slope.
-    source = random.Random(index.key)
-    leads, held = [], []
-    for _ in range(CALIBRATION_SPLITS):
-        side = np.array([source.random() < 0.5 for _ in table.keys])
-        claim, claimed_on = half(table.share * side)
-        test, tested_on = half(table.share * ~side)
-        usable = (
-            (claimed_on >= CALIBRATION_MIN_SHARE)
-            & (tested_on >= CALIBRATION_MIN_SHARE)
-            & (np.abs(claim) > 1e-9)
-            & (np.abs(test) > 1e-9)
-        )
-        leads.append(np.abs(claim[usable]))
-        held.append((claim[usable] * test[usable] > 0).astype(float))
-    leads_seen, held_seen = np.concatenate(leads), np.concatenate(held)
-    sample = len(leads_seen) // CALIBRATION_SPLITS
-    if sample < 1:
-        return None
-    slope = fit_lead_slope(leads_seen, held_seen)
-    blended = (
-        sample * slope + CALIBRATION_PRIOR_PAIRS * DEFAULT_LEAD_SLOPE
-    ) / (sample + CALIBRATION_PRIOR_PAIRS)
-    return blended, sample
 
 
 def scored_count(
@@ -2522,13 +2339,6 @@ def main() -> int:
         "it again, for a caller that has just refreshed it -- update-all after "
         "update.py. Computes nothing and writes nothing.",
     )
-    parser.add_argument(
-        "--calibrate",
-        action="store_true",
-        help="Re-measure each index's lead_slope -- how often a lead on half of "
-        "its benchmarks holds on the other half -- and print it; with --write, "
-        "store it in index-calibration.json.",
-    )
     args = parser.parse_args()
 
     path = Path(args.json_file)
@@ -2557,35 +2367,6 @@ def main() -> int:
 
     if args.report_only:
         return report_stored(doc, by_name, args.top)
-
-    if args.calibrate:
-        print(
-            "Split-half calibration"
-            + (f", written to {CALIBRATION_JSON.name}" if args.write else " (dry-run)")
-            + ".\n"
-        )
-        results: dict[str, tuple[float, int]] = {}
-        for index in INDEXES:
-            measured = calibrate(models, doc, index)
-            if measured is None:
-                print(f"  {index.key:16} too few benchmarks to split")
-                continue
-            slope, sample = measured
-            results[index.key] = measured
-            print(
-                f"  {index.key:16} lead_slope={slope:.1f} "
-                f"(was {index.lead_slope:.1f}, {sample} pairs per split)"
-            )
-        if not args.write:
-            print("\ndry-run only, pass --write to store the slopes")
-        elif write_calibration(results):
-            print(
-                f"\nWrote {CALIBRATION_JSON}; run ./derive_indexes.py -w to "
-                "refit llm.json with the new slopes"
-            )
-        else:
-            print(f"\n{CALIBRATION_JSON.name} is up to date")
-        return 0
 
     all_changes: list[tuple[str, str, int | None, int | None]] = []
     restamped = 0
@@ -2657,7 +2438,7 @@ def main() -> int:
     report("all indexes", started_all)
 
     # The ranking record follows the columns it describes: a refit that moved
-    # a model's place (a recalibration, a hand-edited file) is news the same
+    # a model's place (a changed method, a hand-edited file) is news the same
     # way a refresh's is. Counted before the "up to date" check, since a file
     # that has never carried the record is worth writing for it alone.
     ranked_before = json.dumps(doc.get(_rankings.ROOT_FIELD), sort_keys=True)

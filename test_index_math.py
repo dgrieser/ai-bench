@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import functools
 import json
-import math
 import random
 import unittest
 from pathlib import Path
@@ -208,7 +207,7 @@ class TestLeadSize(unittest.TestCase):
     """The size of a lead decides how much of a win it is."""
 
     def test_no_lead_is_a_draw_and_a_big_one_nearly_a_whole_win(self) -> None:
-        shares = di.win_share(np.array([0.0, 0.05, 0.5, 3.0]), 3.0)
+        shares = di.win_share(np.array([0.0, 0.05, 0.5, 3.0]))
         self.assertEqual(shares[0], 0.5)
         self.assertLess(shares[1], 0.55)
         self.assertTrue((np.diff(shares) > 0).all())
@@ -365,14 +364,20 @@ class TestSolverIsStationary(unittest.TestCase):
 
     SPEC = index(("x", 1.0), ("y", 0.6), ("z", 0.3))
 
+    @staticmethod
+    def odds(ahead: np.ndarray) -> np.ndarray:
+        """The expected score at a rating difference, written out again here so
+        the check does not lean on the function under test."""
+        return 1.0 / (1.0 + np.exp(-ahead))
+
     def worst_gradient(
-        self, matches: di.Matches, slope: float, rating: np.ndarray
+        self, matches: di.Matches, rating: np.ndarray
     ) -> float:
         weight = matches.weight / (len(rating) - 1)
-        taken = (weight * di.win_share(matches.lead, slope)).sum(axis=1)
-        expected = di.win_share(rating[:, None] - rating[None, :], 1.0)
+        taken = (weight * di.win_share(matches.lead)).sum(axis=1)
+        expected = self.odds(rating[:, None] - rating[None, :])
         gradient = taken - (weight * expected).sum(axis=1)
-        gradient += di.ELO_PRIOR * (1 - 2 * di.win_share(rating, 1.0))
+        gradient += di.ELO_PRIOR * (1 - 2 * self.odds(rating))
         return float(np.abs(gradient).max())
 
     def ragged(self) -> list[dict]:
@@ -389,7 +394,7 @@ class TestSolverIsStationary(unittest.TestCase):
 
     def test_every_gradient_is_zero_at_the_solution(self) -> None:
         matches = played(self.ragged(), DOC, self.SPEC).matches
-        self.assertLess(self.worst_gradient(matches, 3.0, di.elo(matches, 3.0)), 1e-9)
+        self.assertLess(self.worst_gradient(matches, di.elo(matches)), 1e-9)
 
     def test_the_live_indexes_solve_to_a_stationary_point(self) -> None:
         doc = live_doc()
@@ -399,7 +404,7 @@ class TestSolverIsStationary(unittest.TestCase):
                 fit = di.rate_index(doc["models"], doc, spec, factors)
                 matches = di.play_matches(fit.table, fit.units)
                 self.assertLess(
-                    self.worst_gradient(matches, spec.lead_slope, fit.rating), 1e-9
+                    self.worst_gradient(matches, fit.rating), 1e-9
                 )
 
     def test_a_far_off_start_reaches_the_same_ratings(self) -> None:
@@ -407,12 +412,12 @@ class TestSolverIsStationary(unittest.TestCase):
         flat, and an unguarded Newton step from there lands hundreds of points
         out, with no slope left to come back on."""
         matches = played(self.ragged(), DOC, self.SPEC).matches
-        settled = di.elo(matches, 3.0)
+        settled = di.elo(matches)
         for start in (
             np.array([12.0, -12.0, 12.0, -12.0, 12.0, -12.0, 12.0]),
             np.full(7, 25.0),
         ):
-            got = di.elo(matches, 3.0, start=start)
+            got = di.elo(matches, start=start)
             self.assertLess(np.abs(got - settled).max(), 1e-6)
 
     def test_the_live_indexes_settle_when_a_benchmark_all_but_vanishes(self) -> None:
@@ -427,13 +432,14 @@ class TestSolverIsStationary(unittest.TestCase):
                     share = np.full(len(fit.table.keys), 1e-6)
                     share[heaviest] = 1.0
                     matches = di.play_matches(fit.table, fit.units, share / share.sum())
-                    rating = di.elo(matches, spec.lead_slope, start=fit.rating)
+                    rating = di.elo(matches, start=fit.rating)
                     self.assertLess(
-                        self.worst_gradient(matches, spec.lead_slope, rating), 1e-9
+                        self.worst_gradient(matches, rating), 1e-9
                     )
 
     def test_a_model_that_wins_everything_stays_finite(self) -> None:
-        rating = di.elo(played(self.ragged(), DOC, self.SPEC).matches, 20.0)
+        with mock.patch.object(di, "LEAD_SLOPE", 20.0):
+            rating = di.elo(played(self.ragged(), DOC, self.SPEC).matches)
         self.assertTrue(np.isfinite(rating).all())
 
     def test_a_group_nobody_else_meets_is_placed_around_the_middle(self) -> None:
@@ -482,62 +488,6 @@ class TestOnlyRatiosMatter(unittest.TestCase):
             table = di.score_table(self.MODELS, DOC, self.scaled(factor), {})
             self.assertAlmostEqual(table.share.sum(), 1.0)
             self.assertAlmostEqual(table.share[table.keys.index("x")], 1.0 / 1.9)
-
-
-class TestCalibration(unittest.TestCase):
-    """`--calibrate` measures how often a lead holds on benchmarks it was not
-    read from."""
-
-    def field(self, noise: float, boards: int = 8, size: int = 40) -> list[dict]:
-        source = random.Random(7)
-        return [
-            model(
-                f"m{i:02d}",
-                **{
-                    f"b{b}": 50.0 + 30.0 * math.tanh((i - size / 2) / size * 2
-                                                     + noise * source.gauss(0, 1))
-                    for b in range(boards)
-                },
-            )
-            for i in range(size)
-        ]
-
-    SPEC = index(*[(f"b{b}", 1.0) for b in range(8)])
-
-    def test_a_known_slope_is_recovered(self) -> None:
-        source = random.Random(3)
-        leads = np.array([source.expovariate(2.0) for _ in range(40000)])
-        held = np.array(
-            [float(source.random() < p) for p in di.win_share(leads, 2.5)]
-        )
-        self.assertAlmostEqual(di.fit_lead_slope(leads, held), 2.5, delta=0.15)
-
-    def test_leads_that_never_fail_do_not_run_away(self) -> None:
-        self.assertLessEqual(
-            di.fit_lead_slope(np.array([0.5, 1.0, 2.0]), np.ones(3)),
-            di.MAX_LEAD_SLOPE,
-        )
-
-    def test_benchmarks_that_agree_make_a_lead_worth_more(self) -> None:
-        agreeing, _ = di.calibrate(self.field(0.1), DOC, self.SPEC)
-        noisy, _ = di.calibrate(self.field(1.5), DOC, self.SPEC)
-        self.assertGreater(agreeing, noisy)
-
-    def test_a_small_sample_stays_near_the_default(self) -> None:
-        """A handful of pairs that happen to agree cannot set the slope."""
-        slope, sample = di.calibrate(self.field(0.0, size=5), DOC, self.SPEC)
-        self.assertLessEqual(sample, 10)
-        self.assertLess(abs(slope - di.DEFAULT_LEAD_SLOPE), 2.0)
-
-    def test_it_is_the_same_twice(self) -> None:
-        models = self.field(0.5)
-        self.assertEqual(
-            di.calibrate(models, DOC, self.SPEC), di.calibrate(models, DOC, self.SPEC)
-        )
-
-    def test_an_index_too_small_to_split_returns_none(self) -> None:
-        models = [model("a", p=90.0, q=10.0), model("b", p=10.0, q=90.0)]
-        self.assertIsNone(di.calibrate(models, DOC, index(("p", 1.0), ("q", 1.0))))
 
 
 class TestSecondHand(unittest.TestCase):
@@ -788,73 +738,6 @@ class TestCoverageRecord(unittest.TestCase):
         self.assertEqual(changed, 3)
         self.assertEqual(doc["models"][0]["index_coverage"]["idx"]["measured"], ["p"])
         self.assertNotIn("index_coverage", doc["models"][2])
-
-
-class TestCalibrationFile(unittest.TestCase):
-    """The slopes live in index-calibration.json, written by --calibrate -w."""
-
-    def setUp(self) -> None:
-        import tempfile
-
-        self.dir = tempfile.TemporaryDirectory()
-        self.path = Path(self.dir.name) / "calibration.json"
-
-    def tearDown(self) -> None:
-        self.dir.cleanup()
-
-    def test_a_missing_or_broken_file_calibrates_nothing(self) -> None:
-        self.assertEqual(di.load_calibration(self.path), {})
-        self.path.write_text("not json")
-        self.assertEqual(di.load_calibration(self.path), {})
-        self.path.write_text('{"coding_index": {"lead_slope": "x"}}')
-        self.assertEqual(di.load_calibration(self.path), {})
-        # What the file held before the switch to Elo with lead size.
-        self.path.write_text('{"coding_index": {"transfer_ratio": 0.3}}')
-        self.assertEqual(di.load_calibration(self.path), {})
-
-    def test_written_slopes_are_read_back(self) -> None:
-        key = di.INDEXES[0].key
-        self.assertTrue(di.write_calibration({key: (3.6789, 99)}, self.path))
-        self.assertEqual(di.load_calibration(self.path), {key: 3.7})
-        stored = json.loads(self.path.read_text())[key]
-        self.assertEqual(stored["sample"], 99)
-        self.assertIn("calibrated", stored)
-
-    def test_an_unchanged_measurement_does_not_touch_the_file(self) -> None:
-        """Otherwise the date alone would make a commit every night."""
-        key = di.INDEXES[0].key
-        di.write_calibration({key: (3.7, 99)}, self.path)
-        stored = json.loads(self.path.read_text())
-        stored[key]["calibrated"] = "2000-01-01"
-        self.path.write_text(json.dumps(stored))
-        self.assertFalse(di.write_calibration({key: (3.72, 140)}, self.path))
-        self.assertEqual(json.loads(self.path.read_text())[key]["sample"], 99)
-
-    def test_an_index_that_could_not_be_measured_keeps_its_slope(self) -> None:
-        first, second = di.INDEXES[0].key, di.INDEXES[1].key
-        di.write_calibration({first: (1.0, 5), second: (2.0, 5)}, self.path)
-        di.write_calibration({first: (3.0, 5)}, self.path)
-        self.assertEqual(
-            di.load_calibration(self.path), {first: 3.0, second: 2.0}
-        )
-
-    def test_the_stored_slope_reaches_the_index(self) -> None:
-        spec = index(("p", 1.0))
-        self.assertEqual(di.calibrated([spec], {"idx": 0.5})[0].lead_slope, 0.5)
-        self.assertEqual(di.calibrated([spec], {})[0].lead_slope, di.DEFAULT_LEAD_SLOPE)
-
-
-class TestLiveIndexes(unittest.TestCase):
-    """The configured indexes, rather than a synthetic one."""
-
-    def test_every_index_is_calibrated(self) -> None:
-        """An index missing from the file quietly runs on the default slope,
-        which is an oversight rather than a decision."""
-        stored = di.load_calibration()
-        for spec in di.INDEXES:
-            with self.subTest(index=spec.key):
-                self.assertIn(spec.key, stored)
-                self.assertEqual(spec.lead_slope, stored[spec.key])
 
 
 class TestOpenBenchIndex(unittest.TestCase):

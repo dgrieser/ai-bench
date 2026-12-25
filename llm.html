@@ -3607,7 +3607,7 @@
     }
 
     /* What an index value wears when there is something to know about it: "1"
-       for a value resting on one benchmark, "?" for one that outside evidence
+       for a value resting on one benchmark, "∗" for one that outside evidence
        argues with. The slip spells it out. */
     .index-mark {
       /* No width of its own, so the digits stay on the column's right edge with
@@ -3624,7 +3624,7 @@
       font-weight: 600;
     }
 
-    /* Beside a "1", the "?" stands after it rather than on top of it. */
+    /* Beside a "1", the "∗" stands after it rather than on top of it. */
     .index-mark + .index-mark {
       margin-left: calc(0.6em + 1px);
       margin-right: calc(-0.6em - 1px);
@@ -12254,14 +12254,14 @@
           const from = (outside.from || []).map((k) => getBenchmarkLabel(k)).join(", ");
           lines.push(`Outside evidence: about rank ${outside.rank}, going by ${from}`);
           if (record.check) {
-            lines.push("Marked ? because it rests on few benchmarks and the outside evidence is clearly lower. The value is not changed.");
+            lines.push("Marked ∗ because it rests on few benchmarks and the outside evidence is clearly lower. The value is not changed.");
           }
         }
         return lines;
       }
 
       // The superscripts an index value wears. "1": it rests on one benchmark,
-      // so it is that benchmark's ranking and nothing more. "?": it rests on
+      // so it is that benchmark's ranking and nothing more. "∗": it rests on
       // few, and the model's results outside the index point clearly lower
       // (derive_indexes.py's "check"). The slip spells both out; neither
       // changes the number.
@@ -12272,7 +12272,7 @@
           ? `<sup class="index-mark" aria-label="measured on one benchmark">1</sup>`
           : "";
         const check = record.check
-          ? `<sup class="index-mark index-check-mark" aria-label="outside evidence points lower">?</sup>`
+          ? `<sup class="index-mark index-check-mark" aria-label="outside evidence points lower">∗</sup>`
           : "";
         return single + check;
       }

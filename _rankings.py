@@ -63,7 +63,7 @@ test_rankings.py:
 
 Every writer of the index columns calls :func:`sync` -- derive_indexes.py's
 ``refresh()`` (which update.py, edit.py, prune.py and the admin answers go
-through) and its own ``--write`` path, which the nightly calibration runs.
+through) and its own ``--write`` path, for a refit by hand.
 backfill_rankings.py replays llm.json's git history through this same
 function, so a backfilled change and a live one are the same thing.
 """

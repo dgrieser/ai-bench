@@ -303,6 +303,8 @@ signal.
    `llmstats-benchmark-name-mapping.json`, and add their columns.
 4. **Recalibrate**: run `derive_indexes.py --calibrate` with the new members at the
    starting weights given above, and let the nightly workflow refit them.
+   *(No longer needed: the calibration was removed on 2026-12-25. Refit with
+   `derive_indexes.py -w`.)*
 
 ---
 
