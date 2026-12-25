@@ -11,80 +11,68 @@ Unlike every other column, a derived index is not scraped: it is computed from
 scores already in llm.json, so it has to be recomputed whenever any of them
 changes (update-all does this after the scrapers have run).
 
-The math is a weighted Bradley-Terry model fitted on head-to-head comparisons,
-because the thing being estimated is a single latent ability per model and the
-evidence for it is ragged: no two models are measured on the same set of
-benchmarks.
+The method is Elo with lead size. Which benchmarks a model was run on is ragged
+-- no two models have the same set -- so models are only ever compared on what
+they share:
 
-  * Every benchmark contributes comparisons, not scores. For each benchmark,
-    every pair of models that both carry a score is compared once. A pair whose
-    values are within one step of the column's rounding grid (tie_tolerance)
-    splits the comparison, and a lower-is-better column compares the other way
-    round.
-  * A benchmark's reliability weight from INDEXES is what those comparisons add
-    up to, not what each one is worth: the weight is divided by the total and
-    again by the opponents available, so a model collects exactly that
-    benchmark's share of the index from it however wide the board. Weighting
-    each pair by the raw weight instead would hand the vote to field size --
-    measured on the coding group, Real-SWE at 1.0 supplied 1.4% of the
-    likelihood and SciCode at 0.35 supplied 17.9%. Dividing by the total is
-    also what keeps the weights relative, so scaling every one of them leaves
-    the ranking alone.
-  * That is the whole use a raw score is put to, and it is what makes the
-    columns commensurable. "Model A beat model B on SciCode" needs no common
-    unit; a percentile does. The older method averaged percentiles taken from
-    twelve different fields, which silently equated them: last of the five
-    models on Real-SWE -- a field of near-frontier systems -- scored the same
-    0.0 as last of LiveCodeBench's 118, and the two are nothing alike.
-  * A missing score produces no comparison at all. Nothing is imputed, no
-    stand-in value is invented, and a benchmark a model never ran cannot move
-    it in either direction. This is the property the median fill could not
-    have: filling a gap at the median beat actually being measured and placing
-    last, so a model was better off never being run on a hard benchmark. The
-    one exception is a benchmark that re-ran itself: a model measured on the
-    retired board only may have that score carried onto the current board's
-    scale (REVISION_FALLBACKS), and only once enough models sit on both boards
-    to fit the conversion. That is a measurement moved between scales rather
-    than a value made up, and every such value is named in the model's
-    index_coverage record, so the page says so wherever it is used.
-  * Not every score in a column is the same instrument. A comparison involving
-    a second-hand score -- a model card, an aggregator, a compilation, a hand
-    entry -- counts SECOND_HAND_WEIGHT of one between two scores this
-    repository read off the benchmark's own run or a third party's re-run.
-  * Comparisons a model never had are still answered, by the fit rather than
-    by a guess. Two models measured on disjoint benchmarks are linked through
-    the opponents they share -- the same anchoring that lets two candidates
-    who sat different exam papers be placed on one scale -- so the estimate
-    uses every model in the field as evidence, not only the ones a model was
-    measured beside.
-  * The fit carries a small symmetric prior (BT_PRIOR) pulling each model
-    toward the middle of the field. It keeps a model that won or lost
-    everything finite, keeps a sparsely compared model from being flung to an
-    extreme on two comparisons, and shrinks in proportion to how little
-    evidence there is. Unlike the median fill it is symmetric: it never helps
-    a weak model more than a strong one.
-  * A benchmark nobody can be ranked on (fewer than two scored models) yields
-    no comparisons and is left out of the total before the shares are taken, so
-    it dilutes nobody.
+  * Every pair of models with a benchmark in common plays one match, on all the
+    benchmarks both carry and no others. Each model's score in that match is the
+    weighted mean of its results there, with the reliability weights from
+    INDEXES, and the difference between the two is the lead. Nothing is imputed:
+    a benchmark only one of them ran takes no part, and a benchmark a model
+    never ran cannot move it in either direction.
+  * Averaging needs a common unit, which raw scores do not have: five points on
+    one benchmark are not five points on another. common_units() supplies it. A
+    percentage goes through a logit (90 to 95 halves the failures, 50 to 55 does
+    not), and each benchmark is then divided by how far it spreads the same
+    models compared with the others. That is measured on shared models too, so a
+    board only frontier models sit cannot inflate its own gaps.
+  * The size of the lead decides how much of a win it is. No lead is a draw, a
+    small one a little more than half a win, a large one nearly a whole one:
+    1 / (1 + exp(-lead_slope * lead)). How fast that rises is measured, not
+    chosen: it is how often a lead on half of a pair's benchmarks holds on the
+    other half (calibrate(), nightly). On a group whose members agree a small
+    lead already says a lot; on Trust, whose members measure different things,
+    it says little and the column is flatter for it.
+  * A match counts by the share of the index's weight the two models share, so a
+    pair compared on eight benchmarks outweighs one compared on a single one. A
+    benchmark where either score is second-hand -- a model card, an aggregator,
+    a compilation, a hand entry -- adds SECOND_HAND_WEIGHT of its weight to that.
+  * One rating per model is then fitted to all the matches at once (elo()).
+    Models that share nothing are placed through the opponents they have in
+    common, which is what turns many separate comparisons into one ranking.
+  * One exception to "nothing is imputed" is a benchmark that re-ran itself: a
+    model measured on the retired board only may have that score carried onto the
+    current board's scale (REVISION_FALLBACKS), and only once enough models sit
+    on both boards to fit the conversion. That is a measurement moved between
+    scales rather than a value made up, and every such value is named in the
+    model's index_coverage record, so the page says so wherever it is used.
+  * A benchmark nobody can be compared on (fewer than two scored models) is left
+    out of the total before the shares are taken, so it dilutes nobody.
   * A model measured on less than MIN_SCORED_FRACTION of the index's weight is
     left unranked (null) rather than scored. The bar is about how much of the
-    construct was covered, not about statistical confidence: a model measured
-    on one benchmark against a hundred opponents is precisely estimated on
-    that benchmark and still says little about coding.
+    construct was covered, not about statistical confidence.
 
-The fitted ability is a log-odds and means nothing on its own, so what the
-column reports is what that ability predicts: the share of head-to-head
-comparisons the model would be expected to win against the ranked field, drawn
-one opponent at a time. That is a real quantity with a scale of its own -- 0.5
-is "as good as the middle of the field", 0.9 is "wins nine of ten" -- and it
-is the same quantity in every index, so Coding and Tooling can be read side by
-side. It is multiplied by SCALE and rounded, so a model scores something like
-89136 rather than 89.1, which keeps neighbouring models apart: two of them can
-sit millionths of a win rate apart and still need distinct integers. Models do
-still share one, either because the fit gave them the same ability to machine
-precision or because they are closer than SCALE can separate -- a difference of
-one part in a hundred thousand of a win rate is noise, and reporting an order
-there would be inventing precision rather than measuring it.
+A rating is not pulled toward the middle for resting on few benchmarks. That
+used to be done here, and hiding known scores showed it costing accuracy: a
+model cut down to a few of its benchmarks landed further from its real place
+with the pull than without it. What a thin value gets instead is two notes that
+never change it (index_notes()), shown where the value is read:
+
+  * its rank range: where it lands when the benchmark weights are shuffled;
+  * outside evidence: the rank its results on benchmarks that are NOT in the
+    index point to. When a value resting on less than half of the index's weight
+    sits clearly above that, it is marked for a second look.
+
+A rating is a log-odds and means nothing on its own, so what the column reports
+is what it predicts: the share of matches the model would be expected to win
+against the ranked field, drawn one opponent at a time. That is a real quantity
+with a scale of its own -- 0.5 is "as good as the middle of the field", 0.9 is
+"wins nine of ten" -- and it is the same quantity in every index, so Coding and
+Tooling can be read side by side. It is multiplied by SCALE and rounded, so a
+model scores something like 89136 rather than 89.1, which keeps neighbouring
+models apart. Two models can still share a value when they are closer than SCALE
+can separate; reporting an order there would be inventing precision.
 
 Because the win rate is taken against the current field, every model's value
 can move when a model or a score is added. That also means null is a real
@@ -115,50 +103,50 @@ import argparse
 import json
 import math
 import os
+import random
 import sys
 import time
 from pathlib import Path
 from typing import Any, NamedTuple
 
+# The matrices here are a few hundred rows across, and the indexes are fitted in
+# worker processes side by side, so one BLAS thread each is the fast setting.
+# Read by numpy as it loads, hence before the import.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+import numpy as np
+
 import _history
 import _rankings
 from _reference import apply_reference_flags
 from _precedence import RANK_CURATED, source_rank
-from _scores import score_step, stamp_score_updated
-# The six indexes are the slowest thing this repository does that is not a
-# network call -- about 41 seconds of a 279-second refresh, spent twice over,
-# and nothing in either log said which of them it went to, because the only
-# per-index line printed is a count of models.
+from _scores import stamp_score_updated
 from _timing import report
 
 DEFAULT_LLM_JSON = Path(__file__).resolve().parent / "llm.json"
 JSON_DUMP_KWARGS = {"indent": 2, "ensure_ascii": False}
+
+# What a lead is worth on an index too small to measure it, and what a small
+# sample is blended toward (see calibrate()). The indexes with plenty of pairs
+# whose members measure one thing come out between 2.7 and 4.
+DEFAULT_LEAD_SLOPE = 3.0
 
 
 class IndexDef(NamedTuple):
     """One derived column: the key it fills, the page a value cites when
     llm.json declares no URL for the column (there is no leaderboard behind a
     derived score, so the source is the README section documenting the method),
-    the contributing benchmarks with their reliability weights, and how far one
-    of those benchmarks generalises to the rest. Weights are relative, so only
-    their ratios matter; scale them all and the ranking does not move, because
-    comparisons() divides them by their own total before anything reads them.
+    the contributing benchmarks with their reliability weights, and how much a
+    lead on them is worth. Weights are relative, so only their ratios matter;
+    scale them all and the ranking does not move, because live_benchmarks()
+    divides them by their own total before anything reads them.
 
-    `transfer_ratio` is how far a whole index's worth of one benchmark misses
-    the rest of the index, over the variance between models -- how much of what
-    a benchmark tells you is about this model rather than about this benchmark.
-    It is in shares of the group, so the six are directly comparable with each
-    other and with MIN_SCORED_FRACTION. It sets how hard a thinly covered model
-    is pulled toward the middle (see coverage_reliability), and it is measured
-    rather than chosen: ./derive_indexes.py --calibrate -w re-derives it into
-    CALIBRATION_JSON, which a nightly workflow does, and INDEXES picks the
-    stored value up at import. 0.0 means never calibrated and shrinks nobody.
-
-    `head_calibrated` says which field that ratio is measured on: the head of
-    the ranked field (see CALIBRATION_TOP_FRACTION) when True, all of it when
-    False. The head is what a thinly covered model can reorder, so it is the
-    default; an index whose top is measured almost in full has nothing there
-    for it to protect.
+    `lead_slope` is how fast a lead turns into a win on this index: the share of
+    a win a lead of one unit is worth is 1 / (1 + exp(-lead_slope)). It is
+    measured rather than chosen: ./derive_indexes.py --calibrate -w re-derives it
+    into CALIBRATION_JSON, which a nightly workflow does, and INDEXES picks the
+    stored value up at import.
 
     `min_scored_fraction` overrides MIN_SCORED_FRACTION for this index alone,
     where its coverage clusters fall elsewhere (see evidence_bar()). None, the
@@ -168,8 +156,7 @@ class IndexDef(NamedTuple):
     key: str
     fallback_source_url: str
     contributing: list[tuple[str, float]]
-    transfer_ratio: float = 0.0
-    head_calibrated: bool = True
+    lead_slope: float = DEFAULT_LEAD_SLOPE
     min_scored_fraction: float | None = None
 
 
@@ -753,14 +740,6 @@ INDEXES: list[IndexDef] = [
             # whose whole subject is trustworthiness -- see README, "What the
             # Trust index leaves out".
         ],
-        # Calibrated on the whole field, not the head. Its top ten are measured
-        # on 87% of the weight or more -- the anchor is carried by every model
-        # it ranks -- so thin coverage reorders nobody there; measured on the
-        # head the ratio reads 7.97 against 1.17, which changes no rank
-        # (Spearman 1.000) and only squeezes the column from 16.6k-80.5k to
-        # 39.6k-58.8k, cutting Trust's say in the OpenBench index by two
-        # thirds. See README, "Calibrated on the head of the field".
-        head_calibrated=False,
     ),
     IndexDef(
         key="security_index",
@@ -849,41 +828,40 @@ INDEXES: list[IndexDef] = [
     ),
 ]
 
-# Where each index's calibrated transfer_ratio is kept. It is data rather than a
+# Where each index's measured lead_slope is kept. It is data rather than a
 # constant in INDEXES because it is a measurement of llm.json and moves when
-# llm.json does: typed into the source it went stale between hand re-runs --
-# Knowledge carried 0.072 while the file itself calibrated to 0.046. The
-# nightly "calibrate indexes" workflow re-measures it with
+# llm.json does; typed into the source it would go stale between hand re-runs.
+# The nightly "calibrate indexes" workflow re-measures it with
 # `--calibrate --write` and commits this file together with the llm.json the
 # new values produce.
 CALIBRATION_JSON = Path(__file__).resolve().parent / "index-calibration.json"
 
 
 def load_calibration(path: Path = CALIBRATION_JSON) -> dict[str, float]:
-    """index key -> stored transfer_ratio. A missing or malformed file, or
-    entry, yields nothing for that index, which leaves it uncalibrated (0.0,
-    shrinking nobody) rather than failing the whole refresh."""
+    """index key -> stored lead_slope. A missing or malformed file, or entry,
+    yields nothing for that index, which leaves it at DEFAULT_LEAD_SLOPE rather
+    than failing the whole refresh."""
     try:
         stored = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     if not isinstance(stored, dict):
         return {}
-    ratios: dict[str, float] = {}
+    slopes: dict[str, float] = {}
     for key, entry in stored.items():
-        ratio = entry.get("transfer_ratio") if isinstance(entry, dict) else None
-        if isinstance(ratio, (int, float)) and not isinstance(ratio, bool) and ratio >= 0:
-            ratios[key] = float(ratio)
-    return ratios
+        slope = entry.get("lead_slope") if isinstance(entry, dict) else None
+        if isinstance(slope, (int, float)) and not isinstance(slope, bool) and slope > 0:
+            slopes[key] = float(slope)
+    return slopes
 
 
 def calibrated(
-    indexes: list[IndexDef], ratios: dict[str, float]
+    indexes: list[IndexDef], slopes: dict[str, float]
 ) -> list[IndexDef]:
-    """`indexes` with each transfer_ratio taken from `ratios` where it has one."""
+    """`indexes` with each lead_slope taken from `slopes` where it has one."""
     return [
-        index._replace(transfer_ratio=ratios[index.key])
-        if index.key in ratios
+        index._replace(lead_slope=slopes[index.key])
+        if index.key in slopes
         else index
         for index in indexes
     ]
@@ -898,7 +876,7 @@ class CompositeDef(NamedTuple):
     Not a fit of its own. Every index above already reports the same quantity
     -- the expected win rate against the ranked field, x SCALE -- so a weighted
     mean of them is an expected win rate too, averaged over what the reader is
-    taken to care about in that proportion. Refitting Bradley-Terry over the
+    taken to care about in that proportion. Fitting one rating over the
     union of the member benchmarks would let the widest group (Coding, 16
     benchmarks) outvote the narrowest (Trust, 4) by sheer count; a mean of the
     finished indexes gives each group exactly its stated share.
@@ -968,14 +946,13 @@ def composite_declared(doc: dict[str, Any], composite: CompositeDef = OPENBENCH_
 def write_calibration(
     results: dict[str, tuple[float, int]], path: Path = CALIBRATION_JSON
 ) -> bool:
-    """Store freshly measured ratios, keeping the previous entry for an index
+    """Store freshly measured slopes, keeping the previous entry for an index
     that could not be measured this time; returns whether the file changed.
 
-    Rounded to three places, the precision the ratios were always quoted at:
-    finer than that is calibration noise, and writing it would churn the file
-    and llm.json every night for no change anyone could read. An entry whose
-    rounded ratio holds is kept as it was, sample and date included, so
-    "calibrated" is the date the ratio last moved.
+    Rounded to one place: finer than that is noise in the measurement, and
+    writing it would churn the file and llm.json every night for no change
+    anyone could read. An entry whose rounded slope holds is kept as it was,
+    sample and date included, so "calibrated" is the date the slope last moved.
     """
     try:
         previous = json.loads(path.read_text(encoding="utf-8"))
@@ -986,16 +963,16 @@ def write_calibration(
     stored: dict[str, Any] = {}
     for index in INDEXES:
         if index.key in results:
-            ratio, sample = results[index.key]
+            slope, sample = results[index.key]
             old = previous.get(index.key)
-            # Only a change in the ratio itself is news: the sample grows with
+            # Only a change in the slope itself is news: the sample grows with
             # every model added, and recording that alone would commit every
             # night for a file whose effect on the ranking had not moved.
-            if isinstance(old, dict) and old.get("transfer_ratio") == round(ratio, 3):
+            if isinstance(old, dict) and old.get("lead_slope") == round(slope, 1):
                 stored[index.key] = old
                 continue
             stored[index.key] = {
-                "transfer_ratio": round(ratio, 3),
+                "lead_slope": round(slope, 1),
                 "sample": sample,
                 "calibrated": time.strftime("%Y-%m-%d", time.gmtime()),
             }
@@ -1153,9 +1130,8 @@ def revision_factors(models: list[dict[str, Any]]) -> dict[str, RevisionFactor]:
 # benchmarks only the labs report, and a lab's claim is evidence, just weaker
 # evidence than a run somebody else can reproduce.
 #
-# Halved rather than cut harder because the fit already shrinks a thin
-# measurement toward the middle through BT_PRIOR, and a model whose whole
-# record is second-hand is thin in exactly that sense after this.
+# What is halved is how much the comparison counts when the ratings are fitted,
+# not the score itself: inside a match every benchmark carries its full weight.
 SECOND_HAND_RANK = RANK_CURATED
 SECOND_HAND_WEIGHT = 0.5
 
@@ -1178,72 +1154,61 @@ def evidence_bar(index: "IndexDef") -> float:
         return index.min_scored_fraction
     return MIN_SCORED_FRACTION
 
-# The Bradley-Terry prior: pseudo-comparisons, half won and half lost, against
-# an opponent fixed at the centre of the field. It is what keeps the fit
-# finite, because a model that won every comparison it ever had has no
-# maximum-likelihood ability short of infinity, and llm.json holds several.
-# It also pulls a thinly compared model toward the middle in proportion to how
-# little evidence stands behind it.
-#
-# It is read against a model's comparison mass, which comparisons() normalises
-# to the share of the index that model was measured on -- so at most 1, and
-# 0.212 for a model on 21% of the coding group. 0.001 is therefore about a
-# thousandth of a well-covered model's evidence, and the ceiling it puts on an
-# unbeaten model is around log(1/0.001), near 7 log-odds.
-#
-# Chosen from a sweep rather than picked: the ranking keeps moving while the
-# prior is heavy (16, 14, 11 and 13 places of worst-case movement stepping down
-# 0.02 -> 0.01 -> 0.005 -> 0.002) and settles once it is not (4 places to
-# 0.001, then 3 and 3). Below that it buys nothing and costs convergence --
-# at 0.0001 the MM iteration no longer meets BT_TOLERANCE inside
-# BT_MAX_ITERATIONS. 0.001 is the top of the flat stretch.
-BT_PRIOR = 0.001
 
-# Convergence of the MM iteration, on the largest change in log-ability across
-# one sweep. 1e-10 is far tighter than the output needs: every index in
-# llm.json rounds to exactly the same integers at 1e-10 as at 1e-13, and the
-# looser bound saves roughly a third of the run time.
-BT_TOLERANCE = 1e-10
+# Pseudo-matches, half won and half lost, that every model plays against an
+# opponent fixed at the middle of the field. It is read against a model's total
+# match weight, which is at most 1 (elo() divides by the size of the field), so
+# 0.001 is a thousandth of a well-covered model's evidence: enough to fix the
+# overall level, which the matches say nothing about, and to place a group of
+# models that shares no opponent with the rest, and too little to move a rank.
+ELO_PRIOR = 0.001
 
-# A ceiling so a pathological field cannot hang update-all. The real fits
-# converge in a few hundred to ~13,000 sweeps; this is well clear of that, and
-# hitting it warns rather than failing, because a slightly under-converged
-# ranking is still a ranking.
-BT_MAX_ITERATIONS = 100_000
+# Newton steps on the ratings stop once the largest is this small. The fits
+# settle in about ten; the ceiling only keeps a pathological field from hanging
+# update-all, and hitting it warns.
+ELO_TOLERANCE = 1e-10
+ELO_MAX_STEPS = 200
+ELO_LONGEST_STEP = 2.0
 
-# The scale block's bisection (see _set_scale). The bound is in log-odds and is
-# far outside any real field; 60 halvings of a 120-wide interval land well below
-# what a float can represent, so the block is solved exactly as far as the
-# arithmetic is concerned.
-_SCALE_SEARCH_BOUND = 60.0
-_SCALE_SEARCH_STEPS = 60
+# How far inside 0..100 a percentage is pressed before its logit, so a score of
+# 0.0 reads as very low rather than as minus infinity.
+LOGIT_MARGIN = 2.0
 
-# Calibration only (--calibrate). A model is asked about a held-out benchmark
-# only once the benchmarks left behind cover this share of their weight: the
-# question is whether a benchmark agrees with an estimate worth disagreeing
-# with. 0.30 keeps a few hundred comparisons per index, which is enough for a
-# variance and strict enough to keep two-benchmark models out of it.
-CALIBRATION_MIN_COVERAGE = 0.30
+# How many models two benchmarks must share before their spreads are compared
+# (common_units). Below that the ratio of two standard deviations is a guess.
+MIN_UNIT_OVERLAP = 6
 
-# Calibration only (--calibrate). The ratio is measured on the head of the
-# ranked field -- the top CALIBRATION_TOP_FRACTION by fitted ability, never
-# fewer than CALIBRATION_TOP_MIN -- and not on all of it. Its denominator is
-# the variance between models, and across a whole field that runs from the
-# frontier down to small open models it is several times what separates the
-# models contending for the top: on the coding group 3.14 log-odds sd against
-# 0.94 among the top 12. Measured on everyone, a gap of half a log-odds reads
-# as negligible, and a model measured on 42% of the weight kept 97% of its
-# distance from the middle -- enough to rank second on the boards it chose.
-# Measured on the head, the same coverage keeps 72%. 15% is the head a reader
-# reads, about the top ten with a margin; 25% and wider still reach into the
-# mid-field and barely move the ratio, and below 12 models a variance swings
-# night to night. See README, "Calibrated on the head of the field".
-CALIBRATION_TOP_FRACTION = 0.15
-CALIBRATION_TOP_MIN = 12
+# --calibrate only. Each round splits an index's benchmarks in two at random and
+# asks how often the leads on one half hold on the other, over the pairs that
+# share at least this much of the index's weight on both.
+CALIBRATION_SPLITS = 200
+CALIBRATION_MIN_SHARE = 0.10
+# How many pairs of DEFAULT_LEAD_SLOPE the measurement is blended with. It
+# decides nothing where a split offers thousands of pairs (Coding 1,700, Trust
+# 12,000) and keeps an index with a handful from being set by them: Security's
+# own reading runs from 0 to 0.8 depending on which half of its models is asked.
+CALIBRATION_PRIOR_PAIRS = 100
+# A field that agrees perfectly has no finite slope.
+MAX_LEAD_SLOPE = 20.0
 
-# The bisection's range, in log-odds. Wide enough that no real model reaches
-# it: touching it means a clean sweep, which no finite ability explains.
-CALIBRATION_ABILITY_BOUND = 25.0
+# Rank ranges (index_notes): how many random re-weightings of the benchmarks are
+# ranked, and the band of the resulting ranks that is reported.
+RANGE_ROUNDS = 200
+RANGE_BAND = (0.10, 0.90)
+
+# Outside evidence (index_notes): a benchmark qualifies when it has scored this
+# many of the index's ranked models and orders them this much like the index
+# does, and the best few are read. Below 0.85 a column says too little about the
+# index to argue with it; Security has none that qualifies and carries no note.
+OUTSIDE_MIN_FIELD = 30
+OUTSIDE_MIN_CORRELATION = 0.85
+OUTSIDE_COLUMNS = 8
+# A value is marked when it rests on less than this share of the index's weight
+# and outside evidence puts it at least this many places (or this share of the
+# field, whichever is more) below its rank.
+OUTSIDE_THIN_SHARE = 0.5
+OUTSIDE_PLACES = 5
+OUTSIDE_FIELD_SHARE = 0.05
 
 # Index points per full percentile: a model that tops every contributing
 # benchmark scores SCALE, the median model half of it. Sized for headroom, and
@@ -1266,28 +1231,6 @@ def to_number(value: Any) -> float:
         except ValueError:
             return math.nan
     return math.nan
-
-
-def tie_tolerance(doc: dict[str, Any], key: str) -> float:
-    """How close two scores on one benchmark must be to split a comparison
-    rather than decide it: one step of the grid the column is stored on.
-
-    llm.json rounds every score to that grid (_scores.score_step), so two
-    values one step apart may come from true scores anywhere from nearly equal
-    to two steps apart, and which side of a rounding boundary each landed on is
-    the whole of what separates them. Deciding a comparison on that would be
-    letting the stored precision rank the models. Two steps apart is a real
-    difference and is counted as one.
-
-    What is not attempted is weighting a comparison by the size of the gap.
-    The index uses the order of the scores and nothing else, which is what
-    lets an Elo and a percentage sit in one group without a common unit; a
-    0.3-point edge on a saturated board still counts the same as a 30-point one
-    on an open board. The weights in INDEXES are where a saturated board is
-    priced down.
-    """
-    # The factor absorbs the float error in a difference such as 88.4 - 88.3.
-    return float(score_step(doc, key)) * (1 + 1e-6)
 
 
 def source_url(doc: dict[str, Any], index: IndexDef) -> str:
@@ -1372,32 +1315,6 @@ def scored_on(
     return [(name, value) for name, value in entries if math.isfinite(value)]
 
 
-class Comparisons(NamedTuple):
-    """The head-to-head record one index is fitted on.
-
-    `wins[(a, b)]` is the comparison weight a took off b, `pairs[(a, b)]` the
-    weight they were compared over; both are symmetric in the sense that
-    wins[(a, b)] + wins[(b, a)] == pairs[(a, b)] == pairs[(b, a)]. `weight` is
-    the per-benchmark *share* actually in play, summing to 1 over the
-    benchmarks that rank anybody -- benchmarks with fewer than two scored
-    models produce no comparisons and are absent, which is what keeps them out
-    of the coverage denominator.
-
-    The shares are what a model's comparisons add up to: every model scored on
-    a benchmark first-hand, against opponents scored first-hand, collects
-    exactly `weight[key]` of comparison mass from it, so a model's total mass
-    is the share of the index it was measured on, and MIN_SCORED_FRACTION,
-    coverage_reliability and the fit are all reading the same quantity. A
-    comparison with a second-hand score in it carries SECOND_HAND_WEIGHT of
-    that, so a model measured mostly second-hand brings less evidence to the
-    fit than its coverage says, and the prior leans on it accordingly.
-    """
-
-    wins: dict[tuple[str, str], float]
-    pairs: dict[tuple[str, str], float]
-    weight: dict[str, float]
-
-
 def live_benchmarks(
     models: list[dict[str, Any]],
     index: IndexDef,
@@ -1423,275 +1340,240 @@ def live_benchmarks(
     ]
 
 
-def comparisons(
+class ScoreTable(NamedTuple):
+    """One index's scores as arrays: models down, the benchmarks that rank
+    anybody across, NaN where a model has no score. Models are in name order, so
+    nothing depends on llm.json's row order."""
+
+    names: list[str]
+    keys: list[str]
+    share: np.ndarray  # each benchmark's share of the index, summing to 1
+    scores: np.ndarray
+    first_hand: np.ndarray
+    percent: list[bool]
+    lower: list[bool]
+
+    def covered(self) -> np.ndarray:
+        """The share of the index each model was measured on."""
+        return np.isfinite(self.scores) @ self.share
+
+
+class Matches(NamedTuple):
+    """Every pair of models compared on what they share, row against column.
+
+    `lead` is how far the row model is ahead, `weight` how much the match counts
+    (0 when the two share nothing). A match is worth the share of the index both
+    were measured on, a benchmark where either score is second-hand adding only
+    SECOND_HAND_WEIGHT of its share.
+    """
+
+    lead: np.ndarray
+    weight: np.ndarray
+
+
+class Ratings(NamedTuple):
+    """One index fitted: a rating per row of `table`, and the rows ranked."""
+
+    table: ScoreTable
+    units: np.ndarray
+    rating: np.ndarray
+    ranked: np.ndarray
+
+
+def score_table(
     models: list[dict[str, Any]],
     doc: dict[str, Any],
     index: IndexDef,
-    factors: dict[str, RevisionFactor] | None = None,
-) -> Comparisons:
-    """Every model-versus-model comparison the contributing benchmarks support.
-
-    One comparison per benchmark per pair of models that both carry a score on
-    it, worth that benchmark's weight -- or SECOND_HAND_WEIGHT of it when
-    either score is second-hand. Two values within tie_tolerance() split it,
-    and a lower-is-better column is read the other way round. A model missing
-    a score simply takes part in no comparison there: that is how a gap is
-    handled, and the whole of how it is handled.
-
-    `factors` defaults to the revision factors fitted from `models` itself.
-    """
-    if factors is None:
-        factors = revision_factors(models)
-    wins: dict[tuple[str, str], float] = {}
-    pairs: dict[tuple[str, str], float] = {}
-    weight: dict[str, float] = {}
+    factors: dict[str, RevisionFactor],
+) -> ScoreTable:
+    live = live_benchmarks(models, index, factors)
+    keys = [key for key, _, _ in live]
+    measured = {key: dict(entries) for key, _, entries in live}
     by_name = {
         model["name"]: model for model in models if isinstance(model.get("name"), str)
     }
-
-    for key, share, entries in live_benchmarks(models, index, factors):
-        # Two normalisations, and the index's stated contract needs both.
-        #
-        # By the total, so only the ratios between weights matter: doubling
-        # every weight in INDEXES must leave the ranking exactly where it was,
-        # which it cannot do while BT_PRIOR and transfer_ratio are fixed
-        # amounts measured against them. After this a share is what those
-        # constants are read against, and MIN_SCORED_FRACTION -- already a
-        # share -- is on the same footing.
-        #
-        # By the field size, so a benchmark's weight is the influence it
-        # actually has. Every pair on a benchmark carrying the same weight
-        # sounds right and is not: a model on a 118-model board collects 117
-        # comparisons where one on a 5-model board collects 4, so an unweighted
-        # pair makes width, not reliability, decide the fit. Measured on the
-        # coding group before this was fixed, Real-SWE at 1.0 supplied 1.4% of
-        # the likelihood mass and SciCode at 0.35 supplied 17.9% -- the weights
-        # were being set by the boards' sizes rather than by INDEXES. Dividing
-        # by the opponents available hands each model exactly `share` of
-        # evidence from a benchmark it ran, whatever the size of the field it
-        # ran against, which is what the weight is documented to mean and what
-        # coverage_reliability already assumes.
-        weight[key] = share
-        per_pair = share / (len(entries) - 1)
-        lower = is_lower_better(doc, key)
-        tolerance = tie_tolerance(doc, key)
-        trust = [
-            SECOND_HAND_WEIGHT if is_second_hand(by_name[name], key, factors) else 1.0
-            for name, _ in entries
-        ]
-        for a in range(len(entries)):
-            name_a, value_a = entries[a]
-            for b in range(a + 1, len(entries)):
-                name_b, value_b = entries[b]
-                if abs(value_a - value_b) <= tolerance:
-                    won = 0.5
-                elif lower:
-                    won = 1.0 if value_a < value_b else 0.0
-                else:
-                    won = 1.0 if value_a > value_b else 0.0
-                mass = per_pair * min(trust[a], trust[b])
-                forward = (name_a, name_b)
-                backward = (name_b, name_a)
-                wins[forward] = wins.get(forward, 0.0) + mass * won
-                wins[backward] = wins.get(backward, 0.0) + mass * (1.0 - won)
-                pairs[forward] = pairs.get(forward, 0.0) + mass
-                pairs[backward] = pairs.get(backward, 0.0) + mass
-
-    return Comparisons(wins, pairs, weight)
+    names = sorted(name for name in by_name if any(name in measured[key] for key in keys))
+    benchmarks = doc.get("benchmarks") or {}
+    return ScoreTable(
+        names=names,
+        keys=keys,
+        share=np.array([share for _, share, _ in live], dtype=float),
+        scores=np.array(
+            [[measured[key].get(name, math.nan) for key in keys] for name in names],
+            dtype=float,
+        ).reshape(len(names), len(keys)),
+        first_hand=np.array(
+            [
+                [
+                    name in measured[key]
+                    and not is_second_hand(by_name[name], key, factors)
+                    for key in keys
+                ]
+                for name in names
+            ],
+            dtype=bool,
+        ).reshape(len(names), len(keys)),
+        # llm.json declares a range only for a column that is not 0..100.
+        percent=[
+            (benchmarks.get(key) or {}).get("range", [0, 100]) == [0, 100]
+            for key in keys
+        ],
+        lower=[is_lower_better(doc, key) for key in keys],
+    )
 
 
-def bradley_terry(record: Comparisons) -> dict[str, float]:
-    """Model name -> fitted ability, as a log-odds with zero at the middle of
-    the field.
+def common_units(table: ScoreTable) -> np.ndarray:
+    """The scores of `table` in one unit, higher always better.
 
-    Bradley-Terry says the odds of a beating b are exp(ability_a - ability_b),
-    and the fit maximises the likelihood of the comparisons actually observed,
-    penalised by BT_PRIOR's pseudo-comparisons against an opponent pinned at
-    strength 1. That penalised objective is strictly concave in the abilities,
-    so it has one maximum and the only question is getting there.
-
-    Two blocks, alternated, each of which can only raise the objective:
-
-      * the shape, by the standard MM (minorise-maximise) step, which is
-        monotone and needs no derivatives or matrix algebra --
-
-            strength_i <- (wins_i + prior)
-                          / (sum_j pairs_ij / (strength_i + strength_j)
-                             + 2 * prior / (strength_i + 1))
-
-      * the overall level, solved outright by _set_scale(), because the
-        comparisons say nothing about it and the prior says everything.
-
-    At a fixed point of the pair the MM step can only be multiplying every
-    strength by one constant, and the scale block forces that constant to 1, so
-    every model's gradient is zero and the result is the maximum rather than
-    merely somewhere the iteration stopped moving. test_index_math.py checks
-    that gradient directly rather than trusting this paragraph.
-
-    Models are visited in sorted order and the iteration starts from each
-    model's own weighted win rate, so the result is deterministic and does not
-    depend on llm.json's row order.
+    Percentages go through a logit, every other scale is taken as it is. Then
+    each benchmark is divided by its unit: how far apart it puts the same models
+    compared with the other benchmarks. Two benchmarks are only ever compared on
+    models carrying both, where the ratio of their two spreads is the exchange
+    rate between them, and a least-squares fit over all those rates gives one
+    unit each. A benchmark sharing too few models with any other keeps the
+    spread of its own field, the best that can be said about it.
     """
-    opponents: dict[str, list[str]] = {}
-    for a, b in record.pairs:
-        opponents.setdefault(a, []).append(b)
-    if not opponents:
-        return {}
+    values = table.scores.copy()
+    count = values.shape[1]
+    for column in range(count):
+        if table.percent[column]:
+            share = np.clip(values[:, column], 0.0, 100.0) + LOGIT_MARGIN
+            share /= 100.0 + 2 * LOGIT_MARGIN
+            values[:, column] = np.log(share / (1.0 - share))
+        if table.lower[column]:
+            values[:, column] *= -1.0
+        own = values[np.isfinite(values[:, column]), column]
+        if len(own) > 1 and own.std() > 0:
+            values[:, column] /= own.std()
 
-    names = sorted(opponents)
-    position = {name: i for i, name in enumerate(names)}
-    # Flat, index-addressed copies: the inner loop runs tens of millions of
-    # times over the larger indexes and dict lookups dominate it otherwise.
-    neighbours = [[position[b] for b in sorted(opponents[a])] for a in names]
-    pair_weight = [
-        [record.pairs[(a, b)] for b in sorted(opponents[a])] for a in names
-    ]
-    won = [sum(record.wins.get((a, b), 0.0) for b in opponents[a]) for a in names]
-    played = [sum(weights) for weights in pair_weight]
-
-    # Warm start from the smoothed win rate. It costs nothing and lands close
-    # enough to cut the sweep count substantially on the wider indexes.
-    strength = []
-    for i in range(len(names)):
-        rate = (won[i] + BT_PRIOR) / (played[i] + 2 * BT_PRIOR)
-        rate = min(max(rate, 1e-4), 1.0 - 1e-4)
-        strength.append(rate / (1.0 - rate))
-    strength = _set_scale(strength)
-
-    for sweep in range(BT_MAX_ITERATIONS):
-        updated = [0.0] * len(names)
-        for i in range(len(names)):
-            own = strength[i]
-            denominator = 2 * BT_PRIOR / (own + 1.0)
-            neighbours_i = neighbours[i]
-            weights_i = pair_weight[i]
-            for t in range(len(neighbours_i)):
-                denominator += weights_i[t] / (own + strength[neighbours_i[t]])
-            updated[i] = (won[i] + BT_PRIOR) / denominator
-        updated = _set_scale(updated)
-        shift = max(
-            abs(math.log(updated[i] / strength[i])) for i in range(len(names))
-        )
-        strength = updated
-        if shift < BT_TOLERANCE:
-            break
-    else:
-        print(
-            f"Warning: the Bradley-Terry fit did not settle within "
-            f"{BT_MAX_ITERATIONS} sweeps (last shift {shift:.2e}); the ranking "
-            "is reported anyway",
-            file=sys.stderr,
-        )
-
-    return {name: math.log(strength[i]) for i, name in enumerate(names)}
+    measured = np.isfinite(values)
+    # The first row only settles the overall size, which nothing depends on:
+    # lead_slope is measured in whatever unit this returns.
+    rows, rates = [np.full(count, 1e-3)], [0.0]
+    for a in range(count):
+        for b in range(a + 1, count):
+            both = measured[:, a] & measured[:, b]
+            shared = int(both.sum())
+            if shared < MIN_UNIT_OVERLAP:
+                continue
+            spread_a = values[both, a].std(ddof=1)
+            spread_b = values[both, b].std(ddof=1)
+            if spread_a <= 0 or spread_b <= 0:
+                continue
+            confidence = math.sqrt(shared - 1)
+            row = np.zeros(count)
+            row[a], row[b] = confidence, -confidence
+            rows.append(row)
+            rates.append(confidence * math.log(spread_a / spread_b))
+    if count:
+        fitted = np.linalg.lstsq(np.array(rows), np.array(rates), rcond=None)[0]
+        values /= np.exp(fitted)
+    return values
 
 
-def _set_scale(strength: list[float]) -> list[float]:
-    """The same abilities shifted along the one direction the comparisons say
-    nothing about, to the level the prior most prefers.
+def play_matches(
+    table: ScoreTable, units: np.ndarray, share: np.ndarray | None = None
+) -> Matches:
+    """Every pair of models on the benchmarks both carry. `share` replaces the
+    table's own weights, which is how a re-weighting is tried (index_notes)."""
+    share = table.share if share is None else share
+    has = np.isfinite(units).astype(float)
+    value = np.where(has > 0, units, 0.0)
+    first = has * table.first_hand
+    shared = (has * share) @ has.T
+    # Entry (a, b): a's weighted total over the benchmarks b carries too.
+    total = (value * share) @ has.T
+    lead = np.divide(
+        total - total.T, shared, out=np.zeros_like(shared), where=shared > 0
+    )
+    weight = SECOND_HAND_WEIGHT * shared
+    weight += (1.0 - SECOND_HAND_WEIGHT) * ((first * share) @ first.T)
+    np.fill_diagonal(weight, 0.0)
+    np.fill_diagonal(lead, 0.0)
+    return Matches(lead, weight)
 
-    Bradley-Terry itself is scale-free -- only differences are identified -- so
-    the overall level is fixed by the prior alone, and fixing it is a
-    one-parameter problem that can be solved outright rather than iterated
-    toward. Writing the shift as c, the prior contributes
 
-        sum_i [ log(c*s_i / (c*s_i + 1)) + log(1 / (c*s_i + 1)) ]
+def win_share(lead: np.ndarray, slope: float) -> np.ndarray:
+    """How much of a win a lead is worth: 0.5 for none, toward 1 as it grows."""
+    return 1.0 / (1.0 + np.exp(np.clip(-slope * lead, -700, 700)))
 
-    whose derivative vanishes exactly when the shifted abilities average a
-    win probability of one half against the prior's opponent:
 
-        sum_i  c*s_i / (c*s_i + 1)  ==  n / 2
+def elo(
+    matches: Matches, slope: float, start: np.ndarray | None = None
+) -> np.ndarray:
+    """One rating per model, as a log-odds with zero at the middle of the field.
 
-    The left side rises monotonically with c, so a bisection finds it. Two
-    things follow, and the fit depends on both.
+    A rating says model a takes 1 / (1 + exp(rating_b - rating_a)) of a match
+    against b. The fit is the set of ratings that best explains the matches
+    actually played (the Bradley-Terry likelihood, which takes a share of a win
+    as readily as a whole one), with ELO_PRIOR's pseudo-matches against an
+    opponent at zero. That objective is strictly concave, so there is one answer
+    and `start` only saves steps on the way to it.
 
-    It makes the sweep a block coordinate ascent whose fixed point is the real
-    optimum. Each MM sweep raises the penalised likelihood and so does this, so
-    the pair still only ever climbs; and at a fixed point the sweep can only be
-    rescaling everything by one constant, which this step's own stationarity
-    then forces to be 1 -- leaving the gradient zero for every model, which is
-    what a solution means. Simply renormalising to a geometric mean of 1
-    instead looks like the same housekeeping and is not: the prior's opponent
-    is pinned at 1, so sliding every model past it changes the penalty, and the
-    iteration settles where the sweep scales everything by some c != 1 and no
-    model's gradient is zero. Against llm.json that left the coding group at
-    c = 1.000503 and gradients of 4.5e-4 rather than 1e-10, and moved models
-    across each other.
-
-    And it puts zero where the column's own scale says the middle is. The
-    condition above says a model at ability zero wins half its comparisons
-    against this field on average -- which is expected_win_rate()'s definition
-    of the midpoint, to the digit. So coverage_reliability can shrink a thin
-    measurement toward zero and be shrinking it toward the middle of the field,
-    with no separate centring step to disagree with.
+    The steps are Newton's, with two guards. Far from the middle the curve is
+    almost flat, and there an unguarded step can jump hundreds of points out, to
+    where there is no slope left to come back on; so no rating moves further
+    than ELO_LONGEST_STEP at a time. And a step that does not improve the fit is
+    halved until it does, or not taken. test_index_math.py checks the gradient is
+    zero rather than trusting that the loop stopped moving.
     """
-    target = len(strength) / 2.0
-    low, high = -_SCALE_SEARCH_BOUND, _SCALE_SEARCH_BOUND
-    for _ in range(_SCALE_SEARCH_STEPS):
-        middle = (low + high) / 2
-        shift = math.exp(middle)
-        total = sum(value * shift / (value * shift + 1.0) for value in strength)
-        if total < target:
-            low = middle
-        else:
-            high = middle
-    shift = math.exp((low + high) / 2)
-    return [value * shift for value in strength]
+    size = len(matches.lead)
+    rating = np.zeros(size) if start is None else start.copy()
+    if size < 2:
+        return np.zeros(size)
+    weight = matches.weight / (size - 1)
+    taken = weight * win_share(matches.lead, slope)
+    won = taken.sum(axis=1)
+
+    def objective(at: np.ndarray) -> float:
+        ahead = at[:, None] - at[None, :]
+        fit = -(taken * np.logaddexp(0.0, -ahead)).sum()
+        prior = np.logaddexp(0.0, -at) + np.logaddexp(0.0, at)
+        return float(fit - ELO_PRIOR * prior.sum())
+
+    best = objective(rating)
+    for _ in range(ELO_MAX_STEPS):
+        expected = win_share(rating[:, None] - rating[None, :], 1.0)
+        middle = win_share(rating, 1.0)
+        gradient = won - (weight * expected).sum(axis=1)
+        gradient += ELO_PRIOR * (1.0 - 2.0 * middle)
+        curve = weight * expected * (1.0 - expected)
+        hessian = np.diag(
+            curve.sum(axis=1) + 2 * ELO_PRIOR * middle * (1.0 - middle)
+        ) - curve
+        step = np.linalg.solve(hessian, gradient)
+        longest = np.abs(step).max()
+        if longest < ELO_TOLERANCE:
+            return rating
+        step *= min(1.0, ELO_LONGEST_STEP / longest)
+        reached = objective(rating + step)
+        while reached < best - 1e-14:
+            step /= 2
+            if np.abs(step).max() < ELO_TOLERANCE:
+                # Uphill by the gradient, yet nothing along it is higher: the
+                # optimum, to the last digit a float can tell apart.
+                return rating
+            reached = objective(rating + step)
+        rating = rating + step
+        best = reached
+    print(
+        f"Warning: the Elo fit did not settle within {ELO_MAX_STEPS} steps; the "
+        "ranking is reported anyway",
+        file=sys.stderr,
+    )
+    return rating
 
 
-def coverage_reliability(weights: list[float], transfer_ratio: float) -> float:
-    """How much of a model's fitted ability to believe, given only these
-    benchmarks measured it. 1.0 keeps it whole, 0.5 halves its distance from
-    the middle of the field.
+def expected_win_rate(rating: float, field: list[float]) -> float:
+    """The share of matches a model of this rating would win against `field`,
+    one opponent drawn at a time.
 
-    A benchmark is treated as one draw from the construct the index is named
-    after: it reads a model's ability plus something specific to that benchmark
-    (a harness, a task mix, a scoring rule). A weight says how much that draw
-    can be trusted -- that is what "reliability weight" means, and it is why a
-    benchmark hands each model that ran it exactly its share of comparison mass
-    -- so a weight is a precision, and the shares a model was measured on
-    simply add up:
-
-        variance of the measured ability = transfer_ratio / sum(share)
-
-    in units of the between-model variance. Kelley's formula then says how much
-    of an observed deviation from the middle is real, which reduces to the
-    covered share against itself plus a constant:
-
-        reliability = sum(share) / (sum(share) + transfer_ratio)
-
-    `weights` holds the shares comparisons() computed, summing to 1 for a fully
-    measured model, so what buys reliability is the share of the index
-    measured: the same quantity MIN_SCORED_FRACTION is a bar on, and the same
-    quantity the fit weighs a model's comparisons by. One heavy benchmark can
-    be worth more than three light ones, exactly as the weights claim.
-
-    This is what stops a model being ranked on the benchmarks it happens to
-    have run. It is not a guess at a missing score -- nothing is imputed, and a
-    model's own numbers are never touched. It only says how far a fitted
-    ability may be carried from the middle of the field before it is claiming
-    more than the measurements support.
-
-    How much that bites is the data's decision, not a preference, and the
-    calibrated ratios differ by two orders of magnitude across the five groups
-    -- see the table in INDEXES and the README section they link to.
-    """
-    total = sum(weights)
-    if total <= 0 or transfer_ratio <= 0:
-        return 1.0
-    return total / (total + transfer_ratio)
-
-
-def expected_win_rate(ability: float, field: list[float]) -> float:
-    """The share of head-to-head comparisons a model of this ability would win
-    against `field`, one opponent drawn at a time.
-
-    This is what the column reports. It is bounded, it is monotone in ability,
-    and it means the same thing in every index, which an ability in log-odds
-    does not: 0.5 is the middle of the field and 0.9 is nine wins in ten.
-    Averaging over the whole field rather than against a single median opponent
-    is what keeps the top of the table legible -- a model that beats the weak
-    models with probability ~1 is still separated from its actual rivals.
+    This is what the column reports. It is bounded, it is monotone in the
+    rating, and it means the same thing in every index, which a log-odds does
+    not: 0.5 is the middle of the field and 0.9 is nine wins in ten. Averaging
+    over the whole field rather than against a single median opponent is what
+    keeps the top of the table legible -- a model that beats the weak models
+    with probability ~1 is still separated from its actual rivals.
     """
     if not field:
         # One ranked model and no field to be ranked against. There is no
@@ -1699,8 +1581,54 @@ def expected_win_rate(ability: float, field: list[float]) -> float:
         # rate it never earned.
         return 0.5
     return sum(
-        1.0 / (1.0 + math.exp(-(ability - other))) for other in field
+        1.0 / (1.0 + math.exp(-(rating - other))) for other in field
     ) / len(field)
+
+
+def rate_index(
+    models: list[dict[str, Any]],
+    doc: dict[str, Any],
+    index: IndexDef,
+    factors: dict[str, RevisionFactor] | None = None,
+) -> Ratings:
+    """Fit one index: every model with a score on it is rated, and `ranked`
+    lists the rows measured on enough of it to carry a value.
+
+    The models below the bar still play: one too thinly measured to carry a
+    value of its own is a perfectly good opponent, and dropping it would throw
+    away links that place everyone else.
+    """
+    if factors is None:
+        factors = revision_factors(models)
+    table = score_table(models, doc, index, factors)
+    units = common_units(table)
+    rating = elo(play_matches(table, units), index.lead_slope)
+    # The bar is a share, so a model sitting exactly on it must not be cut by
+    # the last bit of a sum.
+    ranked = np.nonzero(table.covered() >= evidence_bar(index) - 1e-12)[0]
+    return Ratings(table, units, rating, ranked)
+
+
+def index_values(
+    models: list[dict[str, Any]], fit: Ratings
+) -> dict[str, int | None]:
+    """Model name -> index value in points (0..SCALE), or None when unranked.
+    The win rate is taken against the ranked field only, because that is the
+    field a reader sees, and it is what puts the median of each column near half
+    of SCALE."""
+    values: dict[str, int | None] = {
+        model["name"]: None
+        for model in models
+        if isinstance(model.get("name"), str) and model["name"]
+    }
+    field = fit.rating[fit.ranked].tolist()
+    for position, row in enumerate(fit.ranked):
+        # A model is not one of its own opponents.
+        others = field[:position] + field[position + 1 :]
+        values[fit.table.names[row]] = round(
+            expected_win_rate(field[position], others) * SCALE
+        )
+    return values
 
 
 def compute_index(
@@ -1709,70 +1637,202 @@ def compute_index(
     index: IndexDef,
     factors: dict[str, RevisionFactor] | None = None,
 ) -> dict[str, int | None]:
-    """Model name -> index value in points (0..SCALE), or None when unranked.
+    """rate_index() and index_values() in one call."""
+    return index_values(models, rate_index(models, doc, index, factors))
 
-    Three steps: collect the head-to-head record, fit one ability per model to
-    it, and report what that ability predicts against the field the column
-    displays.
 
-    The ability is fitted on every comparison there is, including comparisons
-    with models that will not themselves be ranked -- a model too thinly
-    measured to carry a value of its own is still a perfectly good opponent,
-    and dropping it would throw away the links that place everyone else. The
-    win rate is then taken against the ranked field only, because that is the
-    field a reader sees, and it is what puts the median of each column near
-    half of SCALE.
+def _place(own: float, others: np.ndarray) -> int:
+    """The rank of `own` among `others`: one more than are ahead of it."""
+    return 1 + int((others > own).sum())
+
+
+def rank_ranges(fit: Ratings, slope: float) -> dict[int, tuple[int, int]]:
+    """Ranked row -> the ranks it holds in RANGE_BAND of RANGE_ROUNDS random
+    re-weightings of the benchmarks.
+
+    The weights in INDEXES are a judgement, so a rank that only holds at exactly
+    those weights is worth less than one that holds across them. Each round
+    multiplies every benchmark's weight by a draw from an exponential, which is
+    how much the evidence would vary if the benchmarks were themselves a sample.
+    The draws are seeded by the benchmark's own key, so the same file gives the
+    same ranges and a new member does not reshuffle everybody else's.
+
+    A model measured on one benchmark is left out: no weighting can change what
+    a single benchmark says about it, and the narrow range that produces would
+    read as certainty.
     """
-    if factors is None:
-        factors = revision_factors(models)
-    record = comparisons(models, doc, index, factors)
-    total_weight = sum(record.weight.values())
-
-    # Coverage first: it decides who is ranked and how far their ability is
-    # believed, and it reads only the scores, so nothing here depends on the
-    # fit.
-    measured: dict[str, list[float]] = {}
-    for model in models:
-        name = model.get("name")
-        if not isinstance(name, str) or not name:
-            continue
-        measured[name] = [
-            weight
-            for key, weight in record.weight.items()
-            if math.isfinite(index_score(model, key, factors))
+    table = fit.table
+    draws = np.array(
+        [
+            [source.expovariate(1.0) for _ in range(RANGE_ROUNDS)]
+            for source in (random.Random(key) for key in table.keys)
         ]
+    )
+    places = np.empty((RANGE_ROUNDS, len(fit.ranked)), dtype=int)
+    for turn in range(RANGE_ROUNDS):
+        share = table.share * draws[:, turn]
+        matches = play_matches(table, fit.units, share / share.sum())
+        rating = elo(matches, slope, start=fit.rating)[fit.ranked]
+        places[turn] = 1 + (rating[None, :] > rating[:, None]).sum(axis=1)
+    places.sort(axis=0)
+    low, high = (places[round(edge * (RANGE_ROUNDS - 1))] for edge in RANGE_BAND)
 
-    min_scored_weight = evidence_bar(index) * total_weight
-    ability = bradley_terry(record)
-
-    # bradley_terry centres the abilities on the field, so the middle this
-    # shrinks toward is 0 and the reliability is a plain multiplier.
-    believed = {
-        name: ability[name]
-        * coverage_reliability(measured.get(name, []), index.transfer_ratio)
-        for name in ability
+    counts = np.isfinite(table.scores).sum(axis=1)
+    return {
+        int(row): (int(low[position]), int(high[position]))
+        for position, row in enumerate(fit.ranked)
+        if counts[row] > 1
     }
 
-    ranked = sorted(
-        name
-        for name, weights in measured.items()
-        if total_weight > 0
-        and sum(weights) > 0
-        and sum(weights) >= min_scored_weight
-        and name in believed
-    )
-    field = [believed[name] for name in ranked]
-    ranked_set = set(ranked)
 
-    result: dict[str, int | None] = {}
-    for name in measured:
-        if name not in ranked_set:
-            result[name] = None
+# Key prefixes that name a publisher or a genre rather than a benchmark, so the
+# benchmark starts at the second word: aa_lcr and aa_briefcase are two of them,
+# terminal_bench_4_1 and terminal_bench_hard are one.
+_SHARED_PREFIXES = {"aa", "arena", "swe"}
+
+
+def benchmark_family(key: str) -> str:
+    """The benchmark a column belongs to, whatever its revision, split or
+    variant: what outside evidence must not share with the index it checks."""
+    words = key.split("_")
+    return "_".join(words[:2] if words[0] in _SHARED_PREFIXES else words[:1])
+
+
+def _spearman(a: np.ndarray, b: np.ndarray) -> float:
+    def ranks(values: np.ndarray) -> np.ndarray:
+        ordered = np.sort(values)
+        # Ties share the average of the places they cover.
+        return (
+            np.searchsorted(ordered, values, "left")
+            + np.searchsorted(ordered, values, "right")
+        ) / 2.0
+
+    first, second = ranks(a), ranks(b)
+    if first.std() == 0 or second.std() == 0:
+        return 0.0
+    return float(np.corrcoef(first, second)[0, 1])
+
+
+def outside_columns(
+    models: list[dict[str, Any]], doc: dict[str, Any], index: IndexDef, fit: Ratings
+) -> list[tuple[str, np.ndarray]]:
+    """(key, one value per row of the table, higher better) for the benchmarks
+    outside this index that order its ranked models most like it does.
+
+    "Outside" is strict: not a member, not another revision or split of one, and
+    not a composite, which may hold a member inside it. One column per benchmark,
+    or two revisions of one board would be read as two witnesses.
+    """
+    members = {key for key, _ in index.contributing}
+    members |= {REVISION_FALLBACKS[key] for key in members if key in REVISION_FALLBACKS}
+    taken = {benchmark_family(key) for key in members}
+    by_name = {model.get("name"): model for model in models}
+    field = fit.rating[fit.ranked]
+    found = []
+    for key, benchmark in (doc.get("benchmarks") or {}).items():
+        if (
+            benchmark_family(key) in taken
+            or benchmark.get("derived") is True
+            or benchmark.get("category") == "Composite Index"
+        ):
             continue
-        # A model is not one of its own opponents.
-        others = [value for other, value in zip(ranked, field) if other != name]
-        result[name] = round(expected_win_rate(believed[name], others) * SCALE)
-    return result
+        sign = -1.0 if is_lower_better(doc, key) else 1.0
+        column = sign * np.array(
+            [to_number((by_name[name].get("scores") or {}).get(key)) for name in fit.table.names]
+        )
+        on_ranked = column[fit.ranked]
+        scored = np.isfinite(on_ranked)
+        if scored.sum() < OUTSIDE_MIN_FIELD:
+            continue
+        agreement = _spearman(on_ranked[scored], field[scored])
+        if agreement >= OUTSIDE_MIN_CORRELATION:
+            found.append((agreement, key, column))
+    found.sort(key=lambda entry: (-entry[0], entry[1]))
+    columns: list[tuple[str, np.ndarray]] = []
+    for _, key, column in found:
+        family = benchmark_family(key)
+        if family not in {benchmark_family(other) for other, _ in columns}:
+            columns.append((key, column))
+    return columns[:OUTSIDE_COLUMNS]
+
+
+def outside_rank(
+    fit: Ratings, columns: list[tuple[str, np.ndarray]], row: int
+) -> tuple[int, list[str]] | None:
+    """The rank one model's results outside the index point to, and the
+    benchmarks read for it; None when fewer than two have scored it.
+
+    Each benchmark says where the model stands among the ranked models it has
+    scored, and that standing is read off the same models' ratings on the index:
+    third of forty there is worth the third-best rating of those forty here. The
+    model itself is left out of both lists, so its own index value cannot vouch
+    for itself. The readings are averaged.
+    """
+    others = fit.ranked[fit.ranked != row]
+    readings, used = [], []
+    for key, column in columns:
+        if not math.isfinite(column[row]):
+            continue
+        peers = others[np.isfinite(column[others])]
+        if len(peers) < OUTSIDE_MIN_FIELD - 1:
+            continue
+        scores, ratings = np.sort(column[peers]), np.sort(fit.rating[peers])
+        below = np.searchsorted(scores, column[row], "left")
+        level = np.searchsorted(scores, column[row], "right")
+        standing = (below + level) / 2.0 - 0.5
+        readings.append(np.interp(standing, np.arange(len(ratings)), ratings))
+        used.append(key)
+    if len(readings) < 2:
+        return None
+    return _place(float(np.mean(readings)), fit.rating[others]), used
+
+
+def index_notes(
+    models: list[dict[str, Any]],
+    doc: dict[str, Any],
+    index: IndexDef,
+    fit: Ratings,
+    values: dict[str, int | None],
+) -> dict[str, dict[str, Any]]:
+    """Model name -> what a reader should know about its rank on this index.
+    None of it changes a value.
+
+      * "rank": the place `values` gives it among every ranked model, closed
+        ones included, equal values sharing a place;
+      * "rank_range": [best, worst] of that rank when the benchmark weights are
+        shuffled (rank_ranges(); omitted for a model on one benchmark);
+      * "outside": {"rank", "from"}, where its results on benchmarks not in the
+        index point to (outside_rank(); omitted when too few say anything);
+      * "check": true when the value deserves a second look: it rests on less
+        than OUTSIDE_THIN_SHARE of the weight, and outside evidence places it
+        well below its rank. A few benchmarks can flatter a model, and nothing
+        inside the index can show that they do.
+        It is a hint, not a verdict: a model can simply be better at this than
+        at everything else.
+    """
+    if not len(fit.ranked):
+        return {}
+    published = np.array([values[fit.table.names[row]] for row in fit.ranked])
+    ranges = rank_ranges(fit, index.lead_slope)
+    columns = outside_columns(models, doc, index, fit)
+    margin = max(OUTSIDE_PLACES, round(OUTSIDE_FIELD_SHARE * len(fit.ranked)))
+    covered = fit.table.covered()
+    notes: dict[str, dict[str, Any]] = {}
+    for position, row in enumerate(fit.ranked):
+        rank = _place(published[position], published)
+        note: dict[str, Any] = {"rank": rank}
+        if int(row) in ranges:
+            best, worst = ranges[int(row)]
+            # The published rank is always inside its own range.
+            note["rank_range"] = [min(best, rank), max(worst, rank)]
+        outside = outside_rank(fit, columns, int(row))
+        if outside is not None:
+            place, used = outside
+            note["outside"] = {"rank": place, "from": used}
+            if covered[row] < OUTSIDE_THIN_SHARE and place - rank >= margin:
+                note["check"] = True
+        notes[fit.table.names[row]] = note
+    return notes
 
 
 def index_coverage(
@@ -1794,7 +1854,8 @@ def index_coverage(
 
     This is what the page shows beside an index value, so a reader can see
     that a Vision score rests on MMMU Pro alone, or that a Coding score leans
-    on a converted archive, without re-deriving it.
+    on a converted archive, without re-deriving it. refresh() and main() add
+    index_notes()' keys to each ranked model's record before it is stored.
     """
     if factors is None:
         factors = revision_factors(models)
@@ -1828,256 +1889,88 @@ def index_coverage(
     return result
 
 
-def apparent_ability(
-    name: str, key: str, models: list[dict[str, Any]], field: dict[str, float],
-    record: Comparisons, factors: dict[str, RevisionFactor] | None = None,
-) -> float | None:
-    """The ability that explains one model's record on one benchmark alone,
-    given everyone else's ability. None when it has no opponents there, and
-    None when it won or lost every comparison and no finite ability fits.
-
-    A model's expected win rate rises monotonically with its ability, so this
-    is a bisection rather than an optimisation.
-
-    `record` must hold the comparisons from `key` and nothing else, which is
-    the whole point of the function and easy to get wrong: a record covering
-    the rest of the index too would answer with how the model did *overall*
-    against the opponents that happen to have run this benchmark, because
-    wins[(name, other)] pools every benchmark the pair share. Calibration would
-    then be scoring the rest of the index against a target it had already been
-    folded into, and would read the benchmarks as far more mutually predictive
-    than they are.
-    """
-    others = [
-        other for other, _ in scored_on(models, key, factors)
-        if other != name and other in field
-    ]
-    if not others:
-        return None
-    won = sum(record.wins.get((name, other), 0.0) for other in others)
-    played = sum(record.pairs.get((name, other), 0.0) for other in others)
-    if played <= 0:
-        return None
-    target = won / played
-    abilities = [field[other] for other in others]
-
-    low, high = -CALIBRATION_ABILITY_BOUND, CALIBRATION_ABILITY_BOUND
-    for _ in range(80):
-        middle = (low + high) / 2
-        rate = sum(
-            1.0 / (1.0 + math.exp(-(middle - other))) for other in abilities
-        ) / len(abilities)
-        if rate < target:
-            low = middle
-        else:
-            high = middle
-    fitted = (low + high) / 2
-    # Pinned against a bound means a clean sweep in one direction, which no
-    # finite ability explains; it carries no information about how far off the
-    # rest of the index was.
-    if abs(fitted) >= CALIBRATION_ABILITY_BOUND - 1.0:
-        return None
-    return fitted
+def fit_lead_slope(leads: np.ndarray, held: np.ndarray) -> float:
+    """The slope at which 1 / (1 + exp(-slope * lead)) best matches how often
+    leads of each size held: a logistic regression through the origin, kept
+    inside 0..MAX_LEAD_SLOPE."""
+    slope = 1.0
+    for _ in range(100):
+        expected = win_share(leads, slope)
+        curve = (expected * (1.0 - expected) * leads * leads).sum()
+        if curve <= 0:
+            break
+        step = ((held - expected) * leads).sum() / curve
+        moved = min(max(slope + step, 0.0), MAX_LEAD_SLOPE)
+        if abs(moved - slope) < 1e-6:
+            return moved
+        slope = moved
+    return slope
 
 
 def calibrate(
     models: list[dict[str, Any]],
     doc: dict[str, Any],
     index: IndexDef,
-    pool: Any = None,
 ) -> tuple[float, int] | None:
-    """Measure `index.transfer_ratio` -- how much a benchmark disagrees with the
-    rest of its index, against how much models disagree with each other.
+    """Measure `index.lead_slope`: how often a lead of a given size holds on
+    benchmarks it was not read from.
 
-    Leave-one-benchmark-out: fit the abilities without one benchmark, then ask
-    what that benchmark alone would have said about each model. The gap between
-    the two is what could not have been predicted from the rest of the index,
-    which is exactly what a model with gaps is exposed to. Held out rather than
-    measured in place because the fit has already minimised the in-place
-    residual -- on llm.json's coding group that reads 0.311 against a true
-    1.322, a fourfold understatement, and it would have shrunk nobody.
+    The index's benchmarks are split in two at random, many times over. For
+    every pair of ranked models that shares enough on both sides, the lead on
+    one half is a claim and the other half is the test of it: the model ahead is
+    ahead there too, or it is not. The slope is the curve through those answers.
+    Held out rather than read in place, because a lead agrees perfectly with the
+    benchmarks it was computed from.
 
-    Only models already measured on a decent share of the remaining benchmarks
-    are asked, because the question is whether a benchmark agrees with a
-    trustworthy estimate, not whether two thin estimates agree. And only the
-    head of the ranked field is asked, with the spread between models read
-    from the same head (see CALIBRATION_TOP_FRACTION), because the ranking a
-    thinly covered model can distort is the one at the top.
+    A small sample is blended toward DEFAULT_LEAD_SLOPE as if that had been seen
+    on CALIBRATION_PRIOR_PAIRS pairs, so an index crossing some minimum size
+    cannot jump from one regime to the other overnight.
 
-    Returns (ratio, sample size), or None when the index is too small to hold a
-    benchmark out.
-
-    With `pool` (a concurrent.futures executor) every fit -- the full one and
-    one per held-out benchmark -- runs there, the held-out ones all at once.
-    They are independent and each is the same bradley_terry() call on the same
-    record, so the result is the sequential one, bit for bit.
+    Returns (slope, pairs per split), or None when the index is too small to be
+    split at all.
     """
-    def fit_all(records: list[Comparisons]) -> list[dict[str, float]]:
-        if pool is None:
-            return [bradley_terry(record) for record in records]
-        futures = [pool.submit(bradley_terry, record) for record in records]
-        return [future.result() for future in futures]
-
     factors = revision_factors(models)
-    full = comparisons(models, doc, index, factors)
-    keys = list(full.weight)
-    if len(keys) < 3:
+    table = score_table(models, doc, index, factors)
+    if len(table.keys) < 3:
         return None
+    ranked = np.nonzero(table.covered() >= evidence_bar(index) - 1e-12)[0]
+    pairs = np.triu_indices(len(ranked), 1)
+    units = common_units(table)[ranked]
+    has = np.isfinite(units).astype(float)
+    value = np.where(has > 0, units, 0.0)
 
-    (ability,) = fit_all([full])
-    if len(ability) < 2:
-        return None
-
-    # The head of the ranked field: ranked by the same coverage bar
-    # compute_index applies, then cut to the top by fitted ability. Both halves
-    # of the ratio are read from it -- the spread between these models, and
-    # the gaps these models' held-out benchmarks show -- so the ratio says how
-    # far coverage error reaches against the differences that order the top.
-    head = (
-        calibration_head(models, full, ability, factors, evidence_bar(index))
-        if index.head_calibrated
-        else set(ability)
-    )
-    if len(head) < 2:
-        return None
-    centre = sum(ability[name] for name in head) / len(head)
-    between_models = sum(
-        (ability[name] - centre) ** 2 for name in head
-    ) / len(head)
-    if between_models <= 0:
-        return None
-
-    # (weight of the held-out benchmark, how far it missed). The weight is
-    # carried because a benchmark is trusted in proportion to it: under
-    # variance = transfer_ratio / weight, a heavy benchmark is expected to miss
-    # by less, so each gap is scaled back to what a unit-weight benchmark would
-    # have missed by before they are pooled.
-    held: list[tuple[str, Comparisons, Comparisons]] = []
-    for held_out in keys:
-        rest = IndexDef(
-            key=index.key,
-            fallback_source_url=index.fallback_source_url,
-            contributing=[
-                (key, weight)
-                for key, weight in index.contributing
-                if key != held_out
-            ],
+    def half(share: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        shared = (has * share) @ has.T
+        total = (value * share) @ has.T
+        lead = np.divide(
+            total - total.T, shared, out=np.zeros_like(shared), where=shared > 0
         )
-        record = comparisons(models, doc, rest, factors)
-        # The held-out benchmark on its own, so apparent_ability sees only what
-        # it said. Passing the whole index here would feed `without` back into
-        # the target it is being scored against -- see apparent_ability.
-        alone = comparisons(
-            models,
-            doc,
-            IndexDef(
-                key=index.key,
-                fallback_source_url=index.fallback_source_url,
-                contributing=[
-                    (key, weight)
-                    for key, weight in index.contributing
-                    if key == held_out
-                ],
-            ),
-            factors,
+        return lead[pairs], shared[pairs]
+
+    # Seeded, so a night on which llm.json did not move measures the same slope.
+    source = random.Random(index.key)
+    leads, held = [], []
+    for _ in range(CALIBRATION_SPLITS):
+        side = np.array([source.random() < 0.5 for _ in table.keys])
+        claim, claimed_on = half(table.share * side)
+        test, tested_on = half(table.share * ~side)
+        usable = (
+            (claimed_on >= CALIBRATION_MIN_SHARE)
+            & (tested_on >= CALIBRATION_MIN_SHARE)
+            & (np.abs(claim) > 1e-9)
+            & (np.abs(test) > 1e-9)
         )
-        held.append((held_out, record, alone))
-
-    gaps: list[tuple[float, float]] = []
-    fits = fit_all([record for _, record, _ in held])
-    for (held_out, record, alone), without in zip(held, fits):
-        rest_weight = sum(record.weight.values())
-        for model in models:
-            name = model.get("name")
-            if not isinstance(name, str) or name not in without:
-                continue
-            if name not in head:
-                continue
-            covered = sum(
-                weight
-                for key, weight in record.weight.items()
-                if math.isfinite(index_score(model, key, factors))
-            )
-            if covered < CALIBRATION_MIN_COVERAGE * rest_weight:
-                continue
-            fitted = apparent_ability(
-                name, held_out, models, without, alone, factors
-            )
-            if fitted is None:
-                continue
-            gaps.append((full.weight[held_out], fitted - without[name]))
-
-    if len(gaps) < 2:
+        leads.append(np.abs(claim[usable]))
+        held.append((claim[usable] * test[usable] > 0).astype(float))
+    leads_seen, held_seen = np.concatenate(leads), np.concatenate(held)
+    sample = len(leads_seen) // CALIBRATION_SPLITS
+    if sample < 1:
         return None
-    mean = sum(gap for _, gap in gaps) / len(gaps)
-    # E[(gap)^2] = transfer_ratio / weight, so weight * gap^2 estimates the
-    # unit-weight variance directly and the estimates pool by averaging.
-    between_benchmarks = sum(
-        weight * (gap - mean) ** 2 for weight, gap in gaps
-    ) / len(gaps)
-    return between_benchmarks / between_models, len(gaps)
-
-
-def calibrate_all(
-    models: list[dict[str, Any]], doc: dict[str, Any]
-) -> list[tuple[float, int] | None]:
-    """calibrate() for every index in INDEXES order, every fit side by side.
-
-    One process pool takes the fits of all the indexes at once -- a full fit
-    plus one per held-out benchmark each -- and a thread per index feeds it,
-    so the pool is never idle while one index builds its records. Sequential
-    (pool=None) when worker processes cannot be had; the results are the same
-    either way.
-    """
-    # Throughput, not one slow member: a hundred-odd fits keep every
-    # hyperthread busy, and four half-speed threads still do more than two.
-    jobs = _index_jobs(len(INDEXES) * 8, physical=False)
-    if jobs > 1:
-        try:
-            import multiprocessing
-            from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-
-            context = multiprocessing.get_context("spawn")
-            with ProcessPoolExecutor(max_workers=jobs, mp_context=context) as pool, \
-                    ThreadPoolExecutor(max_workers=len(INDEXES)) as feeders:
-                return list(
-                    feeders.map(lambda index: calibrate(models, doc, index, pool), INDEXES)
-                )
-        except (OSError, RuntimeError, ImportError) as exc:
-            print(f"  calibration: no worker processes ({exc}); fitting in turn", file=sys.stderr)
-    return [calibrate(models, doc, index) for index in INDEXES]
-
-
-def calibration_head(
-    models: list[dict[str, Any]],
-    record: Comparisons,
-    ability: dict[str, float],
-    factors: dict[str, RevisionFactor] | None = None,
-    bar: float | None = None,
-) -> set[str]:
-    """The models calibrate() measures on: the ranked field -- those clearing
-    the index's evidence bar (`bar`, MIN_SCORED_FRACTION when None), as in
-    compute_index -- cut to its top
-    CALIBRATION_TOP_FRACTION by fitted ability, and never to fewer than
-    CALIBRATION_TOP_MIN (or the whole ranked field, when that is smaller)."""
-    total_weight = sum(record.weight.values())
-    if total_weight <= 0:
-        return set()
-    ranked = []
-    for model in models:
-        name = model.get("name")
-        if not isinstance(name, str) or name not in ability:
-            continue
-        covered = sum(
-            weight
-            for key, weight in record.weight.items()
-            if math.isfinite(index_score(model, key, factors))
-        )
-        if covered > 0 and covered >= (MIN_SCORED_FRACTION if bar is None else bar) * total_weight:
-            ranked.append(name)
-    ranked.sort(key=lambda name: (-ability[name], name))
-    size = max(CALIBRATION_TOP_MIN, round(CALIBRATION_TOP_FRACTION * len(ranked)))
-    return set(ranked[:size])
+    slope = fit_lead_slope(leads_seen, held_seen)
+    blended = (
+        sample * slope + CALIBRATION_PRIOR_PAIRS * DEFAULT_LEAD_SLOPE
+    ) / (sample + CALIBRATION_PRIOR_PAIRS)
+    return blended, sample
 
 
 def scored_count(
@@ -2218,7 +2111,7 @@ def apply_coverage(
             and per_index[index.key][0].get(name) is not None
             and name in per_index[index.key][1]
         }
-        if record != model.get("index_coverage"):
+        if record != (model.get("index_coverage") or {}):
             changed += 1
         if record:
             model["index_coverage"] = record
@@ -2238,7 +2131,7 @@ def _physical_cpus() -> int:
     The GitHub runner reports 4 CPUs that are 2 cores with two threads each:
     two CPU-bound processes there run at full speed, four at half speed each.
     For a fit that waits on its slowest member that halving is the whole
-    difference -- the knowledge fit took 29s beside three others and 15s on a
+    difference -- one took 29s beside three others and 15s on a
     core of its own. Anything unreadable falls back to the logical count.
     """
     try:
@@ -2256,11 +2149,10 @@ def _physical_cpus() -> int:
     return len(siblings) or _logical_cpus()
 
 
-def _index_jobs(most: int, physical: bool = True) -> int:
+def _index_jobs(most: int) -> int:
     """Worker processes for the index fits: AI_BENCH_INDEX_JOBS, else one per
-    core (or per logical CPU, for throughput-bound work like calibration's
-    hundred-odd fits), and never more than there is work for."""
-    default = _physical_cpus() if physical else _logical_cpus()
+    core, and never more than there is work for."""
+    default = _physical_cpus()
     try:
         jobs = int(os.getenv("AI_BENCH_INDEX_JOBS", "0")) or default
     except ValueError:
@@ -2268,15 +2160,22 @@ def _index_jobs(most: int, physical: bool = True) -> int:
     return max(1, min(jobs, most))
 
 
+# One index computed: its values, and what a reader should know about each
+# ranked model's place (index_notes).
+IndexResult = tuple[dict[str, int | None], dict[str, dict[str, Any]]]
+
+
 def _timed_index(
     models: list[dict[str, Any]],
     doc: dict[str, Any],
     index: IndexDef,
     factors: dict[str, RevisionFactor],
-) -> tuple[dict[str, int | None], float]:
+) -> tuple[IndexResult, float]:
     started = time.monotonic()
-    values = compute_index(models, doc, index, factors)
-    return values, time.monotonic() - started
+    fit = rate_index(models, doc, index, factors)
+    values = index_values(models, fit)
+    notes = index_notes(models, doc, index, fit, values)
+    return (values, notes), time.monotonic() - started
 
 
 # How long each index's fit took last time, so the next run can start the
@@ -2315,15 +2214,14 @@ def compute_all(
     models: list[dict[str, Any]],
     doc: dict[str, Any],
     factors: dict[str, RevisionFactor],
-) -> dict[str, dict[str, int | None]]:
-    """compute_index() for every index, side by side in worker processes.
+) -> dict[str, IndexResult]:
+    """Every index's values and notes, side by side in worker processes.
 
-    The fits are independent -- each reads only the scores, never another
-    index's column -- and each is pure-Python Bradley-Terry, so they are CPU
-    bound and a thread would buy nothing. A process per index turns a refresh's
-    thirty-odd seconds of fitting into roughly its longest single fit (the
-    knowledge index). Every fit is the same function on the same inputs, so
-    the values are identical to the sequential loop's, bit for bit.
+    The indexes are independent -- each reads only the scores, never another
+    index's column -- and CPU bound. The values themselves are quick; the time
+    goes into the RANGE_ROUNDS refits behind the rank ranges, a few seconds an
+    index. Every one is the same function on the same inputs, so the results are
+    identical to the sequential loop's, bit for bit.
 
     AI_BENCH_INDEX_JOBS=1 (or a machine with one CPU) runs them in turn, and so
     does any failure to start the pool -- a sandbox without process support
@@ -2331,7 +2229,7 @@ def compute_all(
     """
     indexes = list(INDEXES)
     jobs = _index_jobs(len(indexes))
-    results: dict[str, tuple[dict[str, int | None], float]] = {}
+    results: dict[str, tuple[IndexResult, float]] = {}
     if jobs > 1:
         try:
             import multiprocessing
@@ -2366,7 +2264,14 @@ def compute_all(
         results = {index.key: _timed_index(models, doc, index, factors) for index in indexes}
     for index in reversed(indexes):
         print(f"  {index.key}: {results[index.key][1]:.1f}s", file=sys.stderr)
-    return {key: values for key, (values, _) in results.items()}
+    return {key: result for key, (result, _) in results.items()}
+
+
+def with_notes(
+    coverage: dict[str, dict[str, Any]], notes: dict[str, dict[str, Any]]
+) -> dict[str, dict[str, Any]]:
+    """index_coverage()'s records with index_notes()' keys added to them."""
+    return {name: {**record, **notes.get(name, {})} for name, record in coverage.items()}
 
 
 def refresh(doc: dict[str, Any]) -> list[tuple[str, str, int | None, int | None]]:
@@ -2395,8 +2300,9 @@ def refresh(doc: dict[str, Any]) -> list[tuple[str, str, int | None, int | None]
     # ends up leading each model's maps, so the keys sit in INDEXES order.
     computed = compute_all(models, doc, factors)
     for index in reversed(INDEXES):
-        values = computed[index.key]
-        per_index[index.key] = (values, index_coverage(models, index, factors))
+        values, notes = computed[index.key]
+        coverage = with_notes(index_coverage(models, index, factors), notes)
+        per_index[index.key] = (values, coverage)
         changes.extend(
             (index.key, name, old, new)
             for name, old, new in apply_index(doc, index, values)
@@ -2562,7 +2468,8 @@ def print_conversions(factors: dict[str, RevisionFactor]) -> None:
 
 def describe(coverage: dict[str, Any] | None) -> str:
     """One model's index_coverage record as the CLI prints it beside a value:
-    "3/5 measured (62%)", plus how many of those are converted or second-hand."""
+    "3/5 measured (62%)", how many of those are converted or second-hand, the
+    rank range, and the outside rank where it argues with the value ("check")."""
     if not isinstance(coverage, dict):
         return "coverage not recorded"
     text = (
@@ -2574,6 +2481,11 @@ def describe(coverage: dict[str, Any] | None) -> str:
         notes.append(f"{len(coverage['converted'])} converted")
     if coverage.get("second_hand"):
         notes.append(f"{len(coverage['second_hand'])} second-hand")
+    if coverage.get("rank_range"):
+        best, worst = coverage["rank_range"]
+        notes.append(f"range {best}-{worst}")
+    if coverage.get("check"):
+        notes.append(f"check: outside evidence says about {coverage['outside']['rank']}")
     return f"{text}, {', '.join(notes)}" if notes else text
 
 
@@ -2613,9 +2525,9 @@ def main() -> int:
     parser.add_argument(
         "--calibrate",
         action="store_true",
-        help="Re-measure each index's transfer_ratio by leave-one-benchmark-out "
-        "and print it; with --write, store it in index-calibration.json. Takes "
-        "a few minutes: it refits every index once per contributing benchmark.",
+        help="Re-measure each index's lead_slope -- how often a lead on half of "
+        "its benchmarks holds on the other half -- and print it; with --write, "
+        "store it in index-calibration.json.",
     )
     args = parser.parse_args()
 
@@ -2648,27 +2560,28 @@ def main() -> int:
 
     if args.calibrate:
         print(
-            "Leave-one-benchmark-out calibration"
+            "Split-half calibration"
             + (f", written to {CALIBRATION_JSON.name}" if args.write else " (dry-run)")
             + ".\n"
         )
         results: dict[str, tuple[float, int]] = {}
-        for index, measured in zip(INDEXES, calibrate_all(models, doc)):
+        for index in INDEXES:
+            measured = calibrate(models, doc, index)
             if measured is None:
-                print(f"  {index.key:16} too few benchmarks to hold one out")
+                print(f"  {index.key:16} too few benchmarks to split")
                 continue
-            ratio, sample = measured
+            slope, sample = measured
             results[index.key] = measured
             print(
-                f"  {index.key:16} transfer_ratio={ratio:.3f} "
-                f"(was {index.transfer_ratio:.3f}, n={sample})"
+                f"  {index.key:16} lead_slope={slope:.1f} "
+                f"(was {index.lead_slope:.1f}, {sample} pairs per split)"
             )
         if not args.write:
-            print("\ndry-run only, pass --write to store the ratios")
+            print("\ndry-run only, pass --write to store the slopes")
         elif write_calibration(results):
             print(
                 f"\nWrote {CALIBRATION_JSON}; run ./derive_indexes.py -w to "
-                "refit llm.json with the new ratios"
+                "refit llm.json with the new slopes"
             )
         else:
             print(f"\n{CALIBRATION_JSON.name} is up to date")
@@ -2682,8 +2595,8 @@ def main() -> int:
     per_index: dict[str, tuple[dict[str, int | None], dict[str, dict[str, Any]]]] = {}
     computed = compute_all(models, doc, factors)
     for index in reversed(INDEXES):
-        values = computed[index.key]
-        coverage = index_coverage(models, index, factors)
+        values, notes = computed[index.key]
+        coverage = with_notes(index_coverage(models, index, factors), notes)
         per_index[index.key] = (values, coverage)
 
         ranked = sum(1 for value in values.values() if value is not None)

@@ -1,4 +1,5 @@
 # Third-party imports across the tree; everything else is stdlib.
+numpy           # derive_indexes.py, and so update.py, edit.py and prune.py
 requests        # every fetch_*.py and artificialanalysis.py
 tabulate        # artificialanalysis.py table output
 PyYAML          # artificialanalysis.py
