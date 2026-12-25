@@ -151,14 +151,17 @@ class TestConvertedPopulation(Registry):
             model("on-current", b_1_1=90.0),
             model("on-archive", b_1_0=25.0),
         ]
-        record = di.comparisons(models, DOC, self.INDEX)
-        self.assertGreater(record.pairs[("on-archive", "on-current")], 0.0)
-        self.assertEqual(record.wins[("on-archive", "on-current")], 0.0)
+        fit = di.rate_index(models, DOC, self.INDEX)
+        matches = di.play_matches(fit.table, fit.units)
+        archive, current = map(fit.table.names.index, ("on-archive", "on-current"))
+        self.assertGreater(matches.weight[archive, current], 0.0)
+        self.assertLess(matches.lead[archive, current], 0.0)
 
     def test_without_enough_overlap_the_archive_model_sits_out(self) -> None:
         models = OVERLAP[:2] + [model("on-archive", b_1_0=25.0)]
-        record = di.comparisons(models, DOC, self.INDEX)
-        self.assertNotIn(("on-archive", "both-1"), record.pairs)
+        fit = di.rate_index(models, DOC, self.INDEX)
+        self.assertNotIn("on-archive", fit.table.names)
+        self.assertIsNone(di.compute_index(models, DOC, self.INDEX)["on-archive"])
 
     def test_a_weak_archive_score_ranks_last_rather_than_at_the_median(self) -> None:
         """The point of the whole mechanism: near-zero is evidence, not a gap."""

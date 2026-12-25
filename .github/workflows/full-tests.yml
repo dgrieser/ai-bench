@@ -17,8 +17,8 @@ name: full tests
 
 on:
   schedule:
-    # 04:29 UTC: after the nightly calibration (03:41), whose llm.json several
-    # suites check, and clear of the three-hourly refreshes (17 past).
+    # 04:29 UTC: clear of the three-hourly refreshes (17 past), whose llm.json
+    # several suites check.
     - cron: "29 4 * * *"
   workflow_dispatch:
 

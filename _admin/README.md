@@ -893,7 +893,7 @@ it does for the queue.
 
 The refresh runs only the suites that guard what it writes; the rest used to
 run only when someone ran them. `full-tests.yml` runs every `test_*.py` once a
-day (04:29 UTC, after the calibration) via `./run_tests.py`, and commits
+day (04:29 UTC) via `./run_tests.py`, and commits
 `_tests/report.json` -- only when what it says changes, so a quiet day adds no
 commit. The tab reads that file like the others, and the workflow's last runs
 from GitHub's public API (no token), since the report's date is when the

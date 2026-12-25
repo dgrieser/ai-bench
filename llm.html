@@ -1745,15 +1745,10 @@
     /* The unit letters in the spec columns are set smaller than the digits;
        left on the cell's line height, the smaller face's leading lands lower
        and opens the line by a fraction of a pixel, enough to put those rows
-       out of step with the rest. The raised count on a thinly covered index
-       score does the same from above, unless it takes no line height at all. */
+       out of step with the rest. */
     .table-shell tbody .p-letter,
     .table-shell tbody .p-unit {
       line-height: 1;
-    }
-
-    .table-shell tbody .index-thin-mark {
-      line-height: 0;
     }
 
     .col-model {
@@ -3611,16 +3606,35 @@
       font-weight: 600;
     }
 
-    /* A derived index value that rests on one benchmark: the superscript says
-       how many it was measured on, the slip names which. */
-    .index-thin-mark {
-      /* Hung into the cell padding, so the digits stay on the column's
-         right edge with every other value. */
+    /* What an index value wears when there is something to know about it: "1"
+       for a value resting on one benchmark, "∗" for one that outside evidence
+       argues with. The slip spells it out. */
+    .index-mark {
+      /* No width of its own, so the digits stay on the column's right edge with
+         every other value and the mark hangs into the cell padding. */
+      display: inline-block;
+      width: 0;
+      /* Raised, it would open the line from above and make its row taller than
+         the ones around it, unless it takes no line height at all. */
+      line-height: 0;
       margin-left: 1px;
-      margin-right: -0.6em;
+      margin-right: -1px;
       color: var(--muted);
       font-size: 0.62em;
       font-weight: 600;
+    }
+
+    /* Beside a "1", the "∗" stands after it rather than on top of it. */
+    .index-mark + .index-mark {
+      margin-left: calc(0.6em + 1px);
+      margin-right: calc(-0.6em - 1px);
+    }
+
+    /* Plain ink, only heavier: every hue on this page already means something
+       else, and the glyph is the cue. */
+    .index-check-mark {
+      color: var(--text);
+      font-weight: 800;
     }
 
     /* The ring in front of an index value: the share of the index's scores
@@ -9433,11 +9447,11 @@
           // Inside the top score's mark, not after it: the mark is a block,
           // and a superscript left behind it opened a line of its own under
           // it, so a top score resting on one benchmark made its row taller.
-          const thin = hasValue ? indexThinMark(model, key) : "";
+          const marks = hasValue ? indexMarks(model, key) : "";
           const ring = hasValue ? indexCompletenessRing(model, key) : "";
           const content = isTop
-            ? `<span class="top-score-mark">${ring}${formatScore(value, key)}${thin}</span>`
-            : `${ring}${formatScore(value, key)}${thin}`;
+            ? `<span class="top-score-mark">${ring}${formatScore(value, key)}${marks}</span>`
+            : `${ring}${formatScore(value, key)}${marks}`;
           return `<td class="${className}"${style}${tipAttr}>${content}</td>`;
         }).join("");
 
@@ -10797,7 +10811,7 @@
             return `
               <tr data-bench-key="${escapeAttr(key)}"${scored ? "" : ' class="bench-missing"'}>
                 <td><span class="bench-name-cell"${tipAttrs(benchmarkTipFields(key))}>${renderBenchmarkIcon(key)}<span class="bench-name-text">${escapeHtml(bench.name || getBenchmarkLabel(key))}</span></span>${flags}</td>
-                <td class="num">${formatScore(value, key)}</td>
+                <td class="num">${formatScore(value, key)}${scored ? indexMarks(model, key) : ""}</td>
                 <td class="num bench-pct">${Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : '<span class="num na">&mdash;&nbsp;</span>'}</td>
                 <td class="num${fresh ? " fresh-score" : ""}">${updated ? escapeHtml(updated) : '<span class="num na">&mdash;&nbsp;</span>'}</td>
                 <td class="bench-source">${source
@@ -11395,7 +11409,7 @@
           ranked: scored && Number.isFinite(pct)
         }));
         const score = scored
-          ? `<span class="compare-score">${formatScore(value, key)}${indexThinMark(model, key)}</span>`
+          ? `<span class="compare-score">${formatScore(value, key)}${indexMarks(model, key)}</span>`
           : `<span class="na">&mdash;</span>`;
         const rank = Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : "&mdash;";
         return `<td class="${classes}"${tip}>${score}<span class="compare-pct">${rank}</span></td>`;
@@ -12186,8 +12200,10 @@
       // derive_indexes.py writes beside it — how many of the index's
       // benchmarks the model was measured on, the share of the weight those
       // cover, and which inputs are converted archive scores or second-hand
-      // numbers. null for a column that is not derived, or a model it does not
-      // rank.
+      // numbers. Beside those sit its notes: the rank, the range that rank
+      // moves in when the benchmark weights are varied, and what the model's
+      // results outside the index say. null for a column that is not derived,
+      // or a model it does not rank.
       function indexCoverage(model, key) {
         if (!isDerivedBenchmark(key)) return null;
         const record = model?.index_coverage?.[key];
@@ -12216,17 +12232,49 @@
         if (record.second_hand?.length) {
           lines.push(`Second-hand, compared at reduced weight: ${names(record.second_hand)}`);
         }
+        lines.push(...indexRankLines(record));
         return lines;
       }
 
-      // The superscript an index value wears when it rests on one benchmark:
-      // it is that benchmark's ranking and nothing more, so the cell says so
-      // and the slip names which.
-      function indexThinMark(model, key) {
+      // What to know about an index value's rank. Ranks count every model the
+      // index ranks, the closed ones included, whatever the table is showing.
+      function indexRankLines(record) {
+        if (!Number.isFinite(record.rank)) return [];
+        const lines = [];
+        const range = record.rank_range;
+        if (Array.isArray(range)) {
+          lines.push(range[0] === range[1]
+            ? `Rank ${record.rank} among all models, and it stays there when the benchmark weights are varied`
+            : `Rank ${record.rank} among all models, between ${range[0]} and ${range[1]} when the benchmark weights are varied`);
+        } else {
+          lines.push(`Rank ${record.rank} among all models`);
+        }
+        const outside = record.outside;
+        if (outside && Number.isFinite(outside.rank)) {
+          const from = (outside.from || []).map((k) => getBenchmarkLabel(k)).join(", ");
+          lines.push(`Outside evidence: about rank ${outside.rank}, going by ${from}`);
+          if (record.check) {
+            lines.push("Marked ∗ because it rests on few benchmarks and the outside evidence is clearly lower. The value is not changed.");
+          }
+        }
+        return lines;
+      }
+
+      // The superscripts an index value wears. "1": it rests on one benchmark,
+      // so it is that benchmark's ranking and nothing more. "∗": it rests on
+      // few, and the model's results outside the index point clearly lower
+      // (derive_indexes.py's "check"). The slip spells both out; neither
+      // changes the number.
+      function indexMarks(model, key) {
         const record = indexCoverage(model, key);
-        return record && record.measured.length === 1
-          ? `<sup class="index-thin-mark" aria-label="measured on one benchmark">1</sup>`
+        if (!record) return "";
+        const single = record.measured.length === 1
+          ? `<sup class="index-mark" aria-label="measured on one benchmark">1</sup>`
           : "";
+        const check = record.check
+          ? `<sup class="index-mark index-check-mark" aria-label="outside evidence points lower">∗</sup>`
+          : "";
+        return single + check;
       }
 
       // How many benchmarks each sub-index aggregates (its record's "of"),

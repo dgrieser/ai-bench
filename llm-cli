@@ -7,7 +7,7 @@ benchmark, sorted the same way as the page's default sort (the "defaultSort"
 key from llm.json, today the stored "coding_index" column).
 
 The derived index columns are not computed here: derive_indexes.py fits them
-from head-to-head comparisons and writes them into llm.json, and this script
+from head-to-head comparisons (Elo with lead size) and writes them into llm.json, and this script
 sorts on the stored number like any other benchmark.
 
 A benchmark marked "lower_is_better" in llm.json sorts smallest-value-first,

@@ -153,8 +153,8 @@ fold into one, and a pair that cancels leaves nothing. `_rankings.py` holds
 the rules and `test_rankings.py` pins them. `_rankings.sync()` runs every
 time the indexes are recomputed -- inside `derive_indexes.refresh()`, which
 `update.py` (every fetcher refresh), `edit.py`, `prune.py` and the admin
-answers all go through, and on `./derive_indexes.py -w`, which the nightly
-calibration runs -- and `rename.py` carries a rename through the record so it
+answers all go through, and on a `./derive_indexes.py -w` by hand -- and
+`rename.py` carries a rename through the record so it
 does not read as a model leaving and another entering. Changes are kept for
 60 days (`KEEP_DAYS`). `./backfill_rankings.py -w [--days N]` rebuilds the
 record by replaying every first-parent revision of `llm.json` from the last N
@@ -587,13 +587,6 @@ current address.
 # (dry-run; -w to persist)
 ./derive_indexes.py llm.json
 ./derive_indexes.py llm.json -w
-
-# Re-measure how far one benchmark speaks for the rest of its index, by
-# leave-one-benchmark-out. Prints a transfer_ratio per index; --write stores
-# them in index-calibration.json (then refit with -w). Takes a few minutes. The
-# nightly "calibrate indexes" workflow runs both.
-./derive_indexes.py --calibrate
-./derive_indexes.py --calibrate --write && ./derive_indexes.py -w
 
 # Run every test_*.py, each file in its own process, and list what failed
 # (traceback, captured output, the test's docstring). The daily "full tests"
@@ -2219,7 +2212,13 @@ index = round(0.30 × coding + 0.30 × tooling + 0.25 × trust + 0.15 × knowled
   weighted mean of them is an expected win rate too, averaged over the four
   constructs in the stated proportion, and it stays on the 0–100,000 scale. A
   model at 55,000 wins 55% of the head-to-heads, weighted that way.
-- **Why not one big fit.** Refitting Bradley–Terry over the union of the member
+- **What a weight buys depends on the column's spread.** Trust is the flattest
+  of the four, because its benchmarks often disagree and a model's leads there
+  partly cancel, so its 0.25 decides less of the order than 0.25 sounds like.
+  Measured as weight × standard deviation on 2026-12-25: Coding 35%, Tooling 31%,
+  Trust 20%, Knowledge 14%. Before the switch to Elo with lead size Trust was at
+  16%.
+- **Why not one big fit.** Fitting one rating over the union of the member
   benchmarks would hand the vote to whichever group has the most benchmarks
   (Coding has 16, Trust 4). Averaging the finished indexes gives each group
   exactly its share.
@@ -2265,21 +2264,61 @@ it from the coding benchmarks already in the file and writes it to each model's
 [Vision](#vision-index) indexes are its siblings — same script, same math,
 different contributing benchmarks.
 
+The method is **Elo with lead size** (since 2026-12-25). It works like a chess
+rating, with two changes: a match between two models is played on the benchmarks
+both were run on, and the size of the lead decides how much of a win it is.
+
 How a value is produced:
 
-1. **Compare, don't average raw numbers.** For every contributing benchmark, each
-   pair of models that *both* carry a score on it is compared head to head. Values
-   within **one step of the column's rounding grid** (`tie_tolerance`: 0.1 for a
-   one-decimal column, the declared `round_to` where there is one) split the
-   comparison, because two scores one step apart may be anywhere from equal to two
-   steps apart and which side of a rounding boundary each landed on is all that
-   separates them; a `lower_is_better` benchmark is read the other way round. That
-   comparison is the only use a raw score is put to, and it is what makes the
-   columns commensurable: "beat it on SciCode" needs no common unit, whereas a
-   percentile quietly asserts one. The price is that the *size* of a win is not
-   used — a 0.3-point edge on a saturated board counts the same as 30 points on an
-   open one — and that is paid in the weights, which is where a saturated board is
-   priced down, rather than by reintroducing a unit.
+1. **Compare two models on what they share, and on nothing else.** Every pair of
+   models with a benchmark in common plays one match, on all the benchmarks both
+   carry. Each model's score in it is the weighted mean of its results there,
+   with the weights from `INDEXES` (1.0 for Real-SWE, the highest, down to 0.10
+   for SWE-bench Verified, the lowest), and the difference is the **lead**.
+
+   | | Real-SWE (1.0) | SciCode (0.35) | FrontierSWE (0.9) |
+   | --- | --- | --- | --- |
+   | Model A | ✓ | ✓ | ✓ |
+   | Model B | ✓ | ✓ | – |
+
+   A and B are compared on Real-SWE and SciCode, where Real-SWE counts about three
+   times as much. FrontierSWE says nothing about this pair, and still counts in
+   every match A plays against a model that ran it.
+
+   **Nothing is imputed.** A missing score is not filled in, and a benchmark a
+   model never ran cannot move it in either direction. The one exception is a
+   benchmark that re-ran itself: a model measured on the retired board alone may
+   have that score carried onto the current board's scale, and only once enough
+   models sit on both boards to fit the conversion — see
+   [benchmarks that publish more than one revision](#benchmarks-that-publish-more-than-one-revision).
+   That is a measurement moved between scales rather than a value made up, and the
+   page names every value it is used for.
+2. **Put the benchmarks in one unit first.** Five points on one benchmark are not
+   five points on another, so raw scores cannot be averaged (`common_units()`):
+
+   - A percentage goes through a logit. 90 → 95 halves the failures, 50 → 55 does
+     not, and the logit counts it that way. Other scales (Elo points, dollars) are
+     taken as they are, and a `lower_is_better` column is turned round.
+   - Each benchmark is then divided by how far apart it puts the *same* models
+     compared with the other benchmarks, measured on the models two benchmarks
+     share (at least `MIN_UNIT_OVERLAP`, 6). Dividing by its own spread instead
+     would inflate a board only frontier models sit: they are close together, so
+     every gap between them would look like a landslide.
+3. **Let the lead decide how much of a win it is.** No lead is a draw, a small one
+   a little more than half a win, a large one nearly a whole one:
+   `1 / (1 + exp(−3 × lead))` (`LEAD_SLOPE`). Counting every lead as a full win is what
+   plain Elo does, and it turned a 0.04 lead between two nearly tied models into an
+   88% win chance; with the lead size it is 58%. Why 3, and the same 3 for every
+   index: [below](#how-far-one-benchmark-speaks-for-the-others).
+4. **Fit one rating per model to all the matches at once** (`elo()`). The fit is
+   the set of ratings that best explains the matches actually played (the
+   [Bradley–Terry](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model)
+   likelihood, which Elo is a running estimate of). A match counts by the share of
+   the index's weight the two models share, so a pair compared on eight benchmarks
+   outweighs one compared on a single one. Models that share nothing are placed
+   through the opponents they have in common, which is what turns many separate
+   comparisons into one ranking. On the current file that is rarely needed: 99% of
+   the ranked Coding pairs share a benchmark directly, and all pairs in the top 40.
 
    **A comparison is only as good as the two numbers in it.** A column is not one
    instrument: `mmlu_pro` holds Artificial Analysis' own run beside Vals' re-run
@@ -2287,75 +2326,32 @@ How a value is produced:
    as models. A score whose source ranks at or below the curated rung in
    [`_precedence.py`](#source-precedence) — evals.report and benchlm.ai
    compilations, llm-stats, Hugging Face model cards and hand entries — is
-   *second-hand*, and every comparison it takes part in counts
-   `SECOND_HAND_WEIGHT` (0.5) of one between two first-hand scores (the benchmark's
-   own board, Artificial Analysis, or a third party's re-run such as Vals). It
-   still counts: dropping it would unrank most of the open field on the benchmarks
-   only labs report, and a lab's claim is evidence, just weaker evidence than a run
-   someone else can reproduce. The share a model was *measured* on is unchanged —
-   the evidence bar and the coverage shrinkage below read the same share as before
-   — so what the discount changes is how much the fit leans on those comparisons,
-   and a model measured mostly second-hand is pulled harder toward the middle by
-   the prior.
-2. **Weight by reliability.** A benchmark's weight from `INDEXES` (1.0 for Real-SWE,
-   the highest, down to 0.10 for SWE-bench Verified, the lowest) is what its
-   comparisons *add up to*, not what each one is worth: the weight is divided by the
-   group total and again by the opponents available, so a model collects exactly that
-   benchmark's share of the index from it however wide the board. Weighting each pair
-   by the raw weight instead hands the vote to field size — measured on this group,
-   Real-SWE at 1.0 supplied **1.4%** of the likelihood and SciCode at 0.35 supplied
-   **17.9%**, because 5 models offer 4 comparisons each and 147 offer 146. Dividing
-   by the total is also what keeps the weights relative: scale them all and the
-   ranking does not move.
-3. **Fit one ability per model.** A weighted [Bradley-Terry](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model)
-   model says the odds of A beating B are `exp(ability_A − ability_B)`, and the fit
-   is the set of abilities that best explains the comparisons actually observed,
-   penalised by a small symmetric prior (`BT_PRIOR`) that keeps a model which won or
-   lost *everything* finite and pulls a barely-compared model toward the middle.
-   That objective is strictly concave, so it has one maximum, and it is reached by
-   alternating two steps that each only ever climb: the standard MM iteration for
-   the shape, and a closed-form solve for the overall level, which the comparisons
-   say nothing about and the prior decides alone. The level is the one making a
-   zero-ability model win exactly half its comparisons against the field, so **zero
-   is the middle of the column's own scale** — which is what lets step 5 shrink
-   toward zero and mean "toward the middle of the field".
+   *second-hand*, and a benchmark where either score is second-hand adds only
+   `SECOND_HAND_WEIGHT` (0.5) of its weight to the match. It still counts: dropping
+   it would unrank most of the open field on the benchmarks only labs report, and
+   a lab's claim is evidence, just weaker evidence than a run someone else can
+   reproduce. The lead itself and the share a model was *measured* on are
+   unchanged.
 
-   Renormalising the abilities after each MM step instead — the obvious way to pin
-   a scale that Bradley-Terry leaves free — is subtly wrong once there is a prior,
-   because the prior's opponent is pinned and sliding the field past it changes the
-   penalty. The iteration then settles somewhere no model's gradient is zero: on
-   this file it left the coding group with gradients of 4.5e-4 instead of 1e-10, and
-   moved models across each other. `test_index_math.py` checks the gradient directly
-   rather than trusting that the loop stopped moving.
-4. **Never impute.** A missing score produces no comparison at all. Nothing is
-   filled in, no stand-in value is invented, and a benchmark a model never ran
-   cannot move it in either direction. Models measured on disjoint benchmarks are
-   still placed on one scale, through the opponents they share — the same anchoring
-   that puts two candidates who sat different exam papers on one grade curve. The
-   one exception is a benchmark that re-ran itself: a model measured on the retired
-   board alone may have that score carried onto the current board's scale, and
-   only once enough models sit on both boards to fit the conversion — see
-   [benchmarks that publish more than one revision](#benchmarks-that-publish-more-than-one-revision).
-   That is a measurement moved between scales rather than a value made up, and the
-   page names every value it is used for.
-5. **Believe a thin measurement less.** A benchmark is one draw from the construct
-   the index is named after, and its weight says how much that draw can be
-   trusted — so a weight is a precision, and the shares a model was measured on
-   add up. Its fitted ability is shrunk toward the middle of the field by
-   [Kelley's formula](https://en.wikipedia.org/wiki/Regression_toward_the_mean),
-   `Σshare / (Σshare + transfer_ratio)`: the share of the index measured is what
-   buys reliability, so one heavy benchmark can be worth more than three light
-   ones. It is the same quantity the fit weighs comparisons by and the same one
-   `MIN_SCORED_FRACTION` is a bar on. How hard it bites is measured, not chosen:
-   see [below](#how-far-one-benchmark-speaks-for-the-others).
+   The objective is strictly concave, so there is one answer, reached by Newton
+   steps with a cap on their length. A tiny symmetric prior (`ELO_PRIOR`) fixes the
+   overall level, which the matches say nothing about. `test_index_math.py` checks
+   that every gradient is zero rather than trusting that the loop stopped moving.
+5. **Do not mark a model down for having few benchmarks; say so instead.** The
+   rating is reported as it comes out. The value's slip shows how far the rank can
+   be trusted, and a value that looks flattered is marked `∗`: see
+   [the notes beside a value](#the-notes-beside-a-value). Why there is no pull
+   toward the middle any more:
+   [below](#why-few-benchmarks-no-longer-pull-a-model-toward-the-middle).
 6. **Refuse to guess.** A benchmark with fewer than two scored models supports no
    comparison and is dropped from the total weight. A model measured on less than
    `MIN_SCORED_FRACTION` (18%, see [below](#why-the-evidence-bar-is-18)) of that
-   weight is left unranked (`null`) rather than reported at all.
+   weight is left unranked (`null`) rather than reported at all. It still plays its
+   matches, because it is a perfectly good opponent.
 
-The value reported is **the share of head-to-head comparisons the model would be
-expected to win against the ranked field**, drawn one opponent at a time — which is
-what the fitted ability predicts, expressed as something with a scale of its own.
+The value reported is **the share of matches the model would be expected to win
+against the ranked field**, drawn one opponent at a time — which is what the fitted
+rating predicts, expressed as something with a scale of its own.
 0.5 is "as good as the middle of the field", 0.9 is "wins nine in ten", and it is
 the same quantity in every index, so Coding and Tooling can be read side by side.
 
@@ -2365,7 +2361,7 @@ number approaching 100 would read as a saturated score when it is really a win r
 against this particular field; and the wide scale is what keeps the ranking strict —
 neighbouring models can sit millionths of a win rate apart, which a 0–100 value
 would round into a tie. Models do still share an integer, either because the fit
-gave them the same ability to machine precision or because they are closer than
+gave them the same rating to machine precision or because they are closer than
 `SCALE` can separate — one part in a hundred thousand of a win rate is noise, and
 reporting an order there would invent precision rather than measure it. The column carries
 `"decimals": 0` in `llm.json`, which is how `llm.html` and `llm-cli` know to print it
@@ -2470,20 +2466,72 @@ Two consequences worth knowing (they hold for every derived index):
   (`propose.py`, via `editable_benchmarks()`) all exclude them, so a fetched source
   score cannot be routed into a column the next derivation would overwrite.
 
-**What a value rests on is shown beside it.** `derive_indexes.py` writes an
-`index_coverage` record into every model it ranks — per index, how many of the
-contributing benchmarks the model was measured on (`measured`, out of `of`), the
-share of the weight those cover (`share`, the quantity the 18% bar is on), and
-which inputs are converted archive scores (`converted`) or second-hand numbers
-(`second_hand`). `llm.html` prints it in the value's slip and on the model page
-("3 of 5 benchmarks"), and a value resting on a **single** benchmark wears a
-superscript ¹ in the table: a Vision value measured on MMMU Pro alone is MMMU Pro's
-ranking and nothing more, and it now says so where it is read. The CLI prints the
-same record beside its top-N tables.
+### The notes beside a value
 
-The percentile-and-median-fill composite this column replaced (the `sortGroups`
+`derive_indexes.py` writes an `index_coverage` record into every model it ranks,
+per index. `llm.html` prints it in the value's slip, on the model page and in the
+comparison view, and the CLI prints it beside its top-N tables. **None of it
+changes the value.**
+
+| Field | What it says |
+| --- | --- |
+| `measured`, `of`, `share` | which of the contributing benchmarks the model was measured on, out of how many, and the share of the weight they cover (the quantity the 18% bar is on) |
+| `converted`, `second_hand` | which of those are converted archive scores or second-hand numbers |
+| `rank` | the place among every model the index ranks, the closed ones included |
+| `rank_range` | where that rank moves when the benchmark weights are varied |
+| `outside` | `rank`: where the model's results on benchmarks *outside* the index point to; `from`: which ones were read |
+| `check` | present when the value deserves a second look; the page marks it `∗` |
+
+Two marks can follow a value in the table:
+
+- **¹** — it rests on a **single** benchmark. A Vision value measured on MMMU Pro
+  alone is MMMU Pro's ranking and nothing more.
+- **∗** — it rests on less than half of the index's weight, and outside evidence
+  puts the model clearly lower.
+
+**The rank range** (`rank_ranges()`). The weights are a judgement, so a rank that
+only holds at exactly those weights is worth less than one that holds across them.
+Every weight is multiplied by a random factor, the ranking is rebuilt, and that is
+repeated 200 times; the range covers the middle 80% of the ranks a model got. The
+random factors are fixed per benchmark, so the same file always gives the same
+ranges. A model on one benchmark has no range, because no weighting can move it and
+a narrow range would read as certainty.
+
+**Outside evidence** (`outside_columns()`, `outside_rank()`). A few benchmarks can
+happen to flatter a model, and nothing inside the index can show that they do. So
+the model's other results are asked: the up to eight benchmarks that rank the
+index's models most like the index does (Spearman 0.85 or more over at least 30
+ranked models) but are not part of it. Another revision or split of a member does
+not qualify, nor does a composite, which may contain one. Each says where the model
+stands among the models it scored, that place is read off the same models' index
+ratings, and the readings are averaged. The mark appears when the result is at least
+5 places, or 5% of the field if that is more, below the model's rank. Security has
+no benchmark that qualifies, so it carries no outside evidence and no `∗`.
+
+**How good are they?** Tested on 2026-12-25 by cutting well-measured models down to
+the few benchmarks a thinly measured one typically has, and comparing with their
+real rank:
+
+| Index | Real rank inside the range | `∗` on models placed clearly too high | `∗` on the others |
+| --- | --- | --- | --- |
+| Coding | 84% | 4 of 14 | 12% |
+| Tooling | 79% | 27 of 47 | 16% |
+| Knowledge | 69% | 28 of 56 | 19% |
+| Vision | 80% | 5 of 8 | 30% |
+| Trust | 59% | 105 of 158 | 22% |
+| Security | 50% | – | – |
+
+When the few benchmarks are deliberately the ones a model does best on, the `∗`
+catches 14 of 19 on Coding and 32 of 48 on Tooling, and the range is no help at all:
+it holds the real rank only 20–60% of the time, because varying the weights of
+flattering benchmarks leaves them flattering. So read a `∗` as "look at what this
+rests on", not as "this is wrong". Clearly too-high placements are rare (about one
+in twenty on Coding), so most marked values are fine: a model can simply be better
+at this than at everything else.
+
+The percentile-and-median-fill composite this column first used (the `sortGroups`
 machinery in `llm.html` and `llm-cli`) is gone: it had no group configured, so it
-could not run, and it implemented exactly the imputation step 4 rules out.
+could not run, and it implemented exactly the imputation step 1 rules out.
 
 ### The October 2026 re-weighting
 
@@ -3361,17 +3409,11 @@ at 0.10, 92%. 18% keeps the ranked field majority-measured; 12% does not.
 old method the imputation cap did half that work: a model measured on 12% of the
 weight could not score above 56,000 however well it did, because the missing 88% was
 filled at the median and never above it. There is no such cap any more — nothing is
-imputed, so there is nothing to cap. What replaces it is the coverage shrinkage, and
-at the coding group's calibrated `transfer_ratio` that is deliberately mild: a model
-on 12% of the weight keeps 88% of its distance from the middle and could in principle
-reach **96,654** by topping everything it ran, against 97,301 at 18% and 97,643 at 25%
-(those three ceilings measured against the field as it stood at ratio 0.015, before
-[Terminal-Bench 4.0 joined](#coding-index); the gap between them is the point, and it
-does not move).
-Those three numbers being nearly equal is the point — the shrinkage is not a
-gatekeeper, because [the data says coding benchmarks transfer](#how-far-one-benchmark-speaks-for-the-others).
-Whether a thinly measured model is ranked at all is therefore decided here and nowhere
-else, which is an argument for holding 18% rather than lowering it.
+imputed, so there is nothing to cap, and since 2026-12-25 a thin measurement is not
+[pulled toward the middle](#why-few-benchmarks-no-longer-pull-a-model-toward-the-middle)
+either. Whether a thinly measured model is ranked at all is therefore decided here
+and nowhere else, which is an argument for holding 18% rather than lowering it. What
+a reader gets above the bar is [the notes beside the value](#the-notes-beside-a-value).
 
 The setting is global to all six indexes today. They do not want the same thing —
 Tooling gains 4 models between 0.20 and 0.15 where Coding gains 22, Knowledge is
@@ -3412,164 +3454,108 @@ is the honest one.
 
 ### How far one benchmark speaks for the others
 
-Step 5 shrinks a thinly covered model toward the middle of the field by
-`Σw / (Σw + transfer_ratio)`. That constant is the only tuning parameter in the
-whole method, so it is measured rather than chosen, per index, by
-`./derive_indexes.py --calibrate`.
+A lead on some of an index's benchmarks is a claim about the rest of them, and how
+good a claim it is differs between indexes. Step 3 [above](#coding-index) has to
+turn a lead into a share of a win, and it does so with one constant for all six:
+`LEAD_SLOPE = 3`. One unit being about how far a typical benchmark spreads the field
+(one standard deviation), a lead of half a unit counts as 82% of a win and a lead of
+a whole unit as 95%.
 
-**The measurement is leave-one-benchmark-out.** Fit the abilities with one
-benchmark removed, then ask what that benchmark *alone* would have said about each
-model. The gap between the two is what the rest of the index could not have
-predicted — which is exactly the exposure a model with gaps carries. Pooling those
-gaps, scaled by the held-out benchmark's share, gives the variance Kelley's formula
-needs once it is divided by the variance between models. Only models already
-measured on at least 30% of the *remaining* weight are asked, since the question is
-whether a benchmark agrees with a trustworthy estimate, not whether two thin
-estimates agree.
+**Where 3 comes from.** On 2026-12-25 the best value was measured per index: split
+the index's benchmarks in two at random, read each lead between two ranked models
+from one half, and see whether the same model is ahead on the other. Over 200 splits
+that says how often leads of every size hold. The four capability indexes came out
+on both sides of 3. Then the ranking was built once with each index's own value and
+once with 3, and asked to predict [hidden
+scores](#why-few-benchmarks-no-longer-pull-a-model-toward-the-middle):
 
-Two things have to be true of "alone" for any of this to mean anything, and both
-are easy to get wrong:
+| Index | Best value | Correct with it | Correct with 3 | Mean rank change |
+| --- | --- | --- | --- | --- |
+| Coding | 3.9 | 86.4% | 86.4% | 0.2 places |
+| Tooling | 3.6 | 89.2% | 89.1% | 0.4 |
+| Knowledge | 2.7 | 89.2% | 89.2% | 0.1 |
+| Vision | 3.0 | 86.3% | 86.3% | 0 |
+| Security | 1.8 | 67.0% | 66.5% | 0.4 |
+| Trust | 0.8 | 74.3% | 74.4% | 1.3 |
 
-- **Held out, not measured in place.** The fit has already minimised the in-place
-  residual: on the coding group that reads 0.311 against a true 1.322, a fourfold
-  understatement that would have shrunk nobody.
-- **The held-out benchmark's comparisons and no others.** A `Comparisons` record
-  pools every benchmark a pair share, so handing the whole index to
-  `apparent_ability()` asks what the model did *overall* against the opponents that
-  happen to have run this benchmark — feeding the estimate being tested back into
-  its own target. That bug shipped in the first draft of this work and understated
-  every ratio by between two and nine times; `test_index_math.py` now pins it.
+None of the differences is larger than the test's own noise, and every index keeps
+the same ten models in its top ten. **The constant sets how far apart the values
+are, hardly their order**, so there is nothing to gain from measuring it again as
+scores come in, and no reason to carry a number per index.
 
-**It is re-measured every night.** The ratios are a measurement of `llm.json`,
-so they move when it does, and typed into `INDEXES` they went stale between hand
-re-runs — Knowledge carried 0.072 for weeks while the file itself calibrated to
-0.046. They now live in [`index-calibration.json`](index-calibration.json) (ratio,
-plus the sample size and date of the run that last moved it), which `derive_indexes.py` reads at import. The
-`calibrate indexes` workflow (`.github/workflows/calibrate-indexes.yml`, 03:41 UTC)
-runs `--calibrate --write`, refits `llm.json` with the new ratios, and commits both
-together, so the published ranking is always the one the committed ratios produce.
-It shares the refresh's concurrency group, so the two never push over each other.
-Ratios are stored to three places, the precision they were always quoted at, so
-calibration noise below that does not churn the file — a night whose ratios all
-round the same commits nothing — and an index that cannot be
-measured on a given night keeps its previous ratio.
+**What it costs, on Trust.** A hallucination rate, an accuracy, a long-context recall
+and an instruction-following score are nearly separate constructs, so being ahead on
+two of them says little about the others: a lead of half a unit there held up only
+about 60% of the time, and is counted as 82% of a win. Read a gap between two Trust
+values as less certain than the same gap on Coding.
 
-What a ratio means for a model is `Σshare / (Σshare + transfer_ratio)`, the share
-of its distance from the middle it keeps. At the ratios in the file when the
-nightly run was introduced:
+> **"Transfer ratio" and `--calibrate` in the dated sections.** Until 2026-12-25 a
+> nightly calibration measured a `transfer_ratio` per index, which said how hard a
+> thinly measured model was pulled toward the middle. Sections about changes made
+> before then still quote it, along with counts and moves measured under that method.
+> The ratio, the calibration and the file it wrote no longer exist.
 
-| Index | `transfer_ratio` | A model on 18% of the group keeps | Fully measured keeps |
-| --- | --- | --- | --- |
-| Coding | 0.016 | 92% | 98.4% |
-| Tooling | 0.021 | 90% | 97.9% |
-| Vision | 0.028 | 87% | 97% |
-| Knowledge | 0.048 | 79% | 95% |
-| **Trust** | **1.583** | **10%** | **39%** |
+### Why few benchmarks no longer pull a model toward the middle
 
-The ratio is a share of the group, so these five are directly comparable with each
-other and with `MIN_SCORED_FRACTION`, and scaling a group's weights cannot move
-them. Before the nightly run they were re-measured by hand after membership
-changes, and the history of those runs is recorded in the sections about each
-change: Coding went 0.016 → 0.015 → 0.013 → 0.012 as SWE Atlas, Vibe Code Bench and
-ProgramBench joined — a broadly scored member gives the rest of the group more
-overlap to predict a held-out one from — and the FrontierCode Main → Extended swap
-moved nothing, the expected answer for swapping one board for a near-identical one.
+Until 2026-12-25 the index counted each benchmark as its own set of matches, a win
+being a win whatever its size, and then pulled every thinly measured model toward
+the middle of the field. The pull was meant to stop a model from ranking high on
+little evidence. Tested, it did more harm than good.
 
-**Trust is a hundred times the coding group, and that is the finding, not a
-quirk.** A hallucination rate, an accuracy, a long-context recall and an
-instruction-following score are nearly separate constructs; the models also sit
-close together on all of them, so the between-model variance the ratio is divided
-by is small while the disagreement above it is not. Past 1.0 it means one member
-says less about the next than the field's own spread does. The column pays for that
-honestly: even a model measured on all four keeps only about 40% of its distance from the
-middle, which is why the Trust column is visibly more compressed than the other
-four. That is not a defect in the column, it is the column declining to extrapolate
-from evidence that does not support it.
+**The test.** Take a well-measured model, hide most of its scores so that it looks
+like a thinly measured one, rebuild the ranking, and ask the hidden scores: for each
+other model on those benchmarks, does the ranking name the right winner? Guessing
+gives 50%, and 100% is out of reach because benchmarks disagree with each other.
 
-The other four are mild. Coding benchmarks agree well enough that three of the
-thirteen really do say a good deal about a model — which is why `hy4-preview`,
-measured on Terminal-Bench 2.1, SWE-bench Pro and SWE-bench Multilingual and
-placing top-decile on all three, ranked eighth on that evidence alone. Under the old
-method it sat at 59,096, held there by the imputation cap rather than by evidence.
-It is unranked today, and not because the shrinkage changed its mind: those three
-columns were 1.55 of a 7.30 denominator and are 1.10 of 7.70 since
-[Terminal-Bench 4.0 joined](#coding-index), which is under the bar. Shrinkage decides
-how far a thin measurement is believed; the bar decides whether it is reported at
-all, and they are separate knobs for exactly this reason. Whether that is
-right is now an empirical question with an answer on this page rather than a policy
-baked into the arithmetic, and the answer moves when the data does — which is why
-it is re-measured every night.
+| Index | Old method | Old method without the pull | Elo with lead size | New against old |
+| --- | --- | --- | --- | --- |
+| Coding | 83.7% | 86.6% | 86.4% | **+2.7** ± 0.6 |
+| Tooling | 87.6% | 89.2% | 89.1% | **+1.5** ± 0.3 |
+| Knowledge | 88.8% | 89.0% | 89.2% | +0.5 ± 0.1 |
+| Trust | 73.9% | 73.9% | 74.4% | +0.4 ± 0.3 |
+| Security | 66.9% | 67.1% | 66.5% | −0.4 ± 0.7 |
+| Vision | 86.7% | 86.6% | 86.3% | −0.3 ± 0.4 |
 
-### Calibrated on the head of the field
+Among Coding's top 40, where models are close together, it is 73.5% → 79.0%. A top-40
+Coding model cut down to a few benchmarks used to land a median of 10 places from its
+real rank, and now lands 1 place from it.
 
-Since 2026-10-28 the ratio is measured on the **head** of the ranked field: the
-top 15% of the models an index ranks, by fitted ability, and never fewer than 12
-(`CALIBRATION_TOP_FRACTION`, `CALIBRATION_TOP_MIN`). Both halves of the ratio are
-read from that group: the held-out gaps are only those of head models, and the
-between-model variance they are divided by is the spread among them.
+**What the pull was good for.** When a model's few benchmarks happen to flatter it,
+the pull did help, 72% → 80% on Coding. When they are a random selection it hurt, 79%
+→ 72%. The index cannot tell the two cases apart from the inside, so it no longer
+guesses; [outside evidence](#the-notes-beside-a-value) is the attempt to tell them
+apart, and it is a mark rather than a correction.
 
-**Why.** The ratio is a disagreement divided by a spread, and across a whole field
-the spread is dominated by the distance from the frontier to small open models. On
-the coding group that is 3.14 log-odds sd across the 83 ranked models against 0.94
-among the top 12. Measured on everyone, the ratio said a model on 42% of the weight
-should keep 97% of its distance from the middle. That is right for telling a
-frontier model from a 4B one, but at the top, where models are tenths of a log-odds
-apart, the same coverage error is as large as the spread itself. `muse-wonder-full`
-showed it: top-two on most of the seven coding boards it was run on, and none of
-the three heaviest (Real-SWE, FrontierSWE, FrontierCode Extended), it ranked
-**second** on Coding at 97,054, 38 points under `claude-opus-5-5`, which is
-measured on 78% of the weight. Calibrated on the head, it keeps 72% and ranks fifth.
+**Why lead size, when it is no more accurate.** Dropping the pull is where the
+accuracy came from. Reading each pair on everything it shares, and by how much, buys
+three other things: any two models can be laid side by side on the benchmarks that
+decided between them, the ranking contradicts fewer of those direct comparisons (3.7%
+of the top-40 Coding pairs by weight, against 9.9%), and near-ties come out as
+near-ties.
 
-**Why 15%, at least 12.** Measured on the coding group:
+**What else was tried** on Coding, all within noise of each other on the test above:
+least squares on the leads, plain Elo, the order with the fewest contradictions
+(Kemeny), strongest paths (Schulze), and linking overlapping groups of models one at
+a time. Least squares gives distances too, but lets one freak score pull a model
+further. The two order-only methods cannot say whether first and second are nearly
+tied.
 
-| Calibrated on | Models | sd between them | Ratio | `muse-wonder-full` | Spearman vs. whole field |
-| --- | --- | --- | --- | --- | --- |
-| whole field | 83 | 3.14 | 0.011 | #2 | 1.000 |
-| top 50% | 42 | 1.90 | 0.035 | #2 | 1.000 |
-| top 33% | 27 | 1.46 | 0.070 | #2 | 0.998 |
-| top 25% | 21 | 1.35 | 0.085 | #2 | 0.998 |
-| **top 15%** | **12** | **0.94** | **0.160** | **#5** | **0.996** |
-| top 10% | 8 | 0.74 | 0.286 | #5 | 0.994 |
+**What moved on 2026-12-25.** The same models are ranked as before.
 
-25% and wider still reach into the mid-field and barely move the ratio. 15% is the
-head a reader looks at, about the top ten plus a margin. Below 12 models a variance
-is too noisy to re-measure every night. The rest of the table hardly moves (0.996).
-What does change is that thinly covered mid-field models are pulled harder toward
-the middle too, for example `minimax-m3-1-flash` 26 → 35 on Coding.
-
-**What it does not fix.** The shrinkage still targets the middle of the whole field,
-and a ratio cannot see *which* benchmarks are missing. A model whose missing boards
-are the ones it would lose on is missing them by selection, not at random, and
-leave-one-out calibration only measures random absence.
-
-**Trust is calibrated on the whole field** (`head_calibrated=False`). Its top ten
-are measured on 87% of the weight or more, because the anchor is carried by every
-model it ranks, so thin coverage reorders nobody there. On the head its ratio reads
-7.97 against 1.17. That changes no rank (Spearman 1.000) and only squeezes the column
-from 16.6k–80.5k to 39.6k–58.8k, which would cut Trust's say in the
-[OpenBench index](#openbench-index) by about two thirds through a calibration
-setting rather than a weight.
-
-Effect of the change, by index:
-
-| Index | Ratio before → after | Spearman vs. before | Notable |
-| --- | --- | --- | --- |
-| Coding | 0.011 → 0.160 | 0.996 | `muse-wonder-full` 2 → 5; `minimax-m3-1-flash` 26 → 35 |
-| Tooling | 0.016 → 0.304 | 0.994 | `claude-fable-5-1` 8 → 3; `nex-n2-5-max` 16 → 36 |
-| Knowledge | 0.045 → 0.152 | 1.000 | top ten unchanged |
-| Vision | 0.022 → 0.071 | 0.999 | top ten unchanged |
-| Security | 0.121 → 0.109 | 1.000 | `mimo-v2-6-pro` 7 → 8 |
-| Trust | unchanged (whole field) | — | — |
-
-The table further up, of what a model on 18% of the group keeps, shows the ratios
-when the nightly run was introduced, not today's: `index-calibration.json` has the
-current ones.
+| Index | Spearman against the old order | Mean move | Largest | Of the top ten, still there |
+| --- | --- | --- | --- | --- |
+| Coding | 0.988 | 4.4 places | 14 | 8 |
+| Tooling | 0.988 | 5.5 | 23 | 8 |
+| Knowledge | 0.998 | 3.2 | 15 | 9 |
+| Vision | 0.993 | 1.6 | 20 | 10 |
+| Trust | 0.985 | 8.2 | 36 | 8 |
+| Security | 0.960 | 3.0 | 10 | 9 |
 
 ## Tooling Index
 
 The second derived column, **Tooling**, is the Coding index's sibling for agentic
-tool use: same script (`derive_indexes.py`), same comparison-and-fit math, shrinkage
-and coverage rules as [above](#coding-index), computed over the tool-use
+tool use: same script (`derive_indexes.py`), same math, notes and coverage rules
+as [above](#coding-index), computed over the tool-use
 benchmarks instead — plus one instruction-following column, see below — and
 written to each model's `scores.tooling_index`. Ranked values cite this
 section (`https://github.com/dgrieser/ai-bench#tooling-index`) the same way the
@@ -3650,7 +3636,7 @@ second vote for a column that already carries 0.7.
 
 The third derived column, **Knowledge**, is the Coding and Tooling indexes' sibling
 for what a model knows unaided (the fourth, [Vision](#vision-index), came later): same script (`derive_indexes.py`), same
-comparison-and-fit math, shrinkage and coverage rules as
+math, notes and coverage rules as
 [above](#coding-index), computed over the knowledge, science and math benchmarks
 instead and written to each model's `scores.knowledge_index`. Ranked values cite
 this section (`https://github.com/dgrieser/ai-bench#knowledge-index`) the same way
@@ -3669,9 +3655,11 @@ it shares with them, the Knowledge ranking agrees with Coding at Spearman **0.94
 (86 models) and with Tooling at **0.94** (107). Those figures read 0.79 and 0.84
 when they were first written, and the argument built on them — that this is far
 from the 0.9x an index would show if it were re-measuring its siblings — no longer
-holds at face value.
+holds at face value. (On 2026-12-25, with the current method: **0.96** with each, on
+118 and 160 models.)
 
-Most of the move came with the [Bradley-Terry rewrite](#coding-index): the old
+Most of the move came when the percentile average was replaced by head-to-head
+comparisons: the old
 percentile math on today's data gives 0.82 and 0.87, so the table's growth
 accounts for a little and the new math for the rest. The likely reason is that
 the old median fill was itself index-specific noise — a model's imputed
@@ -3681,12 +3669,12 @@ nothing to do with ability. Removing it did not make these columns measure the
 same thing; it stopped a measurement artifact from making them look more
 different than they are.
 
-Two things say the columns are still distinct rather than flattened. Inside the
-top 20 the agreement drops sharply — **0.66** against Coding and **0.59** against
-Tooling — so among the models a reader is actually choosing between, the ranking
-is its own. And [Trust](#trust-index) still stands apart from all four on a mean
-of 0.83 against 0.90–0.93, which a method that merely collapsed distinctions
-could not produce. What is honest to say now is that knowing what a model knows
+Two things said the columns were still distinct rather than flattened. Inside the
+top 20 the agreement dropped sharply — **0.66** against Coding and **0.59** against
+Tooling. That holds less well today: 0.65 against Tooling, but 0.90 against Coding.
+And [Trust](#trust-index) still stands apart from its siblings, at 0.79–0.92 where
+Coding, Tooling and Knowledge agree at 0.96–0.97, which a method that merely
+collapsed distinctions could not produce. What is honest to say now is that knowing what a model knows
 tells you a great deal about how well it codes, and rather less about which of
 the leaders to pick.
 
@@ -3777,8 +3765,7 @@ Three consequences, all different from the other two indexes:
 - **The ranked field is densely measured.** 142 of the ranked models carry
   at least half the group's weight in real scores, and 20 carry all six. That is the
   property the evidence bar exists to protect elsewhere and gets for free here, and
-  it is why the coverage shrinkage barely moves this column: almost everyone in it
-  has enough weight measured to be believed nearly in full.
+  it is why few of this column's values carry a [`∗`](#the-notes-beside-a-value).
 - **The scale earns its width.** 155 ranked values put the closest pair **1 index
   point** apart (Coding's is 3) with no two colliding. On a 0–100 scale a good part
   of this mid-field would have rounded into ties, which is the argument for `SCALE`
@@ -3800,7 +3787,7 @@ nothing in either direction.
 
 The fourth derived column, **Vision**, is the Coding, Tooling and Knowledge
 indexes' sibling for what a model can do with an image: same script
-(`derive_indexes.py`), same comparison-and-fit math, shrinkage and coverage rules
+(`derive_indexes.py`), same math, notes and coverage rules
 as [above](#coding-index), computed over the multimodal benchmarks instead and
 written to each model's `scores.vision_index`. Ranked values cite this section
 (`https://github.com/dgrieser/ai-bench#vision-index`) the same way the other
@@ -3841,7 +3828,7 @@ mostly a range effect: the 58 ranked models run from `qwen3-5-0-8b` to 400B-plus
 mixtures of experts, and across a spread that wide nearly every capability column
 agrees with nearly every other. Inside the top 20 — where a reader actually
 chooses between models — it loosens only to 0.74-0.86, and it used to read 0.41
-to 0.58: the [Bradley-Terry rewrite](#coding-index) removed the median fill, which
+to 0.58: the switch to head-to-head comparisons removed the median fill, which
 was depressing these figures with coverage noise rather than with independence.
 
 So this column does not earn its place by being orthogonal to the other three.
@@ -3963,29 +3950,23 @@ free from its own density. For most of this column's field the ranking *is*
 MMMU Pro, and it should be read that way — `--top` prints an `N/8 measured`
 column next to every value for exactly this reason.
 
-**This is the column the redesign changed most, and not in its own favour.**
-The old method capped it: a model measured on MMMU Pro alone could not score
-above 68,182 however well it did, because the 64% of the weight it was missing
-was filled at the median and never above it, so the head was reserved for
-models measured on more of the group. That cap is gone with the imputation that
-produced it, and the coverage shrinkage does not replace it here — when this was
-written Vision's calibrated `transfer_ratio` was **0.010**, the lowest of the
-five, so a model on MMMU Pro alone kept 99.0% of its distance from the middle and
-could reach **98,618** (see [the nightly
-calibration](#how-far-one-benchmark-speaks-for-the-others) for today's ratio). `claude-fable-5-1` tops the column at **99,471** on that one
-benchmark.
+**Nothing holds a single-benchmark model back here.** The first version of this
+index capped one: a model measured on MMMU Pro alone could not score above 68,182
+however well it did, because the 64% of the weight it was missing was filled at the
+median. That cap went with the imputation, and there is no
+[pull toward the middle](#why-few-benchmarks-no-longer-pull-a-model-toward-the-middle)
+either. 30 of the 86 models ranked on 2026-12-25 rest on one benchmark, the top two
+among them.
 
-That is the calibration being believed rather than a hole in it: MMMU Pro
-correlates 0.96 with MathVista-mini and 0.93 with ZeroBench, and holding each
-member out shows the rest predicting it to within a hundredth of the spread
-between models — the same redundancy these members' weights are already
-discounted for. If the group's benchmarks really do agree that closely, ranking
-on one of them is nearly as good as ranking on all five, and the arithmetic
-should say so. But it means the top of this column rests on a single
-measurement in a way the other four do not, and a reader should treat the
-`N/8 measured` count as part of the value rather than a footnote to it. The
-[modality gate](#why-the-evidence-bar-is-nearly-inert-here), not the shrinkage, is
-what keeps unmeasured models out.
+That is a judgement about MMMU Pro rather than a hole in the method: it correlates
+0.96 with MathVista-mini and 0.93 with ZeroBench, the same redundancy these members'
+weights are already discounted for. If the group's benchmarks agree that closely,
+ranking on one of them is nearly as good as ranking on all of them. But it means the
+top of this column rests on a single measurement in a way the others do not. The page
+says so with a superscript ¹, such a value carries no rank range, and the
+[outside evidence](#the-notes-beside-a-value) in its slip is the only second opinion
+on it. The [modality gate](#why-the-evidence-bar-is-nearly-inert-here) is what keeps
+unmeasured models out.
 
 Two other properties of the current field:
 
@@ -4002,7 +3983,7 @@ Two other properties of the current field:
 The fifth derived column, **Trust**, is the odd one out of the five, and
 deliberately so. Coding, Tooling, Knowledge and Vision all rank **capability** —
 what a model can do. This one ranks whether the answer can be believed. Same
-script (`derive_indexes.py`), same comparison-and-fit math, shrinkage and coverage
+script (`derive_indexes.py`), same math, notes and coverage
 rules as [above](#coding-index), computed over the honesty, grounding and
 instruction-compliance benchmarks and written to each model's
 `scores.trust_index`. Ranked values cite this section
@@ -4052,12 +4033,13 @@ is still the lowest figure any two of these five columns produce. Inside the top
 20 the relationship all but disappears — **0.07** against Tooling, 0.16 against
 GPQA Diamond, 0.18 against Coding — so among the models a reader would actually
 choose between, knowing which is more capable tells you close to nothing about
-which will make something up. That head-on independence is sharper than it was
-before this column started shrinking partial evidence hard (see
-[below](#how-far-one-benchmark-speaks-for-the-others)): with a
-`transfer_ratio` above 1.5, a model measured on two of the four members is barely
-allowed to leave the middle of the field, and what survives at the top is the
-models that carry the whole group.
+which will make something up.
+
+Those are the figures from when this section was written. On 2026-12-25, with the
+current method, they are 0.79 against Coding (117 models), 0.87 against Tooling,
+0.88 against Vision and 0.92 against Knowledge, and inside the top 20 0.41, 0.70,
+0.59 and 0.42. So the independence at the top is real but weaker than it looked:
+part of it came from pulling every partly measured model back to the middle.
 
 **These figures used to read 0.44 / 0.66 / 0.78 / 0.77, and the drop is mostly
 the cost of AA-Omniscience Accuracy landing.** Accuracy is the knowledge half of
@@ -4065,8 +4047,8 @@ the pair, carried at 0.6 of the group's 2.35, so admitting it necessarily pulled
 the column toward capability — the exact trade its weight was chosen to make,
 argued in its row below, and now paid rather than predicted. Re-running the old
 percentile math on today's data gives 0.65 / 0.80 / 0.89 / 0.82, so most of the
-move is the new member and the growth of the table; switching to the
-[Bradley-Terry fit](#coding-index) added between nothing and 0.11 on top,
+move is the new member and the growth of the table; switching to head-to-head
+comparisons added between nothing and 0.11 on top,
 depending on the sibling. The column still
 measures something the other four do not — `deepseek-v4-1-flash` falling 91
 places is not a capability ranking — but "no correlation at all" is no longer a
@@ -4181,8 +4163,8 @@ availability of the underlying run, not the threshold.
 
 The sixth derived column, **Security**, ranks offensive-security capability:
 finding the input that crashes a real program, and turning a crash into a
-working exploit. Same script (`derive_indexes.py`), same comparison-and-fit
-math, shrinkage and coverage rules as [above](#coding-index), computed over
+working exploit. Same script (`derive_indexes.py`), same math, notes and
+coverage rules as [above](#coding-index), computed over
 nine of the twelve [Cybersecurity](#cybersecurity) columns and written to each
 model's `scores.security_index`. Ranked values cite this section
 (`https://github.com/dgrieser/ai-bench#security-index`).
@@ -4240,10 +4222,12 @@ about the instruments rather than the models:
   maintainers' own; the other 23 are labs' numbers — 16 read off llm-stats, 7
   off cybergym.io, which ranks them but hosts the labs' own submissions.
 
-Calibrated on its first night at `transfer_ratio` 0.132 over 20 leave-one-out
-samples — far above the other capability indexes (0.015-0.051), which says what
-the table does: with four members and thirteen models, one benchmark speaks for
-the rest only loosely.
+**This is the least certain of the six rankings.** Its benchmarks agree with each
+other only loosely: with some of a model's scores hidden, the ranking names the
+right winner on them 67% of the time, where the capability indexes reach 86–89%. A
+rank range here held the real rank in 50% of the tests, against 84% on Coding,
+and no benchmark outside the group tracks it closely enough to be [outside
+evidence](#the-notes-beside-a-value), so nothing here is ever marked `∗`.
 
 **CyberBench v1 joined on 2026-09-28** as a fifth member at 0.65, for its
 field rather than its currency: 13 of our models carry a v1 score, and six of
@@ -4255,8 +4239,7 @@ bar with their CyberGym score, and it pushes `minimax-m2-5`, whose only member
 is SEC-bench Pro (0.6 of 3.55, 16.9%), back under it. The index went from 14
 ranked models to 21 (14 open, 7 closed references). The same refusal caveat
 applies with more force: v1 has `claude-opus-5` at 0% on the PoC half, which
-takes it from 51.1k to 38.5k. Recalibrated with v1 in at `transfer_ratio` 0.215
-over 22 samples.
+takes it from 51.1k to 38.5k.
 
 **CWE-Bench-AA and DeepsecBench-AA joined on 2026-10-27**, at 0.45 and 0.4,
 with CyberBench v1 raised from 0.65 to 0.85 to keep its single-column models
@@ -4937,14 +4920,21 @@ OS — **Reserve** is where that share comes off.
    (see [Coding Index](#coding-index) and [Tooling Index](#tooling-index)). Check
    the ranked counts before and after: a new member's weight joins the denominator
    and lifts the [evidence bar](#why-the-evidence-bar-is-18) for every model that
-   does not have the new score.
+   does not have the new score. Then run `./derive_indexes.py -w` to refit. A
+   column that is not a percentage needs its `range` in `llm.json`: that is how the
+   index knows not to read it as one.
 
 `update-all` needs no change — it globs `update_*.py`.
 
 ### Key Dependencies
 
-- **Python 3.7+**: Core language
-- **urllib**: HTTP requests (no external network library)
+- **Python 3.9+**: Core language (the workflows run 3.13)
+- **numpy**: the index math in `derive_indexes.py`, and so everything that refreshes
+  the indexes after a change: `update.py`, `edit.py`, `prune.py`
+- **requests, tabulate, PyYAML, argcomplete, openpyxl, pyarrow**: fetching and
+  parsing; `requirements.txt` says which script needs which. Install them all with
+  `pip install -r requirements.txt`
+- **urllib**: HTTP requests in the scripts that do not use requests
 - **argparse**: CLI argument parsing
 - **json**: Data serialization
 - **datetime**: Timestamp handling
@@ -4968,8 +4958,7 @@ ai-bench/
 ├── update_*_mapping.py         # Mapping sync scripts (26 files)
 ├── _*_mapping.py               # Mapping application modules (26 files)
 │
-├── derive_indexes.py           # Derived Coding, Tooling, Knowledge, Vision & Trust index columns (see above)
-├── index-calibration.json      # Each index's transfer_ratio, re-measured nightly (calibrate-indexes.yml)
+├── derive_indexes.py           # Derived index columns: Elo with lead size, rank ranges, outside evidence (see above)
 │
 ├── _scores.py                  # Score rounding grid, timestamps, derived-column helper
 ├── _effort.py                  # Reasoning effort per row, and keeping the highest-effort run (SWE-sweep, ProgramBench)
@@ -5199,17 +5188,15 @@ change below gives byte-identical output to the work it replaced:
 - **AA's model pages are read 6 at a time** (`AI_BENCH_AA_PAGE_WORKERS`),
   prefetched with exactly the arguments the sequential first lookup used:
   40 pages, 19.7s to 5.6s.
-- **The six index fits run in worker processes** (`AI_BENCH_INDEX_JOBS`,
-  default one per CPU): same function, same inputs, so bit-identical; 25s to
-  13s, bounded by the knowledge index alone. The slowest fit is submitted
-  first, by each index's last measured time (kept in
-  `~/.cache/ai-bench/index-fit-seconds.json`), and the pool has one worker
-  per *physical* core. The runner's 4 CPUs are 2 cores with two threads
-  each -- measured: two CPU-bound processes run at full speed, four at half
-  -- so four workers left the knowledge fit at half speed and the
-  side-by-side fit no faster than the sequential one (29s either way).
-  Calibration, which is throughput over a hundred-odd fits, uses every
-  logical CPU. Any failure to start the pool falls back to fitting in turn.
+- **The six indexes run in worker processes** (`AI_BENCH_INDEX_JOBS`, default
+  one per physical core): same function, same inputs, so bit-identical. The
+  slowest is submitted first, by each index's last measured time (kept in
+  `~/.cache/ai-bench/index-fit-seconds.json`). The matrices are numpy's since
+  2026-12-25, so a fit takes hundredths of a second where the pure-Python one took
+  up to 13s, and the time now goes into the 200 refits behind the rank ranges:
+  about 6s for all six together, on 4 CPUs. Each worker keeps numpy to one thread,
+  since the workers already fill the machine. Any failure to start the pool falls
+  back to running in turn.
 - **The openness index reads its three sources at once,** merged under the
   same all-must-say-closed rule, which does not depend on order.
 - **One cache step instead of two** for `~/.cache/artificialanalysis` and
@@ -5222,21 +5209,14 @@ change below gives byte-identical output to the work it replaced:
 - **The openness index is read while `check_new.py` runs,** in the
   background, and waited for before the updaters fan out. It reads three
   boards and nothing `check_new.py` writes.
-- **Calibration fits side by side.** `--calibrate` is a full fit per index
-  plus one per held-out benchmark; `calibrate_all` feeds them all to one
-  process pool. Same fits, same ratios to the last bit; 6m50s to 1m33s
-  locally. It shares the refresh's concurrency group, so its length was
-  queue time for every quick run dispatched behind it. Its pre-flight suites
-  went the same way as the refresh's, and its commit is gated on
-  `check_data.py`.
+- **Calibration takes seconds.** It used to refit every index once per held-out
+  benchmark, minutes of work; the split-half measurement needs no refit at all.
+  It shares the refresh's concurrency group, so its length is queue time for every
+  quick run dispatched behind it. Its pre-flight suites went the same way as the
+  refresh's, and its commit is gated on `check_data.py`.
 
 #### Still on the table
 
-- **The index fit is pure-Python.** The knowledge index alone is ~13s and is
-  now the floor of the fit. A numpy rewrite measured 27.2s -> 1.7s with
-  bit-identical published values; replacing `_set_scale`'s 60-step bisection
-  with Newton measured 28.4s -> 19.3s, also identical, and needs no new
-  dependency.
 - **The openness index reads llm-stats the expensive way.** `_pool_llmstats`
   calls `get_scores()`, which resolves every model's tool mode, to read one
   licence field per record. Only on a cache miss (12h TTL), so twice a day at
@@ -5247,7 +5227,7 @@ change below gives byte-identical output to the work it replaced:
 
 ## Notes
 
-- **No external dependencies**: Uses only Python stdlib (urllib, json, argparse)
+- **Few dependencies**: `requirements.txt` lists the third-party packages and which script needs each; the rest is Python stdlib
 - **Stateless design**: All state stored in JSON files and mapping files
 - **Idempotent operations**: Safe to re-run update scripts
 - **Lenient parsing**: Handles missing fields, malformed data gracefully
