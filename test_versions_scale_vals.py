@@ -279,7 +279,8 @@ class TestSweBenchProV2(ScaleTestCase):
         swe_bench_pro_public_v2); a V2.1 or V3 could replace this board or
         sit beside it unread. Fails when the page loses a variant, names a
         newer SWE-Bench Pro revision, or the site lists another live
-        SWE-Bench Pro board.
+        SWE-Bench Pro board. Scale marked this one deprecated in December 2026
+        and still serves its rows, so its own flag is not a failure.
 
         When it fails: if Scale shipped a new revision, give it columns
         (swe_bench_pro_<x>_<y> and the hard subset) and a fetcher of its own
@@ -305,14 +306,22 @@ class TestSweBenchProV2(ScaleTestCase):
             newer, [],
             f"{url} names SWE-Bench Pro {', '.join(newer)}; VARIANTS read {expected}",
         )
-        live = {
-            b["id"] for b in scale_boards(decoded)
-            if not b["deprecated"] and re.search(r"swe[-_ ]?bench[-_ ]?pro", b["name"] + " " + b["id"], re.IGNORECASE)
+        boards = {
+            b["id"]: b["deprecated"] for b in scale_boards(decoded)
+            if re.search(r"swe[-_ ]?bench[-_ ]?pro", b["name"] + " " + b["id"], re.IGNORECASE)
         }
+        self.assertIn(
+            fetch_swe_bench_pro_v2.BOARD_SLUG, boards,
+            f"{url}: the site's board list no longer names the board fetch_swe_bench_pro_v2 reads",
+        )
+        successors = sorted(
+            board for board, deprecated in boards.items()
+            if not deprecated and board != fetch_swe_bench_pro_v2.BOARD_SLUG
+        )
         self.assertEqual(
-            live, {fetch_swe_bench_pro_v2.BOARD_SLUG},
-            f"{url}: the site's live SWE-Bench Pro boards are {sorted(live)}; "
-            f"fetch_swe_bench_pro_v2 reads {fetch_swe_bench_pro_v2.BOARD_SLUG!r}",
+            successors, [],
+            f"{url}: the site lists live SWE-Bench Pro boards {successors} that "
+            f"fetch_swe_bench_pro_v2 does not read (it reads {fetch_swe_bench_pro_v2.BOARD_SLUG!r})",
         )
 
 

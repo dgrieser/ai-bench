@@ -4,8 +4,9 @@
 Model cards routinely file a newer revision under an older dataset id: Flint
 1.1's card (score-gap audit, 2026-12-04) and DaisyRose-27B's both carry their
 SWE-bench Pro *v2* figure in structured eval results that name
-`ScaleAI/SWE-bench_Pro`, the v1 public split. The HF ingest reads the id, not
-the prose, so without a card exclusion the v2 number goes into
+`ScaleAI/SWE-bench_Pro`, the v1 public split. The HF ingest reads the id and,
+for that dataset, the entry's note (fetch_huggingface.NOTED_REVISIONS), not the
+prose. Where neither says v2 and no card exclusion does, the v2 number goes into
 swe_bench_pro_public as well -- the same value, from the same page, in two
 columns whose scales differ by twenty-odd points.
 
@@ -42,6 +43,14 @@ REVISION_PAIRS = (
     ("real_swe_1_0", "real_swe_1_1"),
     ("osworld_verified", "osworld_2_0_vendor"),
     ("aa_omniscience_1_0", "aa_omniscience_1_1"),
+)
+
+# Pairs whose scales are so far apart that one number in both is wrong whatever
+# pages they came from: llm-stats copied Flint 1.1's v2 91.5 onto its v1 board,
+# so the two cells named two different pages.
+FAR_APART_PAIRS = (
+    ("swe_bench_pro_public", "swe_bench_pro_2_0"),
+    ("swe_bench_pro", "swe_bench_pro_2_0"),
 )
 
 # Cards known to file a newer revision under an older dataset id, and the
@@ -97,6 +106,22 @@ class TestRevisionTwins(unittest.TestCase):
             "one page filled two revisions with the same number -- usually a card "
             "filing a new revision under an old dataset id; add a "
             "huggingface-card-exclusions.json entry",
+        )
+
+
+    def test_no_v2_number_sits_in_a_v1_column_whatever_page_it_is_from(self) -> None:
+        twins = [
+            f"{model['name']}: {a} = {b} = {model['scores'][a]} "
+            f"from {(model.get('scores_source') or {}).get(a)}"
+            for model in self.doc["models"]
+            for a, b in FAR_APART_PAIRS
+            if (model.get("scores") or {}).get(a) is not None
+            and model["scores"][a] == model["scores"].get(b)
+        ]
+        self.assertEqual(
+            twins, [],
+            "the older column holds the newer revision's number: find where its "
+            "source says so, filter that row out, and clear the cell",
         )
 
 

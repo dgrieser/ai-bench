@@ -757,6 +757,41 @@ class TestEvalResults(unittest.TestCase):
             },
         )
 
+    def test_a_note_naming_swe_bench_pro_v2_gets_a_label_of_its_own(self):
+        """The Hub has no V2 dataset, so cards file V2 under v1's id and say so
+        in the note only (Nemotron Cascade 3, 2026-12-23)."""
+        def entry(task, value, notes):
+            return {"data": {"dataset": {"id": "ScaleAI/SWE-bench_Pro", "task_id": task},
+                             "value": value, "notes": notes}}
+
+        run = "mini-swe-agent 2.1.0, temperature 1.0, top_p 0.95."
+        for notes in (f"SWE-Bench Pro v2 (Full), {run}", f"SWE-bench Pro v2; {run}", "SWE-Bench Pro V2.0"):
+            with self.subTest(notes=notes):
+                self.assertEqual(
+                    fh.extract_eval_results({"evalResults": [entry("SWE_Bench_Pro", 95.3, notes)]}),
+                    {"ScaleAI/SWE-bench_Pro (v2)": 95.3},
+                )
+        # The harness's version is not the benchmark's.
+        for notes in (None, run, "mini-swe-agent v2.4.6.", "SWE-Bench Pro v1, v2.4.6 of the harness"):
+            with self.subTest(notes=notes):
+                self.assertEqual(
+                    fh.extract_eval_results({"evalResults": [entry("SWE_Bench_Pro", 59.4, notes)]}),
+                    {"ScaleAI/SWE-bench_Pro": 59.4},
+                )
+        # A card reporting both keeps both, and Hard keeps the label it has.
+        self.assertEqual(
+            fh.extract_eval_results({"evalResults": [
+                entry("SWE_Bench_Pro", 59.4, None),
+                entry("SWE_Bench_Pro", 95.3, "SWE-Bench Pro v2 (Full)"),
+                entry("SWE_Bench_Pro_hard", 79.2, "SWE-Bench Pro v2 (Hard)"),
+            ]}),
+            {
+                "ScaleAI/SWE-bench_Pro": 59.4,
+                "ScaleAI/SWE-bench_Pro (v2)": 95.3,
+                "ScaleAI/SWE-bench_Pro (SWE_Bench_Pro_hard)": 79.2,
+            },
+        )
+
     def test_ignores_malformed_entries(self):
         payload = {
             "evalResults": [

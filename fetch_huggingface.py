@@ -1327,6 +1327,35 @@ _NO_TOOLS_RE = re.compile(
 )
 
 
+# Datasets a newer revision of the benchmark is filed under, because the Hub has
+# no dataset of its own for it: dataset id -> (what the note says, the revision
+# folded into the label). SWE-Bench Pro V2 is a rebuilt task set on a scale some
+# thirty points above v1's, and by 2026-12 four tracked cards (Flint 1.1,
+# Inkling 2 Small, DaisyRose-27B, Nemotron Cascade 3) had filed their V2 number
+# under v1's id with "SWE-Bench Pro v2" in the note.
+NOTED_REVISIONS: dict[str, tuple[re.Pattern[str], str]] = {
+    "ScaleAI/SWE-bench_Pro": (
+        re.compile(r"\bSWE[- ]?bench[- ]Pro[- ]v\.? ?2(?:\.0)?\b(?!\.\d)", re.IGNORECASE),
+        "v2",
+    ),
+}
+
+
+def _noted_revision(dataset: dict[str, Any], notes: Any) -> str | None:
+    """The newer revision an entry's note names, for the dataset's headline task.
+
+    An entry with a task of its own ("SWE_Bench_Pro_hard") already has a label
+    apart from the headline's, so its note changes nothing.
+    """
+    rule = NOTED_REVISIONS.get(dataset.get("id") or "")
+    if rule is None or not isinstance(notes, str):
+        return None
+    if _eval_results_label(dataset) != dataset.get("id"):
+        return None
+    pattern, revision = rule
+    return revision if pattern.search(notes) else None
+
+
 def _tool_mode(notes: Any) -> str | None:
     """'no tools', 'with tools', or None when the note does not say.
 
@@ -1418,7 +1447,7 @@ def extract_eval_results(payload: dict[str, Any]) -> dict[str, float]:
     is the most trustworthy thing on a card: every entry names its dataset by
     Hub id, so nothing has to be guessed from a heading. What it does not carry
     is which *run* an entry is, beyond a free-text note -- see
-    _pick_eval_entry() and TOOL_MODE_SENSITIVE_DATASETS.
+    _pick_eval_entry(), TOOL_MODE_SENSITIVE_DATASETS and NOTED_REVISIONS.
     """
     grouped: dict[str, list[dict[str, Any]]] = {}
     entries = payload.get("evalResults")
@@ -1441,6 +1470,9 @@ def extract_eval_results(payload: dict[str, Any]) -> dict[str, float]:
             mode = _tool_mode(data.get("notes"))
             if mode is not None:
                 label = f"{label} ({mode})"
+        revision = _noted_revision(dataset, data.get("notes"))
+        if revision is not None:
+            label = f"{label} ({revision})"
         grouped.setdefault(label, []).append(
             {
                 "value": value,
