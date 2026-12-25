@@ -171621,7 +171621,7 @@
         "frontierswe_1_0": null,
         "programbench_almost": 69.5,
         "kernelbench_hard": null,
-        "kernelbench_mega": 35.3,
+        "kernelbench_mega": 32.8,
         "nl2repo": null,
         "vibe_code_bench_1_1_1": 85.2,
         "vibe_code_bench_1_1": null,
@@ -171770,7 +171770,7 @@
         "frontierswe_1_0": null,
         "programbench_almost": "2026-12-12",
         "kernelbench_hard": null,
-        "kernelbench_mega": "2026-12-12",
+        "kernelbench_mega": "2026-12-25",
         "nl2repo": null,
         "vibe_code_bench_1_1_1": "2026-12-12",
         "vibe_code_bench_1_1": null,
@@ -172140,6 +172140,11 @@
           {
             "date": "2026-12-12",
             "score": 35.3,
+            "source": "https://kernelbench.com"
+          },
+          {
+            "date": "2026-12-25",
+            "score": 32.8,
             "source": "https://kernelbench.com"
           }
         ],
@@ -263934,45 +263939,6 @@
           "from": 14,
           "to": 15,
           "of": 121
-        }
-      },
-      {
-        "date": "2026-10-25",
-        "index": "coding_index",
-        "model": "k2-horizon-7b",
-        "from": 52,
-        "to": 51,
-        "of": 80,
-        "open": {
-          "from": 37,
-          "to": 36,
-          "of": 65
-        }
-      },
-      {
-        "date": "2026-10-25",
-        "index": "coding_index",
-        "model": "mimo-v2-5-0424",
-        "from": 51,
-        "to": 52,
-        "of": 80,
-        "open": {
-          "from": 36,
-          "to": 37,
-          "of": 65
-        }
-      },
-      {
-        "date": "2026-10-25",
-        "index": "trust_index",
-        "model": "qwen3-4b-instruct",
-        "from": 148,
-        "to": 147,
-        "of": 173,
-        "open": {
-          "from": 133,
-          "to": 132,
-          "of": 158
         }
       }
     ]
