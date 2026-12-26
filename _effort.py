@@ -9,6 +9,9 @@ $6.08 a task; SWE-sweep: Luna 5.6 0.52% bare, 2.53% at xhigh). Many other
 boards leave the label off their max run, so the rule is stated here, for
 the boards that use it, rather than assumed.
 
+GameDevBench (fetch_gamedevbench.py) follows it too: its runner passes an effort
+only when it is given one, so its bare labels are default runs as well.
+
 The policy for those boards: map the *model* (the label with its effort
 removed, ``split_effort``), and keep the run at the highest effort
 (``outranks``), using the score only to break a tie at the same effort. That

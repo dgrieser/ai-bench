@@ -36,6 +36,7 @@ A comprehensive system for collecting, normalizing, and aggregating LLM benchmar
 | **Agents' Last Exam (Berkeley RDI)** | Research (benchmark's own leaderboard) | JSON API |
 | **ProgramBench** | Research (benchmark's own leaderboard) | Leaderboard table in the served HTML |
 | **SWE-sweep** | Research (benchmark's own leaderboard) | Leaderboard table in the served HTML (the cell's unrounded `data-val`) |
+| **GameDevBench (CMU)** | Research (benchmark's own leaderboard) | Bar chart in the served HTML of the project page, one bar per run |
 | **kernelbench.com** | Research (benchmark's own leaderboard: the Mega deck and the frozen Hard archive, both on the RTX PRO 6000) | RSC flight payload (every deck's audited cells; the homepage for Mega, `/hard` for Hard) |
 | **Vals AI** | Independent evaluator (and first-party for Vibe Code Bench and CyberBench) | Astro island props |
 | **cybergym.io (Berkeley RDI)** | Research (benchmark's own leaderboards: CyberGym, ExploitGym) | One static JSON file per board |
@@ -475,6 +476,7 @@ current address.
 ./fetch_agents_last_exam.py             # Agents' Last Exam, Overall Pass Rate
 ./fetch_agents_last_exam.py --split full/last-exam   # or another tier, on its own scale
 ./fetch_programbench.py                 # ProgramBench Almost Resolved %, from the extended board
+./fetch_gamedevbench.py                 # GameDevBench pass@1 % over 333 Godot tasks
 ./fetch_kernelbench.py                  # KernelBench Mega mean speedup and the frozen Hard archive's mean % of roofline
 ./fetch_vals.py                         # every Vals AI board llm.json has a column for
 ./fetch_cybergym.py                     # CyberGym Level 1 and ExploitGym (6h, on target), model-focused rows only
@@ -505,6 +507,7 @@ current address.
 ./update_tbench_mapping.py
 ./update_agents_last_exam_mapping.py
 ./update_programbench_mapping.py
+./update_gamedevbench_mapping.py
 ./update_kernelbench_mapping.py
 ./update_frontiercode_mapping.py
 ./update_huggingface_mapping.py
@@ -856,7 +859,7 @@ already gives row collisions inside a single source.
 | --- | --- | --- |
 | 0 | **Artificial Analysis** (API, model pages, official social posts) | AA replaces every other source and refreshes its own scores. An equal AA score also takes source attribution, protecting it from later non-AA writes. |
 | 1 | **Artificial Analysis Coding Agent Index** | AA's own runs with each model under its vendor's coding agent (Claude Code, Codex, …). It shares FrontierCode 2.0 with the model pages, which run AA's single harness, so the two disagree by design (and Terminal-Bench 4.1, which the pages also run since Intelligence Index v5.0.2). Since 2026-10-03 the model pages rank above it, so AA's single-harness run lands wherever both report, whichever ingest ran last: a column that compares models should hold the harness fixed, and the vendor agents do not. The index fills what the pages leave empty — FrontierCode 2.0 and Terminal-Bench 4.1 for a model AA has not run itself, its SWE-Atlas-QnA-AA column (`swe_atlas_qna_aa`, which no other source writes), and the index itself (`aa_coding_agent_index_2_1`) — and outranks every benchmark site there, tbench.ai's 4.1 board included. |
-| 2 | **The benchmark's own leaderboard** — Toolathlon, Scale (MCP-Atlas, SWE-Atlas, SWE-Bench Pro V2), Gorilla BFCL, OSWorld (Verified and 2.0), DeepSWE/Datacurve, FrontierSWE, Specific Real-SWE, Cognition FrontierCode, SWE-Marathon, Terminal-Bench, Agents' Last Exam, ProgramBench, kernelbench.com, cybergym.io (CyberGym, ExploitGym), SEC-bench Pro, HLE-Diamond's announcement post, Vals AI *for Vibe Code Bench and CyberBench only* | First-party for the column it publishes. No two members publish the same column, so their relative order is unobservable and none is declared. A board publishing several revisions of itself is first-party for each of their columns. |
+| 2 | **The benchmark's own leaderboard** — Toolathlon, Scale (MCP-Atlas, SWE-Atlas, SWE-Bench Pro V2), Gorilla BFCL, OSWorld (Verified and 2.0), DeepSWE/Datacurve, FrontierSWE, Specific Real-SWE, Cognition FrontierCode, SWE-Marathon, Terminal-Bench, Agents' Last Exam, ProgramBench, GameDevBench, kernelbench.com, cybergym.io (CyberGym, ExploitGym), SEC-bench Pro, HLE-Diamond's announcement post, Vals AI *for Vibe Code Bench and CyberBench only* | First-party for the column it publishes. No two members publish the same column, so their relative order is unobservable and none is declared. A board publishing several revisions of itself is first-party for each of their columns. |
 | 3 | **Third-party runs** — Vals AI *for the boards it re-runs* | Vals runs every model itself, on its own harness, so its numbers are measurements — but of benchmarks it does not own, which is what keeps it off rank 2. Vibe Code Bench and CyberBench are Vals' own benchmarks, so those pages are first-party leaderboards and rank 2; `fetch_vals.VALS_OWN_BENCHMARKS` draws the line, per board rather than per source. |
 | 4 | **Curated third parties** — evals.report, benchlm.ai | Compilers of results someone else produced. evals.report keeps only Official and Verified rows (`TRUSTED_STATUSES`); benchlm.ai mirrors Datacurve's DeepSWE board with no status of its own. They used to share a rank with Vals, and on `mmlu_pro`, which evals.report and Vals both publish, the stored value was whichever ran last — a `--skip-vals` run left a different number than a full one. |
 | 5 | **Cross-benchmark aggregate** — llm-stats | Republished numbers nobody in the chain ran. Fill-only — it writes a null, a value from a custom source (below), a value credited to the same page it is reading, which is that page refreshing its own number, or an OpenRouter or Epoch AI value (ranks 6 and 7); never another fetcher's. |
@@ -3348,6 +3351,48 @@ not mapped onto the column (`huggingface-benchmark-name-mapping.json` has
 another scale: the DeepSeek-V4.1-Flash-1214 card gives Claude Opus 5.5 10.1,
 where the board has 3.61.
 
+### GameDevBench is a column, not an index member
+
+`gamedevbench` (since 2026-12-26) is read from the
+[project page](https://waynechi.com/gamedevbench/) by `fetch_gamedevbench.py`.
+A coding agent gets an existing Godot project and has to change its scenes,
+shaders, sprites, animations and scripts until tests written in the engine's
+own scripting framework pass: 333 tasks, a third of them 2D graphics and
+animation, a quarter 3D. No other column here measures game development. It is
+not a measure of making whole games or of generating assets from nothing.
+
+**What a score is.** The board's footnote: pass@1 on all 333 tasks, "best
+multimodal feedback configuration per model, in its best harness". So the
+harness differs between rows, and the screenshot or video feedback does too.
+Each score carries a 95% interval of about ±5 points.
+
+**One run per model: the highest effort**, by the rule in `_effort.py` that
+[SWE-sweep](#swe-sweep-enters-at-08) uses. The board prints efforts as
+"(xhigh)" and as "[high]", and both are read. The benchmark's runner leaves the
+effort at the provider's default unless it is given one, so a bare label ranks
+below any named effort. No model is listed both ways yet.
+
+**Model-card claims are not mapped** (`huggingface-benchmark-name-mapping.json`
+has `"GameDevBench": "__unmappable__"`). The one card that reports it,
+INTELLECT-4 at 58.1, ran it in Prime Intellect's own harness, which
+[their report](https://arxiv.org/abs/2612.35428) says scores above the
+benchmark's published baselines, on "text-only tasks". The number is fine for
+comparing the models in that table and wrong beside the board's.
+
+**No index weight.** Measured on 2026-12-26 in the Coding index:
+
+| Weight tried | Top ten | Models that lose their rank |
+| --- | --- | --- |
+| 0.25 | unchanged | 1 |
+| 0.5 | unchanged | 5 |
+| 0.8 | unchanged | 6 |
+
+It orders the 8 models it shares with the index almost as the index already
+does (Spearman 0.95), so it has little to add, while its weight lifts the
+[evidence bar](#why-the-evidence-bar-is-18) for every model without a score.
+`test_gamedevbench.py` pins that no index holds it. Revisit when the board
+covers more than its 4 open-weight models tracked here.
+
 ### Why the evidence bar is 18%
 
 `MIN_SCORED_FRACTION` is the one number all six derived indexes share: sum the
@@ -4965,7 +5010,7 @@ ai-bench/
 ├── derive_indexes.py           # Derived index columns: Elo with lead size, rank ranges, outside evidence (see above)
 │
 ├── _scores.py                  # Score rounding grid, timestamps, derived-column helper
-├── _effort.py                  # Reasoning effort per row, and keeping the highest-effort run (SWE-sweep, ProgramBench)
+├── _effort.py                  # Reasoning effort per row, and keeping the highest-effort run (SWE-sweep, ProgramBench, GameDevBench)
 ├── _revisions.py               # Benchmark revisions: labels, order, and the column each feeds
 ├── _selector.py                # Type-to-search prompt: drawing + Tab completion
 ├── _openness.py                # Model openness classification

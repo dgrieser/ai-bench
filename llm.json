@@ -878,6 +878,25 @@
         "https://kernelbench.com/models"
       ]
     },
+    "gamedevbench": {
+      "name": "GameDevBench",
+      "short_name": "GameDev",
+      "category": "Software Engineering",
+      "description": "Game development in a real engine: a coding agent gets an existing Godot project and an instruction, and has to change its scenes, shaders, sprites, animations and scripts until tests written in the engine's own scripting framework pass. 333 tasks derived from web and video tutorials: a third 2D graphics and animation, a quarter 3D graphics and animation, the rest user interface and gameplay logic. The benchmark's own board lists each model in the harness it does best in, with the screenshot or video feedback that helped it most, so a score is a model with its agent rather than the model alone. Each score carries a 95% interval of about 5 points. Tasks extend given projects and assets; it does not measure making a whole game or generating assets from nothing.",
+      "settings": [
+        "pass@1 %",
+        "333 Godot tasks",
+        "best harness per model"
+      ],
+      "excludes": [
+        "model-card self-reports, which use their own harness and text-only tasks"
+      ],
+      "urls": [
+        "https://waynechi.com/gamedevbench/",
+        "https://arxiv.org/abs/2602.11103",
+        "https://github.com/waynchi/gamedevbench"
+      ]
+    },
     "nl2repo": {
       "name": "NL2Repo",
       "short_name": "NL2Repo",
@@ -9318,7 +9337,8 @@
         "aa_coding_index_4_1": 48.2,
         "ale_bench": 622,
         "apex_agents_1_0": 13.6,
-        "terminal_bench_4_1": 0
+        "terminal_bench_4_1": 0,
+        "gamedevbench": 5.4
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -9419,7 +9439,8 @@
         "aa_coding_index_4_1": "2026-06-25",
         "ale_bench": "2026-11-11",
         "apex_agents_1_0": "2026-11-27",
-        "terminal_bench_4_1": "2026-11-27"
+        "terminal_bench_4_1": "2026-11-27",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -9520,7 +9541,8 @@
         "aa_coding_index_4_1": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b",
         "ale_bench": "https://epoch.ai/benchmarks/ale-bench",
         "apex_agents_1_0": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
-        "terminal_bench_4_1": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b"
+        "terminal_bench_4_1": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -9573,6 +9595,13 @@
             "date": "2026-02-23",
             "score": 41.3,
             "source": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 5.4,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "ale_bench": [
@@ -38072,7 +38101,8 @@
         "aa_healthcare_index": 29,
         "aa_economics_index": 32,
         "swe_bench_pro_public": 62.1,
-        "terminal_bench_4_1": 1
+        "terminal_bench_4_1": 1,
+        "gamedevbench": 38.4
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -38188,7 +38218,8 @@
         "aa_healthcare_index": "2026-12-02",
         "aa_economics_index": "2026-12-02",
         "swe_bench_pro_public": "2026-11-27",
-        "terminal_bench_4_1": "2026-11-27"
+        "terminal_bench_4_1": "2026-11-27",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -38304,7 +38335,8 @@
         "aa_healthcare_index": "https://artificialanalysis.ai/models/glm-5-2",
         "aa_economics_index": "https://artificialanalysis.ai/models/glm-5-2",
         "swe_bench_pro_public": "https://huggingface.co/zai-org/GLM-5.2",
-        "terminal_bench_4_1": "https://artificialanalysis.ai/models/glm-5-2"
+        "terminal_bench_4_1": "https://artificialanalysis.ai/models/glm-5-2",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -38467,6 +38499,13 @@
             "date": "2026-09-19",
             "score": 8.5,
             "source": "https://programbench.com/extended"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 38.4,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "nl2repo": [
@@ -78204,7 +78243,8 @@
         "aa_intelligence_index_4_2": 27.6,
         "aa_intelligence_index_4_3": 23.5,
         "aa_coding_index_4_1": 46.8,
-        "swe_bench_pro_public": 50.7
+        "swe_bench_pro_public": 50.7,
+        "gamedevbench": 20.7
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -78305,7 +78345,8 @@
         "aa_intelligence_index_4_2": "2026-09-04",
         "aa_intelligence_index_4_3": "2026-09-08",
         "aa_coding_index_4_1": "2026-07-20",
-        "swe_bench_pro_public": "2026-11-27"
+        "swe_bench_pro_public": "2026-11-27",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -78406,7 +78447,8 @@
         "aa_intelligence_index_4_2": "https://artificialanalysis.ai/models/kimi-k2-5",
         "aa_intelligence_index_4_3": "https://artificialanalysis.ai/models/kimi-k2-5",
         "aa_coding_index_4_1": "https://artificialanalysis.ai/models/kimi-k2-5",
-        "swe_bench_pro_public": "https://huggingface.co/moonshotai/Kimi-K2.5"
+        "swe_bench_pro_public": "https://huggingface.co/moonshotai/Kimi-K2.5",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -78454,6 +78496,13 @@
             "date": "2026-09-12",
             "score": 23.3,
             "source": "https://www.frontierswe.com/v1"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 20.7,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "vibe_code_bench_1_1": [
@@ -81155,7 +81204,8 @@
         "kernelbench_mega": 12.1,
         "apex_agents_1_1": 47.8,
         "vibe_code_bench_1_1_1": 68.5,
-        "swe_sweep": 0.57
+        "swe_sweep": 0.57,
+        "gamedevbench": 58
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -81273,7 +81323,8 @@
         "kernelbench_mega": "2026-11-27",
         "apex_agents_1_1": "2026-11-27",
         "vibe_code_bench_1_1_1": "2026-11-27",
-        "swe_sweep": "2026-12-14"
+        "swe_sweep": "2026-12-14",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -81391,7 +81442,8 @@
         "kernelbench_mega": "https://kernelbench.com",
         "apex_agents_1_1": "https://epoch.ai/benchmarks/apex-agents",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
-        "swe_sweep": "https://swesweep.com"
+        "swe_sweep": "https://swesweep.com",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -81539,6 +81591,13 @@
             "date": "2026-11-27",
             "score": 12.1,
             "source": "https://kernelbench.com"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 58,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "vibe_code_bench_1_1_1": [
@@ -112248,7 +112307,8 @@
         "terminal_bench_science_0_1": 22.4,
         "critpt_hard_2_0": 60,
         "terminal_bench_4_1": 39.9,
-        "swe_sweep": 4.7
+        "swe_sweep": 4.7,
+        "gamedevbench": 63.7
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -112356,7 +112416,8 @@
         "terminal_bench_science_0_1": "2026-11-04",
         "critpt_hard_2_0": "2026-11-04",
         "terminal_bench_4_1": "2026-11-27",
-        "swe_sweep": "2026-12-14"
+        "swe_sweep": "2026-12-14",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -112464,7 +112525,8 @@
         "terminal_bench_science_0_1": "https://artificialanalysis.ai/models/gpt-5-6-sol",
         "critpt_hard_2_0": "https://artificialanalysis.ai/models/gpt-5-6-sol",
         "terminal_bench_4_1": "https://artificialanalysis.ai/models/gpt-5-6-sol",
-        "swe_sweep": "https://swesweep.com"
+        "swe_sweep": "https://swesweep.com",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_4_3": [
@@ -112560,6 +112622,13 @@
             "date": "2026-10-23",
             "score": 10.4,
             "source": "https://kernelbench.com"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 63.7,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "vibe_code_bench_1_1": [
@@ -113575,7 +113644,8 @@
         "swe_marathon_1_2": 57.5,
         "vibe_code_bench_1_1_1": 77.5,
         "kernelbench_mega": 20.9,
-        "swe_sweep": 8.92
+        "swe_sweep": 8.92,
+        "gamedevbench": 68.8
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -113702,7 +113772,8 @@
         "swe_marathon_1_2": "2026-11-28",
         "vibe_code_bench_1_1_1": "2026-11-27",
         "kernelbench_mega": "2026-12-02",
-        "swe_sweep": "2026-12-14"
+        "swe_sweep": "2026-12-14",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -113829,7 +113900,8 @@
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
         "kernelbench_mega": "https://kernelbench.com",
-        "swe_sweep": "https://swesweep.com"
+        "swe_sweep": "https://swesweep.com",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -114045,6 +114117,13 @@
             "date": "2026-12-02",
             "score": 20.9,
             "source": "https://kernelbench.com"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 68.8,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "vibe_code_bench_1_1_1": [
@@ -121917,7 +121996,8 @@
         "automation_bench_aa_1_5": 64.7,
         "frontierphysics": 23.9,
         "gdp_pdf_1_1": 39.4,
-        "aa_intelligence_index_5_1": 55
+        "aa_intelligence_index_5_1": 55,
+        "gamedevbench": 70.6
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -122047,7 +122127,8 @@
         "automation_bench_aa_1_5": "2026-12-19",
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
-        "aa_intelligence_index_5_1": "2026-12-19"
+        "aa_intelligence_index_5_1": "2026-12-19",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -122177,7 +122258,8 @@
         "automation_bench_aa_1_5": "https://artificialanalysis.ai/models/claude-opus-5-5",
         "frontierphysics": "https://artificialanalysis.ai/models/claude-opus-5-5",
         "gdp_pdf_1_1": "https://artificialanalysis.ai/models/claude-opus-5-5",
-        "aa_intelligence_index_5_1": "https://artificialanalysis.ai/models/claude-opus-5-5"
+        "aa_intelligence_index_5_1": "https://artificialanalysis.ai/models/claude-opus-5-5",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_5_1": [
@@ -122418,6 +122500,13 @@
             "date": "2026-11-27",
             "score": 35.3,
             "source": "https://kernelbench.com"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 70.6,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "vibe_code_bench_1_1_1": [
@@ -130298,7 +130387,8 @@
         "aa_coding_agent_index_2_1": 52.2,
         "swe_marathon_1_2": 56.7,
         "vibe_code_bench_1_1_1": 75.1,
-        "frontierphysics": 16.1
+        "frontierphysics": 16.1,
+        "gamedevbench": 70
       },
       "scores_updated": {
         "openbench_index": "2026-12-26",
@@ -130419,7 +130509,8 @@
         "swe_marathon_1_2": "2026-11-28",
         "vibe_code_bench_1_1_1": "2026-11-27",
         "deepcve": "2026-12-04",
-        "frontierphysics": "2026-12-19"
+        "frontierphysics": "2026-12-19",
+        "gamedevbench": "2026-12-26"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -130540,7 +130631,8 @@
         "swe_marathon_1_2": "https://www.swe-marathon.org",
         "vibe_code_bench_1_1_1": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
         "deepcve": "https://deepcve.generalanalysis.com",
-        "frontierphysics": "https://artificialanalysis.ai/models/gpt-6-1-sol"
+        "frontierphysics": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+        "gamedevbench": "https://waynechi.com/gamedevbench"
       },
       "scores_history": {
         "aa_intelligence_index_5_0": [
@@ -130716,6 +130808,13 @@
             "date": "2026-10-02",
             "score": 46,
             "source": "https://www.vals.ai/benchmarks/programbench"
+          }
+        ],
+        "gamedevbench": [
+          {
+            "date": "2026-12-26",
+            "score": 70,
+            "source": "https://waynechi.com/gamedevbench"
           }
         ],
         "vibe_code_bench_1_1_1": [
@@ -195917,7 +196016,8 @@
     "https://deepcve.generalanalysis.com",
     "https://evals.report/benchmarks/screenspot-pro",
     "https://www.vals.ai/benchmarks/terminal-bench-4-1",
-    "https://swesweep.com"
+    "https://swesweep.com",
+    "https://waynechi.com/gamedevbench"
   ],
   "index_rankings": {
     "since": "2026-10-02",

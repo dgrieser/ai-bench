@@ -131,6 +131,7 @@ def route_pages() -> dict[str, list[str]]:
         "update_toolathlon_mapping.py *": [P.TOOLATHLON_SOURCE_URL],
         "update_programbench_mapping.py *": [P.PROGRAMBENCH_SOURCE_URL],
         "update_swe_sweep_mapping.py *": [P.SWE_SWEEP_SOURCE_URL],
+        "update_gamedevbench_mapping.py *": [P.GAMEDEVBENCH_SOURCE_URL],
         "update_kernelbench_mapping.py *": [P.KERNELBENCH_SOURCE_URL, *_values(P.KERNELBENCH_KEY_URLS)],
         "update_real_swe_mapping.py *": [P.REAL_SWE_SOURCE_URL],
         "update_zerobench_mapping.py *": [P.ZEROBENCH_SOURCE_URL],

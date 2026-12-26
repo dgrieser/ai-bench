@@ -40,6 +40,7 @@ import fetch_openrouter
 import fetch_osworld
 import fetch_programbench
 import fetch_swe_sweep
+import fetch_gamedevbench
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_deepcve
@@ -77,6 +78,7 @@ from _precedence import (
     KERNELBENCH_SOURCE_URL,
     PROGRAMBENCH_SOURCE_URL,
     SWE_SWEEP_SOURCE_URL,
+    GAMEDEVBENCH_SOURCE_URL,
     REAL_SWE_SOURCE_URL,
     SEC_BENCH_SOURCE_URL,
     SEC_BENCH_KEY_URLS,
@@ -131,6 +133,7 @@ from _deepswe_mapping import load_deepswe_to_slug_mapping
 from _toolathlon_mapping import load_toolathlon_to_slug_mapping
 from _programbench_mapping import load_programbench_to_slug_mapping
 from _swe_sweep_mapping import load_swe_sweep_to_slug_mapping
+from _gamedevbench_mapping import load_gamedevbench_to_slug_mapping
 from _effort import outranks as effort_outranks
 from _kernelbench_mapping import load_kernelbench_to_slug_mapping
 from _real_swe_mapping import load_real_swe_to_slug_mapping
@@ -176,6 +179,7 @@ DEEPCVE_SCRIPT = Path(__file__).resolve().with_name("fetch_deepcve.py")
 HLE_DIAMOND_SCRIPT = Path(__file__).resolve().with_name("fetch_hle_diamond.py")
 PROGRAMBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_programbench.py")
 SWE_SWEEP_SCRIPT = Path(__file__).resolve().with_name("fetch_swe_sweep.py")
+GAMEDEVBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_gamedevbench.py")
 KERNELBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_kernelbench.py")
 REAL_SWE_SCRIPT = Path(__file__).resolve().with_name("fetch_real_swe.py")
 BFCL_SCRIPT = Path(__file__).resolve().with_name("fetch_bfcl.py")
@@ -615,6 +619,11 @@ def parse_args() -> argparse.Namespace:
         "--skip-swe-sweep",
         action="store_true",
         help="Skip fetching scores from the SWE-sweep leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-gamedevbench",
+        action="store_true",
+        help="Skip fetching scores from the GameDevBench leaderboard.",
     )
     parser.add_argument(
         "--skip-kernelbench",
@@ -2507,6 +2516,71 @@ def update_swe_sweep_scores(
     return matched, updated, changes
 
 
+def build_fetch_gamedevbench_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_gamedevbench_data(
+    script: Path, mapping_path: Path
+) -> dict[str, dict[str, Any]]:
+    cmd = build_fetch_gamedevbench_cmd(script)
+    proc = run_fetch(cmd)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"fetch_gamedevbench.py failed ({proc.returncode}): {proc.stderr.strip()}"
+        )
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError("Unexpected gamedevbench JSON format: expected a list")
+
+    gamedevbench_to_slug = load_gamedevbench_to_slug_mapping(mapping_path)
+    by_slug: dict[str, dict[str, Any]] = {}
+    for row in payload:
+        if not isinstance(row, dict):
+            continue
+        # The mapping is keyed by the model, effort removed ("gpt-5.6-sol" for
+        # "gpt-5.6-sol (xhigh)"), so one answer covers every effort it is run at.
+        gamedevbench_name = row.get("base_model") or row.get("model")
+        if not isinstance(gamedevbench_name, str) or not gamedevbench_name:
+            continue
+        slug = gamedevbench_to_slug.get(gamedevbench_name)
+        if not slug:
+            continue
+        # One bar per effort, and a bare label is a run at the model's default
+        # effort (fetch_gamedevbench.py), so the highest-effort run is kept.
+        if effort_outranks(row, by_slug.get(slug)):
+            by_slug[slug] = row
+    return by_slug
+
+
+def update_gamedevbench_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    models = doc.get("models", [])
+    matched = 0
+    updated = 0
+    changes: list[tuple[str, str, Any, Any]] = []
+
+    for model in models:
+        slug = model.get("name")
+        if not isinstance(slug, str) or not slug:
+            continue
+        gamedevbench_model = by_slug.get(slug)
+        if gamedevbench_model is None:
+            continue
+
+        matched += 1
+        updated += apply_score(
+            doc, model, slug, "gamedevbench", gamedevbench_model.get("score"),
+            GAMEDEVBENCH_SOURCE_URL, changes, fill_urls_only=fill_urls_only,
+        )
+
+    return matched, updated, changes
+
+
 def build_fetch_kernelbench_cmd(script: Path) -> list[str]:
     return [sys.executable, str(script), "--format", "json"]
 
@@ -4349,6 +4423,7 @@ def main() -> int:
     frontierswe_path = FRONTIERSWE_SCRIPT
     programbench_path = PROGRAMBENCH_SCRIPT
     swe_sweep_path = SWE_SWEEP_SCRIPT
+    gamedevbench_path = GAMEDEVBENCH_SCRIPT
     kernelbench_path = KERNELBENCH_SCRIPT
     real_swe_path = REAL_SWE_SCRIPT
     tbench_path = TBENCH_SCRIPT
@@ -4386,6 +4461,9 @@ def main() -> int:
     )
     swe_sweep_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-swe-sweep-to-artificialanalysis.json"
+    )
+    gamedevbench_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-gamedevbench-to-artificialanalysis.json"
     )
     kernelbench_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-kernelbench-to-artificialanalysis.json"
@@ -4520,6 +4598,8 @@ def main() -> int:
         listed.append(build_fetch_programbench_cmd(programbench_path))
     if not args.skip_swe_sweep:
         listed.append(build_fetch_swe_sweep_cmd(swe_sweep_path))
+    if not args.skip_gamedevbench:
+        listed.append(build_fetch_gamedevbench_cmd(gamedevbench_path))
     if not args.skip_kernelbench:
         listed.append(build_fetch_kernelbench_cmd(kernelbench_path))
     if not args.skip_real_swe:
@@ -4832,6 +4912,24 @@ def main() -> int:
             )
         )
         changes.extend(swe_sweep_changes)
+
+    gamedevbench_by_slug: dict[str, dict[str, Any]] = {}
+    gamedevbench_matched = 0
+    gamedevbench_updated = 0
+    if not args.skip_gamedevbench:
+        gamedevbench_by_slug = source_data(
+            fetch_failures, fetch_gamedevbench_data,
+            gamedevbench_path, gamedevbench_mapping_path
+        )
+        gamedevbench_matched, gamedevbench_updated, gamedevbench_changes = (
+            source_update(
+                failed_sources, (0, 0, []),
+                "update_gamedevbench_scores",
+                update_gamedevbench_scores,
+                doc, gamedevbench_by_slug, fill_urls_only=args.fill_source_urls
+            )
+        )
+        changes.extend(gamedevbench_changes)
 
     # kernelbench.com: the Mega deck on the RTX PRO 6000 as each model's mean
     # speedup over the torch baseline, and the retired Hard deck's frozen
@@ -5278,6 +5376,8 @@ def main() -> int:
         print(f"models returned by programbench: {len(programbench_by_slug)}")
     if not args.skip_swe_sweep:
         print(f"models returned by swe-sweep: {len(swe_sweep_by_slug)}")
+    if not args.skip_gamedevbench:
+        print(f"models returned by gamedevbench: {len(gamedevbench_by_slug)}")
     if not args.skip_kernelbench:
         print(f"models returned by kernelbench: {revision_model_count(kernelbench_by_key)}" + revision_breakdown(kernelbench_by_key))
     if not args.skip_real_swe:
@@ -5359,6 +5459,8 @@ def main() -> int:
         print(f"models matched on programbench: {programbench_matched}")
     if not args.skip_swe_sweep:
         print(f"models matched on swe-sweep: {swe_sweep_matched}")
+    if not args.skip_gamedevbench:
+        print(f"models matched on gamedevbench: {gamedevbench_matched}")
     if not args.skip_kernelbench:
         print(f"models matched on kernelbench: {kernelbench_matched}")
     if not args.skip_real_swe:
@@ -5431,6 +5533,8 @@ def main() -> int:
         print(f"{action} from programbench: {programbench_updated}")
     if not args.skip_swe_sweep:
         print(f"{action} from swe-sweep: {swe_sweep_updated}")
+    if not args.skip_gamedevbench:
+        print(f"{action} from gamedevbench: {gamedevbench_updated}")
     if not args.skip_kernelbench:
         print(f"{action} from kernelbench: {kernelbench_updated}")
     if not args.skip_real_swe:
