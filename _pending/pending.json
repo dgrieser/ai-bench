@@ -1,194 +1,108 @@
 {
   "questions": [
     {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-22 - depthfirst",
-      "question": "Carry newly released closed model 'dfs-flash1' as a reference model?",
-      "route": "check_new.py",
-      "route_kind": "new-closed-model",
-      "subject": "dfs-flash1",
-      "universe": null,
-      "weights": "closed",
-      "weights_from": "source"
-    },
-    {
-      "candidates": [],
-      "default": null,
-      "if_previous": null,
-      "note": "released 2026-12-25 - InclusionAI - https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "question": "Add newly released model 'ling-3-3-flash' to llm.json?",
-      "route": "check_new.py",
-      "route_kind": "new-model",
-      "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "subject": "ling-3-3-flash",
-      "universe": null,
-      "weights": "open",
-      "weights_from": "source"
-    },
-    {
       "candidates": [
         {
+          "confidence": "exact",
+          "option": "ling-3-3-flash",
+          "reason": "exact to Ling-3.3-flash, exact match"
+        },
+        {
           "confidence": "weak",
-          "option": "tencent-hy4-flash",
-          "reason": "exact to hy4-1-flash, most components match"
+          "option": "ling-3-0-flash",
+          "reason": "exact to Ling-3.3-flash, all components match"
         },
         {
           "confidence": "weak",
           "option": "ling-3-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+          "reason": "exact to Ling-3.3-flash, all components match"
         },
         {
           "confidence": "weak",
-          "option": "minimax-m3-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+          "option": "ling-3-0-flash-vl",
+          "reason": "exact to Ling-3.3-flash, all components match"
         },
         {
           "confidence": "weak",
-          "option": "deepseek-v4-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-3-1-flash-1001",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+          "option": "ling-3-0-flash-fin",
+          "reason": "exact to Ling-3.3-flash, all components match"
         }
       ],
       "context": {
-        "known": 16,
+        "known": 251,
         "mapped": {
-          "deepseek-v4-1-flash": [
-            "deepseek-v4-1-flash-1214"
+          "ling-3-0-flash": [
+            "inclusionAI/Ling-3.0-flash"
+          ],
+          "ling-3-0-flash-fin": [
+            "inclusionAI/Ling-3.0-flash-Fin"
+          ],
+          "ling-3-0-flash-vl": [
+            "inclusionAI/Ling-3.0-flash-VL"
           ],
           "ling-3-1-flash": [
-            "ling-3-1-flash-1019"
-          ],
-          "ling-3-1-flash-1001": [
-            "ling-3-1-flash"
-          ],
-          "minimax-m3-1-flash": [
-            "minimax-m3-1-flash"
-          ],
-          "tencent-hy4-flash": [
-            "hy4-flash"
+            "inclusionAI/Ling-3.1-flash"
           ]
         },
         "siblings": [
           {
             "mapped_to": [
-              "tencent-hy4-flash"
+              "ling-3-0-flash"
             ],
-            "name": "hy4-flash"
+            "name": "inclusionAI/Ling-3.0-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-1-flash"
+            ],
+            "name": "inclusionAI/Ling-3.1-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-2-flash"
+            ],
+            "name": "inclusionAI/Ling-3.2-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-flash-vl"
+            ],
+            "name": "inclusionAI/Ling-3.0-flash-VL"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-flash-fin"
+            ],
+            "name": "inclusionAI/Ling-3.0-flash-Fin"
+          },
+          {
+            "mapped_to": [
+              "ling-3-1-flash-1019"
+            ],
+            "name": "inclusionAI/Ling-3.1-flash-1019"
+          },
+          {
+            "mapped_to": [
+              "ling-3-2-air"
+            ],
+            "name": "inclusionAI/Ling-3.2-air"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-tiny"
+            ],
+            "name": "inclusionAI/Ling-3.0-tiny"
           }
         ]
       },
-      "default": null,
+      "default": "ling-3-3-flash",
       "if_previous": null,
       "note": null,
-      "question": "Which Artificial Analysis slug is llm.json model 'hy4-1-flash'?",
-      "route": "update_artificialanalysis_mapping.py",
-      "route_kind": "aa-mapping",
-      "subject": "hy4-1-flash",
-      "universe": "aa-slugs"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "kimi-k3-2-flash",
-          "reason": "the same name without the vendor prefix"
-        },
-        {
-          "confidence": "weak",
-          "option": "kimi-k3",
-          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "kimi-k3-1-pro",
-          "reason": "the same name without the vendor prefix: drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mimo-v2-flash",
-          "reason": "the same name without its first 3 word(s): exact to 2-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "mai-code-2-flash",
-          "reason": "the same name without its first 3 word(s): exact to 2-flash, substring match"
-        }
-      ],
-      "context": {
-        "known": 481,
-        "mapped": {
-          "kimi-k3": [
-            "moonshotai/kimi-k3"
-          ],
-          "kimi-k3-1-pro": [
-            "moonshotai/kimi-k3.1-pro"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "kimi-k3"
-            ],
-            "name": "moonshotai/kimi-k3"
-          },
-          {
-            "mapped_to": [
-              "kimi-k3-1-pro"
-            ],
-            "name": "moonshotai/kimi-k3.1-pro"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "moonshotai/kimi-k2"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "~moonshotai/kimi-latest"
-          },
-          {
-            "mapped_to": [
-              "kimi-k2-5"
-            ],
-            "name": "moonshotai/kimi-k2.5"
-          },
-          {
-            "mapped_to": [
-              "kimi-k2-6"
-            ],
-            "name": "moonshotai/kimi-k2.6"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "moonshotai/kimi-k2-0905"
-          },
-          {
-            "mapped_to": [
-              "kimi-k2-thinking"
-            ],
-            "name": "moonshotai/kimi-k2-thinking"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map OpenRouter model 'moonshotai/kimi-k3.2-flash' to llm.json model",
-      "route": "update_openrouter_mapping.py",
+      "question": "Map Spheron path 'inclusionAI/Ling-3.3-flash' to llm.json model",
+      "route": "update_spheron_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
-      "subject": "moonshotai/kimi-k3.2-flash",
+      "source_url": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.3-flash/",
+      "subject": "inclusionAI/Ling-3.3-flash",
       "universe": "models"
     }
   ]
