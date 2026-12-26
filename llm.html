@@ -3606,9 +3606,8 @@
       font-weight: 600;
     }
 
-    /* What an index value wears when there is something to know about it: "1"
-       for a value resting on one benchmark, "∗" for one that outside evidence
-       argues with. The slip spells it out. */
+    /* The "1" an index value wears when it rests on one benchmark. The slip
+       spells it out. */
     .index-mark {
       /* No width of its own, so the digits stay on the column's right edge with
          every other value and the mark hangs into the cell padding. */
@@ -3622,19 +3621,6 @@
       color: var(--muted);
       font-size: 0.62em;
       font-weight: 600;
-    }
-
-    /* Beside a "1", the "∗" stands after it rather than on top of it. */
-    .index-mark + .index-mark {
-      margin-left: calc(0.6em + 1px);
-      margin-right: calc(-0.6em - 1px);
-    }
-
-    /* Plain ink, only heavier: every hue on this page already means something
-       else, and the glyph is the cue. */
-    .index-check-mark {
-      color: var(--text);
-      font-weight: 800;
     }
 
     /* The ring in front of an index value: the share of the index's scores
@@ -5043,6 +5029,46 @@
       color: var(--subtle);
     }
 
+    /* Facts with a name each, for a slip that has several: what an index value
+       rests on and how far its rank can be trusted. Label left, answer right in
+       full ink, and what qualifies the answer under it, one step quieter. In
+       the text face and never in --subtle, since these are read, not glanced
+       at. */
+    .tip-rows {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 8px 14px;
+      margin: 11px 0 0;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .tip-rows:first-child,
+    .tip-eyebrow + .tip-rows {
+      margin-top: 6px;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .tip-rows dt {
+      color: var(--muted);
+    }
+
+    .tip-rows dd {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .tip-row-detail {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.45;
+    }
+
     .tip-source {
       margin-top: 10px;
       padding-top: 9px;
@@ -6155,6 +6181,7 @@
            data-tip-eyebrow  mono label above the title
            data-tip-eyebrow-url  makes that label a link (creator homepage)
            data-tip-title    display-face headline
+           data-tip-rows     labelled facts, JSON: [[label, answer, detail]]
            data-tip-meta     mono footnotes; "\n" separates lines
            data-tip-url      source link, rendered as host + path
          Anchors that would repeat a lot of text across the table instead carry
@@ -9447,11 +9474,11 @@
           // Inside the top score's mark, not after it: the mark is a block,
           // and a superscript left behind it opened a line of its own under
           // it, so a top score resting on one benchmark made its row taller.
-          const marks = hasValue ? indexMarks(model, key) : "";
+          const mark = hasValue ? indexMark(model, key) : "";
           const ring = hasValue ? indexCompletenessRing(model, key) : "";
           const content = isTop
-            ? `<span class="top-score-mark">${ring}${formatScore(value, key)}${marks}</span>`
-            : `${ring}${formatScore(value, key)}${marks}`;
+            ? `<span class="top-score-mark">${ring}${formatScore(value, key)}${mark}</span>`
+            : `${ring}${formatScore(value, key)}${mark}`;
           return `<td class="${className}"${style}${tipAttr}>${content}</td>`;
         }).join("");
 
@@ -10565,15 +10592,20 @@
         const body = a.scored
           ? `Scores ${a.value.toFixed(scoreDecimals(a.key))}. ${scoreTipBody(a.key)}`
           : `No score recorded for this model. ${scoreTipBody(a.key)}`;
+        const rows = a.scored ? indexCoverageRows(model, a.key) : [];
+        if (rows.length) {
+          if (a.ranked) rows.unshift(["Percentile", `${Math.round(a.pct * 100)} of ${rankedCount(a.key)} ranked models`, ""]);
+          if (updated) rows.push(["Updated", updated, ""]);
+        }
         return {
           eyebrow: bench.category || "Benchmark",
           title: bench.name || getBenchmarkLabel(a.key),
           iconKey: a.key,
           body,
-          meta: [
+          rows,
+          meta: rows.length ? "" : [
             a.ranked ? `Percentile ${Math.round(a.pct * 100)} of ${rankedCount(a.key)} ranked models` : "",
             a.scored && !a.ranked ? "Too few models ran this benchmark to rank it." : "",
-            ...(a.scored ? indexCoverageLines(model, a.key) : []),
             updated ? `Updated ${updated}` : ""
           ].filter(Boolean).join("\n"),
           url: source || benchmarkLinks(bench)[0] || ""
@@ -10804,14 +10836,14 @@
             const flags = [
               bench.derived ? `<span class="bench-flag">derived</span>` : "",
               coverage
-                ? `<span class="bench-flag${coverage.measured.length === 1 ? " bench-flag-thin" : ""}"${tipAttrs({ eyebrow: "Coverage", body: indexCoverageLines(model, key).join("\n") })}>${indexCoverageLabel(coverage)}</span>`
+                ? `<span class="bench-flag${coverage.measured.length === 1 ? " bench-flag-thin" : ""}"${tipAttrs({ eyebrow: "Coverage", rows: indexCoverageRows(model, key) })}>${indexCoverageLabel(coverage)}</span>`
                 : "",
               isLowerBetter(key) ? `<span class="bench-flag">lower is better</span>` : ""
             ].join("");
             return `
               <tr data-bench-key="${escapeAttr(key)}"${scored ? "" : ' class="bench-missing"'}>
                 <td><span class="bench-name-cell"${tipAttrs(benchmarkTipFields(key))}>${renderBenchmarkIcon(key)}<span class="bench-name-text">${escapeHtml(bench.name || getBenchmarkLabel(key))}</span></span>${flags}</td>
-                <td class="num">${formatScore(value, key)}${scored ? indexMarks(model, key) : ""}</td>
+                <td class="num">${formatScore(value, key)}${scored ? indexMark(model, key) : ""}</td>
                 <td class="num bench-pct">${Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : '<span class="num na">&mdash;&nbsp;</span>'}</td>
                 <td class="num${fresh ? " fresh-score" : ""}">${updated ? escapeHtml(updated) : '<span class="num na">&mdash;&nbsp;</span>'}</td>
                 <td class="bench-source">${source
@@ -11409,7 +11441,7 @@
           ranked: scored && Number.isFinite(pct)
         }));
         const score = scored
-          ? `<span class="compare-score">${formatScore(value, key)}${indexMarks(model, key)}</span>`
+          ? `<span class="compare-score">${formatScore(value, key)}${indexMark(model, key)}</span>`
           : `<span class="na">&mdash;</span>`;
         const rank = Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : "&mdash;";
         return `<td class="${classes}"${tip}>${score}<span class="compare-pct">${rank}</span></td>`;
@@ -12216,65 +12248,64 @@
         return `${record.measured.length} of ${record.of} benchmark${record.of === 1 ? "" : "s"}`;
       }
 
-      // The lines a score slip shows under an index value, so a Vision score
-      // resting on MMMU Pro alone says so where it is read.
-      function indexCoverageLines(model, key) {
+      // Benchmark names for a slip, each kept on one line: "APEX 1.1" broken
+      // after "APEX" reads as two benchmarks.
+      function benchmarkNameList(keys) {
+        return (keys || []).map((k) => getBenchmarkLabel(k).replace(/ /g, "\u00a0")).join(", ");
+      }
+
+      // The rows a score slip shows under an index value (see .tip-rows): each
+      // is [label, answer, detail]. The rank and how far to trust it first,
+      // then what the value rests on, so a Vision score resting on MMMU Pro
+      // alone says so where it is read.
+      function indexCoverageRows(model, key) {
         const record = indexCoverage(model, key);
         if (!record) return [];
-        const names = (keys) => keys.map((k) => getBenchmarkLabel(k)).join(", ");
-        const share = Number.isFinite(record.share) ? ` · ${Math.round(record.share * 100)}% of the weight` : "";
-        const lines = [
-          `Rests on ${indexCoverageLabel(record)}${share}: ${names(record.measured)}`
+        // The full "N of M benchmarks" would wrap beside the share on a phone.
+        const count = Number.isFinite(record.share)
+          ? `${record.measured.length} of ${record.of}, ${Math.round(record.share * 100)}% of the weight`
+          : indexCoverageLabel(record);
+        const rows = [
+          ...indexRankRows(record),
+          ["Based on", count, benchmarkNameList(record.measured)]
         ];
-        if (record.converted?.length) {
-          lines.push(`Converted from an archived board: ${names(record.converted)}`);
-        }
         if (record.second_hand?.length) {
-          lines.push(`Second-hand, compared at reduced weight: ${names(record.second_hand)}`);
+          rows.push(["Second-hand", benchmarkNameList(record.second_hand), "Counts for less"]);
         }
-        lines.push(...indexRankLines(record));
-        return lines;
+        if (record.converted?.length) {
+          rows.push(["Converted", benchmarkNameList(record.converted), "From an archived board"]);
+        }
+        return rows;
       }
 
       // What to know about an index value's rank. Ranks count every model the
       // index ranks, the closed ones included, whatever the table is showing.
-      function indexRankLines(record) {
+      function indexRankRows(record) {
         if (!Number.isFinite(record.rank)) return [];
-        const lines = [];
         const range = record.rank_range;
+        let moves = "";
         if (Array.isArray(range)) {
-          lines.push(range[0] === range[1]
-            ? `Rank ${record.rank} among all models, and it stays there when the benchmark weights are varied`
-            : `Rank ${record.rank} among all models, between ${range[0]} and ${range[1]} when the benchmark weights are varied`);
-        } else {
-          lines.push(`Rank ${record.rank} among all models`);
+          moves = range[0] === range[1]
+            ? "Stays there if the weights vary"
+            : `${range[0]} to ${range[1]} if the weights vary`;
         }
+        const rows = [["Rank", `${record.rank} among all models`, moves]];
         const outside = record.outside;
         if (outside && Number.isFinite(outside.rank)) {
-          const from = (outside.from || []).map((k) => getBenchmarkLabel(k)).join(", ");
-          lines.push(`Outside evidence: about rank ${outside.rank}, going by ${from}`);
+          rows.push(["Elsewhere", `About rank ${outside.rank}`, `Going by ${benchmarkNameList(outside.from)}`]);
           if (record.check) {
-            lines.push("Marked ∗ because it rests on few benchmarks and the outside evidence is clearly lower. The value is not changed.");
+            rows.push(["Note", "Few benchmarks, and clearly lower elsewhere. Read this rank with care.", ""]);
           }
         }
-        return lines;
+        return rows;
       }
 
-      // The superscripts an index value wears. "1": it rests on one benchmark,
-      // so it is that benchmark's ranking and nothing more. "∗": it rests on
-      // few, and the model's results outside the index point clearly lower
-      // (derive_indexes.py's "check"). The slip spells both out; neither
-      // changes the number.
-      function indexMarks(model, key) {
-        const record = indexCoverage(model, key);
-        if (!record) return "";
-        const single = record.measured.length === 1
+      // The superscript an index value wears when it rests on one benchmark:
+      // it is that benchmark's ranking and nothing more.
+      function indexMark(model, key) {
+        return indexCoverage(model, key)?.measured.length === 1
           ? `<sup class="index-mark" aria-label="measured on one benchmark">1</sup>`
           : "";
-        const check = record.check
-          ? `<sup class="index-mark index-check-mark" aria-label="outside evidence points lower">∗</sup>`
-          : "";
-        return single + check;
       }
 
       // How many benchmarks each sub-index aggregates (its record's "of"),
@@ -12337,14 +12368,14 @@
           `</svg></span>`;
       }
 
-      // The slip line for the overall index, which has no coverage record of
+      // The slip row for the overall index, which has no coverage record of
       // its own: how many of the sub-indexes' scores it was built from.
-      function overallCompletenessLine(model, key) {
-        if (key !== "openbench_index" || indexCoverage(model, key)) return "";
+      function overallCompletenessRows(model, key) {
+        if (key !== "openbench_index" || indexCoverage(model, key)) return [];
         const done = indexCompleteness(model, key);
         return done
-          ? `Rests on ${done.measured} of ${done.of} scores across the sub-indexes (${Math.round(done.measured / done.of * 100)}%)`
-          : "";
+          ? [["Based on", `${done.measured} of ${done.of} scores (${Math.round(done.measured / done.of * 100)}%)`, "Across the sub-indexes"]]
+          : [];
       }
 
       // Column headers use short_name to stay narrow; lists with room (the
@@ -12401,6 +12432,7 @@
         if (fields.eyebrowVerbatim) attrs.push(` data-tip-eyebrow-verbatim`);
         if (fields.eyebrowUrl) attrs.push(` data-tip-eyebrow-url="${escapeAttr(fields.eyebrowUrl)}"`);
         if (fields.title) attrs.push(` data-tip-title="${escapeAttr(fields.title)}"`);
+        if (fields.rows?.length) attrs.push(` data-tip-rows="${escapeAttr(JSON.stringify(fields.rows))}"`);
         if (fields.meta) attrs.push(` data-tip-meta="${escapeAttr(fields.meta)}"`);
         // The benchmark key, not its icon markup: tipMarkup looks the icon up,
         // so an attribute never has to carry HTML.
@@ -12472,6 +12504,11 @@
       // on the column header, which has the room for it.
       function scoreTipBody(key) {
         const bench = state.data?.benchmarks?.[key] || {};
+        // An index value has rows of its own to show. How the index is computed
+        // is the same for every value in it, and the column header says it.
+        if (key in indexSizes()) {
+          return "Expected win rate against the ranked models ×\u00a0100,000. Higher is better.";
+        }
         const gist = [
           firstSentence(bench.description),
           isLowerBetter(key) ? "Lower is better." : "Higher is better."
@@ -13086,17 +13123,18 @@
           // since a bare date leaves the reader counting days.
           const age = scoreFreshness(model, key) ? daysSince(updated) : null;
           const newness = age === null ? "" : ` · new ${describeAge(age)}`;
+          const rows = [...indexCoverageRows(model, key), ...overallCompletenessRows(model, key)];
+          if (rows.length && updated) rows.push(["Updated", `${updated}${newness}`, ""]);
           return {
             eyebrow: model.name || "",
             eyebrowVerbatim: true,
             title: bench.name || getBenchmarkLabel(key),
             iconKey: key,
             body: scoreTipBody(key),
+            rows,
             meta: [
-              ...indexCoverageLines(model, key),
-              overallCompletenessLine(model, key),
               refusalSummary(model, key),
-              updated ? `Updated ${updated}${newness}` : "",
+              updated && !rows.length ? `Updated ${updated}${newness}` : "",
               aaRunLabel(source, model),
               source ? "" : "No source recorded for this score."
             ].filter(Boolean).join("\n"),
@@ -13120,6 +13158,7 @@
           title: el.getAttribute("data-tip-title") || "",
           iconKey: el.getAttribute("data-tip-icon") || "",
           body: el.getAttribute("data-tip") || "",
+          rows: JSON.parse(el.getAttribute("data-tip-rows") || "[]"),
           meta: el.getAttribute("data-tip-meta") || "",
           url: el.getAttribute("data-tip-url") || ""
         };
@@ -13147,6 +13186,12 @@
         splitTipLines(fields.body).forEach((line) => {
           parts.push(`<p class="tip-body">${escapeHtml(line)}</p>`);
         });
+        if (fields.rows?.length) {
+          parts.push(`<dl class="tip-rows">${fields.rows.map(([label, answer, detail]) =>
+            `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(answer)}` +
+            (detail ? `<span class="tip-row-detail">${escapeHtml(detail)}</span>` : "") +
+            `</dd>`).join("")}</dl>`);
+        }
         const metaLines = splitTipLines(fields.meta);
         if (metaLines.length) {
           parts.push(`<span class="tip-meta">${metaLines.map(escapeHtml).join("<br>")}</span>`);
