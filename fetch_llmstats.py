@@ -255,6 +255,12 @@ _VISION_TOOL_RUN_RE = re.compile(
     r"|\bcropping tool\b))",
     re.IGNORECASE | re.DOTALL,
 )
+# llm-stats has one SWE-bench Pro board and no V2 one, so a V2 number can land on
+# it with only the note saying so (Flint 1.1: "SWE-bench Pro v2 with
+# mini-swe-agent", 91.5). V2 is another task set on another scale. A note that
+# names V1 as well is explaining which of the two it stored (Nemotron Cascade 3:
+# "only V1 is stored here. SWE Pro V2 (95.3) omitted"), so that row stays.
+_SWE_PRO_V2_ONLY = r"(?!.*\bpro[- ]v\.? ?1\b)(?=.*\bpro[- ]v\.? ?2\b)"
 BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     # Pre-Verified Toolathlon numbers are labelled "Toolathlon" or not at all;
     # Verified ones say so, as the series' own leaderboard does.
@@ -269,8 +275,14 @@ BOARD_METHOD_FILTERS: dict[str, tuple[str, re.Pattern[str]]] = {
     # out, and Multimodal's public dev split is not the 517-task test set.
     "swe_bench_multilingual": ("drop", re.compile(r"\bOpen(?:Hands|Code)\b", re.IGNORECASE)),
     "swe_bench_multimodal": ("drop", re.compile(r"\bdev split\b|\bOpen(?:Hands|Code)\b", re.IGNORECASE)),
-    "swe_bench_pro": ("drop", re.compile(r"\bpublic\b|\brefined\b", re.IGNORECASE)),
-    "swe_bench_pro_public": ("keep", re.compile(r"^(?!.*\brefined\b).*\bpublic\b", re.IGNORECASE | re.DOTALL)),
+    "swe_bench_pro": (
+        "drop",
+        re.compile(rf"\bpublic\b|\brefined\b|\A{_SWE_PRO_V2_ONLY}", re.IGNORECASE | re.DOTALL),
+    ),
+    "swe_bench_pro_public": (
+        "keep",
+        re.compile(rf"\A(?!{_SWE_PRO_V2_ONLY})(?!.*\brefined\b).*\bpublic\b", re.IGNORECASE | re.DOTALL),
+    ),
     # LiveCodeBench's column is the no-tool run; a row allowed a code tool
     # (or reporting best-of-k) is a different measurement.
     "livecodebench_v6": ("drop", re.compile(r"\bwith tools?\b|\bw/ ?tools?\b|\bpass@(?:[2-9]|\d{2,})\b", re.IGNORECASE)),

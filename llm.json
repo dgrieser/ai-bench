@@ -1393,7 +1393,7 @@
       "name": "Terminal-Bench 4.1",
       "short_name": "Term 4.1",
       "category": "Agentic Tool Use",
-      "description": "Current Terminal-Bench release: 4.0's 66 tasks under hardened verifiers. Nothing the agent sees changed; 44 tasks that run agent-written code now grade it as an untrusted user in a separate process, and several verifier flakes were fixed. The maintainers re-graded every 4.0 trial with the new verifiers (about 1.2% of rewards flipped, every agent inside its 4.0 95% interval), and new submissions are scored on 4.1 only. Scored as the share of tasks resolved, reported with a 95% interval over repeated trials. Read from Artificial Analysis' model pages (its own mini-swe-agent run, pass@1 over three repeats, re-graded from its 4.0 runs when Intelligence Index v5.0.2 switched to 4.1), from its Coding Agent Index (each model under its vendor's own agent), from tbench.ai's board and from Vals AI's re-run, in that order of precedence. Aggregated into the Coding and Tooling indices in 4.0's place, with 4.0 scores carried onto this scale for models without a 4.1 run.",
+      "description": "Current Terminal-Bench release: 4.0's 66 tasks under hardened verifiers. Nothing the agent sees changed; 44 tasks that run agent-written code now grade it as an untrusted user in a separate process, and several verifier flakes were fixed. The maintainers re-graded every 4.0 trial with the new verifiers (about 1.2% of rewards flipped, every agent inside its 4.0 95% interval), and new submissions are scored on 4.1 only. Scored as the share of tasks resolved, reported with a 95% interval over repeated trials. Read from Artificial Analysis' model pages (its own mini-swe-agent run, pass@1 over three repeats, re-graded from its 4.0 runs when Intelligence Index v5.0.2 switched to 4.1, and on mini-swe-agent 3.1.0 with context compaction since v5.1.1 in December 2026), from its Coding Agent Index (each model under its vendor's own agent), from tbench.ai's board and from Vals AI's re-run, in that order of precedence. Aggregated into the Coding and Tooling indices in 4.0's place, with 4.0 scores carried onto this scale for models without a 4.1 run.",
       "settings": [
         "Resolved %",
         "66 tasks",
@@ -1519,7 +1519,7 @@
       "name": "Terminal-Bench-Science 0.1",
       "short_name": "TB-Sci",
       "category": "Agentic Tool Use",
-      "description": "Research workflows in a terminal: 70 tasks authored and reviewed by practising scientists across the life, physical, earth, mathematical and engineering sciences, each with its own verifier. Scored as the share of tasks resolved, pass@1 averaged over three trials per task. A sibling of Terminal-Bench on the same Harbor framework, not a revision of it. Artificial Analysis runs every model under mini-SWE-agent; tbench.ai's own board and Vals AI's run each model under the agent its submitter chose (Codex, Claude Code, …), so the Artificial Analysis run lands wherever it reports.",
+      "description": "Research workflows in a terminal: 70 tasks authored and reviewed by practising scientists across the life, physical, earth, mathematical and engineering sciences, each with its own verifier. Scored as the share of tasks resolved, pass@1 averaged over three trials per task. A sibling of Terminal-Bench on the same Harbor framework, not a revision of it. Artificial Analysis runs every model under mini-SWE-agent (3.1.0 with context compaction since December 2026); tbench.ai's own board and Vals AI's run each model under the agent its submitter chose (Codex, Claude Code, …), so the Artificial Analysis run lands wherever it reports.",
       "settings": [
         "Resolved %",
         "70 tasks",
@@ -2571,7 +2571,7 @@
       "name": "FrontierPhysics",
       "short_name": "FrontPhys",
       "category": "Scientific Reasoning",
-      "description": "Artificial Analysis' implementation of BenchFlow's FrontierPhysics: agents carry out physics research end to end -- reviewing the literature, running simulations or analyses, and submitting results with a manuscript. A deterministic verifier checks the submitted results, then a panel of LLM reviewers grades the submission and the run's trajectory against an expert-written rubric of blocking and weighted quality criteria (a blocking criterion counts as met when most reviewers judge it so). It replaced CritPt v2 (Hard subset) at 10% in the Science category of AA's Intelligence Index v5.1 (December 2026). AA states no version for it. Aggregated into the Knowledge index beside CritPt v2 Hard.",
+      "description": "Artificial Analysis' implementation of BenchFlow's FrontierPhysics: agents carry out physics research end to end -- reviewing the literature, running simulations or analyses, and submitting results with a manuscript. A deterministic verifier checks the submitted results, then a panel of LLM reviewers grades the submission and the run's trajectory against an expert-written rubric of blocking and weighted quality criteria (a blocking criterion counts as met when most reviewers judge it so). It replaced CritPt v2 (Hard subset) at 10% in the Science category of AA's Intelligence Index v5.1 (December 2026). AA states no version for it; since Index v5.1.1 it also grades runs that reach the 20-hour limit during a tool call. Aggregated into the Knowledge index beside CritPt v2 Hard.",
       "settings": [
         "rubric score",
         "agentic",
@@ -3299,8 +3299,8 @@
         "source": "https://artificialanalysis.ai/models/devstral-2"
       },
       "scores": {
-        "openbench_index": 20482,
-        "coding_index": 11984,
+        "openbench_index": 20478,
+        "coding_index": 11970,
         "tooling_index": 24565,
         "knowledge_index": 17592,
         "vision_index": null,
@@ -3928,8 +3928,8 @@
             "rank": 114,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -4040,8 +4040,8 @@
         "source": "https://artificialanalysis.ai/models/devstral-small-2"
       },
       "scores": {
-        "openbench_index": 17486,
-        "coding_index": 10125,
+        "openbench_index": 17483,
+        "coding_index": 10114,
         "tooling_index": 23694,
         "knowledge_index": 13113,
         "vision_index": 9427,
@@ -4641,8 +4641,8 @@
           "outside": {
             "rank": 115,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -5911,7 +5911,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 29255,
+        "coding_index": 29351,
         "tooling_index": null,
         "knowledge_index": 45949,
         "vision_index": null,
@@ -6557,7 +6557,7 @@
           ],
           "rank": 86,
           "rank_range": [
-            82,
+            81,
             90
           ],
           "outside": {
@@ -7143,8 +7143,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-coder-next"
       },
       "scores": {
-        "openbench_index": 21125,
-        "coding_index": 15995,
+        "openbench_index": 21131,
+        "coding_index": 16013,
         "tooling_index": 21877,
         "knowledge_index": 28665,
         "vision_index": null,
@@ -7746,8 +7746,8 @@
           "outside": {
             "rank": 110,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -9218,8 +9218,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-5-397b-a17b"
       },
       "scores": {
-        "openbench_index": 42277,
-        "coding_index": 32701,
+        "openbench_index": 42352,
+        "coding_index": 32952,
         "tooling_index": 37258,
         "knowledge_index": 57119,
         "vision_index": 57988,
@@ -10032,15 +10032,15 @@
           ],
           "rank": 80,
           "rank_range": [
-            74,
+            73,
             86
           ],
           "outside": {
             "rank": 91,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -15499,8 +15499,8 @@
       "context": "1m",
       "vision": false,
       "scores": {
-        "openbench_index": 31501,
-        "coding_index": 17604,
+        "openbench_index": 31495,
+        "coding_index": 17586,
         "tooling_index": 27403,
         "knowledge_index": 47365,
         "vision_index": null,
@@ -16180,8 +16180,8 @@
           "outside": {
             "rank": 109,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -17460,8 +17460,8 @@
           "outside": {
             "rank": 118,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -17571,8 +17571,8 @@
         "source": "https://artificialanalysis.ai/models/gpt-oss-120b"
       },
       "scores": {
-        "openbench_index": 27707,
-        "coding_index": 16763,
+        "openbench_index": 27665,
+        "coding_index": 16625,
         "tooling_index": 24794,
         "knowledge_index": 42059,
         "vision_index": null,
@@ -18435,8 +18435,8 @@
             "rank": 110,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -19275,8 +19275,8 @@
         "source": "https://artificialanalysis.ai/models/mistral-small-4"
       },
       "scores": {
-        "openbench_index": 26701,
-        "coding_index": 15429,
+        "openbench_index": 26700,
+        "coding_index": 15425,
         "tooling_index": 19010,
         "knowledge_index": 35685,
         "vision_index": 20173,
@@ -20076,8 +20076,8 @@
             "rank": 115,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -20213,8 +20213,8 @@
         "source": "https://artificialanalysis.ai/models/minimax-m2-7"
       },
       "scores": {
-        "openbench_index": 47666,
-        "coding_index": 31737,
+        "openbench_index": 47681,
+        "coding_index": 31788,
         "tooling_index": 35978,
         "knowledge_index": 59184,
         "vision_index": null,
@@ -20953,8 +20953,8 @@
             "rank": 90,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -22672,8 +22672,8 @@
         "source": "https://artificialanalysis.ai/models/gemma-4-31b"
       },
       "scores": {
-        "openbench_index": 35870,
-        "coding_index": 24627,
+        "openbench_index": 35830,
+        "coding_index": 24492,
         "tooling_index": 35220,
         "knowledge_index": 47489,
         "vision_index": 45241,
@@ -23566,8 +23566,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -23723,8 +23723,8 @@
         "source": "https://artificialanalysis.ai/models/gemma-4-26b-a4b"
       },
       "scores": {
-        "openbench_index": 31303,
-        "coding_index": 21400,
+        "openbench_index": 31301,
+        "coding_index": 21391,
         "tooling_index": 28689,
         "knowledge_index": 40749,
         "vision_index": 34948,
@@ -24564,8 +24564,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -24713,8 +24713,8 @@
         "source": "https://artificialanalysis.ai/models/gemma-4-e4b"
       },
       "scores": {
-        "openbench_index": 19735,
-        "coding_index": 5041,
+        "openbench_index": 19732,
+        "coding_index": 5031,
         "tooling_index": 12442,
         "knowledge_index": 23701,
         "vision_index": 15336,
@@ -25444,8 +25444,8 @@
             "rank": 119,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -26242,8 +26242,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-6-35b-a3b"
       },
       "scores": {
-        "openbench_index": 39183,
-        "coding_index": 23721,
+        "openbench_index": 39176,
+        "coding_index": 23699,
         "tooling_index": 33441,
         "knowledge_index": 51082,
         "vision_index": 50007,
@@ -26910,8 +26910,8 @@
           "outside": {
             "rank": 92,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -27067,8 +27067,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-6-27b"
       },
       "scores": {
-        "openbench_index": 44402,
-        "coding_index": 29867,
+        "openbench_index": 44397,
+        "coding_index": 29850,
         "tooling_index": 40128,
         "knowledge_index": 53540,
         "vision_index": 48315,
@@ -27711,8 +27711,8 @@
           "outside": {
             "rank": 90,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -27861,8 +27861,8 @@
         "source": "https://artificialanalysis.ai/models/deepseek-v4-flash"
       },
       "scores": {
-        "openbench_index": 58331,
-        "coding_index": 51596,
+        "openbench_index": 58332,
+        "coding_index": 51600,
         "tooling_index": 62490,
         "knowledge_index": 71076,
         "vision_index": null,
@@ -28779,11 +28779,11 @@
             63
           ],
           "outside": {
-            "rank": 60,
+            "rank": 59,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa",
               "arc_agi_2"
@@ -28923,8 +28923,8 @@
         "source": "https://artificialanalysis.ai/models/hy3"
       },
       "scores": {
-        "openbench_index": 45650,
-        "coding_index": 27664,
+        "openbench_index": 45684,
+        "coding_index": 27779,
         "tooling_index": 45856,
         "knowledge_index": 58527,
         "vision_index": null,
@@ -29842,8 +29842,8 @@
             "rank": 75,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -31726,8 +31726,8 @@
         "source": "https://artificialanalysis.ai/models/mistral-medium-3-5"
       },
       "scores": {
-        "openbench_index": 35335,
-        "coding_index": 24145,
+        "openbench_index": 35331,
+        "coding_index": 24132,
         "tooling_index": 36798,
         "knowledge_index": 35875,
         "vision_index": 27945,
@@ -32773,8 +32773,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -34786,8 +34786,8 @@
         "source": "https://artificialanalysis.ai/models/command-a-plus"
       },
       "scores": {
-        "openbench_index": 36307,
-        "coding_index": 18388,
+        "openbench_index": 36306,
+        "coding_index": 18383,
         "tooling_index": 24771,
         "knowledge_index": 45579,
         "vision_index": 26064,
@@ -35574,8 +35574,8 @@
             "rank": 106,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -37027,8 +37027,8 @@
         "source": "https://artificialanalysis.ai/models/north-mini-code"
       },
       "scores": {
-        "openbench_index": 25500,
-        "coding_index": 19233,
+        "openbench_index": 25492,
+        "coding_index": 19205,
         "tooling_index": 21698,
         "knowledge_index": 32292,
         "vision_index": null,
@@ -37844,8 +37844,8 @@
             "rank": 111,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -37957,8 +37957,8 @@
         "source": "https://artificialanalysis.ai/models/glm-5-2"
       },
       "scores": {
-        "openbench_index": 59162,
-        "coding_index": 43868,
+        "openbench_index": 59193,
+        "coding_index": 43971,
         "tooling_index": 52943,
         "knowledge_index": 75375,
         "vision_index": null,
@@ -39130,8 +39130,8 @@
             "rank": 65,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -39284,8 +39284,8 @@
         "source": "https://artificialanalysis.ai/models/minimax-m3"
       },
       "scores": {
-        "openbench_index": 55700,
-        "coding_index": 42717,
+        "openbench_index": 55724,
+        "coding_index": 42797,
         "tooling_index": 48530,
         "knowledge_index": 71056,
         "vision_index": 66032,
@@ -40552,8 +40552,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -42449,8 +42449,8 @@
       "context": "1m",
       "vision": true,
       "scores": {
-        "openbench_index": 16450,
-        "coding_index": 7218,
+        "openbench_index": 16449,
+        "coding_index": 7215,
         "tooling_index": 10161,
         "knowledge_index": 21465,
         "vision_index": 23937,
@@ -43091,8 +43091,8 @@
           "outside": {
             "rank": 119,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa",
               "arc_agi_2"
@@ -51645,8 +51645,8 @@
       "context": "200k",
       "vision": false,
       "scores": {
-        "openbench_index": 28553,
-        "coding_index": 19193,
+        "openbench_index": 28484,
+        "coding_index": 18961,
         "tooling_index": 31455,
         "knowledge_index": 40129,
         "vision_index": null,
@@ -64785,8 +64785,8 @@
       "context": "256k",
       "vision": true,
       "scores": {
-        "openbench_index": 19599,
-        "coding_index": 10652,
+        "openbench_index": 19600,
+        "coding_index": 10656,
         "tooling_index": 19019,
         "knowledge_index": 22401,
         "vision_index": 19202,
@@ -65480,8 +65480,8 @@
             "rank": 114,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -70353,8 +70353,8 @@
         "source": "https://artificialanalysis.ai/models/gemma-4-12b"
       },
       "scores": {
-        "openbench_index": 27766,
-        "coding_index": 17570,
+        "openbench_index": 27763,
+        "coding_index": 17560,
         "tooling_index": 22906,
         "knowledge_index": 34658,
         "vision_index": 35208,
@@ -71044,8 +71044,8 @@
             "rank": 110,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -71195,7 +71195,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 21980,
+        "coding_index": 21906,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -71576,7 +71576,7 @@
           ],
           "rank": 98,
           "rank_range": [
-            93,
+            94,
             101
           ]
         }
@@ -71601,7 +71601,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 35008,
+        "coding_index": 35012,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -71983,7 +71983,7 @@
           "rank": 77,
           "rank_range": [
             75,
-            83
+            82
           ]
         }
       },
@@ -72007,7 +72007,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 48365,
+        "coding_index": 48938,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -72388,8 +72388,8 @@
           ],
           "rank": 65,
           "rank_range": [
-            61,
-            68
+            60,
+            67
           ]
         }
       },
@@ -72412,8 +72412,8 @@
         "source": "https://artificialanalysis.ai/models/nvidia-nemotron-3-ultra-550b-a55b"
       },
       "scores": {
-        "openbench_index": 48358,
-        "coding_index": 26977,
+        "openbench_index": 48355,
+        "coding_index": 26966,
         "tooling_index": 38586,
         "knowledge_index": 63498,
         "vision_index": null,
@@ -73499,8 +73499,8 @@
             "rank": 85,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -74245,8 +74245,8 @@
         "source": "https://artificialanalysis.ai/models/inkling"
       },
       "scores": {
-        "openbench_index": 49561,
-        "coding_index": 33810,
+        "openbench_index": 49565,
+        "coding_index": 33824,
         "tooling_index": 42666,
         "knowledge_index": 65614,
         "vision_index": 44209,
@@ -75443,8 +75443,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -75631,8 +75631,8 @@
         "source": "https://artificialanalysis.ai/models/deepseek-v4-pro"
       },
       "scores": {
-        "openbench_index": 59610,
-        "coding_index": 55538,
+        "openbench_index": 59631,
+        "coding_index": 55610,
         "tooling_index": 63022,
         "knowledge_index": 74383,
         "vision_index": null,
@@ -76782,18 +76782,18 @@
             "ale_bench",
             "nl2repo"
           ],
-          "rank": 58,
+          "rank": 57,
           "rank_range": [
-            53,
-            61
+            52,
+            60
           ],
           "outside": {
             "rank": 62,
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa",
               "arc_agi_2"
@@ -76959,8 +76959,8 @@
         "source": "https://artificialanalysis.ai/models/longcat-2-0"
       },
       "scores": {
-        "openbench_index": 38962,
-        "coding_index": 24641,
+        "openbench_index": 38992,
+        "coding_index": 24739,
         "tooling_index": 33689,
         "knowledge_index": 57583,
         "vision_index": null,
@@ -77475,13 +77475,13 @@
           "rank": 93,
           "rank_range": [
             87,
-            100
+            99
           ],
           "outside": {
-            "rank": 90,
+            "rank": 91,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -78104,8 +78104,8 @@
         "source": "https://artificialanalysis.ai/models/kimi-k2-5"
       },
       "scores": {
-        "openbench_index": 46001,
-        "coding_index": 32074,
+        "openbench_index": 45997,
+        "coding_index": 32059,
         "tooling_index": 36883,
         "knowledge_index": 62172,
         "vision_index": 51335,
@@ -78934,7 +78934,7 @@
           ],
           "rank": 81,
           "rank_range": [
-            77,
+            78,
             87
           ],
           "outside": {
@@ -79133,8 +79133,8 @@
         "source": "https://artificialanalysis.ai/models/kimi-k2-6"
       },
       "scores": {
-        "openbench_index": 55166,
-        "coding_index": 39234,
+        "openbench_index": 55189,
+        "coding_index": 39311,
         "tooling_index": 46010,
         "knowledge_index": 72446,
         "vision_index": 65416,
@@ -80009,15 +80009,15 @@
           ],
           "rank": 74,
           "rank_range": [
-            70,
+            71,
             75
           ],
           "outside": {
             "rank": 75,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -80211,8 +80211,8 @@
         "source": "https://artificialanalysis.ai/models/kimi-k2-7-code"
       },
       "scores": {
-        "openbench_index": 50328,
-        "coding_index": 39623,
+        "openbench_index": 50327,
+        "coding_index": 39618,
         "tooling_index": 47091,
         "knowledge_index": 67713,
         "vision_index": null,
@@ -80901,8 +80901,8 @@
             "rank": 75,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -81038,8 +81038,8 @@
         "source": "https://artificialanalysis.ai/models/kimi-k3"
       },
       "scores": {
-        "openbench_index": 71062,
-        "coding_index": 61463,
+        "openbench_index": 71069,
+        "coding_index": 61484,
         "tooling_index": 65443,
         "knowledge_index": 82887,
         "vision_index": 75222,
@@ -82325,8 +82325,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -82996,8 +82996,8 @@
         "source": "https://artificialanalysis.ai/models/mimo-v2-5-0424"
       },
       "scores": {
-        "openbench_index": 46862,
-        "coding_index": 31925,
+        "openbench_index": 46880,
+        "coding_index": 31985,
         "tooling_index": 40575,
         "knowledge_index": 58874,
         "vision_index": 52171,
@@ -83645,8 +83645,8 @@
             "rank": 84,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -83796,8 +83796,8 @@
         "source": "https://artificialanalysis.ai/models/mimo-v2-5-pro"
       },
       "scores": {
-        "openbench_index": 52787,
-        "coding_index": 35488,
+        "openbench_index": 52809,
+        "coding_index": 35561,
         "tooling_index": 41921,
         "knowledge_index": 66965,
         "vision_index": 62953,
@@ -84536,11 +84536,11 @@
             82
           ],
           "outside": {
-            "rank": 76,
+            "rank": 75,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -84688,8 +84688,8 @@
         "source": "https://artificialanalysis.ai/models/inkling-small"
       },
       "scores": {
-        "openbench_index": 48985,
-        "coding_index": 34665,
+        "openbench_index": 48992,
+        "coding_index": 34689,
         "tooling_index": 42085,
         "knowledge_index": 66143,
         "vision_index": 46356,
@@ -85781,15 +85781,15 @@
           "rank": 78,
           "rank_range": [
             76,
-            80
+            81
           ],
           "outside": {
             "rank": 78,
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -86463,8 +86463,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-8-2-4t-a95b"
       },
       "scores": {
-        "openbench_index": 68840,
-        "coding_index": 59697,
+        "openbench_index": 68892,
+        "coding_index": 59871,
         "tooling_index": 65689,
         "knowledge_index": 79565,
         "vision_index": 81502,
@@ -87406,13 +87406,13 @@
           "rank": 51,
           "rank_range": [
             45,
-            59
+            58
           ],
           "outside": {
             "rank": 48,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -87602,8 +87602,8 @@
         "source": "https://artificialanalysis.ai/models/ling-3-0-flash"
       },
       "scores": {
-        "openbench_index": 43212,
-        "coding_index": 28052,
+        "openbench_index": 43227,
+        "coding_index": 28102,
         "tooling_index": 37161,
         "knowledge_index": 53904,
         "vision_index": null,
@@ -88196,13 +88196,13 @@
           "rank": 88,
           "rank_range": [
             84,
-            92
+            91
           ],
           "outside": {
             "rank": 91,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -89484,8 +89484,8 @@
         "source": "https://artificialanalysis.ai/models/muse-glimmer"
       },
       "scores": {
-        "openbench_index": 41143,
-        "coding_index": 28294,
+        "openbench_index": 41142,
+        "coding_index": 28291,
         "tooling_index": 39290,
         "knowledge_index": 50328,
         "vision_index": 46251,
@@ -90429,8 +90429,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -90591,8 +90591,8 @@
         "source": "https://artificialanalysis.ai/models/nemotron-3-5-lightning"
       },
       "scores": {
-        "openbench_index": 32298,
-        "coding_index": 13664,
+        "openbench_index": 32295,
+        "coding_index": 13652,
         "tooling_index": 25018,
         "knowledge_index": 39858,
         "vision_index": null,
@@ -91393,8 +91393,8 @@
             "rank": 108,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -91525,8 +91525,8 @@
         "source": "https://artificialanalysis.ai/models/glm-5-3"
       },
       "scores": {
-        "openbench_index": 74590,
-        "coding_index": 68019,
+        "openbench_index": 74595,
+        "coding_index": 68037,
         "tooling_index": 75642,
         "knowledge_index": 78467,
         "vision_index": null,
@@ -93020,8 +93020,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -93184,8 +93184,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-8-27b"
       },
       "scores": {
-        "openbench_index": 57646,
-        "coding_index": 44796,
+        "openbench_index": 57683,
+        "coding_index": 44917,
         "tooling_index": 58999,
         "knowledge_index": 62492,
         "vision_index": 62211,
@@ -94386,8 +94386,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -95169,8 +95169,8 @@
         "source": "https://artificialanalysis.ai/models/a-x-k2"
       },
       "scores": {
-        "openbench_index": 43298,
-        "coding_index": 22534,
+        "openbench_index": 43294,
+        "coding_index": 22520,
         "tooling_index": 34545,
         "knowledge_index": 62027,
         "vision_index": null,
@@ -95839,8 +95839,8 @@
             "rank": 92,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -97160,8 +97160,8 @@
         "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
       },
       "scores": {
-        "openbench_index": 56281,
-        "coding_index": 49917,
+        "openbench_index": 56272,
+        "coding_index": 49886,
         "tooling_index": 62441,
         "knowledge_index": 67161,
         "vision_index": 50766,
@@ -97721,8 +97721,8 @@
           "outside": {
             "rank": 61,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -97864,8 +97864,8 @@
         "source": "https://artificialanalysis.ai/models/glm-5-3-flash"
       },
       "scores": {
-        "openbench_index": 68982,
-        "coding_index": 55059,
+        "openbench_index": 69005,
+        "coding_index": 55135,
         "tooling_index": 73421,
         "knowledge_index": 73922,
         "vision_index": 60860,
@@ -99217,7 +99217,7 @@
             "ale_bench",
             "nl2repo"
           ],
-          "rank": 60,
+          "rank": 59,
           "rank_range": [
             51,
             63
@@ -99227,8 +99227,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -99407,8 +99407,8 @@
         "source": "https://artificialanalysis.ai/models/qwen3-8-flash-next"
       },
       "scores": {
-        "openbench_index": 67840,
-        "coding_index": 63466,
+        "openbench_index": 67900,
+        "coding_index": 63666,
         "tooling_index": 70087,
         "knowledge_index": 70315,
         "vision_index": 66381,
@@ -100428,8 +100428,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -100593,8 +100593,8 @@
         "source": "https://artificialanalysis.ai/models/granite-4-2-3b"
       },
       "scores": {
-        "openbench_index": 24137,
-        "coding_index": 9573,
+        "openbench_index": 24129,
+        "coding_index": 9548,
         "tooling_index": 16433,
         "knowledge_index": 28394,
         "vision_index": null,
@@ -101298,8 +101298,8 @@
             "rank": 118,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -101422,8 +101422,8 @@
         "source": "https://artificialanalysis.ai/models/granite-4-2-8b"
       },
       "scores": {
-        "openbench_index": 29349,
-        "coding_index": 12217,
+        "openbench_index": 29331,
+        "coding_index": 12156,
         "tooling_index": 23018,
         "knowledge_index": 34913,
         "vision_index": null,
@@ -102204,8 +102204,8 @@
             "rank": 112,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -102328,8 +102328,8 @@
         "source": "https://artificialanalysis.ai/models/granite-4-2-30b"
       },
       "scores": {
-        "openbench_index": 33407,
-        "coding_index": 16992,
+        "openbench_index": 33396,
+        "coding_index": 16956,
         "tooling_index": 26653,
         "knowledge_index": 39228,
         "vision_index": null,
@@ -103062,11 +103062,11 @@
             110
           ],
           "outside": {
-            "rank": 108,
+            "rank": 107,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -103190,8 +103190,8 @@
         "source": "https://artificialanalysis.ai/models/tencent-hy4"
       },
       "scores": {
-        "openbench_index": 71057,
-        "coding_index": 70584,
+        "openbench_index": 71103,
+        "coding_index": 70736,
         "tooling_index": 77515,
         "knowledge_index": 79529,
         "vision_index": 24308,
@@ -104262,8 +104262,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -104452,8 +104452,8 @@
         "source": "https://artificialanalysis.ai/models/k2-horizon-375b-a23b"
       },
       "scores": {
-        "openbench_index": 55594,
-        "coding_index": 37786,
+        "openbench_index": 55538,
+        "coding_index": 37601,
         "tooling_index": 52452,
         "knowledge_index": 64044,
         "vision_index": null,
@@ -105231,15 +105231,15 @@
           ],
           "rank": 75,
           "rank_range": [
-            71,
-            80
+            72,
+            81
           ],
           "outside": {
             "rank": 71,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -105362,8 +105362,8 @@
         "source": "https://artificialanalysis.ai/models/minicpm5-2b"
       },
       "scores": {
-        "openbench_index": 31333,
-        "coding_index": 8590,
+        "openbench_index": 31314,
+        "coding_index": 8526,
         "tooling_index": 30144,
         "knowledge_index": 35448,
         "vision_index": null,
@@ -105927,8 +105927,8 @@
           "outside": {
             "rank": 109,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -106055,8 +106055,8 @@
         "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-0910"
       },
       "scores": {
-        "openbench_index": 63654,
-        "coding_index": 66148,
+        "openbench_index": 63669,
+        "coding_index": 66196,
         "tooling_index": 69048,
         "knowledge_index": 73224,
         "vision_index": 60935,
@@ -107291,14 +107291,14 @@
           "rank": 42,
           "rank_range": [
             38,
-            46
+            45
           ],
           "outside": {
             "rank": 42,
             "from": [
               "arena_webdev",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "arc_agi_2"
@@ -108018,8 +108018,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 84134,
-        "coding_index": 85484,
+        "openbench_index": 84156,
+        "coding_index": 85557,
         "tooling_index": 80792,
         "knowledge_index": 92502,
         "vision_index": null,
@@ -109462,8 +109462,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -109619,8 +109619,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 58748,
-        "coding_index": 56785,
+        "openbench_index": 58781,
+        "coding_index": 56895,
         "tooling_index": 60029,
         "knowledge_index": 74294,
         "vision_index": 65886,
@@ -110631,17 +110631,17 @@
             "swe_bench_pro_public",
             "ale_bench"
           ],
-          "rank": 55,
+          "rank": 54,
           "rank_range": [
-            51,
-            60
+            50,
+            59
           ],
           "outside": {
-            "rank": 57,
+            "rank": 56,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -110823,8 +110823,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 68457,
-        "coding_index": 68261,
+        "openbench_index": 68478,
+        "coding_index": 68331,
         "tooling_index": 71818,
         "knowledge_index": 81463,
         "vision_index": 74251,
@@ -111951,8 +111951,8 @@
             "rank": 43,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -112140,8 +112140,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 73436,
-        "coding_index": 71884,
+        "openbench_index": 73456,
+        "coding_index": 71950,
         "tooling_index": 74959,
         "knowledge_index": 89355,
         "vision_index": 84551,
@@ -113258,8 +113258,8 @@
             "rank": 27,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -113448,8 +113448,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 87676,
-        "coding_index": 89215,
+        "openbench_index": 87686,
+        "coding_index": 89247,
         "tooling_index": 83817,
         "knowledge_index": 94645,
         "vision_index": 93615,
@@ -114856,15 +114856,15 @@
           "rank": 8,
           "rank_range": [
             6,
-            10
+            11
           ],
           "outside": {
             "rank": 16,
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -116010,8 +116010,8 @@
         "source": "https://artificialanalysis.ai/models/k2-horizon-0-9b"
       },
       "scores": {
-        "openbench_index": 7178,
-        "coding_index": 866,
+        "openbench_index": 7176,
+        "coding_index": 860,
         "tooling_index": 7730,
         "knowledge_index": 10364,
         "vision_index": null,
@@ -116633,8 +116633,8 @@
             "rank": 120,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -116757,8 +116757,8 @@
         "source": "https://artificialanalysis.ai/models/k2-horizon-3-7b"
       },
       "scores": {
-        "openbench_index": 33920,
-        "coding_index": 10304,
+        "openbench_index": 33909,
+        "coding_index": 10267,
         "tooling_index": 39242,
         "knowledge_index": 39091,
         "vision_index": null,
@@ -117419,8 +117419,8 @@
             "rank": 96,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -117544,8 +117544,8 @@
         "source": "https://artificialanalysis.ai/models/k2-horizon-7b"
       },
       "scores": {
-        "openbench_index": 41768,
-        "coding_index": 18998,
+        "openbench_index": 41756,
+        "coding_index": 18956,
         "tooling_index": 46248,
         "knowledge_index": 46065,
         "vision_index": null,
@@ -118218,8 +118218,8 @@
             "rank": 87,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -118343,8 +118343,8 @@
         "source": "https://artificialanalysis.ai/models/k2-horizon-mova-36b-a4b"
       },
       "scores": {
-        "openbench_index": 48101,
-        "coding_index": 27961,
+        "openbench_index": 48095,
+        "coding_index": 27941,
         "tooling_index": 48015,
         "knowledge_index": 55564,
         "vision_index": null,
@@ -118974,8 +118974,8 @@
             "rank": 76,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -119093,8 +119093,8 @@
         "source": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
       },
       "scores": {
-        "openbench_index": 73258,
-        "coding_index": 67298,
+        "openbench_index": 73263,
+        "coding_index": 67316,
         "tooling_index": 74175,
         "knowledge_index": 79374,
         "vision_index": 70996,
@@ -120288,8 +120288,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -120465,8 +120465,8 @@
         "source": "https://artificialanalysis.ai/models/mimo-v2-6-flash"
       },
       "scores": {
-        "openbench_index": 64995,
-        "coding_index": 61526,
+        "openbench_index": 64999,
+        "coding_index": 61540,
         "tooling_index": 68861,
         "knowledge_index": 65768,
         "vision_index": 49251,
@@ -121613,8 +121613,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -121788,8 +121788,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 88962,
-        "coding_index": 91536,
+        "openbench_index": 88978,
+        "coding_index": 91589,
         "tooling_index": 85304,
         "knowledge_index": 94663,
         "vision_index": 94867,
@@ -123291,8 +123291,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -123479,8 +123479,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 63221,
-        "coding_index": 57786,
+        "openbench_index": 63227,
+        "coding_index": 57806,
         "tooling_index": 61299,
         "knowledge_index": 77378,
         "vision_index": 70156,
@@ -124795,8 +124795,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -124977,8 +124977,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 80111,
-        "coding_index": 79814,
+        "openbench_index": 80118,
+        "coding_index": 79838,
         "tooling_index": 76347,
         "knowledge_index": 90222,
         "vision_index": 84299,
@@ -126155,8 +126155,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -126758,8 +126758,8 @@
         "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
       },
       "scores": {
-        "openbench_index": 65643,
-        "coding_index": 63271,
+        "openbench_index": 65641,
+        "coding_index": 63266,
         "tooling_index": 72365,
         "knowledge_index": 78768,
         "vision_index": 69424,
@@ -127742,8 +127742,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -128643,8 +128643,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 87401,
-        "coding_index": 87459,
+        "openbench_index": 87424,
+        "coding_index": 87538,
         "tooling_index": 88982,
         "knowledge_index": 91445,
         "vision_index": null,
@@ -130029,8 +130029,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -130178,8 +130178,8 @@
         "url": "https://openai.com/"
       },
       "scores": {
-        "openbench_index": 85987,
-        "coding_index": 85774,
+        "openbench_index": 85996,
+        "coding_index": 85801,
         "tooling_index": 82160,
         "knowledge_index": 94433,
         "vision_index": 91896,
@@ -131444,8 +131444,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -131975,8 +131975,8 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 88629,
-        "coding_index": 81722,
+        "openbench_index": 88638,
+        "coding_index": 81753,
         "tooling_index": 88308,
         "knowledge_index": 92008,
         "vision_index": null,
@@ -133234,8 +133234,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -133378,8 +133378,8 @@
         "source": "https://artificialanalysis.ai/models/ling-3-1-flash-1001"
       },
       "scores": {
-        "openbench_index": 71928,
-        "coding_index": 64612,
+        "openbench_index": 72033,
+        "coding_index": 64962,
         "tooling_index": 73637,
         "knowledge_index": 74308,
         "vision_index": null,
@@ -134222,8 +134222,8 @@
           "outside": {
             "rank": 50,
             "from": [
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa"
             ]
           },
@@ -134340,8 +134340,8 @@
         "source": "https://artificialanalysis.ai/models/step-5-preview"
       },
       "scores": {
-        "openbench_index": 74109,
-        "coding_index": 61579,
+        "openbench_index": 74115,
+        "coding_index": 61601,
         "tooling_index": 75382,
         "knowledge_index": 81593,
         "vision_index": 56325,
@@ -135550,8 +135550,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -136231,8 +136231,8 @@
         "source": "https://artificialanalysis.ai/models/mistral-large-4"
       },
       "scores": {
-        "openbench_index": 66249,
-        "coding_index": 56397,
+        "openbench_index": 66257,
+        "coding_index": 56424,
         "tooling_index": 68931,
         "knowledge_index": 70519,
         "vision_index": 56325,
@@ -137596,18 +137596,18 @@
             "scicode",
             "ale_bench"
           ],
-          "rank": 56,
+          "rank": 55,
           "rank_range": [
-            51,
-            60
+            52,
+            59
           ],
           "outside": {
             "rank": 62,
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -137776,8 +137776,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 74315,
-        "coding_index": 72057,
+        "openbench_index": 74349,
+        "coding_index": 72169,
         "tooling_index": 70734,
         "knowledge_index": 81120,
         "vision_index": null,
@@ -139068,15 +139068,15 @@
           "rank": 32,
           "rank_range": [
             26,
-            41
+            40
           ],
           "outside": {
             "rank": 42,
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -139221,8 +139221,8 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 83615,
-        "coding_index": 80658,
+        "openbench_index": 83622,
+        "coding_index": 80681,
         "tooling_index": 81633,
         "knowledge_index": 87970,
         "vision_index": null,
@@ -140428,8 +140428,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -140562,8 +140562,8 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 87972,
-        "coding_index": 86686,
+        "openbench_index": 87978,
+        "coding_index": 86706,
         "tooling_index": 86119,
         "knowledge_index": 90902,
         "vision_index": null,
@@ -141477,8 +141477,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -141591,8 +141591,8 @@
         "url": null
       },
       "scores": {
-        "openbench_index": 77503,
-        "coding_index": 69477,
+        "openbench_index": 77512,
+        "coding_index": 69505,
         "tooling_index": 75507,
         "knowledge_index": 81660,
         "vision_index": null,
@@ -142949,8 +142949,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -143467,8 +143467,8 @@
         "source": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"
       },
       "scores": {
-        "openbench_index": 49574,
-        "coding_index": 31593,
+        "openbench_index": 49572,
+        "coding_index": 31586,
         "tooling_index": 41995,
         "knowledge_index": 67029,
         "vision_index": 42173,
@@ -144599,8 +144599,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -144772,8 +144772,8 @@
         "source": "https://artificialanalysis.ai/models/muse-spark-open"
       },
       "scores": {
-        "openbench_index": 65264,
-        "coding_index": 47739,
+        "openbench_index": 65267,
+        "coding_index": 47749,
         "tooling_index": 58307,
         "knowledge_index": 80355,
         "vision_index": 75232,
@@ -145697,8 +145697,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa",
               "arc_agi_2"
@@ -145870,8 +145870,8 @@
         "source": "https://artificialanalysis.ai/models/reflection-beam"
       },
       "scores": {
-        "openbench_index": 57639,
-        "coding_index": 40648,
+        "openbench_index": 57676,
+        "coding_index": 40770,
         "tooling_index": 54614,
         "knowledge_index": 72047,
         "vision_index": null,
@@ -147044,7 +147044,7 @@
             "swe_bench_verified",
             "ale_bench"
           ],
-          "rank": 71,
+          "rank": 72,
           "rank_range": [
             70,
             74
@@ -147054,8 +147054,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -148415,8 +148415,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -150232,8 +150232,8 @@
         "source": "https://artificialanalysis.ai/models/ling-3-1-flash"
       },
       "scores": {
-        "openbench_index": 72410,
-        "coding_index": 63336,
+        "openbench_index": 72467,
+        "coding_index": 63525,
         "tooling_index": 76798,
         "knowledge_index": 78707,
         "vision_index": null,
@@ -150846,15 +150846,15 @@
           ],
           "rank": 46,
           "rank_range": [
-            40,
+            39,
             53
           ],
           "outside": {
             "rank": 34,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa"
             ]
           }
@@ -150964,8 +150964,8 @@
         "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
       },
       "scores": {
-        "openbench_index": 85605,
-        "coding_index": 79902,
+        "openbench_index": 85612,
+        "coding_index": 79926,
         "tooling_index": 90580,
         "knowledge_index": 86914,
         "vision_index": 88657,
@@ -152334,8 +152334,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -152527,8 +152527,8 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 84001,
-        "coding_index": 83534,
+        "openbench_index": 84007,
+        "coding_index": 83554,
         "tooling_index": 82247,
         "knowledge_index": 91062,
         "vision_index": 89385,
@@ -153659,8 +153659,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa"
@@ -153810,8 +153810,8 @@
         "source": "https://artificialanalysis.ai/models/nanbeige4-3-33b"
       },
       "scores": {
-        "openbench_index": 65976,
-        "coding_index": 55359,
+        "openbench_index": 66029,
+        "coding_index": 55536,
         "tooling_index": 69063,
         "knowledge_index": 65596,
         "vision_index": null,
@@ -154397,9 +154397,9 @@
             "swe_atlas_qna_1_1",
             "nl2repo"
           ],
-          "rank": 59,
+          "rank": 58,
           "rank_range": [
-            49,
+            48,
             64
           ],
           "outside": {
@@ -154518,8 +154518,8 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 91335,
-        "coding_index": 89092,
+        "openbench_index": 91345,
+        "coding_index": 89126,
         "tooling_index": 92197,
         "knowledge_index": 94782,
         "vision_index": null,
@@ -155723,8 +155723,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -157739,8 +157739,8 @@
         "source": "https://artificialanalysis.ai/models/lfm3-1-7b"
       },
       "scores": {
-        "openbench_index": 37265,
-        "coding_index": 12134,
+        "openbench_index": 37258,
+        "coding_index": 12111,
         "tooling_index": 34525,
         "knowledge_index": 38360,
         "vision_index": null,
@@ -158455,8 +158455,8 @@
             "rank": 112,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "automation_bench_aa"
             ]
           }
@@ -159179,8 +159179,8 @@
         "source": "https://artificialanalysis.ai/models/inkling-2-small"
       },
       "scores": {
-        "openbench_index": 70494,
-        "coding_index": 63659,
+        "openbench_index": 70500,
+        "coding_index": 63679,
         "tooling_index": 63430,
         "knowledge_index": 80657,
         "vision_index": 80245,
@@ -160348,8 +160348,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -160515,8 +160515,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 92936,
-        "coding_index": 94066,
+        "openbench_index": 92950,
+        "coding_index": 94115,
         "tooling_index": 91449,
         "knowledge_index": 97855,
         "vision_index": null,
@@ -161766,8 +161766,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "arena_agent",
               "gdpval_aa",
               "automation_bench_aa",
@@ -161894,8 +161894,8 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 77178,
-        "coding_index": 71342,
+        "openbench_index": 77184,
+        "coding_index": 71362,
         "tooling_index": 78411,
         "knowledge_index": 79907,
         "vision_index": null,
@@ -162924,8 +162924,8 @@
         "source": "https://artificialanalysis.ai/models/ernie-5-5-flash"
       },
       "scores": {
-        "openbench_index": 73338,
-        "coding_index": 68604,
+        "openbench_index": 73337,
+        "coding_index": 68601,
         "tooling_index": 76533,
         "knowledge_index": 77387,
         "vision_index": null,
@@ -163723,8 +163723,8 @@
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "gdpval_aa",
               "automation_bench_aa"
             ]
@@ -164483,8 +164483,8 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 90651,
-        "coding_index": 84595,
+        "openbench_index": 90659,
+        "coding_index": 84624,
         "tooling_index": 91837,
         "knowledge_index": 93310,
         "vision_index": null,
@@ -165708,8 +165708,8 @@
         "url": "https://qwen.ai/"
       },
       "scores": {
-        "openbench_index": 82844,
-        "coding_index": 77078,
+        "openbench_index": 82848,
+        "coding_index": 77093,
         "tooling_index": 86215,
         "knowledge_index": 84496,
         "vision_index": null,
@@ -166752,8 +166752,8 @@
         "source": "https://artificialanalysis.ai/models/tencent-hy4-flash"
       },
       "scores": {
-        "openbench_index": 58043,
-        "coding_index": 59213,
+        "openbench_index": 58050,
+        "coding_index": 59237,
         "tooling_index": 67733,
         "knowledge_index": 67485,
         "vision_index": 54111,
@@ -167615,8 +167615,8 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 90051,
-        "coding_index": 89837,
+        "openbench_index": 90060,
+        "coding_index": 89866,
         "tooling_index": 89995,
         "knowledge_index": 96287,
         "vision_index": 97785,
@@ -168889,8 +168889,8 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 86952,
-        "coding_index": 87797,
+        "openbench_index": 86959,
+        "coding_index": 87821,
         "tooling_index": 85057,
         "knowledge_index": 93827,
         "vision_index": null,
@@ -170111,8 +170111,8 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 93773,
-        "coding_index": 90439,
+        "openbench_index": 93782,
+        "coding_index": 90471,
         "tooling_index": 95560,
         "knowledge_index": 94874,
         "vision_index": null,
@@ -171370,8 +171370,8 @@
         "source": "https://artificialanalysis.ai/models/inkling-2-mini"
       },
       "scores": {
-        "openbench_index": 55314,
-        "coding_index": 45855,
+        "openbench_index": 55317,
+        "coding_index": 45867,
         "tooling_index": 56313,
         "knowledge_index": 63009,
         "vision_index": 51943,
@@ -173018,8 +173018,8 @@
         "source": "https://artificialanalysis.ai/models/ling-3-2-air"
       },
       "scores": {
-        "openbench_index": 61453,
-        "coding_index": 50406,
+        "openbench_index": 61479,
+        "coding_index": 50493,
         "tooling_index": 67410,
         "knowledge_index": 68976,
         "vision_index": null,
@@ -173739,7 +173739,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 72357,
+        "coding_index": 72365,
         "tooling_index": null,
         "knowledge_index": null,
         "vision_index": null,
@@ -174691,8 +174691,8 @@
         "source": "https://artificialanalysis.ai/models/amazon-ergo"
       },
       "scores": {
-        "openbench_index": 80405,
-        "coding_index": 76836,
+        "openbench_index": 80412,
+        "coding_index": 76859,
         "tooling_index": 83064,
         "knowledge_index": 80443,
         "vision_index": null,
@@ -175749,8 +175749,8 @@
         "source": "https://artificialanalysis.ai/models/glm-5-4"
       },
       "scores": {
-        "openbench_index": 79431,
-        "coding_index": 75298,
+        "openbench_index": 79436,
+        "coding_index": 75313,
         "tooling_index": 78755,
         "knowledge_index": 81907,
         "vision_index": 69740,
@@ -176566,7 +176566,7 @@
           "rank": 27,
           "rank_range": [
             27,
-            31
+            32
           ],
           "outside": {
             "rank": 21,
@@ -176696,7 +176696,7 @@
       },
       "scores": {
         "openbench_index": 46922,
-        "coding_index": 25349,
+        "coding_index": 25352,
         "tooling_index": 45375,
         "knowledge_index": 51511,
         "vision_index": null,
@@ -177446,8 +177446,8 @@
         "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
       },
       "scores": {
-        "openbench_index": 64061,
-        "coding_index": 56046,
+        "openbench_index": 64070,
+        "coding_index": 56074,
         "tooling_index": 66800,
         "knowledge_index": 65231,
         "vision_index": 55898,
@@ -178227,13 +178227,13 @@
             "deepswe_1_1",
             "nl2repo"
           ],
-          "rank": 57,
+          "rank": 56,
           "rank_range": [
             54,
-            60
+            59
           ],
           "outside": {
-            "rank": 60,
+            "rank": 59,
             "from": [
               "arena_webdev",
               "critpt_hard_2_0",
@@ -178360,8 +178360,8 @@
         "url": "https://minimaxi.com/"
       },
       "scores": {
-        "openbench_index": 82943,
-        "coding_index": 81542,
+        "openbench_index": 82948,
+        "coding_index": 81561,
         "tooling_index": 87656,
         "knowledge_index": 85021,
         "vision_index": 78341,
@@ -179328,7 +179328,7 @@
         "ale_bench": null,
         "swe_bench_pro_hard_2_0": null,
         "swe_bench_pro_2_0": 91.5,
-        "swe_bench_pro": 91.5,
+        "swe_bench_pro": null,
         "swe_marathon_1_2": null,
         "swe_bench_pro_public": null,
         "swe_marathon_1_1": null,
@@ -179473,7 +179473,7 @@
         "ale_bench": null,
         "swe_bench_pro_hard_2_0": null,
         "swe_bench_pro_2_0": "2026-12-04",
-        "swe_bench_pro": "2026-12-11",
+        "swe_bench_pro": "2026-12-25",
         "swe_marathon_1_2": null,
         "swe_bench_pro_public": null,
         "swe_marathon_1_1": null,
@@ -179616,7 +179616,7 @@
         "ale_bench": null,
         "swe_bench_pro_hard_2_0": null,
         "swe_bench_pro_2_0": "https://huggingface.co/RecursiveSI/flint-v1.1",
-        "swe_bench_pro": "https://llm-stats.com/leaderboards/open-llm-leaderboard",
+        "swe_bench_pro": null,
         "swe_marathon_1_2": null,
         "swe_bench_pro_public": null,
         "swe_marathon_1_1": null,
@@ -179730,6 +179730,11 @@
             "date": "2026-12-11",
             "score": 91.5,
             "source": "https://llm-stats.com/leaderboards/open-llm-leaderboard"
+          },
+          {
+            "date": "2026-12-25",
+            "score": null,
+            "source": null
           }
         ],
         "swe_bench_verified": [
@@ -179773,8 +179778,8 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 80065,
-        "coding_index": 79598,
+        "openbench_index": 80071,
+        "coding_index": 79616,
         "tooling_index": 82873,
         "knowledge_index": 83631,
         "vision_index": null,
@@ -180638,8 +180643,8 @@
         "url": "https://www.upstage.ai/"
       },
       "scores": {
-        "openbench_index": 65860,
-        "coding_index": 51781,
+        "openbench_index": 65865,
+        "coding_index": 51798,
         "tooling_index": 66031,
         "knowledge_index": 71990,
         "vision_index": null,
@@ -181382,8 +181387,8 @@
         "source": "https://artificialanalysis.ai/models/nanbeige4-3-3b"
       },
       "scores": {
-        "openbench_index": 58141,
-        "coding_index": 40641,
+        "openbench_index": 58192,
+        "coding_index": 40813,
         "tooling_index": 60387,
         "knowledge_index": 64721,
         "vision_index": null,
@@ -181990,7 +181995,7 @@
             "terminal_bench_2_1",
             "swe_bench_pro_public"
           ],
-          "rank": 72,
+          "rank": 71,
           "rank_range": [
             67,
             79
@@ -181999,8 +182004,8 @@
             "rank": 68,
             "from": [
               "critpt_hard_2_0",
-              "aa_briefcase",
               "hle",
+              "aa_briefcase",
               "automation_bench_aa"
             ]
           }
@@ -182624,8 +182629,8 @@
         "url": "https://openai.com/index/introducing-gpt-oss/"
       },
       "scores": {
-        "openbench_index": 91771,
-        "coding_index": 94868,
+        "openbench_index": 91779,
+        "coding_index": 94894,
         "tooling_index": 93333,
         "knowledge_index": 96358,
         "vision_index": 96621,
@@ -185599,8 +185604,8 @@
         "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
       },
       "scores": {
-        "openbench_index": 78192,
-        "coding_index": 79706,
+        "openbench_index": 78197,
+        "coding_index": 79725,
         "tooling_index": 88153,
         "knowledge_index": 79032,
         "vision_index": null,
@@ -186930,8 +186935,8 @@
         "source": "https://artificialanalysis.ai/models/mistral-5-0-flash"
       },
       "scores": {
-        "openbench_index": 78292,
-        "coding_index": 73931,
+        "openbench_index": 78299,
+        "coding_index": 73953,
         "tooling_index": 85764,
         "knowledge_index": 84100,
         "vision_index": 79534,
@@ -187893,8 +187898,8 @@
         "source": "https://artificialanalysis.ai/models/mistral-5-0-nano"
       },
       "scores": {
-        "openbench_index": 75807,
-        "coding_index": 72446,
+        "openbench_index": 75813,
+        "coding_index": 72468,
         "tooling_index": 79992,
         "knowledge_index": 79842,
         "vision_index": 65217,
@@ -188844,8 +188849,8 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 91374,
-        "coding_index": 87344,
+        "openbench_index": 91380,
+        "coding_index": 87363,
         "tooling_index": 93282,
         "knowledge_index": 92632,
         "vision_index": null,
@@ -189670,8 +189675,8 @@
         "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5"
       },
       "scores": {
-        "openbench_index": 70782,
-        "coding_index": 70516,
+        "openbench_index": 70785,
+        "coding_index": 70526,
         "tooling_index": 73933,
         "knowledge_index": 76840,
         "vision_index": 72820,
@@ -190500,8 +190505,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 95614,
-        "coding_index": 93358,
+        "openbench_index": 95619,
+        "coding_index": 93376,
         "tooling_index": 96709,
         "knowledge_index": 97301,
         "vision_index": null,
@@ -191321,8 +191326,8 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 92681,
-        "coding_index": 91610,
+        "openbench_index": 92687,
+        "coding_index": 91631,
         "tooling_index": 92363,
         "knowledge_index": 95966,
         "vision_index": null,
@@ -194056,7 +194061,7 @@
       },
       "scores": {
         "openbench_index": null,
-        "coding_index": 57118,
+        "coding_index": 53314,
         "tooling_index": null,
         "knowledge_index": 45554,
         "vision_index": null,
@@ -194100,7 +194105,7 @@
         "swe_bench_pro_2_0": 95.3,
         "swe_bench_pro": 59.4,
         "swe_marathon_1_2": null,
-        "swe_bench_pro_public": 95.3,
+        "swe_bench_pro_public": null,
         "swe_marathon_1_1": null,
         "swe_marathon_1_0": null,
         "swe_atlas_1_1": null,
@@ -194250,7 +194255,7 @@
         "swe_bench_pro_2_0": "2026-12-22",
         "swe_bench_pro": "2026-12-22",
         "swe_marathon_1_2": null,
-        "swe_bench_pro_public": "2026-12-22",
+        "swe_bench_pro_public": "2026-12-25",
         "swe_marathon_1_1": null,
         "swe_marathon_1_0": null,
         "swe_atlas_1_1": null,
@@ -194400,7 +194405,7 @@
         "swe_bench_pro_2_0": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "swe_bench_pro": "https://llm-stats.com/leaderboards/open-llm-leaderboard",
         "swe_marathon_1_2": null,
-        "swe_bench_pro_public": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "swe_bench_pro_public": null,
         "swe_marathon_1_1": null,
         "swe_marathon_1_0": null,
         "swe_atlas_1_1": null,
@@ -194552,6 +194557,11 @@
             "date": "2026-12-22",
             "score": 95.3,
             "source": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+          },
+          {
+            "date": "2026-12-25",
+            "score": null,
+            "source": null
           }
         ],
         "swe_bench_verified": [
@@ -194648,6 +194658,9 @@
           ],
           "of": 22,
           "share": 0.354,
+          "converted": [
+            "swe_bench_pro_public"
+          ],
           "second_hand": [
             "deepswe_1_1",
             "frontiercode_2_0",
@@ -194660,10 +194673,10 @@
             "swe_bench_verified",
             "nl2repo"
           ],
-          "rank": 54,
+          "rank": 60,
           "rank_range": [
-            46,
-            60
+            57,
+            63
           ]
         },
         "knowledge_index": {
@@ -195318,8 +195331,8 @@
         "mimo-v2-6-pro": 38,
         "ling-3-1-flash-1019": 39,
         "ling-3-1-flash": 40,
-        "kimi-k3": 41,
-        "hy4": 42,
+        "hy4": 41,
+        "kimi-k3": 42,
         "muse-glimmer-1-5": 43,
         "inkling-2-small": 44,
         "glm-5-3-flash": 45,
@@ -195449,13 +195462,13 @@
         "qwen3-8-2-4t-a95b": 51,
         "hy4-flash": 52,
         "gpt-6-luna": 53,
-        "nemotron-labs-cascade-3-30b-a3b": 54,
-        "gpt-5-6-luna": 55,
-        "mistral-large-4": 56,
-        "qwen4-35b-a3b": 57,
-        "deepseek-v4-pro": 58,
-        "nanbeige4-3-33b": 59,
-        "glm-5-3-flash": 60,
+        "gpt-5-6-luna": 54,
+        "mistral-large-4": 55,
+        "qwen4-35b-a3b": 56,
+        "deepseek-v4-pro": 57,
+        "nanbeige4-3-33b": 58,
+        "glm-5-3-flash": 59,
+        "nemotron-labs-cascade-3-30b-a3b": 60,
         "solar-mini-4-5": 61,
         "deepseek-v4-flash": 62,
         "ling-3-2-air": 63,
@@ -195466,8 +195479,8 @@
         "qwen3-8-27b": 68,
         "glm-5-2": 69,
         "minimax-m3": 70,
-        "reflection-beam": 71,
-        "nanbeige4-3-3b": 72,
+        "nanbeige4-3-3b": 71,
+        "reflection-beam": 72,
         "kimi-k2-7-code": 73,
         "kimi-k2-6": 74,
         "k2-horizon-375b-a23b": 75,
@@ -196641,12 +196654,12 @@
       {
         "date": "2026-12-25",
         "index": "openbench_index",
-        "model": "kimi-k3",
-        "from": 30,
+        "model": "hy4",
+        "from": 32,
         "to": 41,
         "of": 116,
         "open": {
-          "from": 6,
+          "from": 8,
           "to": 15,
           "of": 86
         }
@@ -196654,12 +196667,12 @@
       {
         "date": "2026-12-25",
         "index": "openbench_index",
-        "model": "hy4",
-        "from": 32,
+        "model": "kimi-k3",
+        "from": 30,
         "to": 42,
         "of": 116,
         "open": {
-          "from": 8,
+          "from": 6,
           "to": 16,
           "of": 86
         }
@@ -197964,22 +197977,9 @@
       {
         "date": "2026-12-25",
         "index": "coding_index",
-        "model": "nemotron-labs-cascade-3-30b-a3b",
-        "from": 59,
-        "to": 54,
-        "of": 122,
-        "open": {
-          "from": 29,
-          "to": 25,
-          "of": 91
-        }
-      },
-      {
-        "date": "2026-12-25",
-        "index": "coding_index",
         "model": "gpt-5-6-luna",
         "from": 47,
-        "to": 55,
+        "to": 54,
         "of": 122
       },
       {
@@ -197987,11 +197987,11 @@
         "index": "coding_index",
         "model": "mistral-large-4",
         "from": 58,
-        "to": 56,
+        "to": 55,
         "of": 122,
         "open": {
           "from": 28,
-          "to": 26,
+          "to": 25,
           "of": 91
         }
       },
@@ -198000,11 +198000,11 @@
         "index": "coding_index",
         "model": "qwen4-35b-a3b",
         "from": 63,
-        "to": 57,
+        "to": 56,
         "of": 122,
         "open": {
           "from": 33,
-          "to": 27,
+          "to": 26,
           "of": 91
         }
       },
@@ -198013,11 +198013,11 @@
         "index": "coding_index",
         "model": "deepseek-v4-pro",
         "from": 49,
-        "to": 58,
+        "to": 57,
         "of": 122,
         "open": {
           "from": 20,
-          "to": 28,
+          "to": 27,
           "of": 91
         }
       },
@@ -198026,11 +198026,11 @@
         "index": "coding_index",
         "model": "nanbeige4-3-33b",
         "from": 60,
-        "to": 59,
+        "to": 58,
         "of": 122,
         "open": {
           "from": 30,
-          "to": 29,
+          "to": 28,
           "of": 91
         }
       },
@@ -198039,10 +198039,23 @@
         "index": "coding_index",
         "model": "glm-5-3-flash",
         "from": 56,
-        "to": 60,
+        "to": 59,
         "of": 122,
         "open": {
           "from": 26,
+          "to": 29,
+          "of": 91
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "index": "coding_index",
+        "model": "nemotron-labs-cascade-3-30b-a3b",
+        "from": 59,
+        "to": 60,
+        "of": 122,
+        "open": {
+          "from": 29,
           "to": 30,
           "of": 91
         }
@@ -198164,10 +198177,23 @@
         "index": "coding_index",
         "model": "nanbeige4-3-3b",
         "from": 74,
-        "to": 72,
+        "to": 71,
         "of": 122,
         "open": {
           "from": 43,
+          "to": 40,
+          "of": 91
+        }
+      },
+      {
+        "date": "2026-12-25",
+        "index": "coding_index",
+        "model": "reflection-beam",
+        "from": 71,
+        "to": 72,
+        "of": 122,
+        "open": {
+          "from": 40,
           "to": 41,
           "of": 91
         }

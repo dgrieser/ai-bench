@@ -57,8 +57,14 @@ HERE = Path(__file__).resolve().parent
 # the 5.0 the gate held. 5.1 (December 2026) is a new index -- FrontierPhysics
 # for CritPt v2 Hard, AutomationBench-AA 1.5, GDP.pdf v1.1 -- with a column of
 # its own, aa_intelligence_index_5_1; AutomationBench-AA 1.5 is no longer read
-# into the 1.0 column. Bump it once a new patch's regrades are dealt with.
-AA_INDEX_CHANGELOG_LATEST = "5.1"
+# into the 1.0 column. 5.1.1 changed how three evaluations are run or graded, not
+# what they ask: Terminal-Bench 4.1 and Terminal-Bench-Science 0.1 moved to
+# mini-swe-agent 3.1.0 with context compaction, and FrontierPhysics counts runs
+# that hit its time limit inside a tool call. On 2026-12-24 that raised 20 of 142
+# Terminal-Bench 4.1 scores and 21 of 99 Science ones (median 1 and 1.5 points,
+# at most 10.9), lowered none and left the rest, so they stayed in their columns.
+# Bump it once a new patch's regrades are dealt with.
+AA_INDEX_CHANGELOG_LATEST = "5.1.1"
 AA_METHODOLOGY_URL = "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
 
 # "<strong>Version 5.0.2</strong></p><p ...>November 2026 to current</p>"
