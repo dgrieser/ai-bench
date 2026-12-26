@@ -1,0 +1,44 @@
+#!/bin/bash
+#
+# Put the commits just made on top of origin/main and push them.
+#
+#   ./push-main
+#
+# Several workflows commit to main -- the refresh, the admin page's answers, the
+# daily test report -- and people merge into it. A push that lands between this
+# one's pull and its push gets this one refused ("cannot lock ref", "fetch
+# first"). Nothing is wrong then: the commits only have to go on top of the
+# newer main, so pull and push are tried again, waiting a little longer each
+# time.
+#
+# A rebase conflict is different: trying again cannot solve it, so it is undone
+# and reported at once. The commits stay on the local branch either way.
+#
+# PUSH_ATTEMPTS and PUSH_DELAY (seconds, multiplied by the attempt) are for the
+# tests.
+
+set -uo pipefail
+
+attempts="${PUSH_ATTEMPTS:-6}"
+delay="${PUSH_DELAY:-3}"
+
+rebasing() {
+    [ -d "$(git rev-parse --git-path rebase-merge)" ] || [ -d "$(git rev-parse --git-path rebase-apply)" ]
+}
+
+for ((attempt = 1; attempt <= attempts; attempt++)); do
+    if git pull --rebase --autostash origin main; then
+        git push && exit 0
+    elif rebasing; then
+        git rebase --abort
+        echo "::error title=Push to main::these commits conflict with a newer main; nothing was pushed"
+        exit 1
+    fi
+    if ((attempt < attempts)); then
+        echo "push-main: attempt $attempt of $attempts did not get through; trying again" >&2
+        sleep $((attempt * delay))
+    fi
+done
+
+echo "::error title=Push to main::gave up after $attempts attempts; nothing was pushed"
+exit 1

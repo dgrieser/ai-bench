@@ -35,9 +35,10 @@ declare(strict_types=1);
 const API_VERSION = 7;
 
 const WORKFLOW = 'update-benchmarks.yml';
-// The workflow step that applies a dispatched batch, by name. The run's own
-// conclusion cannot stand in for it: see answer_step() below.
-const ANSWER_STEP = 'Apply the answers';
+// The workflow step that puts a dispatched batch on main, by name. The run's own
+// conclusion cannot stand in for it, and neither can the step before it, which
+// only writes the answers on the runner: see answer_step() below.
+const ANSWER_STEP = 'Commit and push the answers';
 const REF      = 'main';           // never taken from the client: see the workflow
 // The title every fetcher warning carries on a run: _fetch_warnings.TITLE_PREFIX,
 // which test_fetch_warnings.py holds this to. Anything else a run annotates -- a
@@ -168,13 +169,14 @@ function data_base(array $config): string
 }
 
 /**
- * What the run's own answer step concluded, if that run has one.
+ * What the step that pushes a run's answers concluded, if that run has one.
  *
  * The run's conclusion cannot answer this. `Fail if a step of update-all
  * failed` runs last and reds a run whose answers were applied, committed and
  * pushed minutes earlier, while a batch answer.py refused fails a run that
- * wrote nothing at all. Only the step separates the two, and the page has to
- * know which happened: re-sending an answer that did land is refused as a
+ * wrote nothing at all. Only the step separates the two: it succeeds once the
+ * answers are on main, is skipped after a refused batch, and fails when the push
+ * did not get through. The page has to know which happened: re-sending an answer that did land is refused as a
  * question nothing asked, and a batch is all or nothing, so one duplicate
  * costs the whole next sitting.
  *

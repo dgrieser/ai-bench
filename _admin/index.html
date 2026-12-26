@@ -2624,8 +2624,10 @@ const isSent = (key) => locked() && state.sent.keys.includes(key);
    a dead scraper reports failure -- and reading that as "nothing landed" hands
    back every card of a batch that is already in main, which is the duplicate
    this mechanism exists to refuse. A batch answer.py refused also fails its
-   run, and those cards do have to come back. Only the answer step's own
-   outcome separates the two, which is what api.php's ?answered= serves.
+   run, and so does one whose push to main did not get through, and those cards
+   do have to come back. Only the outcome of the step that pushes the answers
+   separates the two, which is what api.php's ?answered= serves: it is skipped
+   after a refusal and fails with the push.
 
    Unsure is the safe half everywhere it appears: an endpoint too old to answer,
    a read that failed, a run that carried no answer step at all. The cards stay
@@ -2675,9 +2677,9 @@ function noteSettled({ run, applied, count, mode }) {
     /* Worth saying rather than leaving to the run log: a batch is all or
        nothing, so a refused record took every other answer of that sitting
        with it, and those questions are answerable again. */
-    state.error = `The run carrying ${count} answer(s) refused the batch: its `
-      + "own answer step failed, so nothing was written and those questions "
-      + "are open again. Its log names the record it would not take.";
+    state.error = `The run carrying ${count} answer(s) did not save them, so `
+      + "those questions are open again. Its log says why: a record it would "
+      + "not take, or a push to main that did not get through.";
   } else if (run && run.conclusion !== "success") {
     /* The case that must not read as "nothing landed": the answers are
        applied, committed and pushed before update-all runs, and the workflow's
