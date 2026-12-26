@@ -2343,7 +2343,7 @@ How a value is produced:
    that every gradient is zero rather than trusting that the loop stopped moving.
 5. **Do not mark a model down for having few benchmarks; say so instead.** The
    rating is reported as it comes out. The value's slip shows how far the rank can
-   be trusted, and a value that looks flattered is marked `∗`: see
+   be trusted, and says so when a value looks flattered: see
    [the notes beside a value](#the-notes-beside-a-value). Why there is no pull
    toward the middle any more:
    [below](#why-few-benchmarks-no-longer-pull-a-model-toward-the-middle).
@@ -2484,14 +2484,13 @@ changes the value.**
 | `rank` | the place among every model the index ranks, the closed ones included |
 | `rank_range` | where that rank moves when the benchmark weights are varied |
 | `outside` | `rank`: where the model's results on benchmarks *outside* the index point to; `from`: which ones were read |
-| `check` | present when the value deserves a second look; the page marks it `∗` |
+| `check` | present when the value deserves a second look: it rests on less than half of the index's weight, and outside evidence puts the model clearly lower |
 
-Two marks can follow a value in the table:
-
-- **¹** — it rests on a **single** benchmark. A Vision value measured on MMMU Pro
-  alone is MMMU Pro's ranking and nothing more.
-- **∗** — it rests on less than half of the index's weight, and outside evidence
-  puts the model clearly lower.
+A value resting on a **single** benchmark wears a **¹** in the table: a Vision value
+measured on MMMU Pro alone is MMMU Pro's ranking and nothing more. Everything else is
+in the value's slip, one labelled row each: *Rank* with its range, *Elsewhere* (the
+outside evidence), a *Note* where `check` is set, and what the value is *Based on*.
+(Until 2026-12-26 a `check` also put a `∗` after the value in the table.)
 
 **The rank range** (`rank_ranges()`). The weights are a judgement, so a rank that
 only holds at exactly those weights is worth less than one that holds across them.
@@ -2508,15 +2507,15 @@ index's models most like the index does (Spearman 0.85 or more over at least 30
 ranked models) but are not part of it. Another revision or split of a member does
 not qualify, nor does a composite, which may contain one. Each says where the model
 stands among the models it scored, that place is read off the same models' index
-ratings, and the readings are averaged. The mark appears when the result is at least
+ratings, and the readings are averaged. The note appears when the result is at least
 5 places, or 5% of the field if that is more, below the model's rank. Security has
-no benchmark that qualifies, so it carries no outside evidence and no `∗`.
+no benchmark that qualifies, so it carries no outside evidence and no note.
 
 **How good are they?** Tested on 2026-12-25 by cutting well-measured models down to
 the few benchmarks a thinly measured one typically has, and comparing with their
 real rank:
 
-| Index | Real rank inside the range | `∗` on models placed clearly too high | `∗` on the others |
+| Index | Real rank inside the range | Note on models placed clearly too high | Note on the others |
 | --- | --- | --- | --- |
 | Coding | 84% | 4 of 14 | 12% |
 | Tooling | 79% | 27 of 47 | 16% |
@@ -2525,12 +2524,12 @@ real rank:
 | Trust | 59% | 105 of 158 | 22% |
 | Security | 50% | – | – |
 
-When the few benchmarks are deliberately the ones a model does best on, the `∗`
+When the few benchmarks are deliberately the ones a model does best on, the note
 catches 14 of 19 on Coding and 32 of 48 on Tooling, and the range is no help at all:
 it holds the real rank only 20–60% of the time, because varying the weights of
-flattering benchmarks leaves them flattering. So read a `∗` as "look at what this
+flattering benchmarks leaves them flattering. So read the note as "look at what this
 rests on", not as "this is wrong". Clearly too-high placements are rare (about one
-in twenty on Coding), so most marked values are fine: a model can simply be better
+in twenty on Coding), so most values with a note are fine: a model can simply be better
 at this than at everything else.
 
 The percentile-and-median-fill composite this column first used (the `sortGroups`
@@ -3769,7 +3768,7 @@ Three consequences, all different from the other two indexes:
 - **The ranked field is densely measured.** 142 of the ranked models carry
   at least half the group's weight in real scores, and 20 carry all six. That is the
   property the evidence bar exists to protect elsewhere and gets for free here, and
-  it is why few of this column's values carry a [`∗`](#the-notes-beside-a-value).
+  it is why few of this column's values carry a [note](#the-notes-beside-a-value).
 - **The scale earns its width.** 155 ranked values put the closest pair **1 index
   point** apart (Coding's is 3) with no two colliding. On a 0–100 scale a good part
   of this mid-field would have rounded into ties, which is the argument for `SCALE`
@@ -4231,7 +4230,7 @@ other only loosely: with some of a model's scores hidden, the ranking names the
 right winner on them 67% of the time, where the capability indexes reach 86–89%. A
 rank range here held the real rank in 50% of the tests, against 84% on Coding,
 and no benchmark outside the group tracks it closely enough to be [outside
-evidence](#the-notes-beside-a-value), so nothing here is ever marked `∗`.
+evidence](#the-notes-beside-a-value), so nothing here ever carries the note.
 
 **CyberBench v1 joined on 2026-09-28** as a fifth member at 0.65, for its
 field rather than its currency: 13 of our models carry a v1 score, and six of
