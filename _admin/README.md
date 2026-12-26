@@ -750,9 +750,12 @@ new-model line, which the site re-offers on every run until the model is
 dismissed and which therefore expires after 30 minutes, and a 7-day backstop
 against a lock nothing can clear.
 
-Without this, answering one of them again is refused by `answer.py` as a
+Without this, answering one of them again can be refused by `answer.py` as a
 question nothing asked, and a batch is all or nothing, so one duplicate takes
-the whole sitting down with it. Only the queue's own questions are held this
+the whole sitting down with it. A mapping sent again with the *same* answer is
+the exception: the file already says so, and `answer.py` reports it as already
+on file and carries on with the rest. That covers what the page cannot see, such
+as a merge that answered the question a minute ago. Only the queue's own questions are held this
 way — they are recorded when the batch is *sent*, not when it settles, because
 settling happens inside the run-list read, before the queue has been read at
 all. A model edit or a rename is not answered against the queue, so re-sending
@@ -794,8 +797,8 @@ sends both.
 republished when the run pushes, so a question you have just answered is still
 listed, and answering it again is worse than a wasted tap: the second record
 carries the same `if_previous`, the run applies the first, and `answer.py` then
-rejects the second as stale — and a batch is all or nothing, so every other
-answer in that sitting goes down with it. The page therefore remembers what it
+rejects the second as stale unless it is the same mapping again — and a batch is
+all or nothing, so every other answer in that sitting goes down with it. The page therefore remembers what it
 dispatched, marks those cards *sent*, and disables them until the run is no
 longer in flight; everything else stays answerable. One amber note says so
 while the run is under way — how many answers, in which run — and Send adds

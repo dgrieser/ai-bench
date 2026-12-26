@@ -233,8 +233,47 @@ class TestStaleness(AnswersTestCase):
 
     def test_a_stale_view_is_refused(self) -> None:
         """The page may be working from a queue up to three hours old."""
-        self.current_value.return_value = ["glm-5-3"]
+        self.current_value.return_value = ["devstral-2"]
         self.refused(self.mapping(if_previous=None), "stale")
+
+    def test_the_same_answer_sent_again_is_not_a_failure(self) -> None:
+        """It asks for what the file already says, so there is nothing to refuse.
+
+        Refused, it took its whole batch down twice: on 2026-11-27 with the
+        question still queued, on 2026-12-26 with it gone from the queue because
+        a merge had answered it a minute earlier.
+        """
+        self.current_value.return_value = ["glm-5-3"]
+        for subject in ("Some Model", "No Longer Asked"):
+            with self.subTest(subject=subject):
+                self.assertTrue(self.accepted(self.mapping(subject=subject)).unchanged)
+        self.assertFalse(self.accepted(self.mapping(answer="devstral-2", if_previous="glm-5-3")).unchanged)
+
+    def test_a_different_answer_to_a_settled_question_is_still_refused(self) -> None:
+        self.current_value.return_value = ["glm-5-3"]
+        self.refused(self.mapping(answer="devstral-2"), "stale")
+        self.refused(self.mapping(subject="No Longer Asked", answer="devstral-2"), "not a question")
+
+    def test_a_repeat_does_not_hold_up_the_rest_of_its_batch(self) -> None:
+        self.current_value.side_effect = lambda _route, subject: {"Settled": ["glm-5-3"]}.get(subject)
+        answers, failures = _answers.validate(
+            [self.mapping(subject="Settled"), self.mapping(answer="devstral-2")],
+            llm_path=self.llm, universes=UNIVERSES, queue=self.queue,
+        )
+        self.assertEqual(failures, [])
+        writer = mock.Mock()
+        with (
+            mock.patch.object(_answers, "writer_for", return_value=writer),
+            mock.patch.object(_answers._hidden, "unhide", return_value=False),
+            mock.patch.dict("os.environ", {_prompts.ENV_VAR: ""}),
+        ):
+            log = _answers.apply(answers, llm_path=self.llm)
+        writer.assert_called_once_with("Some Model", "devstral-2")
+        self.assertEqual(len(log), 1)
+
+    def test_a_marker_on_file_is_not_an_answer_sent_again(self) -> None:
+        self.current_value.return_value = ["__pending__"]
+        self.refused(self.mapping(answer="__pending__"), "parking marker")
 
     def test_a_deliberate_overwrite_is_allowed(self) -> None:
         """Knowing what the file says is what makes changing it an answer."""

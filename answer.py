@@ -156,13 +156,16 @@ def result_record(answer: _answers.Answer) -> dict:
 def write_result(
     path: str, ok: bool, log: list[str], failures: list, answers: list | None = None
 ) -> None:
+    """`applied` and `records` are what was written; `unchanged` was on file already."""
+    answers = answers or []
     Path(path).write_text(
         json.dumps(
             {
                 "ok": ok,
                 "applied": log,
                 "errors": [{"record": f.index, "message": f.message} for f in failures],
-                "records": [result_record(a) for a in answers or []],
+                "records": [result_record(a) for a in answers if not a.unchanged],
+                "unchanged": [a.describe() for a in answers if a.unchanged],
             },
             indent=2,
             ensure_ascii=False,
@@ -204,13 +207,20 @@ def main(argv: list[str] | None = None) -> int:
             write_result(args.result, False, [], failures)
         return 1
 
+    unchanged = [a for a in answers if a.unchanged]
+    if unchanged:
+        print(f"Already on file, nothing to do for {len(unchanged)} answer(s):")
+        for answer in unchanged:
+            print(f"  {answer.describe()}")
+
     if not args.write:
-        print(f"Would apply {len(answers)} answer(s):")
-        for answer in answers:
+        fresh = [a for a in answers if not a.unchanged]
+        print(f"Would apply {len(fresh)} answer(s):")
+        for answer in fresh:
             print(f"  {answer.describe()}")
         print("\nNothing written. Pass -w to apply.")
         if args.result:
-            write_result(args.result, True, [a.describe() for a in answers], [])
+            write_result(args.result, True, [a.describe() for a in fresh], [], unchanged)
         return 0
 
     try:
