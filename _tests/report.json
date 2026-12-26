@@ -1,60 +1,17 @@
 {
  "version": 1,
- "checked_at": "2026-12-24T11:51:56Z",
- "commit": "1fe2b76b5e542fc58284454823b352de8cc755c5",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/51578617855",
+ "checked_at": "2026-12-26T01:21:21Z",
+ "commit": "632da82cb2fa6ae32e92232b8dd08fee89ee0e4b",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/51876601707",
  "python": "3.13.18",
- "duration_s": 202.3,
+ "duration_s": 99.3,
  "totals": {
   "files": 82,
   "files_broken": 0,
-  "tests": 1952,
-  "failed": 3,
+  "tests": 1955,
+  "failed": 0,
   "skipped": 2,
-  "passed": 1947
+  "passed": 1953
  },
- "failures": [
-  {
-   "test": "test_revision_twins.TestRevisionTwins.test_no_page_fills_two_revisions_with_one_number",
-   "kind": "failure",
-   "message": "AssertionError: Lists differ: ['nemotron-labs-cascade-3-30b-a3b: swe_ben[104 chars]A3B'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'nemotron-labs-cascade-3-30b-a3b: swe_bench_pro_public = swe_bench_pro_2_0 = 95.3 from https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B'\n\n+ []\n- ['nemotron-labs-cascade-3-30b-a3b: swe_bench_pro_public = swe_bench_pro_2_0 = '\n-  '95.3 from https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B'] : one page filled two revisions with the same number -- usually a card filing a new revision under an old dataset id; add a huggingface-card-exclusions.json entry",
-   "traceback": "Traceback (most recent call last):\n  File \"test_revision_twins.py\", line 95, in test_no_page_fills_two_revisions_with_one_number\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        twins, [],\n        ^^^^^^^^^^\n    ...<2 lines>...\n        \"huggingface-card-exclusions.json entry\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: Lists differ: ['nemotron-labs-cascade-3-30b-a3b: swe_ben[104 chars]A3B'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'nemotron-labs-cascade-3-30b-a3b: swe_bench_pro_public = swe_bench_pro_2_0 = 95.3 from https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B'\n\n+ []\n- ['nemotron-labs-cascade-3-30b-a3b: swe_bench_pro_public = swe_bench_pro_2_0 = '\n-  '95.3 from https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B'] : one page filled two revisions with the same number -- usually a card filing a new revision under an old dataset id; add a huggingface-card-exclusions.json entry\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 0.126,
-   "doc": "",
-   "line": 81,
-   "file": "test_revision_twins.py",
-   "since": "2026-12-23T11:47:03Z",
-   "since_commit": "7dd80a8c49568c63760a27a31a3db7e5024a7b1e"
-  },
-  {
-   "test": "test_versions_aggregators.TestArtificialAnalysis.test_changelog_latest_entry_is_the_one_caught_up_with",
-   "kind": "failure",
-   "message": "AssertionError: '5.1.1' != '5.1'\n- 5.1.1\n?    --\n+ 5.1\n : https://artificialanalysis.ai/methodology/intelligence-benchmarking: latest Version History entry is v5.1.1 (December 2026 to current); this test was last caught up with v5.1",
-   "traceback": "Traceback (most recent call last):\n  File \"test_versions_aggregators.py\", line 181, in test_changelog_latest_entry_is_the_one_caught_up_with\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        latest, AA_INDEX_CHANGELOG_LATEST,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"{AA_METHODOLOGY_URL}: latest Version History entry is v{latest} ({dates}); \"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"this test was last caught up with v{AA_INDEX_CHANGELOG_LATEST}\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: '5.1.1' != '5.1'\n- 5.1.1\n?    --\n+ 5.1\n : https://artificialanalysis.ai/methodology/intelligence-benchmarking: latest Version History entry is v5.1.1 (December 2026 to current); this test was last caught up with v5.1\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 0.168,
-   "doc": "AA regrades evaluations in place under a patch version (CritPt v2 in\n5.0.1, Terminal-Bench 4.1 and FrontierCode-AA 2.0 in 5.0.2) and the gate,\nwhich holds only 5.0, lets the new numbers straight into the old\ncolumns. This pins the latest Version History entry so the next patch\nis read before it is absorbed. On failure: read the new entry, check\nwhich columns' numbers moved and whether any needs a column of its own\n(as terminal_bench_4_1 did), then bump AA_INDEX_CHANGELOG_LATEST.",
-   "line": 172,
-   "file": "test_versions_aggregators.py",
-   "since": "2026-12-24T11:51:56Z",
-   "since_commit": "1fe2b76b5e542fc58284454823b352de8cc755c5"
-  },
-  {
-   "test": "test_versions_scale_vals.TestSweBenchProV2.test_page_carries_its_variants_and_names_nothing_newer",
-   "kind": "failure",
-   "message": "AssertionError: Items in the second set but not the first:\n'swe_bench_pro_public_v2' : https://labs.scale.com/leaderboard/swe_bench_pro_public_v2: the site's live SWE-Bench Pro boards are []; fetch_swe_bench_pro_v2 reads 'swe_bench_pro_public_v2'",
-   "traceback": "Traceback (most recent call last):\n  File \"test_versions_scale_vals.py\", line 312, in test_page_carries_its_variants_and_names_nothing_newer\n    self.assertEqual(\n    ~~~~~~~~~~~~~~~~^\n        live, {fetch_swe_bench_pro_v2.BOARD_SLUG},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"{url}: the site's live SWE-Bench Pro boards are {sorted(live)}; \"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        f\"fetch_swe_bench_pro_v2 reads {fetch_swe_bench_pro_v2.BOARD_SLUG!r}\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: Items in the second set but not the first:\n'swe_bench_pro_public_v2' : https://labs.scale.com/leaderboard/swe_bench_pro_public_v2: the site's live SWE-Bench Pro boards are []; fetch_swe_bench_pro_v2 reads 'swe_bench_pro_public_v2'\n",
-   "stdout": "",
-   "stderr": "",
-   "duration_s": 0.264,
-   "doc": "fetch_swe_bench_pro_v2 reads VARIANTS (full, hard) off one page into\ncolumns spelled at revision 2.0. Scale numbers SWE-Bench Pro revisions\nin the board name and slug (\"SWE-Bench Pro V2\",\nswe_bench_pro_public_v2); a V2.1 or V3 could replace this board or\nsit beside it unread. Fails when the page loses a variant, names a\nnewer SWE-Bench Pro revision, or the site lists another live\nSWE-Bench Pro board.\n\nWhen it fails: if Scale shipped a new revision, give it columns\n(swe_bench_pro_<x>_<y> and the hard subset) and a fetcher of its own\nor a new URL/VARIANTS here; never point VARIANTS' 2.0 columns at it.",
-   "line": 275,
-   "file": "test_versions_scale_vals.py",
-   "since": "2026-12-23T11:47:03Z",
-   "since_commit": "7dd80a8c49568c63760a27a31a3db7e5024a7b1e"
-  }
- ]
+ "failures": []
 }
