@@ -195180,9 +195180,9 @@
       "vision": true,
       "vision_source": "https://artificialanalysis.ai/models/ling-3-3-flash",
       "vram": {
-        "fp16": null,
-        "int8": null,
-        "int4": null
+        "fp16": 1231,
+        "int8": 615,
+        "int4": 308
       },
       "creator": {
         "name": "InclusionAI",
@@ -195796,6 +195796,11 @@
             47
           ]
         }
+      },
+      "vram_source": {
+        "fp16": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.3-flash/",
+        "int8": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.3-flash/",
+        "int4": "https://www.spheron.network/tools/gpu-recommender/inclusionAI/Ling-3.3-flash/"
       }
     }
   ],
