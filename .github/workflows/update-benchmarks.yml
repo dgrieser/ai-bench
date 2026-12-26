@@ -272,7 +272,7 @@ jobs:
           {
             echo "## Answers applied"
             echo
-            jq -r '.applied[] | "- \(.)"' "$RUNNER_TEMP/answers.json"
+            jq -r '(.applied[] | "- \(.)"), (.unchanged[] | "- already on file: \(.)")' "$RUNNER_TEMP/answers.json"
           } >> "$GITHUB_STEP_SUMMARY"
           # The models this batch touched, for a quick run to read the Hugging
           # Face cards of and nothing else. From the applier's validated result,

@@ -307,6 +307,8 @@ class Answer:
     # credited to nobody.
     score_date: str | None = None
     score_url: str | None = None
+    # The file already holds exactly this answer: valid, and nothing to write.
+    unchanged: bool = False
 
     def describe(self) -> str:
         if self.kind == MAPPING:
@@ -843,6 +845,29 @@ def _validate_mapping(
     mapping_path(route)  # rejects a route pointing outside the mapping files
     subject = _subject_of(record)
     route_kind = record.get("route_kind") or "*"
+    value = record.get("answer")
+
+    # The same answer sent again after it landed. The page can still list a
+    # question the file has settled -- a merge that answers it, say, until the
+    # refresh behind that merge republishes the queue. Refusing the repeat
+    # protects nothing, since there is nothing to write, and it takes every other
+    # answer of the batch with it (2026-11-27 and 2026-12-26). So the queue and
+    # what the sender believed the file held are not asked about here. A
+    # *different* answer to a settled question is still refused below.
+    if (
+        isinstance(value, str)
+        and value not in (PENDING, CLOSED_WEIGHTS)
+        and current_value(route, subject) == [value]
+    ):
+        return Answer(
+            index=index,
+            kind=MAPPING,
+            subject=subject,
+            route=route_name,
+            route_kind=route_kind,
+            value=value,
+            unchanged=True,
+        )
 
     if require_queue and not in_queue(queue, route_name, route_kind, subject):
         raise AnswerError(
@@ -850,7 +875,6 @@ def _validate_mapping(
             "only queued questions can be answered"
         )
 
-    value = record.get("answer")
     if not isinstance(value, str) or not value:
         raise AnswerError("'answer' must be a non-empty string")
     if value == PENDING:
@@ -2105,6 +2129,8 @@ def _restore(snapshot: dict[Path, bytes | None]) -> None:
 def apply(answers: Sequence[Answer], *, llm_path: Path = DEFAULT_LLM_JSON) -> list[str]:
     """Write every answer, or none of them. Returns one log line each.
 
+    An answer the file already holds (`unchanged`) is skipped and logs nothing.
+
     Refuses under collect mode: every mapping writer is a no-op while
     _prompts.freeze_decisions() is true (that is what keeps CI from answering
     its own questions), so applying there would report success and write
@@ -2139,7 +2165,8 @@ def apply(answers: Sequence[Answer], *, llm_path: Path = DEFAULT_LLM_JSON) -> li
     )
     try:
         for answer in ordered:
-            log.extend(_apply_one(answer, llm_path))
+            if not answer.unchanged:
+                log.extend(_apply_one(answer, llm_path))
     except Exception:
         _restore(snapshot)
         raise
