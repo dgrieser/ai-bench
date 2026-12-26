@@ -40,7 +40,7 @@ browser  ──reads───►  <raw>/llm.json
 browser  ──writes──►  api.php  ──►  workflow_dispatch: update-benchmarks.yml
                                          │
                                     ./answer.py -w   validates every record
-                                    git push         to main, with the deploy key
+                                    ./push-main      to main, with the deploy key
                                     ./update-all     scores the new mappings
 ```
 
@@ -767,17 +767,24 @@ step in the workflow — so a dead scraper reds a run whose answers are already 
 mechanism exists to refuse.
 
 The run's conclusion cannot tell those apart, so the page asks
-`api.php?answered=<run id>` for the outcome of the workflow's own *Apply the
-answers* step. It is announced as `steps` in the GET payload rather than gated
-on a version number, the way the Runs tab's button is announced as `refresh`: a
-newer page against an older endpoint then loses the one feature instead of the
-whole queue, and here keeps every answered card locked, which is the safe half.
+`api.php?answered=<run id>` for the outcome of the workflow's own *Commit and
+push the answers* step. That step is skipped when `answer.py` refused the batch
+and fails when the push did not get through, so only its success means the
+answers are on `main`. (Until 2026-12-26 the page read *Apply the answers*, which
+only writes them on the runner. When a push was refused that night it called the
+lost answers applied and kept their card locked. `./push-main` now tries a
+refused push again.)
+
+The outcome is announced as `steps` in the GET payload rather than gated on a
+version number, the way the Runs tab's button is announced as `refresh`: a newer
+page against an older endpoint then loses the one feature instead of the whole
+queue, and here keeps every answered card locked, which is the safe half.
 (`ANSWER_STEP` in `api.php` names the step, and `test_answers.py` checks that
 name against the workflow.)
 
-Step failed: the page says the batch was refused, in red, and unlocks its
-questions. Step succeeded but the run failed later: amber, the answers landed,
-cards stay locked. No answer — an `api.php` older than this page, or a read
+Step failed or skipped: the page says the batch was not saved, in red, and
+unlocks its questions. Step succeeded but the run failed later: amber, the
+answers landed, cards stay locked. No answer — an `api.php` older than this page, or a read
 that failed: the cards
 stay locked and the note says the page could not tell, which is the safe half of
 the choice. **Upload `api.php` together with `index.html`**; `./_admin/deploy`

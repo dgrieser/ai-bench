@@ -1181,7 +1181,7 @@ class TestWorkflowWiring(unittest.TestCase):
             self.assertIn("./check_data.py || exit 1", run, name)
             self.assertLess(run.index("./check_data.py"), run.index("git commit"), name)
 
-    def test_the_step_api_php_reads_is_the_step_that_applies_answers(self) -> None:
+    def test_the_step_api_php_reads_is_the_step_that_pushes_the_answers(self) -> None:
         """The endpoint reports that step's outcome, and the page trusts it.
 
         The run's own conclusion cannot stand in for it: `Fail if a step of
@@ -1194,6 +1194,10 @@ class TestWorkflowWiring(unittest.TestCase):
         api = (_answers.HERE / "_admin" / "api.php").read_text(encoding="utf-8")
         found = re.search(r"const ANSWER_STEP = '([^']+)';", api)
         self.assertIsNotNone(found, "api.php: no ANSWER_STEP to check")
+        # Applied on the runner is not yet on main: on 2026-12-26 the push after
+        # it was refused, and the page called the lost answers applied.
+        pushing = [s.get("name") for s in self.steps() if "./push-main" in (s.get("run") or "")]
+        self.assertIn(found.group(1), pushing, "api.php names a step that does not push")
         self.assertIn(
             found.group(1),
             [step.get("name") for step in self.steps()],

@@ -84,11 +84,7 @@ jobs:
           git commit -m "chore(tests): daily full test report"
           # A refresh may push while this runs; the rebase cannot conflict, since
           # nothing else writes _tests/.
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
-            sleep $((attempt * 10))
-          done
-          exit 1
+          ./push-main
 
       - name: Fail if a test failed
         if: ${{ steps.tests.outcome != 'success' }}

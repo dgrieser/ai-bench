@@ -4953,6 +4953,7 @@ ai-bench/
 │
 ├── add.py                      # Add new model (interactive CLI)
 ├── edit.py                     # Edit model metadata and scores
+├── push-main                   # How every workflow pushes to main: rebase, push, and again if another push got there first
 ├── rename.py                   # Rename a model slug, everywhere it is written
 ├── _rename.py                  # The file list and the rewrite behind rename.py
 ├── update.py                   # Master orchestrator (fetch all)
@@ -5213,11 +5214,6 @@ change below gives byte-identical output to the work it replaced:
 - **The openness index is read while `check_new.py` runs,** in the
   background, and waited for before the updaters fan out. It reads three
   boards and nothing `check_new.py` writes.
-- **Calibration takes seconds.** It used to refit every index once per held-out
-  benchmark, minutes of work; the split-half measurement needs no refit at all.
-  It shares the refresh's concurrency group, so its length is queue time for every
-  quick run dispatched behind it. Its pre-flight suites went the same way as the
-  refresh's, and its commit is gated on `check_data.py`.
 
 #### Still on the table
 

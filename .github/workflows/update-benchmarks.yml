@@ -321,8 +321,7 @@ jobs:
           git add -A
           git commit -m "chore(mappings): apply answers from the admin UI" \
                      -m "Applied ${count} answer(s) dispatched from the admin UI."
-          git pull --rebase --autostash origin main
-          git push
+          ./push-main
 
       # skip_refresh is fast feedback for an answers-only run: the answer is
       # recorded in about a minute and the scores it unlocks land on the next
@@ -498,8 +497,7 @@ jobs:
           git add -A
           git commit -m "${SUBJECT}" \
                      -m "${REASON} ${COUNT} prompt(s) queued for manual review."
-          git pull --rebase --autostash origin main
-          git push
+          ./push-main
 
       # A proposal PR, not an issue: the mapping questions become a reviewable
       # diff with clickable suggestions. Skipped entirely while one is already
