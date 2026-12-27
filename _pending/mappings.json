@@ -586,6 +586,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
    ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
+   ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
@@ -3031,6 +3034,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_1_0"
    ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_pro",
     "hmmt_feb_2026",
@@ -3524,6 +3530,9 @@
     "frontiercode_extended_1_1",
     "frontiercode_2_0"
    ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
+   ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
@@ -3743,6 +3752,9 @@
    ],
    "update_frontiercode_mapping.py *": [
     "frontiercode_extended_1_1"
+   ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
    ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
@@ -4185,6 +4197,9 @@
    ],
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
+   ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
    ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
@@ -5877,6 +5892,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_1_0"
    ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_pro",
     "scicode"
@@ -6185,6 +6203,9 @@
    ],
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
+   ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
    ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
@@ -10395,6 +10416,9 @@
     "apex_agents_1_1",
     "ale_bench"
    ],
+   "update_gamedevbench_mapping.py *": [
+    "gamedevbench"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_verified",
     "swe_bench_pro",
@@ -13401,6 +13425,26 @@
    "Qwen3.6-Plus": "__unmappable__",
    "Qwen3.8-Max": "qwen3-8-2-4t-a95b",
    "Qwen3.8-Max-0902": "__unmappable__"
+  },
+  "update_gamedevbench_mapping.py *": {
+   "claude-fable-5": "__closed_weights__",
+   "claude-haiku-4-5": "__closed_weights__",
+   "claude-opus-4-8": "__closed_weights__",
+   "claude-opus-5.5": "claude-opus-5-5",
+   "claude-sonnet-4-5": "__closed_weights__",
+   "gemini-3-flash-preview": "__closed_weights__",
+   "gemini-3-pro-preview": "__closed_weights__",
+   "glm-5.2": "glm-5-2",
+   "gpt-5.4": "__closed_weights__",
+   "gpt-5.4-mini": "__closed_weights__",
+   "gpt-5.5": "__closed_weights__",
+   "gpt-5.6-sol": "gpt-5-6-sol",
+   "gpt-6-astra": "gpt-6-astra",
+   "gpt-6.1-sol": "gpt-6-1-sol",
+   "kimi-k2.5": "kimi-k2-5",
+   "kimi-k3": "kimi-k3",
+   "muse-spark-1.2": "__closed_weights__",
+   "qwen3.5-397b": "qwen3-5-397b-a17b"
   },
   "update_hle_diamond_mapping.py *": {
    "Claude Fable 5.1": "claude-fable-5-1",
@@ -17461,7 +17505,7 @@
    "reka edge": "__unmappable__"
   }
  },
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "parked": {
   "claude-fable-5-1": [
    [
@@ -23494,235 +23538,15 @@
    ],
    "osworld_2_0": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-opus-5-6",
-     89.9,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "claude-sonnet-5-6",
-     89.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-opus-5-6",
-     89.9,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "claude-sonnet-5-6",
-     89.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
@@ -24329,90 +24153,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ],
    "zerobench_tools": [
@@ -36047,6 +35787,13 @@
    "file": "model-name-mapping-swe-sweep-to-artificialanalysis.json",
    "id": "update_swe_sweep_mapping.py *",
    "route": "update_swe_sweep_mapping.py",
+   "route_kind": "*",
+   "universe": "models"
+  },
+  {
+   "file": "model-name-mapping-gamedevbench-to-artificialanalysis.json",
+   "id": "update_gamedevbench_mapping.py *",
+   "route": "update_gamedevbench_mapping.py",
    "route_kind": "*",
    "universe": "models"
   },
