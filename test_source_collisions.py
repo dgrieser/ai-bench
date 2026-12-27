@@ -80,6 +80,7 @@ class TestRowFetchers(unittest.TestCase):
         ("toolathlon", "score", "fetch_toolathlon_data"),
         ("programbench", "score", "fetch_programbench_data"),
         ("swe_sweep", "score", "fetch_swe_sweep_data"),
+        ("gamedevbench", "score", "fetch_gamedevbench_data"),
         ("mcp_atlas", "score", "fetch_mcp_atlas_data"),
         ("bfcl", "score", "fetch_bfcl_data"),
         ("openrouter", "score", "fetch_openrouter_data"),

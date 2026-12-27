@@ -47,6 +47,7 @@ import fetch_datacurve
 import fetch_deepswe
 import fetch_frontiercode
 import fetch_frontierswe
+import fetch_gamedevbench
 import fetch_hle_diamond
 import fetch_kernelbench
 import fetch_osworld
@@ -714,6 +715,33 @@ class TestProgramBench(BoardTestCase):
         root, extended = models.values()
         self.assertEqual(sorted(root - extended), [],
                          f"{fetch_programbench.LEADERBOARD_URL} lacks models the root lists")
+
+
+# --------------------------------------------------------------- GameDevBench
+
+GAMEDEVBENCH_TASKS = 333  # fetch_gamedevbench's docstring: "333 tasks"
+
+
+class TestGameDevBench(BoardTestCase):
+    def test_the_bars_are_still_pass_at_1_over_the_same_tasks(self):
+        """gamedevbench stores the bars of the project page, whose footnote says
+        what they are: pass@1 on all 333 tasks. Fails when the footnote names
+        another task count (a new task set, which needs a column of its own) or
+        no longer says pass@1 (another metric under the same bars)."""
+        url = fetch_gamedevbench.LEADERBOARD_URL
+        html = self.get(url)
+        self.assertEqual(
+            fetch_gamedevbench.task_count(html), GAMEDEVBENCH_TASKS,
+            f"{url}: the footnote no longer reads 'pass@1 (%) on all {GAMEDEVBENCH_TASKS} tasks'",
+        )
+
+    def test_every_bar_is_read(self):
+        """The page writes the model name in two ways, and a third would drop
+        rows quietly. Fails when the ranks read are not 1..n without a gap:
+        look at the label markup of the missing rank."""
+        url = fetch_gamedevbench.LEADERBOARD_URL
+        ranks = [row["rank"] for row in fetch_gamedevbench.parse_rows(self.get(url))]
+        self.assertEqual(ranks, list(range(1, len(ranks) + 1)), f"{url}: ranks read {ranks}")
 
 
 if __name__ == "__main__":

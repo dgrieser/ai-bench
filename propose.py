@@ -136,6 +136,9 @@ ROUTES: dict[str, dict[str, Route]] = {
     "update_swe_sweep_mapping.py": {
         "*": Route("_swe_sweep_mapping", "SWE_SWEEP_MAPPING", "add_swe_sweep_mapping", MODELS)
     },
+    "update_gamedevbench_mapping.py": {
+        "*": Route("_gamedevbench_mapping", "GAMEDEVBENCH_MAPPING", "add_gamedevbench_mapping", MODELS)
+    },
     "update_kernelbench_mapping.py": {
         "*": Route("_kernelbench_mapping", "KERNELBENCH_MAPPING", "add_kernelbench_mapping", MODELS)
     },
