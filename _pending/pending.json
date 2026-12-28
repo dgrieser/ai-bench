@@ -23,6 +23,216 @@
       "source_url": "https://huggingface.co/tencent/Hy4",
       "subject": "llamaindex/BackOfficeBench (days_passed)",
       "universe": "benchmarks"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "kimi-k3-2-flash",
+          "reason": "exact to kimi-k3.2-flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-1-pro",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mai-code-2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 388,
+        "mapped": {
+          "kimi-k3": [
+            "kimi-k3"
+          ],
+          "kimi-k3-1-pro": [
+            "kimi-k3.1-pro"
+          ],
+          "mai-code-2-flash": [
+            "mai-code-2-flash"
+          ],
+          "mimo-v2-flash": [
+            "mimo-v2-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "kimi-k3"
+            ],
+            "name": "kimi-k3"
+          },
+          {
+            "mapped_to": [
+              "kimi-k3-1-pro"
+            ],
+            "name": "kimi-k3.1-pro"
+          }
+        ]
+      },
+      "default": "kimi-k3-2-flash",
+      "if_previous": null,
+      "note": null,
+      "question": "Which llm.json model is llm-stats id 'kimi-k3.2-flash'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/kimi-k3.2-flash",
+      "subject": "kimi-k3.2-flash",
+      "universe": "models",
+      "weights": "upcoming",
+      "weights_from": "override"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "ling-3-3-flash",
+          "reason": "exact to ling-3.3-flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-0-flash",
+          "reason": "exact to ling-3.3-flash, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-1-flash",
+          "reason": "exact to ling-3.3-flash, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-0-flash-vl",
+          "reason": "exact to ling-3.3-flash, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-3-0-flash-fin",
+          "reason": "exact to ling-3.3-flash, all components match"
+        }
+      ],
+      "context": {
+        "known": 388,
+        "mapped": {
+          "ling-3-0-flash": [
+            "ling-3.0-flash"
+          ],
+          "ling-3-0-flash-fin": [
+            "ling-3.0-flash-fin"
+          ],
+          "ling-3-1-flash": [
+            "ling-3.1-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "ling-3-0-flash"
+            ],
+            "name": "ling-3.0-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-1-flash"
+            ],
+            "name": "ling-3.1-flash"
+          },
+          {
+            "mapped_to": [
+              "ling-3-0-flash-fin"
+            ],
+            "name": "ling-3.0-flash-fin"
+          }
+        ]
+      },
+      "default": "ling-3-3-flash",
+      "if_previous": null,
+      "note": null,
+      "question": "Which llm.json model is llm-stats id 'ling-3.3-flash'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/ling-3.3-flash",
+      "subject": "ling-3.3-flash",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "weak",
+          "option": "nemotron-labs-dory-1-0",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "nemotron-labs-cascade-3-30b-a3b",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "longcat-2-0",
+          "reason": "the same name without its first 3 word(s): exact to 2-0-4b, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-mini-2-0",
+          "reason": "the same name without its first 3 word(s): exact to 2-0-4b, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "ling-flash-2-0",
+          "reason": "the same name without its first 3 word(s): exact to 2-0-4b, most components match"
+        }
+      ],
+      "context": {
+        "known": 388,
+        "mapped": {
+          "nemotron-labs-cascade-3-30b-a3b": [
+            "nemotron-labs-cascade-3-30b-a3b"
+          ],
+          "nemotron-labs-dory-1-0": [
+            "nemotron-labs-dory-1.0-4b"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "nemotron-labs-dory-1-0"
+            ],
+            "name": "nemotron-labs-dory-1.0-4b"
+          },
+          {
+            "mapped_to": [
+              "nemotron-labs-cascade-3-30b-a3b"
+            ],
+            "name": "nemotron-labs-cascade-3-30b-a3b"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Which llm.json model is llm-stats id 'nemotron-labs-dory-2.0-4b'?",
+      "route": "update_llmstats_mapping.py",
+      "route_kind": "llmstats-model",
+      "source_url": "https://llm-stats.com/models/nemotron-labs-dory-2.0-4b",
+      "subject": "nemotron-labs-dory-2.0-4b",
+      "universe": "models",
+      "weights": "open",
+      "weights_from": "sources"
     }
   ]
 }
