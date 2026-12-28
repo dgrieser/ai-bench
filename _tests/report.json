@@ -1,17 +1,32 @@
 {
  "version": 1,
- "checked_at": "2026-12-27T11:21:55Z",
- "commit": "ea84786a7498eb85f36af7b8d2d33a79a077270a",
- "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/52100733139",
+ "checked_at": "2026-12-28T13:34:55Z",
+ "commit": "3139717de6df70fa999b5647e374d426830b6651",
+ "run_url": "https://github.com/dgrieser/ai-bench/actions/runs/52305691112",
  "python": "3.13.18",
- "duration_s": 80.4,
+ "duration_s": 104.2,
  "totals": {
   "files": 84,
   "files_broken": 0,
   "tests": 1982,
-  "failed": 0,
+  "failed": 1,
   "skipped": 2,
-  "passed": 1980
+  "passed": 1979
  },
- "failures": []
+ "failures": [
+  {
+   "test": "test_versions_aggregators.TestLlmStats.test_apex_agents_notes_name_no_newer_revision",
+   "kind": "failure",
+   "message": "AssertionError: {'kimi-k3.2-flash': ['76.2']} != {}\n- {'kimi-k3.2-flash': ['76.2']}\n+ {} : https://api.zeroeval.com/leaderboard/benchmarks/apex-agents/details: notes name APEX-Agents revisions newer than 1.1: {'kimi-k3.2-flash': ['76.2']}",
+   "traceback": "Traceback (most recent call last):\n  File \"test_versions_aggregators.py\", line 343, in test_apex_agents_notes_name_no_newer_revision\n    self.assertEqual(newer, {}, f\"{url}: notes name APEX-Agents revisions newer than {newest}: {newer}\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'kimi-k3.2-flash': ['76.2']} != {}\n- {'kimi-k3.2-flash': ['76.2']}\n+ {} : https://api.zeroeval.com/leaderboard/benchmarks/apex-agents/details: notes name APEX-Agents revisions newer than 1.1: {'kimi-k3.2-flash': ['76.2']}\n",
+   "stdout": "",
+   "stderr": "",
+   "duration_s": 0.096,
+   "doc": "The apex-agents board is split into apex_agents_1_0 / _1_1 by\napex_revision(), which knows only those two and files anything after\nAPEX_AGENTS_1_1_DATE as 1.1 -- so a \"v1.2\" note would land in 1.1.\nOn failure: add the revision's column, label and apex_revision rule.",
+   "line": 331,
+   "file": "test_versions_aggregators.py",
+   "since": "2026-12-28T13:34:55Z",
+   "since_commit": "3139717de6df70fa999b5647e374d426830b6651"
+  }
+ ]
 }
