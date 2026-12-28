@@ -258,7 +258,10 @@ INDEXES: list[IndexDef] = [
             # and the column moved with them, at 4.0's weight. A model with 4.0
             # alone reaches it through REVISION_FALLBACKS.
             ("terminal_bench_4_1", 0.85),
-            ("terminal_bench_2_1", 0.25),
+            # 2.1 at 0.15 since 2026-12-28, from 0.25: still saturated, and 4.1
+            # now reaches 24 of the 29 models added in December, so less of the
+            # field depends on it.
+            ("terminal_bench_2_1", 0.15),
             # The only member that measures building rather than maintaining:
             # every other board here sets its tasks inside a repository that
             # already works, and this one hands the model a specification for a
@@ -309,7 +312,10 @@ INDEXES: list[IndexDef] = [
             # at the top, 4.9 points to the fifth, against 1.1's 2.8), which
             # argues for more than 0.5, but the weight is left where it was
             # priced until the head has held up past one board refresh.
-            ("vibe_code_bench_1_1_1", 0.5),
+            # 0.6 since 2026-12-28. The condition above is met: a month on,
+            # 1.1.1 has 54 models here where it had 41, every one Vals' own
+            # run, and the head has held (4.7 points to the fifth).
+            ("vibe_code_bench_1_1_1", 0.6),
             # 0.3 since 2026-10-03, from 0.4: 55 scored models and not one
             # first-party value -- llm-stats, benchlm and model cards under
             # whatever harness each lab chose, which do not agree with each
@@ -319,7 +325,9 @@ INDEXES: list[IndexDef] = [
             # is the 731-task public set), and swe_bench_pro -- reports that
             # do not say -- is carried onto it through REVISION_FALLBACKS. Most
             # cards print both labels at one value, so the factor sits near 1.
-            ("swe_bench_pro_public", 0.3),
+            # 0.2 since 2026-12-28: still not one first-party value, and V2
+            # Hard below measures the same work under Scale's own protocol.
+            ("swe_bench_pro_public", 0.2),
             # 0.35 since 2026-10-22: SWE-Bench Pro V2's 51-task Hard subset,
             # Scale's own runs under a network-locked protocol. The Full set it
             # is cut from is left out: saturated (99.4, 99.2, 99.1 at the top,
@@ -331,11 +339,15 @@ INDEXES: list[IndexDef] = [
             # here, 16 on the board -- and held under 0.55, the step that
             # drops 17 models through the evidence bar at once. See README,
             # "Why SWE-Bench Pro V2 Hard enters at 0.35".
-            ("swe_bench_pro_hard_2_0", 0.35),
+            # 0.2 since 2026-12-28: 18 models now, and the head it was priced
+            # on has halved (92.2 at the top, 4.0 points to the fifth -- two of
+            # its 51 tasks) while its agreement with this index fell to 0.49.
+            ("swe_bench_pro_hard_2_0", 0.2),
             # 0.25 since 2026-10-03, from 0.4: saturated (92.4 at the top, 3.0
             # points to the fifth) and the group's least related member -- 0.1
             # to 0.3 Spearman against the frontier agentic boards.
-            ("livecodebench", 0.25),
+            # 0.15 since 2026-12-28: 2.3 points to the fifth.
+            ("livecodebench", 0.15),
             ("scicode", 0.35),
             ("swe_bench_multilingual", 0.3),
             # SWE Atlas contributes all three of its tracks since 2026-10-03,
@@ -357,9 +369,15 @@ INDEXES: list[IndexDef] = [
             # already here, and AA's SWE-Atlas-QnA-AA (swe_atlas_qna_aa), a
             # second judging of the same 124 Q&A tasks -- either would count a
             # track twice for every model on both.
-            ("swe_atlas_qna_1_1", 0.55),
+            # The family is 1.25 since 2026-12-28, from 1.55. The wider v1.1
+            # field undoes the 2026-10-03 argument for Test Writing: it ranks
+            # 33 models 0.92 with Refactoring and its head has closed to 2.2
+            # points, so it is back to being close to a second copy. Q&A agrees
+            # least with the index (0.66). Refactoring, the track that edits
+            # code, keeps 0.6.
+            ("swe_atlas_qna_1_1", 0.4),
             ("swe_atlas_rf_1_1", 0.6),
-            ("swe_atlas_tw_1_1", 0.4),
+            ("swe_atlas_tw_1_1", 0.25),
             # ProgramBench rebuilt from its binary: the agent gets a
             # reference executable and its documentation, nothing else, and has
             # to produce a codebase whose behaviour matches across 200 tasks
@@ -409,29 +427,15 @@ INDEXES: list[IndexDef] = [
             # 0.5 to 0.94 ranks the same field; from 0.95 up, 16 more models
             # fall under the evidence bar.
             ("programbench_almost", 0.9),
-            # 0.4 since 2026-10-23: kernelbench.com's Hard deck, the only
-            # member that measures making code fast rather than making it
-            # correct -- six GPU-kernel problems on an RTX PRO 6000, every
-            # published cell audited by hand for reward hacking, scored as the
-            # mean fraction of the GPU's roofline over the full deck. An
-            # absolute number, so it moves only when a model's own kernel does,
-            # and the one labs report as KernelBench Hard.
-            #
-            # Chosen over the CUDA deck it was first admitted on, and priced
-            # with the narrow first-party columns (SWE Atlas Test Writing 0.4)
-            # on its construct rather than its reach: 8 scored models here, 7
-            # of them open. 0.4 takes the total to 9.65, past the 9.44 at which
-            # the 17 models sitting at 1.70 of scored weight drop through the
-            # evidence bar, and that cost is taken knowingly. See README, "Why
-            # KernelBench Hard enters at 0.40".
-            #
-            # Frozen since 2026-11-23: the site retired Hard to an archive page
-            # and no new model will be run on it. Its values stay valid, so it
-            # keeps 0.4. kernelbench_mega, the live successor read beside it,
-            # is not a member: one problem, so one run per model, where Hard
-            # averages six -- revisit when that deck grows. CUDA mixes units
-            # and is not read. Different problem sets, so no REVISION_FALLBACKS.
-            ("kernelbench_hard", 0.4),
+            # Not kernelbench_hard (0.4 until 2026-12-28), the one column that
+            # measured making code fast. The site retired the deck on
+            # 2026-11-23, so its 9 models here are all it will ever have; over
+            # those nine it is unrelated to the rest of the group (-0.05
+            # Spearman), and its 0.4 raised the evidence bar for every model
+            # that can no longer be run on it. kernelbench_mega, the live
+            # successor, is still one problem, so one run per model: revisit
+            # when that deck grows. See README, "The December
+            # 2026 re-weighting".
             # 0.1 since 2026-10-03, from 0.15: 96.4 at the top.
             ("swe_bench_verified", 0.1),
             # Added 2026-10-30 (docs/benchmark-candidates-2026-10.md). ALE-Bench
@@ -476,17 +480,20 @@ INDEXES: list[IndexDef] = [
         key="tooling_index",
         fallback_source_url="https://github.com/dgrieser/ai-bench#tooling-index",
         contributing=[
-            # Weights re-measured 2026-10-03; README, "Tooling Index", has the
-            # table and the numbers behind every rung.
+            # Weights re-measured 2026-12-28; README, "Tooling Index", has the
+            # table and the numbers behind every rung. The rule of that pass:
+            # a board new models still reach keeps or gains weight, one that
+            # has stopped growing falls to coverage -- but stays, because the
+            # small open models are ranked here on nothing else.
             #
             # AutomationBench-AA is the anchor since 2026-10-03: AA replaced
             # tau3 Banking with it in Intelligence Index v4.3 (2026-09-07), so
             # it is the AA-run tool-use board every new model gets -- 85 scored,
             # all AA-run, a 9.0-point head on a held-out set -- and it ranks
-            # the 75 models on both 0.88 with tau3 Banking. tau3 Banking is no
-            # longer run for new models (none added since 2026-09-22 has it),
-            # so it stays, at 0.5 below, as frozen coverage for the 96 it
-            # scored.
+            # the 75 models on both 0.88 with tau3 Banking. tau3 Banking is
+            # rarely run for new models (6 of the 70 added since October have
+            # it, none of December's), so it stays, at 0.4 below, as coverage
+            # for the 102 it scored.
             #
             # 1.5 since 2026-12-19, in 1.0's place: Intelligence Index v5.1
             # moved AutomationBench-AA to 1.5 (100 private tasks, three runs
@@ -500,20 +507,40 @@ INDEXES: list[IndexDef] = [
             # 84 AA-run, with a live 7.5-point head on AA's own harness. 2.1, saturated, is coverage at 0.2.
             # 4.1 since 2026-11-27, in 4.0's place: see the coding group.
             ("terminal_bench_4_1", 1.0),
-            ("toolathlon", 0.8),
-            ("gdpval_aa", 0.7),
-            ("mcp_atlas", 0.7),
-            ("itbench_aa", 0.6),
-            ("tau3_bench_banking", 0.5),
-            ("bfcl_v4", 0.45),
+            # 0.5 since 2026-12-28, from 0.8: 1.5 points between the best model
+            # and the fifth, and 3 of the 70 models added since October on it.
+            ("toolathlon", 0.5),
+            # AA's two office-work boards share 0.7, which GDPval-AA held alone
+            # until 2026-12-28. They rank the 113 models on both at 0.98, so
+            # they are one measurement and get one slot. AA-Briefcase is the
+            # live one: a component of the Intelligence Index, on 22 of
+            # December's 29 models where GDPval-AA, dropped from that index in
+            # v5.0, is on 2. Briefcase takes the larger half; GDPval-AA keeps
+            # 0.3 for the models only it has scored. No REVISION_FALLBACKS
+            # entry: they are two benchmarks, not two revisions.
+            ("aa_briefcase", 0.4),
+            ("gdpval_aa", 0.3),
+            # Down from 0.7 on 2026-12-28: 14 models, one added since October.
+            ("mcp_atlas", 0.5),
+            # Down from 0.6 on 2026-12-28: 26 models, two added since October.
+            ("itbench_aa", 0.5),
+            # Down from 0.5 on 2026-12-28: frozen coverage, see the anchor
+            # above.
+            ("tau3_bench_banking", 0.4),
+            # Down from 0.45 on 2026-12-28: 9 of its 37 values are first-hand.
+            ("bfcl_v4", 0.35),
             # Long-horizon computer work for professional clients, admitted
             # now that 21 tracked models carry it (it was held out at 8).
             # ALE v1.1 (122 tasks) is the current board and takes the 0.35. It
             # scores 12 tracked models against v1.0's 23; the others are
             # carried onto v1.1's scale by REVISION_FALLBACKS (7 models sit on
             # both), so none loses ALE evidence.
-            ("agents_last_exam_1_1", 0.35),
-            ("terminal_bench_hard", 0.3),
+            # 0.5 since 2026-12-28: v1.1 now scores 22 of ours itself, 20 of
+            # them first-hand and 13 added since October, with 15 more carried
+            # over.
+            ("agents_last_exam_1_1", 0.5),
+            # Not run for new models and 0.96 with 2.1 below; kept as coverage.
+            ("terminal_bench_hard", 0.25),
             ("terminal_bench_2_1", 0.2),
             ("tau2_bench_telecom", 0.15),
             ("ifbench", 0.15),
@@ -548,9 +575,16 @@ INDEXES: list[IndexDef] = [
             # share its 1.0 -- v1 for the field, v1.1 for the current
             # measurement -- and a model on both counts what one did before.
             # Shift the split toward v1.1 as AA re-scores the field.
-            ("aa_omniscience_1_0", 0.6),
-            ("aa_omniscience_1_1", 0.4),
-            ("hle", 0.9),
+            # Even since 2026-12-28, from 0.6 / 0.4: v1.1 has 98 models to v1's
+            # 167, and 22 of December's 29 are on it, none on v1. Keep
+            # shifting as v1 ages out.
+            ("aa_omniscience_1_0", 0.5),
+            ("aa_omniscience_1_1", 0.5),
+            # 0.7 since 2026-12-28, from 0.9: AA replaced it with HLE-Diamond
+            # in the Intelligence Index, so 2 of December's 29 models have it.
+            # What it gives up goes to HLE-Diamond below; the two rank 19
+            # shared models at 0.91.
+            ("hle", 0.7),
             # CritPt v2's hard subset (40 of 70 research-physics challenges,
             # code-execution tool, official grading server), since 2026-11-03.
             # A component of AA's Intelligence Index v5.0 and the knowledge
@@ -560,7 +594,7 @@ INDEXES: list[IndexDef] = [
             # measured. The full 70-challenge set (critpt_2_0) is the same runs
             # scored over more tasks (0.99 Spearman), on 26 models with an
             # 83-point top, so it takes no slot of its own.
-            ("critpt_hard_2_0", 0.7),
+            ("critpt_hard_2_0", 0.6),
             # FrontierPhysics, the agentic physics-research tasks that replaced
             # CritPt v2 Hard in AA's Intelligence Index v5.1 (December 2026).
             # 45 tracked models, 44 of them on CritPt v2 Hard too (0.92
@@ -569,22 +603,30 @@ INDEXES: list[IndexDef] = [
             # the top and says little under it. 0.3 on that thin evidence,
             # beside CritPt v2 Hard, which AA still reports for the models it
             # runs; raise it, and lower CritPt v2 Hard, as AA re-runs the field.
-            ("frontierphysics", 0.3),
+            # 0.4 since 2026-12-28, taking CritPt v2 Hard to 0.6: 18 of
+            # December's 29 models have it, and the two rank the 50 on both at
+            # 0.91.
+            ("frontierphysics", 0.4),
             # CritPt v1 (no tools), which AA no longer runs: 0.3 since
             # 2026-11-03, from 0.6, kept as frozen coverage for the 123 models
             # it scored that v2 has not -- the way Terminal-Bench 2.1 sits
             # beside 4.0. Not converted onto v2's scale: the two differ in
             # tool access as well as revision, so a fitted factor would be
             # fitting one regime to the other.
-            ("critpt", 0.3),
-            ("mmlu_pro", 0.5),
-            ("aime_2025", 0.4),
+            # 0.2 since 2026-12-28: no December model has it.
+            ("critpt", 0.2),
+            # Down from 0.5 on 2026-12-28: saturated, and AA has retired it.
+            ("mmlu_pro", 0.4),
+            # Down from 0.4 on 2026-12-28: saturated, and AA has retired it.
+            ("aime_2025", 0.3),
             ("gpqa_diamond", 0.3),
             # 0.3 on thin evidence rather than weak signal: the least saturated
             # knowledge column (24.6 points between first and fifth) and only
             # 0.78 with hle on the models both carry, but 9 models, 3 of them
             # open-weight, from one source. Raise it once others report it.
-            ("hle_diamond", 0.3),
+            # 0.5 since 2026-12-28: others have reported it -- 29 models, where
+            # it had 9 -- and it keeps a 9.5-point head.
+            ("hle_diamond", 0.5),
             # Added 2026-10-30 (docs/benchmark-candidates-2026-10.md): the
             # mathematics with headroom AIME no longer has. FrontierMath is
             # Epoch's own run on an unreleased set -- the cleanest provenance
@@ -592,7 +634,10 @@ INDEXES: list[IndexDef] = [
             # has 27 of 37 models at 90 or above. HMMT February 2026 is
             # post-cutoff, mostly self-reported.
             ("frontiermath_tier_4", 0.6),
-            ("frontiermath_tiers_1_3", 0.4),
+            # Not frontiermath_tiers_1_3 (0.4 until 2026-12-28): it ranks the
+            # 51 models on both 0.99 with Tier 4, so the pair spent 1.0 on one
+            # ranking, and it adds 3 models Tier 4 lacks. None of them is
+            # unranked without it.
             ("hmmt_feb_2026", 0.3),
             # Deliberately not aggregated, though they are knowledge columns in
             # llm.json: aa_omniscience_hallucination (the same AA run as
@@ -616,13 +661,15 @@ INDEXES: list[IndexDef] = [
         key="vision_index",
         fallback_source_url="https://github.com/dgrieser/ai-bench#vision-index",
         # 0.10, not the shared 0.18. Since the 2026-12-07 members joined, the
-        # group weighs 5.95 and coverage steps at 0.168 (MMMU Pro alone, most
-        # of the ranked field), 0.118 (OSWorld-Verified alone), 0.084
-        # (BabyVision alone) and 0.059 (any 0.35 member alone). 0.18 would cut
-        # the whole MMMU Pro block -- 28 models AA itself has run on an image
-        # -- for no change in what they were measured on; 0.10 keeps every
-        # model the bar admitted before and stops above a single minor member.
-        # See README, "Why the evidence bar is nearly inert here".
+        # group weighed 5.95 and MMMU Pro alone -- most of the ranked field --
+        # fell to 0.168. Since the 2026-12-28 re-weighting it weighs 5.50, 5.30
+        # of it live, and coverage steps at 0.189 (MMMU Pro alone), 0.132
+        # (OSWorld-Verified alone), 0.104 (the lowest ranked model), 0.094 (the
+        # highest unranked) and 0.066 (any 0.35 member alone). 0.18 cut the
+        # whole MMMU Pro block then, and clears it by one minor admission now;
+        # 0.10 keeps every model the bar admitted before and stops above a
+        # single minor member. See README, "Why the evidence bar is nearly
+        # inert here".
         min_scored_fraction=0.10,
         contributing=[
             ("mmmu_pro", 1.0),
@@ -631,7 +678,10 @@ INDEXES: list[IndexDef] = [
             # points) and 0.96 with MMMU Pro, and MathVision now covers the
             # same ground on harder problems.
             ("mathvista_mini", 0.2),
-            ("zerobench", 0.35),
+            # 0.45 since 2026-12-28: no longer the flat board it was. The best
+            # model is at 43.2, with 21.2 points to the fifth, the widest head
+            # here.
+            ("zerobench", 0.45),
             # The same 100 questions at pass@5 with a code tool, the figure
             # labs publish. The rung ZeroBench pass@1 sits on, for the opposite
             # trade: its range is live (14-65 where pass@1 is 0-43) and it
@@ -648,38 +698,29 @@ INDEXES: list[IndexDef] = [
             # column of their own because tools are worth 20-30 points there,
             # and labs lead with them. CharXiv's tool runs add the least: the
             # no-tools column already measures the same thing, 4-8 points lower.
-            ("babyvision", 0.5),
+            # 0.35 since 2026-12-28, level with its tool runs: four models
+            # carry it, too few for the most weight after MMMU Pro and
+            # OSWorld-Verified.
+            ("babyvision", 0.35),
             ("babyvision_tools", 0.35),
             ("mathvision", 0.35),
-            ("omnidocbench_1_5", 0.35),
+            # 0.25 since 2026-12-28: 1.8 points to the fifth and nothing new on
+            # it.
+            ("omnidocbench_1_5", 0.25),
             ("screenspot_pro", 0.35),
             ("simplevqa", 0.25),
             ("charxiv_reasoning_tools", 0.2),
-            # 0.15, the floor, and a sentinel rather than a discriminator today.
-            # OSWorld 2.0 is the one long-horizon computer-use run in the table
-            # -- 108 multi-hour workflows where the best official run completes
-            # a fifth and open-weight models a twentieth -- so it is the member
-            # with the most headroom. Only its 2026.06.24 release is aggregated
-            # (2026.08.08 scores two closed models; the vendor column mixes
-            # binary and partial scores), and two models this file tracks are
-            # scored on it, tied at 4.6: one comparison, a tie between two
-            # models MMMU Pro and OSWorld-Verified already compare. At 0.15 it moves nobody a rank,
-            # and it stays inert up to 0.7. Worth re-pricing once enough tracked
-            # models are scored on one release to rank -- see README, "Vision
-            # Index".
-            ("osworld_2_0_2026_06_24", 0.15),
-            # 2026.08.08 is the same official cell on the first re-release and
-            # joins at the same floor for the same reason: two models today
-            # (claude-opus-5 31.4 over gpt-5-6-sol 27.3), both closed and both
-            # already ranked through MMMU Pro, so it is one comparison. Re-price
-            # with 2026.06.24 once either release has a field.
-            ("osworld_2_0_2026_08_08", 0.15),
-            # The vendor column is the widest OSWorld 2.0 field (12 models, nine
-            # with no other OSWorld score), but it files every lab headline as
-            # published, binary and partial alike -- Qwen's binary 19.4 sits
-            # against partial scores of 45-82 -- so a weight that lets it steer
-            # a rank would rank that artefact. Held at the floor; worth 0.35
-            # only once binary and partial rows are told apart.
+            # Neither official OSWorld 2.0 release (0.15 each until
+            # 2026-12-28). 2026.06.24 scores two models of ours, tied, and
+            # 2026.08.08 one; release 2.1 below has replaced both, so neither
+            # will grow, and a column with no comparison to make is not
+            # evidence. Both stay columns in llm.json. The vendor column is the
+            # widest OSWorld 2.0 field (12 models, nine with no other OSWorld
+            # score), but it files every lab headline as published, binary and
+            # partial alike -- Qwen's binary 19.4 sits against partial scores
+            # of 45-82 -- so a weight that lets it steer a rank would rank that
+            # artefact. Held at the floor; worth 0.35 only once binary and
+            # partial rows are told apart.
             ("osworld_2_0_vendor", 0.15),
             # Release 2.1, the bug-fix release the maintainers recommend, a
             # step over its siblings' floor as the current one; it scores no
@@ -689,8 +730,8 @@ INDEXES: list[IndexDef] = [
             # column in llm.json: gdpval_aa scores visual *output* (documents,
             # slides, diagrams) produced in AA's agentic harness, so what it
             # separates is shell agency -- 0.95 with the Tooling index that
-            # already prices it at 0.7, 0.97 with AA Intelligence. And 38
-            # models carry it as their only score here: at 0.7 its share is
+            # already prices it, 0.97 with AA Intelligence. And 38 models
+            # carried it as their only score here: at 0.7 its share was
             # 0.226, over the evidence bar, so it would rank all 38 on no
             # visual evidence at all -- see README, "Why GDPval-AA is left
             # out".
@@ -703,23 +744,30 @@ INDEXES: list[IndexDef] = [
             # Split across the two Omniscience versions as in the Knowledge
             # index: v1 for the 169 models AA scored on it, v1.1 for the 47 it
             # has re-scored, the anchor's 1.0 between them.
-            ("aa_omniscience_hallucination_1_0", 0.6),
-            ("aa_omniscience_hallucination_1_1", 0.4),
+            # Even since 2026-12-28, as in the Knowledge index: v1.1 has 98
+            # models, and December's are on it alone.
+            ("aa_omniscience_hallucination_1_0", 0.5),
+            ("aa_omniscience_hallucination_1_1", 0.5),
             # The brake on the anchor, and the reason the anchor can carry 1.0.
             # A hallucination rate is incorrect / (incorrect + partial + not
             # attempted), so a model that abstains on everything scores
             # perfectly: without the accuracy of the same run beside it this
             # column would rank a 3B model that answers nothing at the top --
             # see README, "Why the anchor cannot stand alone".
-            ("aa_omniscience_accuracy_1_0", 0.35),
-            ("aa_omniscience_accuracy_1_1", 0.25),
+            ("aa_omniscience_accuracy_1_0", 0.3),
+            ("aa_omniscience_accuracy_1_1", 0.3),
             ("aa_lcr", 0.45),
             ("ifbench", 0.3),
             # Added 2026-10-30 (docs/benchmark-candidates-2026-10.md).
             # SimpleQA Verified grades a declined answer above a confident
             # wrong one, as the anchor does, on a question set Epoch runs
             # itself; 0.45 with this index, so it is not the anchor again.
-            ("simpleqa_verified", 0.4),
+            # 0.3 since 2026-12-28, from 0.4: on 45 shared models it ranks 0.94
+            # with Omniscience v1.1's accuracy and 0.01 with its hallucination
+            # rate, so what it adds is mostly the brake again, not the anchor.
+            # At 0.4 the two together weighed as much as the anchor they are
+            # there to check.
+            ("simpleqa_verified", 0.3),
             # Not arena_agent_tool_hallucination (0.3 until 2026-11-27): Arena
             # retired the Tool Hallucination signal on 2026-11-18 ("frontier
             # models now rarely call tools that don't exist"), so the column is
@@ -753,17 +801,12 @@ INDEXES: list[IndexDef] = [
             # pools a PoC task with a patch task that is near its ceiling for
             # everyone (82-88%), so its spread is the PoC half's.
             ("cyberbench_1_1", 0.9),
-            # The revision 1.1 superseded: the same PoC + patch task on an
-            # older private set, archived since 2026-09-16. Below 1.1 because
-            # it is the old instrument, and because its PoC half carries the
-            # same refusal artefact harder -- claude-opus-5, gemini-3.8-flash
-            # and qwen3.7-plus score 0% there. Kept for its field: 26 models,
-            # six of ours measured on nothing else in this group. Its weight is
-            # set by the evidence bar rather than its signal: 0.85 is about the
-            # least that lets a model with this column alone clear it
-            # (0.85 / 4.6 = 18.5%; kimi-k2-6 has nothing else). It was 0.65
-            # until the AA pair below joined and raised the total from 3.55.
-            ("cyberbench_1_0", 0.85),
+            # Not cyberbench_1_0 (0.85 until 2026-12-28), the revision 1.1
+            # superseded. Ten models carry both, and each counted CyberBench
+            # twice, 37% of the group for one benchmark. It was held that high
+            # to keep the models with nothing newer over the evidence bar;
+            # REVISION_FALLBACKS now does that, as it does for every other
+            # superseded revision, so all of them stay ranked.
             # The snapshot vendors report (260505, 183 tasks). Wide spread and
             # far from its ceiling, but the maintainers' own board is six rows
             # frozen since June, so nearly every value is a lab's claim under a
@@ -781,14 +824,14 @@ INDEXES: list[IndexDef] = [
             # 0.59 / 0.51 with this index and 0.66 / 0.76 with Coding on the 20
             # rows AA covers, but 0.85 with each other: one defensive
             # find-and-fix signal, weighted as a pair (0.85 together) rather
-            # than twice. 0.85 is also about the least that lets a model AA
-            # alone measures clear the bar (0.85 / 4.6 = 18.5%): five of ours
-            # had no other member. Refusals score as failures, but these two
-            # are refused rarely (both Qwen3.8 models refuse ~60% of CWE-bench
-            # and are the exception). CyberGym-E2E-AA, the third component, is
-            # left out: refusal decides it (Spearman -0.05 with Coding; four
-            # frontier closed models refuse 98-100%), and aa_cyber_index is a
-            # composite of all three -- see README, "Security index".
+            # than twice. A model AA alone measures clears the bar on the pair
+            # (0.85 / 3.85 = 22%): five of ours had no other member. Refusals
+            # score as failures, but these two are refused rarely (both Qwen3.8
+            # models refuse ~60% of CWE-bench and are the exception).
+            # CyberGym-E2E-AA, the third component, is left out: refusal
+            # decides it (Spearman -0.05 with Coding; four frontier closed
+            # models refuse 98-100%), and aa_cyber_index is a composite of all
+            # three -- see README, "Security index".
             ("cwe_bench_aa", 0.45),
             ("deepsec_bench_aa", 0.4),
             # The widest open-weight coverage of the four and the least
@@ -804,15 +847,14 @@ INDEXES: list[IndexDef] = [
             # one defensive patching member that is not memory bugs in C/C++,
             # and one nobody can have trained on. The maintainers run every
             # model, so it counts in full. Held at 0.1 for three reasons, all
-            # of which should be re-checked before it is raised: the board is
-            # a day old with 16 models (15 of ours); each lab's model runs in
+            # of which should be re-checked before it is raised: the board had
+            # 16 models on its first day (15 of ours); each lab's model runs in
             # that lab's own agent while open-weight models run in
             # mini-swe-agent, so part of a gap is the harness; and the total
-            # it adds dilutes the evidence bar -- at 0.15 five models whose
-            # whole record here is cyberbench_1_0 or the AA pair (kimi-k2-6,
-            # mistral-large-4, mistral-large-4-medium, nemotron-3-ultra,
-            # reflection-beam) fall under it, at 0.12 nobody does. Re-price
-            # once the field is wider. deepcve_public (the 60-task subset
+            # it added diluted the evidence bar. Checked 2026-12-28: the last
+            # no longer binds now that cyberbench_1_0 has left, the first two
+            # still do (16 models, the same harness split). Re-price once the
+            # field is wider. deepcve_public (the 60-task subset
             # model cards report) is left out: lab-posted, one set's subset.
             ("deepcve", 0.1),
             # Deliberately not aggregated: exploitbench is 41 V8 tasks from one
@@ -830,8 +872,8 @@ class CompositeDef(NamedTuple):
     -- the expected win rate against the ranked field, x SCALE -- so a weighted
     mean of them is an expected win rate too, averaged over what the reader is
     taken to care about in that proportion. Fitting one rating over the
-    union of the member benchmarks would let the widest group (Coding, 16
-    benchmarks) outvote the narrowest (Trust, 4) by sheer count; a mean of the
+    union of the member benchmarks would let the widest group (Coding, 21
+    benchmarks) outvote the narrowest (Trust, 7) by sheer count; a mean of the
     finished indexes gives each group exactly its stated share.
 
     A model gets a value only when it is ranked on every component. A missing
@@ -970,6 +1012,10 @@ REVISION_FALLBACKS: dict[str, str] = {
     # weak build proportionally more (Inkling 19.2 -> 12.4) than a strong one
     # (Fable 5.2 93.8 -> 83.5), so a converted low score reads a little high.
     "vibe_code_bench_1_1_1": "vibe_code_bench_1_1",
+    # CyberBench: v1 onto v1.1, the same PoC + patch task on a new private
+    # set. Until 2026-12-28 v1 was a member in its own right, which counted the
+    # benchmark twice for the ten models on both (0.83 Spearman, factor 0.94).
+    "cyberbench_1_1": "cyberbench_1_0",
     # Real-SWE needs none: 1.1 already scores three times 1.0's field.
     # FrontierSWE 2.0 deliberately has no fallback. A conversion carries a
     # score from one scale onto another, and 1.0 published no score on 2.0's

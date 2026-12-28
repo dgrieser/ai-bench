@@ -101,6 +101,19 @@ class TestRadarPresets(unittest.TestCase):
                     "raise RADAR_MAX_AXES or the picker cannot reproduce this preset",
                 )
 
+    def test_each_index_description_states_its_weights(self) -> None:
+        """llm.json's description of each index is the page's only statement of
+        the weights, and it restates INDEXES the way the presets do. Trust's
+        listed a member for a month after it left the index."""
+        for index in di.INDEXES:
+            with self.subTest(index=index.key):
+                stated = self.benchmarks[index.key]["description"]
+                weights = ", ".join(
+                    f"{self.benchmarks[key]['name']} ({weight:g})"
+                    for key, weight in index.contributing
+                )
+                self.assertIn(f"Weights: {weights}.", stated)
+
     def test_ids_and_keys_survive_a_url(self) -> None:
         """A preset travels in the address as its id, a custom set as its keys
         (see withRadarParam in llm.html), and both are written into the hash

@@ -77,8 +77,13 @@ MERCOR_APEX_URL = "https://www.mercor.com/apex/apex-agents-leaderboard/"
 # or escaped inside the flight payload.
 _DATALINK_RE = re.compile(r'dataLink\\?"\s*:\s*\\?"([^"\\]+)')
 # A revision named next to the benchmark's name: "APEX-Agents v1.1",
-# "APEX-Agents 1.1 64.2", "apex-agents-v1.1". A bare "APEX-Agents;" names none.
-_APEX_NAMED_RE = re.compile(r"apex[- ]?agents[\s-]*(?:v\s*)?(\d+(?:\.\d+)*)(?![\d])", re.IGNORECASE)
+# "APEX-Agents 1.1 64.2", "apex-agents-v1.1". A bare "APEX-Agents;" names none,
+# and neither does a score: "APEX-Agents 76.2%" is a percentage, not v76.2. The
+# (?!\.?\d) keeps the match from backing off to a shorter number ("7") when the
+# percent sign rules out the whole one.
+_APEX_NAMED_RE = re.compile(
+    r"apex[- ]?agents[\s-]*(?:v\s*)?(\d+(?:\.\d+)*)(?!\.?\d)(?!\s*%)", re.IGNORECASE
+)
 
 # OpenRouter model pages that fed gpqa_diamond, all in the mapping: open-weight
 # models, which are the ones OpenRouter benchmarks per endpoint.
@@ -146,6 +151,10 @@ class TestOffline(unittest.TestCase):
         self.assertEqual(apex_revisions_named("APEX-Agents v1.1 score 72.1, apex-agents-v1.2"), {"1.1", "1.2"})
         self.assertEqual(apex_revisions_named("APEX-Agents 2 pass@1"), {"2.0"})
         self.assertEqual(apex_revisions_named("APEX-Agents; Grok 4.6 High."), set())
+        # The score itself, as llm-stats' kimi-k3.2-flash row words it.
+        self.assertEqual(apex_revisions_named("APEX-Agents 76.2%; Kimi K3.2 Flash"), set())
+        self.assertEqual(apex_revisions_named("APEX-Agents 76 %"), set())
+        self.assertEqual(apex_revisions_named("APEX-Agents v1.1 64.2%"), {"1.1"})
 
 
 class TestArtificialAnalysis(Live):
