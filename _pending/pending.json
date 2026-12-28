@@ -1,3 +1,28 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'llamaindex/BackOfficeBench (companies_passed)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/tencent/Hy4",
+      "subject": "llamaindex/BackOfficeBench (companies_passed)",
+      "universe": "benchmarks"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map HF label 'llamaindex/BackOfficeBench (days_passed)' to llm.json benchmark",
+      "route": "update_huggingface_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://huggingface.co/tencent/Hy4",
+      "subject": "llamaindex/BackOfficeBench (days_passed)",
+      "universe": "benchmarks"
+    }
+  ]
 }
