@@ -4,6 +4,20 @@
       "candidates": [],
       "default": null,
       "if_previous": null,
+      "note": "released 2026-12-14 - DeepSeek - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "question": "Add newly released model 'deepseek-v4-1-flash-low' to llm.json?",
+      "route": "check_new.py",
+      "route_kind": "new-model",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "subject": "deepseek-v4-1-flash-low",
+      "universe": null,
+      "weights": "open",
+      "weights_from": "source"
+    },
+    {
+      "candidates": [],
+      "default": null,
+      "if_previous": null,
       "note": null,
       "question": "Map HF label 'llamaindex/BackOfficeBench (companies_passed)' to llm.json benchmark",
       "route": "update_huggingface_mapping.py",
@@ -232,6 +246,319 @@
       "subject": "nemotron-labs-dory-2.0-4b",
       "universe": "models",
       "weights": "open",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-luna",
+          "reason": "exact to GPT 6 Luna, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-luna",
+          "reason": "exact to GPT 6 Luna, all components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "exact to GPT 6 Luna, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-astra",
+          "reason": "exact to GPT 6 Luna, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-sol",
+          "reason": "exact to GPT 6 Luna, most components match"
+        }
+      ],
+      "context": {
+        "known": 27,
+        "mapped": {
+          "gpt-5-6-sol": [
+            "GPT-5.6 Sol"
+          ],
+          "gpt-6-astra": [
+            "GPT 6 Astra"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "GPT 6 Astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ProgramBench model 'GPT 6 Luna' to llm.json model",
+      "route": "update_programbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://programbench.com/extended/",
+      "subject": "GPT 6 Luna",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-1-sol",
+          "reason": "exact to GPT 6.1 Sol, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "exact to GPT 6.1 Sol, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-sol",
+          "reason": "exact to GPT 6.1 Sol, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-sol",
+          "reason": "exact to GPT 6.1 Sol, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-1-terra",
+          "reason": "exact to GPT 6.1 Sol, most components match"
+        }
+      ],
+      "context": {
+        "known": 27,
+        "mapped": {
+          "gpt-5-6-sol": [
+            "GPT-5.6 Sol"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "GPT 6 Astra"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ProgramBench model 'GPT 6.1 Sol' to llm.json model",
+      "route": "update_programbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://programbench.com/extended/",
+      "subject": "GPT 6.1 Sol",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-2-astra",
+          "reason": "exact to GPT 6.2 Astra, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-astra",
+          "reason": "exact to GPT 6.2 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-sol",
+          "reason": "exact to GPT 6.2 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-3-astra",
+          "reason": "exact to GPT 6.2 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-3-astra-persistent",
+          "reason": "exact to GPT 6.2 Astra, most components match"
+        }
+      ],
+      "context": {
+        "known": 27,
+        "mapped": {
+          "gpt-6-astra": [
+            "GPT 6 Astra"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "GPT 6 Astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ProgramBench model 'GPT 6.2 Astra' to llm.json model",
+      "route": "update_programbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://programbench.com/extended/",
+      "subject": "GPT 6.2 Astra",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-2-sol",
+          "reason": "exact to GPT 6.2 Sol, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "exact to GPT 6.2 Sol, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-5-6-sol",
+          "reason": "exact to GPT 6.2 Sol, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-1-sol",
+          "reason": "exact to GPT 6.2 Sol, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-astra",
+          "reason": "exact to GPT 6.2 Sol, most components match"
+        }
+      ],
+      "context": {
+        "known": 27,
+        "mapped": {
+          "gpt-5-6-sol": [
+            "GPT-5.6 Sol"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          },
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "GPT 6 Astra"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ProgramBench model 'GPT 6.2 Sol' to llm.json model",
+      "route": "update_programbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://programbench.com/extended/",
+      "subject": "GPT 6.2 Sol",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gpt-6-3-astra",
+          "reason": "exact to GPT 6.3 Astra, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-3-astra-persistent",
+          "reason": "exact to GPT 6.3 Astra, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-astra",
+          "reason": "exact to GPT 6.3 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-2-astra",
+          "reason": "exact to GPT 6.3 Astra, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gpt-6-sol",
+          "reason": "drop suffix to a variant, most components match"
+        }
+      ],
+      "context": {
+        "known": 27,
+        "mapped": {
+          "gpt-6-astra": [
+            "GPT 6 Astra"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gpt-6-astra"
+            ],
+            "name": "GPT 6 Astra"
+          },
+          {
+            "mapped_to": [
+              "gpt-5-6-sol"
+            ],
+            "name": "GPT-5.6 Sol"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map ProgramBench model 'GPT 6.3 Astra' to llm.json model",
+      "route": "update_programbench_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://programbench.com/extended/",
+      "subject": "GPT 6.3 Astra",
+      "universe": "models",
+      "weights": "closed",
       "weights_from": "sources"
     }
   ]
