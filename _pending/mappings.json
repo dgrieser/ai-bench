@@ -3763,6 +3763,9 @@
     "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
    ],
@@ -3781,7 +3784,6 @@
    ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
-    "programbench_almost",
     "cyberbench_1_1",
     "vibe_code_bench_1_1_1"
    ],
@@ -3931,6 +3933,9 @@
     "sec_bench_pro",
     "gpqa_diamond"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_swe_atlas_mapping.py *": [
     "swe_atlas_1_1",
     "swe_atlas_rf_1_1",
@@ -4015,6 +4020,9 @@
     "sec_bench_pro",
     "gpqa_diamond"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_swe_atlas_mapping.py *": [
     "swe_atlas_1_1",
     "swe_atlas_rf_1_1",
@@ -4089,11 +4097,13 @@
     "sec_bench_pro",
     "gpqa_diamond"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_swe_marathon_mapping.py *": [
     "swe_marathon_1_2"
    ],
    "update_vals_mapping.py *": [
-    "programbench_almost",
     "vibe_code_bench_1_1_1",
     "terminal_bench_4_0"
    ]
@@ -4326,6 +4336,9 @@
     "deepswe_1_1",
     "osworld_2_0_vendor"
    ],
+   "update_programbench_mapping.py *": [
+    "programbench_almost"
+   ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
    ],
@@ -4340,7 +4353,6 @@
    ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
-    "programbench_almost",
     "terminal_bench_2_1",
     "cyberbench_1_1",
     "vibe_code_bench_1_1_1"
@@ -6401,6 +6413,10 @@
     "frontierphysics",
     "critpt_hard_2_0",
     "mmmu_pro"
+   ],
+   "update_llmstats_mapping.py llmstats-model": [
+    "apex_agents_1_1",
+    "gpqa_diamond"
    ]
   },
   "kimi-linear-48b-a3b-instruct": {
@@ -6876,6 +6892,15 @@
     "aa_omniscience_accuracy_1_1",
     "frontierphysics",
     "license"
+   ],
+   "update_llmstats_mapping.py llmstats-model": [
+    "deepswe_1_1",
+    "nl2repo",
+    "apex_agents_1_1",
+    "browsecomp",
+    "cybergym_e2e_aa",
+    "mmmu_pro",
+    "babyvision_tools"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -9320,6 +9345,15 @@
    ],
    "update_spheron_mapping.py *": [
     "vram"
+   ]
+  },
+  "nemotron-labs-dory-2-0-4b": {
+   "update_llmstats_mapping.py llmstats-model": [
+    "swe_bench_verified",
+    "livecodebench",
+    "scicode",
+    "aime_2025",
+    "gpqa_diamond"
    ]
   },
   "nex-n2-5-mini": {
@@ -22585,6 +22619,11 @@
      0
     ],
     [
+     "nemotron-labs-dory-2-0-4b",
+     94.6,
+     0
+    ],
+    [
      "step-3-5-flash",
      97.3,
      0
@@ -22649,6 +22688,16 @@
      0
     ],
     [
+     "kimi-k3-2-flash",
+     76.2,
+     0
+    ],
+    [
+     "ling-3-3-flash",
+     63.3,
+     0
+    ],
+    [
      "qwen4-35b-a3b",
      59,
      0
@@ -22667,6 +22716,11 @@
     ]
    ],
    "babyvision_tools": [
+    [
+     "ling-3-3-flash",
+     92,
+     0
+    ],
     [
      "muse-spark-open",
      80.2,
@@ -22812,6 +22866,11 @@
     [
      "ling-3-0-flash",
      72.2,
+     0
+    ],
+    [
+     "ling-3-3-flash",
+     93,
      0
     ],
     [
@@ -22969,6 +23028,13 @@
      0
     ]
    ],
+   "cybergym_e2e": [
+    [
+     "ling-3-3-flash",
+     82.4,
+     0
+    ]
+   ],
    "deepswe_1_1": [
     [
      "claude-fable-5-2",
@@ -23018,6 +23084,11 @@
     [
      "intellect-4",
      58,
+     0
+    ],
+    [
+     "ling-3-3-flash",
+     74.3,
      0
     ],
     [
@@ -23207,6 +23278,11 @@
      0
     ],
     [
+     "kimi-k3-2-flash",
+     93.2,
+     0
+    ],
+    [
      "lfm3-1-7b",
      63.4,
      0
@@ -23239,6 +23315,11 @@
     [
      "nemotron-labs-dory-1-0",
      72.4,
+     0
+    ],
+    [
+     "nemotron-labs-dory-2-0-4b",
+     75.6,
      0
     ],
     [
@@ -23330,6 +23411,11 @@
     [
      "nemotron-labs-cascade-3-30b-a3b",
      84.2,
+     0
+    ],
+    [
+     "nemotron-labs-dory-2-0-4b",
+     77.4,
      0
     ]
    ],
@@ -23427,6 +23513,11 @@
      0
     ],
     [
+     "ling-3-3-flash",
+     81.6,
+     0
+    ],
+    [
      "qwen3-8-2-4t-a95b",
      82.3,
      0
@@ -23476,6 +23567,11 @@
     [
      "hy4",
      58.9,
+     0
+    ],
+    [
+     "ling-3-3-flash",
+     56.2,
      0
     ],
     [
@@ -23548,235 +23644,15 @@
    ],
    "osworld_2_0": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-opus-5-6",
-     89.9,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "claude-sonnet-5-6",
-     89.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "claude-fable-5-1",
-     77.9,
-     2
-    ],
-    [
-     "claude-fable-5-2",
-     89.3,
-     2
-    ],
-    [
-     "claude-haiku-5-5",
-     72.4,
-     2
-    ],
-    [
-     "claude-opus-5-5",
-     81.8,
-     2
-    ],
-    [
-     "claude-opus-5-6",
-     89.9,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     80.1,
-     2
-    ],
-    [
-     "claude-sonnet-5-6",
-     89.1,
-     2
-    ],
-    [
-     "gemini-4-argon",
-     69.2,
-     2
-    ],
-    [
-     "gemini-4-carbon",
-     81.5,
-     2
-    ],
-    [
-     "gemini-4-hydrogen",
-     77.6,
-     2
-    ],
-    [
-     "gpt-5-6-luna",
-     45.6,
-     2
-    ],
-    [
-     "gpt-5-6-sol",
-     62.6,
-     2
-    ],
-    [
-     "gpt-5-6-terra",
-     50.2,
-     2
-    ],
-    [
-     "gpt-6-1-sol",
-     71.4,
-     2
-    ],
-    [
-     "gpt-6-astra",
-     72.6,
-     2
-    ],
-    [
-     "gpt-6-luna",
-     52.7,
-     2
-    ],
-    [
-     "gpt-6-sol",
-     64.4,
-     2
-    ],
-    [
-     "hy4-flash",
-     68.1,
-     2
-    ],
-    [
-     "minimax-m3-1-flash",
-     61.7,
-     2
-    ],
-    [
-     "muse-ember",
-     69.5,
-     2
-    ],
-    [
-     "muse-wonder",
-     72.6,
-     2
-    ],
-    [
-     "muse-wonder-full",
-     78.4,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     19.4,
+     "muse-ember-1-1",
+     75.7,
      2
     ]
    ],
@@ -23821,6 +23697,11 @@
     [
      "nemotron-labs-dory-1-0",
      34.9,
+     0
+    ],
+    [
+     "nemotron-labs-dory-2-0-4b",
+     35.2,
      0
     ]
    ],
@@ -24226,6 +24107,11 @@
      0
     ],
     [
+     "nemotron-labs-dory-2-0-4b",
+     65.5,
+     0
+    ],
+    [
      "north-mini-code",
      67.6,
      0
@@ -24383,90 +24269,6 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
-    ]
-   ],
-   "toolathlon": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
-    ]
-   ],
-   "toolathlon_verified": [
-    [
-     "claude-opus-5-5",
-     77.8,
-     2
-    ],
-    [
-     "claude-sonnet-5-5",
-     77.8,
-     2
-    ],
-    [
-     "glm-5-3",
-     73,
-     2
-    ],
-    [
-     "glm-5-3-flash",
-     78.4,
-     2
-    ],
-    [
-     "muse-spark-open",
-     72.8,
-     2
-    ],
-    [
-     "qwen3-6-35b-a3b",
-     26.9,
-     2
-    ],
-    [
-     "qwen3-8-2-4t-a95b",
-     72.5,
-     2
-    ],
-    [
-     "qwen3-8-flash-next",
-     73.5,
-     2
     ]
    ],
    "zerobench_tools": [
