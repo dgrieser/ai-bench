@@ -297,6 +297,74 @@
       "universe": "models",
       "weights": "open",
       "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "kimi-k3-2-flash",
+          "reason": "exact to Kimi K3.2 Flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-1-pro",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mai-code-2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 331,
+        "mapped": {
+          "kimi-k3": [
+            "Kimi K3"
+          ],
+          "kimi-k3-1-pro": [
+            "Kimi K3.1 Pro"
+          ],
+          "mimo-v2-flash": [
+            "MiMo-V2-Flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "kimi-k3"
+            ],
+            "name": "Kimi K3"
+          },
+          {
+            "mapped_to": [
+              "kimi-k3-1-pro"
+            ],
+            "name": "Kimi K3.1 Pro"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Epoch AI model 'Kimi K3.2 Flash' to llm.json model",
+      "route": "update_epoch_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://epoch.ai/benchmarks",
+      "subject": "Kimi K3.2 Flash",
+      "universe": "models",
+      "weights": "upcoming",
+      "weights_from": "override"
     }
   ]
 }
