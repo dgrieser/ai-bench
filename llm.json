@@ -18631,7 +18631,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": null,
-        "tooling_index": 19213,
+        "tooling_index": 19214,
         "knowledge_index": 35420,
         "vision_index": null,
         "trust_index": 37105,
@@ -22755,7 +22755,7 @@
       "scores": {
         "openbench_index": 36436,
         "coding_index": 24351,
-        "tooling_index": 35741,
+        "tooling_index": 35742,
         "knowledge_index": 47980,
         "vision_index": 47288,
         "trust_index": 44846,
@@ -83208,7 +83208,7 @@
       "scores": {
         "openbench_index": 47261,
         "coding_index": 31163,
-        "tooling_index": 41845,
+        "tooling_index": 41844,
         "knowledge_index": 60786,
         "vision_index": 54523,
         "trust_index": 64964,
@@ -91760,7 +91760,7 @@
       "scores": {
         "openbench_index": 75402,
         "coding_index": 68487,
-        "tooling_index": 76708,
+        "tooling_index": 76709,
         "knowledge_index": 80196,
         "vision_index": null,
         "trust_index": 79256,
@@ -106303,7 +106303,7 @@
       "scores": {
         "openbench_index": 65144,
         "coding_index": 65505,
-        "tooling_index": 70584,
+        "tooling_index": 70585,
         "knowledge_index": 74706,
         "vision_index": 63681,
         "trust_index": 52445,
@@ -118889,9 +118889,9 @@
         "url": "https://www.anthropic.com/"
       },
       "scores": {
-        "openbench_index": 89535,
+        "openbench_index": 89536,
         "coding_index": 91022,
-        "tooling_index": 86640,
+        "tooling_index": 86641,
         "knowledge_index": 95394,
         "vision_index": 95995,
         "trust_index": 87710,
@@ -122910,7 +122910,7 @@
       "scores": {
         "openbench_index": 88243,
         "coding_index": 87930,
-        "tooling_index": 89882,
+        "tooling_index": 89883,
         "knowledge_index": 92561,
         "vision_index": null,
         "trust_index": 84061,
@@ -124822,7 +124822,7 @@
       "scores": {
         "openbench_index": 89051,
         "coding_index": 82384,
-        "tooling_index": 88007,
+        "tooling_index": 88008,
         "knowledge_index": 93373,
         "vision_index": null,
         "trust_index": 95711,
@@ -132158,9 +132158,9 @@
         "url": "https://www.llama.com/"
       },
       "scores": {
-        "openbench_index": 84295,
+        "openbench_index": 84296,
         "coding_index": 80805,
-        "tooling_index": 82643,
+        "tooling_index": 82644,
         "knowledge_index": 89691,
         "vision_index": null,
         "trust_index": 87229,
@@ -134569,7 +134569,7 @@
       "scores": {
         "openbench_index": 78804,
         "coding_index": 69878,
-        "tooling_index": 77150,
+        "tooling_index": 77151,
         "knowledge_index": 84906,
         "vision_index": null,
         "trust_index": 87838,
@@ -146289,9 +146289,9 @@
         "url": "https://deepmind.google/models"
       },
       "scores": {
-        "openbench_index": 91576,
+        "openbench_index": 91582,
         "coding_index": 89092,
-        "tooling_index": 91878,
+        "tooling_index": 91901,
         "knowledge_index": 95479,
         "vision_index": null,
         "trust_index": 91851,
@@ -146337,7 +146337,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": 1735,
-        "aa_briefcase": 1600,
+        "aa_briefcase": 1605,
         "browsecomp": null,
         "aa_cyber_index": null,
         "cwe_bench_aa": null,
@@ -146465,7 +146465,7 @@
         "ifbench": null,
         "itbench_aa": null,
         "gdpval_aa": "2026-10-28",
-        "aa_briefcase": "2026-12-29",
+        "aa_briefcase": "2026-12-30",
         "browsecomp": null,
         "aa_cyber_index": null,
         "cwe_bench_aa": null,
@@ -147042,6 +147042,11 @@
           {
             "date": "2026-12-29",
             "score": 1600,
+            "source": "https://artificialanalysis.ai/models/gemini-4-carbon"
+          },
+          {
+            "date": "2026-12-30",
+            "score": 1605,
             "source": "https://artificialanalysis.ai/models/gemini-4-carbon"
           }
         ],
@@ -158509,7 +158514,7 @@
       "scores": {
         "openbench_index": 90907,
         "coding_index": 91720,
-        "tooling_index": 90619,
+        "tooling_index": 90620,
         "knowledge_index": 96971,
         "vision_index": 98198,
         "trust_index": 86639,
@@ -165658,7 +165663,7 @@
       "scores": {
         "openbench_index": 81601,
         "coding_index": 77122,
-        "tooling_index": 83881,
+        "tooling_index": 83882,
         "knowledge_index": 82831,
         "vision_index": null,
         "trust_index": 83500,
@@ -186168,7 +186173,7 @@
       "scores": {
         "openbench_index": null,
         "coding_index": 78789,
-        "tooling_index": 89326,
+        "tooling_index": 89297,
         "knowledge_index": null,
         "vision_index": 81774,
         "trust_index": 86081,
@@ -186185,7 +186190,7 @@
         "aa_cyber_index": null,
         "aa_engineering_index": 46,
         "aa_strategy_ops_index": 57,
-        "aa_healthcare_index": null,
+        "aa_healthcare_index": 46,
         "aa_legal_index": 45,
         "aa_finance_index": 54,
         "aa_economics_index": 50,
@@ -186253,7 +186258,7 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": 1635,
+        "aa_briefcase": 1630,
         "browsecomp": 93,
         "arena_text": null,
         "arena_text_non_english": null,
@@ -186335,7 +186340,7 @@
         "aa_cyber_index": null,
         "aa_engineering_index": "2026-12-26",
         "aa_strategy_ops_index": "2026-12-26",
-        "aa_healthcare_index": null,
+        "aa_healthcare_index": "2026-12-30",
         "aa_legal_index": "2026-12-26",
         "aa_finance_index": "2026-12-26",
         "aa_economics_index": "2026-12-26",
@@ -186403,7 +186408,7 @@
         "apex_agents_1_0": null,
         "agents_last_exam_1_1": null,
         "agents_last_exam_1_0": null,
-        "aa_briefcase": "2026-12-26",
+        "aa_briefcase": "2026-12-30",
         "browsecomp": "2026-12-28",
         "arena_text": null,
         "arena_text_non_english": null,
@@ -186485,7 +186490,7 @@
         "aa_cyber_index": null,
         "aa_engineering_index": "https://artificialanalysis.ai/models/ling-3-3-flash",
         "aa_strategy_ops_index": "https://artificialanalysis.ai/models/ling-3-3-flash",
-        "aa_healthcare_index": null,
+        "aa_healthcare_index": "https://artificialanalysis.ai/models/ling-3-3-flash",
         "aa_legal_index": "https://artificialanalysis.ai/models/ling-3-3-flash",
         "aa_finance_index": "https://artificialanalysis.ai/models/ling-3-3-flash",
         "aa_economics_index": "https://artificialanalysis.ai/models/ling-3-3-flash",
@@ -186637,6 +186642,13 @@
             "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
           }
         ],
+        "aa_healthcare_index": [
+          {
+            "date": "2026-12-30",
+            "score": 46,
+            "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
+          }
+        ],
         "aa_legal_index": [
           {
             "date": "2026-12-26",
@@ -186718,6 +186730,11 @@
           {
             "date": "2026-12-26",
             "score": 1635,
+            "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
+          },
+          {
+            "date": "2026-12-30",
+            "score": 1630,
             "source": "https://artificialanalysis.ai/models/ling-3-3-flash"
           }
         ],
