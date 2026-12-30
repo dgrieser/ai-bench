@@ -12382,6 +12382,7 @@
    "hy4": "hy4",
    "hy4 flash": "hy4-flash",
    "hy4 preview": "__unmappable__",
+   "hy4.1 flash": "hy4-1-flash",
    "inkling": "inkling",
    "inkling 2 mini": "inkling-2-mini",
    "inkling 2 small": "inkling-2-small",
@@ -12475,6 +12476,7 @@
    "muse ember 1.0": "muse-ember",
    "muse ember 1.1": "muse-ember-1-1",
    "muse glimmer": "muse-glimmer",
+   "muse glimmer 1.5": "muse-glimmer-1-5",
    "muse spark": "__closed_weights__",
    "muse spark 1.1": "__closed_weights__",
    "muse spark 1.2": "__closed_weights__",
@@ -12923,6 +12925,7 @@
    "DeepSeek V4 Pro 0813": "deepseek-v4-pro",
    "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
    "DeepSeek V4.1 Flash 1017": "deepseek-v4-1-flash-1017",
+   "DeepSeek V4.1 Flash 1214": "deepseek-v4-1-flash-1214",
    "DeepSeek-R1": "__unmappable__",
    "DeepSeek-R1 (May 2025)": "deepseek-r1",
    "DeepSeek-R1-Distill-Llama-70B": "__unmappable__",
@@ -13059,6 +13062,7 @@
    "Kimi K2.7 Code": "kimi-k2-7-code",
    "Kimi K3": "kimi-k3",
    "Kimi K3.1 Pro": "kimi-k3-1-pro",
+   "Kimi K3.2 Flash": "kimi-k3-2-flash",
    "Llama 2-70B": "__unmappable__",
    "Llama 3-70B": "__unmappable__",
    "Llama 3-8B": "__unmappable__",
@@ -17133,17 +17137,25 @@
    "GLM 5.3 Flash": "glm-5-3-flash",
    "GPT-5.4 Mini": "__closed_weights__",
    "Gemini 3.5 Flash Lite": "__closed_weights__",
+   "Gemini 4 Argon": "gemini-4-argon",
    "Gemini 4 Carbon": "gemini-4-carbon",
+   "Gemini 4 Helium": "gemini-helium",
    "Gemini 4 Hydrogen": "gemini-4-hydrogen",
    "Gemini 4 Neon": "gemini-4-neon",
+   "Haiku 5.5": "claude-haiku-5-5",
    "Kimi K3": "kimi-k3",
    "Kimi K3.1 Pro": "kimi-k3-1-pro",
    "Luna 5.6": "gpt-5-6-luna",
+   "Luna 6": "gpt-6-luna",
    "MiniMax M3.1 Flash": "minimax-m3-1-flash",
    "Opus 5": "claude-opus-5",
    "Opus 5.5": "claude-opus-5-5",
+   "Opus 5.6": "claude-opus-5-6",
    "Sol 5.6": "gpt-5-6-sol",
+   "Sol 6.1": "gpt-6-1-sol",
+   "Sol 6.2": "gpt-6-2-sol",
    "Sonnet 5.5": "claude-sonnet-5-5",
+   "Sonnet 5.6": "claude-sonnet-5-6",
    "Terra 5.6": "gpt-5-6-terra",
    "Terra 6.1": "gpt-6-1-terra"
   },
@@ -23644,15 +23656,235 @@
    ],
    "osworld_2_0": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-1",
+     77.9,
+     2
+    ],
+    [
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "gpt-6-1-sol",
+     71.4,
+     2
+    ],
+    [
+     "gpt-6-astra",
+     72.6,
+     2
+    ],
+    [
+     "gpt-6-luna",
+     52.7,
+     2
+    ],
+    [
+     "gpt-6-sol",
+     64.4,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-ember",
+     69.5,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
@@ -24269,6 +24501,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
