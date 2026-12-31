@@ -1,1042 +1,183 @@
 {
   "questions": [
     {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_sweep",
-          "reason": "the same name without its first 1 word(s): exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepswe_1_0",
-          "reason": "the same name without its first 1 word(s): exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepswe_1_1",
-          "reason": "the same name without its first 1 word(s): exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "real_swe_1_0",
-          "reason": "the same name without its first 1 word(s): exact to swe, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "real_swe_1_1",
-          "reason": "the same name without its first 1 word(s): exact to swe, substring match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {
-          "deepswe_1_1": [
-            "Agentic coding DeepSWE 1.1",
-            "DeepSWE (v1.1)",
-            "DeepSWE 1.1",
-            "DeepSWE pass@1",
-            "DeepSWE v1.1",
-            "DeepSWE v1.1 (Resolved)",
-            "DeepSWE v1.1 (mini_swe_agent_v2)",
-            "DeepSWE v1.1 mini-swe-agent v2.4.6"
-          ]
-        },
-        "siblings": []
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'Active-SWE (Resolved / Revealed)' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "Active-SWE (Resolved / Revealed)",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "agents_last_exam_1_0",
-          "reason": "exact to Agent's Last Exam, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "agents_last_exam_1_1",
-          "reason": "exact to Agent's Last Exam, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "apex_agents_1_0",
-          "reason": "the first 1 word(s) of the label: exact to agents, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "apex_agents_1_1",
-          "reason": "the first 1 word(s) of the label: exact to agents, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "hle",
-          "reason": "the same name without its first 1 word(s): exact to last-exam, substring match, as \"Humanity's Last Exam\""
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {
-          "agents_last_exam_1_0": [
-            "Agent's Last Exam (Pass@1)",
-            "Agents' Last Exam",
-            "Agents' Last Exam (ALL)",
-            "Agents’ Last Exam",
-            "Frontier agentic tasks Agents' Last Exam",
-            "agents-last-exam/agents-last-exam (overall-pass-rate)"
-          ],
-          "agents_last_exam_1_1": [
-            "Agent's Last Exam (ALE v1.1): pass rate"
-          ],
-          "apex_agents_1_0": [
-            "APEX-Agents",
-            "APEX-Agents 1.0",
-            "APEX-Agents v1",
-            "APEX-Agents v1.0",
-            "Apex-Agents",
-            "Apex-Agents (pass@1) Long-horizon professional workflows",
-            "mercor/apex-agents"
-          ],
-          "apex_agents_1_1": [
-            "APEX-Agents 1.1",
-            "APEX-Agents 1.1 (pass@1)",
-            "APEX-Agents v1.1",
-            "Apex-Agents 1.1",
-            "Apex-Agents v1.1",
-            "mercor/apex-agents-v1.1"
-          ],
-          "hle": [
-            "HLE",
-            "HLE (Pass@1)",
-            "HLE (Text-only)",
-            "HLE (no tool)",
-            "HLE (no tools)",
-            "HLE (text only)",
-            "HLE (text)",
-            "HLE (text-only, no tools)",
-            "HLE (w/o tools)",
-            "HLE (without tools)",
-            "HLE *(no tools)",
-            "HLE Text (AA)",
-            "HLE no tools",
-            "HLE w/o tools",
-            "HLE, text-only",
-            "Humanity's Last Exam",
-            "Humanity's Last Exam (EN)",
-            "Humanity's Last Exam (HLE)",
-            "Humanity's Last Exam (Pass@1)",
-            "Humanity's Last Exam (no tools)",
-            "Humanity’s Last Exam",
-            "Multidisciplinary reasoning HLE",
-            "cais/hle",
-            "cais/hle (default)",
-            "cais/hle (no tools)",
-            "cais/hle (none)"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "agents_last_exam_1_0"
-            ],
-            "name": "Agents' Last Exam"
-          },
-          {
-            "mapped_to": [
-              "agents_last_exam_1_0"
-            ],
-            "name": "Agents’ Last Exam"
-          },
-          {
-            "mapped_to": [
-              "agents_last_exam_1_0"
-            ],
-            "name": "Agents' Last Exam (ALL)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Agents' Last Exam (CLI)"
-          },
-          {
-            "mapped_to": [
-              "agents_last_exam_1_0"
-            ],
-            "name": "Agent's Last Exam (Pass@1)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Agents' Last Exam (ALE-CLI)"
-          },
-          {
-            "mapped_to": [
-              "agents_last_exam_1_1"
-            ],
-            "name": "Agent's Last Exam (ALE v1.1): pass rate"
-          },
-          {
-            "mapped_to": [
-              "agents_last_exam_1_0"
-            ],
-            "name": "Frontier agentic tasks Agents' Last Exam"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'Agent's Last Exam' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "Agent's Last Exam",
-      "universe": "benchmarks"
-    },
-    {
       "candidates": [],
-      "context": {
-        "known": 1933,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "BlenderWorld (text-only)"
-          }
-        ]
-      },
       "default": null,
       "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'BlenderWorld' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "BlenderWorld",
-      "universe": "benchmarks"
+      "note": "released 2026-12-31 - SpaceX",
+      "question": "Carry newly released closed model 'grok-5' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "grok-5",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
     },
     {
       "candidates": [],
       "default": null,
       "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'IMOAnswerBench-Verified' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "IMOAnswerBench-Verified",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_rf_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_tw_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_qna_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_rf_1_0",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE Marathon v1.1"
-          },
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE-Marathon v1.1"
-          },
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE-Marathon (v1.1)"
-          },
-          {
-            "mapped_to": [
-              "deepswe_1_1"
-            ],
-            "name": "DeepSWE v1.1 (mini_swe_agent_v2)"
-          },
-          {
-            "mapped_to": [
-              "deepswe_1_1"
-            ],
-            "name": "DeepSWE v1.1 mini-swe-agent v2.4.6"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE Pro V1"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Atlas-QnA"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE Atlas - RF"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'SWE-Atlas v1.1-QA' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "SWE-Atlas v1.1-QA",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_rf_1_1",
-          "reason": "exact to SWE-Atlas v1.1-RF, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_rf_1_0",
-          "reason": "exact to SWE-Atlas v1.1-RF, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_tw_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_qna_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE Marathon v1.1"
-          },
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE-Marathon v1.1"
-          },
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE-Marathon (v1.1)"
-          },
-          {
-            "mapped_to": [
-              "deepswe_1_1"
-            ],
-            "name": "DeepSWE v1.1 (mini_swe_agent_v2)"
-          },
-          {
-            "mapped_to": [
-              "deepswe_1_1"
-            ],
-            "name": "DeepSWE v1.1 mini-swe-agent v2.4.6"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE Pro V1"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Atlas-QnA"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE Atlas - RF"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'SWE-Atlas v1.1-RF' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "SWE-Atlas v1.1-RF",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_tw_1_1",
-          "reason": "exact to SWE-Atlas v1.1-TW, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_tw_1_0",
-          "reason": "exact to SWE-Atlas v1.1-TW, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_rf_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_atlas_qna_1_1",
-          "reason": "drop suffix to a variant, most components match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE Marathon v1.1"
-          },
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE-Marathon v1.1"
-          },
-          {
-            "mapped_to": [
-              "swe_marathon_1_1"
-            ],
-            "name": "SWE-Marathon (v1.1)"
-          },
-          {
-            "mapped_to": [
-              "deepswe_1_1"
-            ],
-            "name": "DeepSWE v1.1 (mini_swe_agent_v2)"
-          },
-          {
-            "mapped_to": [
-              "deepswe_1_1"
-            ],
-            "name": "DeepSWE v1.1 mini-swe-agent v2.4.6"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE Pro V1"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Atlas-QnA"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE Atlas - RF"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'SWE-Atlas v1.1-TW' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "SWE-Atlas v1.1-TW",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_bench_pro",
-          "reason": "exact to SWE-Bench ProMax, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_verified",
-          "reason": "exact to SWE-Bench ProMax, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_multimodal",
-          "reason": "exact to SWE-Bench ProMax, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_multilingual",
-          "reason": "exact to SWE-Bench ProMax, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_pro_public",
-          "reason": "exact to SWE-Bench ProMax, most components match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {
-          "swe_bench_multilingual": [
-            "Multilingual software engineering SWE-bench Multilingual",
-            "SWE Bench Multilingual",
-            "SWE Multilingual",
-            "SWE Multilingual (Resolved)",
-            "SWE-Bench Multiligual",
-            "SWE-Bench Multilingual",
-            "SWE-bench Multilingual",
-            "SWE-bench/SWE-bench_Multilingual (swe_bench_multilingual_%_resolved)",
-            "SWEBench Multilingual",
-            "SWEBench Multilingual Inkling 2 Mini with bash only"
-          ],
-          "swe_bench_multimodal": [
-            "Multimodal software engineering SWE-MM",
-            "SWE-MM",
-            "SWE-bench/SWE-bench_Multimodal (swe_bench_multimodal_%_resolved)"
-          ],
-          "swe_bench_pro": [
-            "Agentic coding SWE-bench Pro",
-            "SWE Bench Pro",
-            "SWE Bench Pro v1",
-            "SWE Pro (Resolved)",
-            "SWE Pro V1",
-            "SWE-Bench Pro",
-            "SWE-bench Pro",
-            "SWE-bench Pro v1.0"
-          ],
-          "swe_bench_pro_public": [
-            "SWE-Bench Pro (Public)",
-            "SWE-Bench Pro v1 public set",
-            "SWE-bench Pro (Public Dataset)",
-            "SWE-bench Pro (Public)",
-            "SWE-bench Pro (public)",
-            "SWE-bench Pro public set",
-            "SWEBench Pro (Public)",
-            "SWEBench Pro (public)",
-            "ScaleAI/SWE-bench_Pro"
-          ],
-          "swe_bench_verified": [
-            "SWE Bench Verified",
-            "SWE Bench Verified (SWE-Agent Harness)",
-            "SWE Verified",
-            "SWE Verified (Resolved)",
-            "SWE-Bench Verified",
-            "SWE-Bench Verified (OpenCode)",
-            "SWE-Bench Verified (OpenHands)",
-            "SWE-Bench-Verified (acc)",
-            "SWE-bench Verified",
-            "SWE-bench Verified (OpenCode)",
-            "SWE-bench Verified Software engineering",
-            "SWE-bench/SWE-bench_Verified (swe_bench_%_resolved)",
-            "SWEBench Verified",
-            "SWEBench Verified bash only"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE Bench Pro"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE-Bench Pro"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE-bench Pro"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Bench(acc)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Multi-SWE-Bench"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Multi-SWE-bench"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Bench (Codex)"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_verified"
-            ],
-            "name": "SWE Bench Verified"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'SWE-Bench ProMax' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "SWE-Bench ProMax",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "swe_bench_pro",
-          "reason": "exact to SWE-Bench Science, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_verified",
-          "reason": "exact to SWE-Bench Science, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_multimodal",
-          "reason": "exact to SWE-Bench Science, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_multilingual",
-          "reason": "exact to SWE-Bench Science, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "swe_bench_pro_public",
-          "reason": "exact to SWE-Bench Science, most components match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {
-          "swe_bench_multilingual": [
-            "Multilingual software engineering SWE-bench Multilingual",
-            "SWE Bench Multilingual",
-            "SWE Multilingual",
-            "SWE Multilingual (Resolved)",
-            "SWE-Bench Multiligual",
-            "SWE-Bench Multilingual",
-            "SWE-bench Multilingual",
-            "SWE-bench/SWE-bench_Multilingual (swe_bench_multilingual_%_resolved)",
-            "SWEBench Multilingual",
-            "SWEBench Multilingual Inkling 2 Mini with bash only"
-          ],
-          "swe_bench_multimodal": [
-            "Multimodal software engineering SWE-MM",
-            "SWE-MM",
-            "SWE-bench/SWE-bench_Multimodal (swe_bench_multimodal_%_resolved)"
-          ],
-          "swe_bench_pro": [
-            "Agentic coding SWE-bench Pro",
-            "SWE Bench Pro",
-            "SWE Bench Pro v1",
-            "SWE Pro (Resolved)",
-            "SWE Pro V1",
-            "SWE-Bench Pro",
-            "SWE-bench Pro",
-            "SWE-bench Pro v1.0"
-          ],
-          "swe_bench_pro_public": [
-            "SWE-Bench Pro (Public)",
-            "SWE-Bench Pro v1 public set",
-            "SWE-bench Pro (Public Dataset)",
-            "SWE-bench Pro (Public)",
-            "SWE-bench Pro (public)",
-            "SWE-bench Pro public set",
-            "SWEBench Pro (Public)",
-            "SWEBench Pro (public)",
-            "ScaleAI/SWE-bench_Pro"
-          ],
-          "swe_bench_verified": [
-            "SWE Bench Verified",
-            "SWE Bench Verified (SWE-Agent Harness)",
-            "SWE Verified",
-            "SWE Verified (Resolved)",
-            "SWE-Bench Verified",
-            "SWE-Bench Verified (OpenCode)",
-            "SWE-Bench Verified (OpenHands)",
-            "SWE-Bench-Verified (acc)",
-            "SWE-bench Verified",
-            "SWE-bench Verified (OpenCode)",
-            "SWE-bench Verified Software engineering",
-            "SWE-bench/SWE-bench_Verified (swe_bench_%_resolved)",
-            "SWEBench Verified",
-            "SWEBench Verified bash only"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE Bench Pro"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE-Bench Pro"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_pro"
-            ],
-            "name": "SWE-bench Pro"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Bench(acc)"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Multi-SWE-Bench"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Multi-SWE-bench"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SWE-Bench (Codex)"
-          },
-          {
-            "mapped_to": [
-              "swe_bench_verified"
-            ],
-            "name": "SWE Bench Verified"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'SWE-Bench Science' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "SWE-Bench Science",
-      "universe": "benchmarks"
+      "note": "released 2026-12-31 - SpaceX",
+      "question": "Carry newly released closed model 'grok-5-high' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "grok-5-high",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
     },
     {
       "candidates": [],
-      "context": {
-        "known": 1933,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Spreadsheet v2"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SpreadsheetBench 2"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "SpreadsheetBench V2"
-          }
-        ]
-      },
       "default": null,
       "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'Spreadsheet-v2' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "Spreadsheet-v2",
-      "universe": "benchmarks"
+      "note": "released 2026-12-31 - SpaceX",
+      "question": "Carry newly released closed model 'grok-5-low' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "grok-5-low",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
     },
     {
       "candidates": [],
-      "context": {
-        "known": 1933,
-        "mapped": {},
-        "siblings": [
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Workspace-Bench-Lite"
-          }
-        ]
-      },
       "default": null,
       "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'WorkspaceBench-lite' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "WorkspaceBench-lite",
-      "universe": "benchmarks"
-    },
-    {
-      "candidates": [
-        {
-          "confidence": "weak",
-          "option": "apex_agents_1_1",
-          "reason": "exact to apex-agents-v1.1, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "apex_agents_1_0",
-          "reason": "exact to apex-agents-v1.1, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "agents_last_exam_1_1",
-          "reason": "the same name without its first 1 word(s): exact to agents-v1-1, most components match"
-        },
-        {
-          "confidence": "weak",
-          "option": "agents_last_exam_1_0",
-          "reason": "the same name without its first 1 word(s): exact to agents-v1-1, most components match"
-        }
-      ],
-      "context": {
-        "known": 1933,
-        "mapped": {
-          "agents_last_exam_1_0": [
-            "Agent's Last Exam (Pass@1)",
-            "Agents' Last Exam",
-            "Agents' Last Exam (ALL)",
-            "Agents’ Last Exam",
-            "Frontier agentic tasks Agents' Last Exam",
-            "agents-last-exam/agents-last-exam (overall-pass-rate)"
-          ],
-          "agents_last_exam_1_1": [
-            "Agent's Last Exam (ALE v1.1): pass rate"
-          ],
-          "apex_agents_1_0": [
-            "APEX-Agents",
-            "APEX-Agents 1.0",
-            "APEX-Agents v1",
-            "APEX-Agents v1.0",
-            "Apex-Agents",
-            "Apex-Agents (pass@1) Long-horizon professional workflows",
-            "mercor/apex-agents"
-          ],
-          "apex_agents_1_1": [
-            "APEX-Agents 1.1",
-            "APEX-Agents 1.1 (pass@1)",
-            "APEX-Agents v1.1",
-            "Apex-Agents 1.1",
-            "Apex-Agents v1.1",
-            "mercor/apex-agents-v1.1"
-          ]
-        },
-        "siblings": [
-          {
-            "mapped_to": [
-              "apex_agents_1_1"
-            ],
-            "name": "APEX-Agents v1.1"
-          },
-          {
-            "mapped_to": [
-              "apex_agents_1_1"
-            ],
-            "name": "Apex-Agents v1.1"
-          },
-          {
-            "mapped_to": [
-              "apex_agents_1_1"
-            ],
-            "name": "mercor/apex-agents-v1.1"
-          },
-          {
-            "mapped_to": [
-              "apex_agents_1_0"
-            ],
-            "name": "APEX-Agents v1"
-          },
-          {
-            "mapped_to": [
-              "apex_agents_1_1"
-            ],
-            "name": "APEX-Agents 1.1"
-          },
-          {
-            "mapped_to": [
-              "apex_agents_1_1"
-            ],
-            "name": "Apex-Agents 1.1"
-          },
-          {
-            "mapped_to": [
-              "apex_agents_1_0"
-            ],
-            "name": "APEX-Agents 1.0"
-          },
-          {
-            "mapped_to": [
-              "__unmappable__"
-            ],
-            "name": "Apex Bench v1.1"
-          }
-        ]
-      },
-      "default": null,
-      "if_previous": null,
-      "note": null,
-      "question": "Map HF label 'apex-agents-v1.1' to llm.json benchmark",
-      "route": "update_huggingface_mapping.py",
-      "route_kind": "mapping",
-      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "subject": "apex-agents-v1.1",
-      "universe": "benchmarks"
+      "note": "released 2026-12-31 - SpaceX",
+      "question": "Carry newly released closed model 'grok-5-medium' as a reference model?",
+      "route": "check_new.py",
+      "route_kind": "new-closed-model",
+      "subject": "grok-5-medium",
+      "universe": null,
+      "weights": "closed",
+      "weights_from": "source"
     },
     {
       "candidates": [
         {
           "confidence": "exact",
-          "option": "xing4-1-flash",
-          "reason": "exact to Xing4.1-Flash, exact match"
+          "option": "muse-ember-1-1",
+          "reason": "exact to Muse Ember 1.1, exact match"
         },
         {
           "confidence": "weak",
-          "option": "hy4-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "ling-3-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "minimax-m3-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
-        },
-        {
-          "confidence": "weak",
-          "option": "deepseek-v4-1-flash",
-          "reason": "the same name without its first 1 word(s): exact to 1-flash, substring match"
+          "option": "muse-glimmer-1-5",
+          "reason": "exact to Muse Ember 1.1, most components match"
         }
       ],
       "context": {
-        "known": 252,
-        "mapped": {
-          "deepseek-v4-1-flash": [
-            "deepseek-ai/DeepSeek-V4.1-Flash"
-          ],
-          "ling-3-1-flash": [
-            "inclusionAI/Ling-3.1-flash"
-          ],
-          "minimax-m3-1-flash": [
-            "MiniMaxAI/MiniMax-M3.1-Flash",
-            "MiniMaxAI/MiniMax-M3.1-Flash-Preview"
-          ]
-        },
-        "siblings": []
+        "known": 37,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Muse Spark 1.2"
+          }
+        ]
       },
-      "default": "xing4-1-flash",
+      "default": null,
       "if_previous": null,
       "note": null,
-      "question": "Map Spheron path 'XingChen-AGI/Xing4.1-Flash' to llm.json model",
-      "route": "update_spheron_mapping.py",
+      "question": "Map ProgramBench model 'Muse Ember 1.1' to llm.json model",
+      "route": "update_programbench_mapping.py",
       "route_kind": "mapping",
-      "source_url": "https://www.spheron.network/tools/gpu-recommender/XingChen-AGI/Xing4.1-Flash/",
-      "subject": "XingChen-AGI/Xing4.1-Flash",
+      "source_url": "https://programbench.com/extended/",
+      "subject": "Muse Ember 1.1",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "muse-ember-1-1",
+          "reason": "exact to Muse Ember 1.1, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "muse-glimmer-1-5",
+          "reason": "exact to Muse Ember 1.1, most components match"
+        }
+      ],
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map SWE-sweep model 'Muse Ember 1.1' to llm.json model",
+      "route": "update_swe_sweep_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://swesweep.com/",
+      "subject": "Muse Ember 1.1",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    },
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "kimi-k3-2-flash",
+          "reason": "exact to kimi-k3.2-flash, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "kimi-k3-1-pro",
+          "reason": "drop suffix to a variant, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mimo-v2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        },
+        {
+          "confidence": "weak",
+          "option": "mai-code-2-flash",
+          "reason": "the same name without its first 2 word(s): exact to 2-flash, substring match"
+        }
+      ],
+      "context": {
+        "known": 243,
+        "mapped": {
+          "kimi-k3": [
+            "kimi/kimi-k3"
+          ],
+          "kimi-k3-1-pro": [
+            "kimi/kimi-k3.1-pro"
+          ],
+          "mimo-v2-flash": [
+            "xiaomi/mimo-v2-flash"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "kimi-k3"
+            ],
+            "name": "kimi/kimi-k3"
+          },
+          {
+            "mapped_to": [
+              "kimi-k3-1-pro"
+            ],
+            "name": "kimi/kimi-k3.1-pro"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Vals AI path 'kimi/kimi-k3.2-flash' to llm.json model",
+      "route": "update_vals_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "subject": "kimi/kimi-k3.2-flash",
       "universe": "models"
     }
   ]
