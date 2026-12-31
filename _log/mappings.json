@@ -1,9 +1,4 @@
 {"entries": [
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "llama 3.1 nemotron ultra 253b v1", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "llama 3.2 1b instruct", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "llama 3.2 3b instruct", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "llama 3.3 70b instruct", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "llama 4 maverick 17b 128e instruct fp8", "value": "llama-4-maverick"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "llama 4 scout 17b 16e instruct", "value": "llama-4-scout"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "minicpm3 4b", "value": "__unmappable__"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "minicpm3 4b fc", "value": "__unmappable__"},
@@ -3998,5 +3993,10 @@
 {"at": "2026-12-30T07:08:20Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52700312884", "subject": "Opus 5.6", "value": "claude-opus-5-6"},
 {"at": "2026-12-30T07:08:20Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52700312884", "subject": "Sol 6.1", "value": "gpt-6-1-sol"},
 {"at": "2026-12-30T07:08:20Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52700312884", "subject": "Sol 6.2", "value": "gpt-6-2-sol"},
-{"at": "2026-12-30T07:08:20Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52700312884", "subject": "Sonnet 5.6", "value": "claude-sonnet-5-6"}
+{"at": "2026-12-30T07:08:20Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52700312884", "subject": "Sonnet 5.6", "value": "claude-sonnet-5-6"},
+{"at": "2026-12-31T00:25:20Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52870090565", "subject": "Claude Fable 5.2", "value": "claude-fable-5-2"},
+{"at": "2026-12-31T00:25:20Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52870090565", "subject": "Claude Haiku 5.5", "value": "claude-haiku-5-5"},
+{"at": "2026-12-31T00:25:20Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52870090565", "subject": "Claude Opus 5.6", "value": "claude-opus-5-6"},
+{"at": "2026-12-31T00:25:20Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52870090565", "subject": "Claude Sonnet 5.5", "value": "claude-sonnet-5-5"},
+{"at": "2026-12-31T00:25:20Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/52870090565", "subject": "Claude Sonnet 5.6", "value": "claude-sonnet-5-6"}
 ]}
