@@ -68,8 +68,10 @@ The rungs, strongest first:
   6. ``RANK_ENDPOINT_RUN`` -- OpenRouter's own GPQA Diamond runs, one per
      provider endpoint serving a model, of which fetch_openrouter.py reports
      the median. Retired as a source on 2026-11-27 (the pages dropped
-     gpqa_diamond; update.OPENROUTER_RETIRED), so the rank now only holds
-     the values it wrote before. A run rather than a republished number, but of whatever
+     gpqa_diamond; update.OPENROUTER_RETIRED), so for that column the rank only
+     holds the values it wrote before. Design Arena's ratings sit here too:
+     fetch_design_arena.py reads them off OpenRouter's catalogue, a copy of
+     someone else's board, and no other source publishes them. A run rather than a republished number, but of whatever
      deployment each provider serves -- quantized, on its own inference stack,
      now and then plainly broken -- so the number is the model as the API
      market serves it rather than as its lab or a uniform harness measured it.
@@ -142,6 +144,11 @@ import fetch_kernelbench
 import fetch_programbench
 import fetch_swe_sweep
 import fetch_gamedevbench
+import fetch_minebench
+import fetch_gameatlas
+import fetch_blenderworld
+import fetch_worlds_arena
+import fetch_hy3duniverse
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_deepcve
@@ -200,6 +207,13 @@ SWE_SWEEP_SOURCE_URL = canonical(fetch_swe_sweep.LEADERBOARD_URL)
 # The project page on its first author's site; the host serves unrelated pages,
 # so the board's own path is the prefix, not the host.
 GAMEDEVBENCH_SOURCE_URL = canonical(fetch_gamedevbench.LEADERBOARD_URL)
+# The three boards behind the Game & 3D index that have a page of their own. The
+# fourth source, Design Arena, is read off OpenRouter and ranks with it below.
+MINEBENCH_SOURCE_URL = canonical(fetch_minebench.LEADERBOARD_URL)
+GAMEATLAS_SOURCE_URL = canonical(fetch_gameatlas.LEADERBOARD_URL)
+BLENDERWORLD_SOURCE_URL = canonical(fetch_blenderworld.LEADERBOARD_URL)
+WORLDS_ARENA_SOURCE_URL = canonical(fetch_worlds_arena.LEADERBOARD_URL)
+HY3DUNIVERSE_SOURCE_URL = canonical(fetch_hy3duniverse.LEADERBOARD_URL)
 # kernelbench.com, ranked as a host: the homepage carries the live decks (Mega
 # is read) and /hard the retired Hard deck's frozen archive. As a prefix the
 # host covers both, and the scores read before Hard's retirement, which cite
@@ -337,6 +351,11 @@ def _ranked_prefixes() -> tuple[tuple[str, int], ...]:
         (PROGRAMBENCH_SOURCE_URL, RANK_BENCHMARK_SITE),
         (SWE_SWEEP_SOURCE_URL, RANK_BENCHMARK_SITE),
         (GAMEDEVBENCH_SOURCE_URL, RANK_BENCHMARK_SITE),
+        (MINEBENCH_SOURCE_URL, RANK_BENCHMARK_SITE),
+        (GAMEATLAS_SOURCE_URL, RANK_BENCHMARK_SITE),
+        (BLENDERWORLD_SOURCE_URL, RANK_BENCHMARK_SITE),
+        (WORLDS_ARENA_SOURCE_URL, RANK_BENCHMARK_SITE),
+        (HY3DUNIVERSE_SOURCE_URL, RANK_BENCHMARK_SITE),
         (KERNELBENCH_SOURCE_URL, RANK_BENCHMARK_SITE),
         (BFCL_SOURCE_URL, RANK_BENCHMARK_SITE),
         (DATACURVE_SOURCE_URL, RANK_BENCHMARK_SITE),

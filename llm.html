@@ -9343,7 +9343,7 @@
         // the NEW badge beside its name already says the whole row is new —
         // marking each cell as well would be the same news thirty times over.
         if (isRecentModel(model)) return 0;
-        // A derived column (Index, Coding, Tooling, Knowledge, Vision, Trust, Security) is recomputed
+        // A derived column (Index, Coding, Tooling, Knowledge, Vision, Trust, Security, Game & 3D) is recomputed
         // from the others, so its date moves whenever any input moves. That
         // is arithmetic catching up, not a new measurement, and the inputs
         // that did change are marked in their own cells.
@@ -9999,10 +9999,10 @@
       // is charted as it is.
       const RADAR_MAX_AXES = 21;
       const RADAR_AXES_STORAGE_KEY = "radarAxes";
-      const RADAR_DEFAULT_AXES = ["coding_index", "tooling_index", "knowledge_index", "trust_index", "vision_index", "security_index"];
+      const RADAR_DEFAULT_AXES = ["coding_index", "tooling_index", "knowledge_index", "trust_index", "vision_index", "security_index", "game_3d_index"];
 
       /* ── Axis presets ──
-         "Default axes" is the six composite indexes — the profile every page
+         "Default axes" is the seven composite indexes — the profile every page
          opens on. Each other preset opens one of those indexes up: the
          benchmarks it aggregates, in the weight order they carry there, so
          the chart answers "what is this index made of, and where does this
@@ -10055,6 +10055,13 @@
           label: "Security",
           axes: ["exploitgym", "cyberbench_1_1", "sec_bench_pro", "sec_bench_pro_260617",
             "cwe_bench_aa", "deepsec_bench_aa", "cybergym", "deepcve"]
+        },
+        {
+          id: "game_3d",
+          label: "Game & 3D",
+          axes: ["aa_3d", "minebench", "design_arena_gamedev", "design_arena_3d", "gameatlas", "design_arena_blender",
+            "design_arena_godot", "hy3duniverse", "worlds_arena_blender", "worlds_arena_threejs", "blenderworld",
+            "gamedevbench"]
         }
       ];
 
@@ -10218,7 +10225,7 @@
               score keeps its place and stays empty. ${single ? "" : `Each legend entry carries the
               mean of that model's ranks over the charted axes, so one number says which shape is
               bigger. `}Hover an axis for what it measures. Pick a preset above
-              &mdash; the six indexes, the benchmarks one index is built from${single ? "" : ", or every benchmark all compared models have a score on"} &mdash; or edit
+              &mdash; the seven indexes, the benchmarks one index is built from${single ? "" : ", or every benchmark all compared models have a score on"} &mdash; or edit
               the axes chip by chip. The selection rides in this page's address, so a copied
               link reopens on it, and it is remembered on this device.</p>
           </section>
@@ -10294,7 +10301,7 @@
         const custom = current ? "" : `<option value="" selected disabled>Custom</option>`;
         const tip = tipAttrs({
           eyebrow: "Axis preset",
-          body: `Default axes charts the six composite indexes. The index presets open one index up and chart the benchmarks it aggregates instead, so the shape shows where the composite comes from.${models.length > 1 ? " Common benchmarks charts every benchmark all compared models have a score on." : ""} Editing the chips leaves the preset behind as a custom set.`
+          body: `Default axes charts the seven composite indexes. The index presets open one index up and chart the benchmarks it aggregates instead, so the shape shows where the composite comes from.${models.length > 1 ? " Common benchmarks charts every benchmark all compared models have a score on." : ""} Editing the chips leaves the preset behind as a custom set.`
         });
         return `<select class="axis-preset" aria-label="Axis preset"${tip}>${custom}${options}</select>`;
       }

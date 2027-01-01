@@ -79,6 +79,11 @@ from _precedence import (
     PROGRAMBENCH_SOURCE_URL,
     SWE_SWEEP_SOURCE_URL,
     GAMEDEVBENCH_SOURCE_URL,
+    MINEBENCH_SOURCE_URL,
+    GAMEATLAS_SOURCE_URL,
+    BLENDERWORLD_SOURCE_URL,
+    WORLDS_ARENA_SOURCE_URL,
+    HY3DUNIVERSE_SOURCE_URL,
     REAL_SWE_SOURCE_URL,
     SEC_BENCH_SOURCE_URL,
     SEC_BENCH_KEY_URLS,
@@ -134,6 +139,11 @@ from _toolathlon_mapping import load_toolathlon_to_slug_mapping
 from _programbench_mapping import load_programbench_to_slug_mapping
 from _swe_sweep_mapping import load_swe_sweep_to_slug_mapping
 from _gamedevbench_mapping import load_gamedevbench_to_slug_mapping
+from _minebench_mapping import load_minebench_to_slug_mapping
+from _gameatlas_mapping import load_gameatlas_to_slug_mapping
+from _blenderworld_mapping import load_blenderworld_to_slug_mapping
+from _worlds_arena_mapping import load_worlds_arena_to_slug_mapping
+from _hy3duniverse_mapping import load_hy3duniverse_to_slug_mapping
 from _effort import outranks as effort_outranks
 from _kernelbench_mapping import load_kernelbench_to_slug_mapping
 from _real_swe_mapping import load_real_swe_to_slug_mapping
@@ -180,6 +190,12 @@ HLE_DIAMOND_SCRIPT = Path(__file__).resolve().with_name("fetch_hle_diamond.py")
 PROGRAMBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_programbench.py")
 SWE_SWEEP_SCRIPT = Path(__file__).resolve().with_name("fetch_swe_sweep.py")
 GAMEDEVBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_gamedevbench.py")
+DESIGN_ARENA_SCRIPT = Path(__file__).resolve().with_name("fetch_design_arena.py")
+MINEBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_minebench.py")
+GAMEATLAS_SCRIPT = Path(__file__).resolve().with_name("fetch_gameatlas.py")
+BLENDERWORLD_SCRIPT = Path(__file__).resolve().with_name("fetch_blenderworld.py")
+WORLDS_ARENA_SCRIPT = Path(__file__).resolve().with_name("fetch_worlds_arena.py")
+HY3DUNIVERSE_SCRIPT = Path(__file__).resolve().with_name("fetch_hy3duniverse.py")
 KERNELBENCH_SCRIPT = Path(__file__).resolve().with_name("fetch_kernelbench.py")
 REAL_SWE_SCRIPT = Path(__file__).resolve().with_name("fetch_real_swe.py")
 BFCL_SCRIPT = Path(__file__).resolve().with_name("fetch_bfcl.py")
@@ -406,6 +422,9 @@ SCORE_MAPPINGS: dict[str, tuple[tuple[str, ...], Callable[[Any], Any]]] = {
     "cwe_bench_aa": (("cwe_bench",), to_percent),
     "deepsec_bench_aa": (("deepsec_bench",), to_percent),
     "cybergym_e2e_aa": (("cybergym_e2e",), to_percent),
+    # AA-3D's Elo from blind human votes, on its own evaluation page alone
+    # (artificialanalysis.AA_3D_URL). Gated on the version the page states.
+    "aa_3d": (("aa_3d",), to_index),
 }
 
 # Columns AA publishes on an evaluation page and on no model page. Their scores
@@ -417,6 +436,7 @@ AA_EVAL_PAGE_SOURCES: dict[str, str] = {
         for key in ("aa_cyber_index", "cwe_bench_aa", "deepsec_bench_aa", "cybergym_e2e_aa")
     },
     "critpt_2_0": canonical(artificialanalysis.CRITPT_V2_URL),
+    "aa_3d": canonical(artificialanalysis.AA_3D_URL),
 }
 
 # Columns whose AA run scores a refusal as a failure, and the AA field holding
@@ -624,6 +644,36 @@ def parse_args() -> argparse.Namespace:
         "--skip-gamedevbench",
         action="store_true",
         help="Skip fetching scores from the GameDevBench leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-design-arena",
+        action="store_true",
+        help="Skip fetching Design Arena's game and 3D ratings from OpenRouter's catalogue.",
+    )
+    parser.add_argument(
+        "--skip-minebench",
+        action="store_true",
+        help="Skip fetching scores from the MineBench leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-gameatlas",
+        action="store_true",
+        help="Skip fetching scores from the GameAtlas leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-blenderworld",
+        action="store_true",
+        help="Skip fetching scores from the BlenderWorld leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-worlds-arena",
+        action="store_true",
+        help="Skip fetching scores from the LLM 3D Worlds Arena leaderboard.",
+    )
+    parser.add_argument(
+        "--skip-hy3duniverse",
+        action="store_true",
+        help="Skip fetching scores from the Hy3DUniverse leaderboard.",
     )
     parser.add_argument(
         "--skip-kernelbench",
@@ -927,6 +977,9 @@ AA_VERSION_GATES: dict[str, tuple[str, tuple[str, ...]]] = {
     # model pages' fields name neither version.
     "automationbench": ("1.5", ("automation_bench_aa_1_5",)),
     "gdp_pdf": ("1.1", ("gdp_pdf_1_1",)),
+    # v2 (new tasks, a GPU sandbox, failed tasks counted as losses) replaced v1
+    # on the same page; AA says the two ratings are not comparable.
+    "aa_3d": ("2.0", ("aa_3d",)),
 }
 # Gates read off an evaluation page's text rather than the API: gate name ->
 # (the page, the pattern its version label follows).
@@ -976,6 +1029,7 @@ AA_PAGE_VERSIONS: dict[str, tuple[str, re.Pattern[str]]] = {
         "https://artificialanalysis.ai/evaluations/gdp-pdf",
         re.compile(r"GDP\.pdf v(\d+\.\d+) Benchmark \| Artificial Analysis"),
     ),
+    "aa_3d": (artificialanalysis.AA_3D_URL, re.compile(r"AA-3D v(\d+(?:\.\d+)*)")),
 }
 AA_OMNISCIENCE_URL = AA_PAGE_VERSIONS["omniscience"][0]
 # What AA stated this run, filled in as the data is read: gate name -> version.
@@ -2579,6 +2633,205 @@ def update_gamedevbench_scores(
         )
 
     return matched, updated, changes
+
+
+def build_fetch_design_arena_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_design_arena_data(
+    script: Path, mapping_path: Path
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """Design Arena's game and 3D boards, one column each, off OpenRouter.
+
+    fetch_design_arena.py names the column on every row and keys it by
+    OpenRouter's catalogue id, so `mapping_path` is OpenRouter's mapping file.
+    """
+    cmd = build_fetch_design_arena_cmd(script)
+    proc = run_fetch(cmd)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"fetch_design_arena.py failed ({proc.returncode}): {proc.stderr.strip()}"
+        )
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError("Unexpected design arena JSON format: expected a list")
+
+    openrouter_to_slug = load_openrouter_to_slug_mapping(mapping_path)
+    by_key: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in payload:
+        if not isinstance(row, dict) or not isinstance(row.get("key"), str):
+            continue
+        slug = openrouter_to_slug.get(row.get("model"))
+        if not slug:
+            continue
+        # Two catalogue ids can be one model of ours (a dated id beside a
+        # plain one); the better rating is kept, as on every board.
+        keep_best_row(by_key.setdefault(row["key"], {}), slug, row, "score")
+    return by_key
+
+
+def update_design_arena_scores(
+    doc: dict[str, Any],
+    by_key: dict[str, dict[str, dict[str, Any]]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    matched: set[str] = set()
+    updated = 0
+    changes: list[tuple[str, str, Any, Any]] = []
+    for model in doc.get("models", []):
+        slug = model.get("name")
+        for key, by_slug in by_key.items():
+            row = by_slug.get(slug)
+            if row is None:
+                continue
+            matched.add(slug)
+            # Credited to the model's own page on OpenRouter, which shows the
+            # rating; designarena.ai itself is never requested.
+            updated += apply_score(
+                doc, model, slug, key, row.get("score"), row.get("source"),
+                changes, fill_urls_only=fill_urls_only,
+            )
+    return len(matched), updated, changes
+
+
+def fetch_single_board(
+    source: str, cmd: list[str], to_slug: dict[str, str]
+) -> dict[str, dict[str, Any]]:
+    """slug -> row for a source that is one board with one score per row."""
+    proc = run_fetch(cmd)
+    if proc.returncode != 0:
+        raise RuntimeError(f"fetch_{source}.py failed ({proc.returncode}): {proc.stderr.strip()}")
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError(f"Unexpected {source} JSON format: expected a list")
+
+    by_slug: dict[str, dict[str, Any]] = {}
+    for row in payload:
+        slug = to_slug.get(row.get("model")) if isinstance(row, dict) else None
+        if slug:
+            keep_best_row(by_slug, slug, row, "score")
+    return by_slug
+
+
+def build_fetch_minebench_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_minebench_data(script: Path, mapping_path: Path) -> dict[str, dict[str, Any]]:
+    return fetch_single_board(
+        "minebench", build_fetch_minebench_cmd(script), load_minebench_to_slug_mapping(mapping_path)
+    )
+
+
+def update_minebench_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    return apply_revision_scores(
+        doc, {"minebench": by_slug}, MINEBENCH_SOURCE_URL, fill_urls_only=fill_urls_only
+    )
+
+
+def build_fetch_gameatlas_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_gameatlas_data(script: Path, mapping_path: Path) -> dict[str, dict[str, Any]]:
+    return fetch_single_board(
+        "gameatlas", build_fetch_gameatlas_cmd(script), load_gameatlas_to_slug_mapping(mapping_path)
+    )
+
+
+def update_gameatlas_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    return apply_revision_scores(
+        doc, {"gameatlas": by_slug}, GAMEATLAS_SOURCE_URL, fill_urls_only=fill_urls_only
+    )
+
+
+def build_fetch_blenderworld_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_blenderworld_data(script: Path, mapping_path: Path) -> dict[str, dict[str, Any]]:
+    return fetch_single_board(
+        "blenderworld", build_fetch_blenderworld_cmd(script), load_blenderworld_to_slug_mapping(mapping_path)
+    )
+
+
+def update_blenderworld_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    return apply_revision_scores(
+        doc, {"blenderworld": by_slug}, BLENDERWORLD_SOURCE_URL, fill_urls_only=fill_urls_only
+    )
+
+
+def build_fetch_worlds_arena_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_worlds_arena_data(
+    script: Path, mapping_path: Path
+) -> dict[str, dict[str, dict[str, Any]]]:
+    """One board, two columns: fetch_worlds_arena.py names the builder's column
+    (Blender or three.js) on every row."""
+    proc = run_fetch(build_fetch_worlds_arena_cmd(script))
+    if proc.returncode != 0:
+        raise RuntimeError(f"fetch_worlds_arena.py failed ({proc.returncode}): {proc.stderr.strip()}")
+
+    payload = json.loads(proc.stdout)
+    if not isinstance(payload, list):
+        raise RuntimeError("Unexpected worlds arena JSON format: expected a list")
+
+    to_slug = load_worlds_arena_to_slug_mapping(mapping_path)
+    by_key: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in payload:
+        if not isinstance(row, dict) or not isinstance(row.get("key"), str):
+            continue
+        slug = to_slug.get(row.get("model"))
+        if slug:
+            keep_best_row(by_key.setdefault(row["key"], {}), slug, row, "score")
+    return by_key
+
+
+def update_worlds_arena_scores(
+    doc: dict[str, Any],
+    by_key: dict[str, dict[str, dict[str, Any]]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    return apply_revision_scores(
+        doc, by_key, WORLDS_ARENA_SOURCE_URL, fill_urls_only=fill_urls_only
+    )
+
+
+def build_fetch_hy3duniverse_cmd(script: Path) -> list[str]:
+    return [sys.executable, str(script), "--format", "json"]
+
+
+def fetch_hy3duniverse_data(script: Path, mapping_path: Path) -> dict[str, dict[str, Any]]:
+    return fetch_single_board(
+        "hy3duniverse", build_fetch_hy3duniverse_cmd(script), load_hy3duniverse_to_slug_mapping(mapping_path)
+    )
+
+
+def update_hy3duniverse_scores(
+    doc: dict[str, Any],
+    by_slug: dict[str, dict[str, Any]],
+    fill_urls_only: bool = False,
+) -> tuple[int, int, list[tuple[str, str, Any, Any]]]:
+    return apply_revision_scores(
+        doc, {"hy3duniverse": by_slug}, HY3DUNIVERSE_SOURCE_URL, fill_urls_only=fill_urls_only
+    )
 
 
 def build_fetch_kernelbench_cmd(script: Path) -> list[str]:
@@ -4424,6 +4677,12 @@ def main() -> int:
     programbench_path = PROGRAMBENCH_SCRIPT
     swe_sweep_path = SWE_SWEEP_SCRIPT
     gamedevbench_path = GAMEDEVBENCH_SCRIPT
+    design_arena_path = DESIGN_ARENA_SCRIPT
+    minebench_path = MINEBENCH_SCRIPT
+    gameatlas_path = GAMEATLAS_SCRIPT
+    blenderworld_path = BLENDERWORLD_SCRIPT
+    worlds_arena_path = WORLDS_ARENA_SCRIPT
+    hy3duniverse_path = HY3DUNIVERSE_SCRIPT
     kernelbench_path = KERNELBENCH_SCRIPT
     real_swe_path = REAL_SWE_SCRIPT
     tbench_path = TBENCH_SCRIPT
@@ -4464,6 +4723,21 @@ def main() -> int:
     )
     gamedevbench_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-gamedevbench-to-artificialanalysis.json"
+    )
+    minebench_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-minebench-to-artificialanalysis.json"
+    )
+    gameatlas_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-gameatlas-to-artificialanalysis.json"
+    )
+    blenderworld_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-blenderworld-to-artificialanalysis.json"
+    )
+    worlds_arena_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-worlds-arena-to-artificialanalysis.json"
+    )
+    hy3duniverse_mapping_path = Path(__file__).resolve().with_name(
+        "model-name-mapping-hy3duniverse-to-artificialanalysis.json"
     )
     kernelbench_mapping_path = Path(__file__).resolve().with_name(
         "model-name-mapping-kernelbench-to-artificialanalysis.json"
@@ -4600,6 +4874,18 @@ def main() -> int:
         listed.append(build_fetch_swe_sweep_cmd(swe_sweep_path))
     if not args.skip_gamedevbench:
         listed.append(build_fetch_gamedevbench_cmd(gamedevbench_path))
+    if not args.skip_design_arena:
+        listed.append(build_fetch_design_arena_cmd(design_arena_path))
+    if not args.skip_minebench:
+        listed.append(build_fetch_minebench_cmd(minebench_path))
+    if not args.skip_gameatlas:
+        listed.append(build_fetch_gameatlas_cmd(gameatlas_path))
+    if not args.skip_blenderworld:
+        listed.append(build_fetch_blenderworld_cmd(blenderworld_path))
+    if not args.skip_worlds_arena:
+        listed.append(build_fetch_worlds_arena_cmd(worlds_arena_path))
+    if not args.skip_hy3duniverse:
+        listed.append(build_fetch_hy3duniverse_cmd(hy3duniverse_path))
     if not args.skip_kernelbench:
         listed.append(build_fetch_kernelbench_cmd(kernelbench_path))
     if not args.skip_real_swe:
@@ -4930,6 +5216,98 @@ def main() -> int:
             )
         )
         changes.extend(gamedevbench_changes)
+
+    # Design Arena's four game and 3D boards, off OpenRouter's catalogue, so
+    # its model ids are resolved with OpenRouter's own mapping file.
+    design_arena_by_key: dict[str, dict[str, dict[str, Any]]] = {}
+    design_arena_matched = 0
+    design_arena_updated = 0
+    if not args.skip_design_arena:
+        design_arena_by_key = source_data(
+            fetch_failures, fetch_design_arena_data, design_arena_path, openrouter_mapping_path
+        )
+        design_arena_matched, design_arena_updated, design_arena_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_design_arena_scores",
+            update_design_arena_scores,
+            doc, design_arena_by_key, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(design_arena_changes)
+
+    minebench_by_slug: dict[str, dict[str, Any]] = {}
+    minebench_matched = 0
+    minebench_updated = 0
+    if not args.skip_minebench:
+        minebench_by_slug = source_data(
+            fetch_failures, fetch_minebench_data, minebench_path, minebench_mapping_path
+        )
+        minebench_matched, minebench_updated, minebench_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_minebench_scores",
+            update_minebench_scores,
+            doc, minebench_by_slug, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(minebench_changes)
+
+    gameatlas_by_slug: dict[str, dict[str, Any]] = {}
+    gameatlas_matched = 0
+    gameatlas_updated = 0
+    if not args.skip_gameatlas:
+        gameatlas_by_slug = source_data(
+            fetch_failures, fetch_gameatlas_data, gameatlas_path, gameatlas_mapping_path
+        )
+        gameatlas_matched, gameatlas_updated, gameatlas_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_gameatlas_scores",
+            update_gameatlas_scores,
+            doc, gameatlas_by_slug, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(gameatlas_changes)
+
+    blenderworld_by_slug: dict[str, dict[str, Any]] = {}
+    blenderworld_matched = 0
+    blenderworld_updated = 0
+    if not args.skip_blenderworld:
+        blenderworld_by_slug = source_data(
+            fetch_failures, fetch_blenderworld_data, blenderworld_path, blenderworld_mapping_path
+        )
+        blenderworld_matched, blenderworld_updated, blenderworld_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_blenderworld_scores",
+            update_blenderworld_scores,
+            doc, blenderworld_by_slug, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(blenderworld_changes)
+
+    worlds_arena_by_key: dict[str, dict[str, dict[str, Any]]] = {}
+    worlds_arena_matched = 0
+    worlds_arena_updated = 0
+    if not args.skip_worlds_arena:
+        worlds_arena_by_key = source_data(
+            fetch_failures, fetch_worlds_arena_data, worlds_arena_path, worlds_arena_mapping_path
+        )
+        worlds_arena_matched, worlds_arena_updated, worlds_arena_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_worlds_arena_scores",
+            update_worlds_arena_scores,
+            doc, worlds_arena_by_key, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(worlds_arena_changes)
+
+    hy3duniverse_by_slug: dict[str, dict[str, Any]] = {}
+    hy3duniverse_matched = 0
+    hy3duniverse_updated = 0
+    if not args.skip_hy3duniverse:
+        hy3duniverse_by_slug = source_data(
+            fetch_failures, fetch_hy3duniverse_data, hy3duniverse_path, hy3duniverse_mapping_path
+        )
+        hy3duniverse_matched, hy3duniverse_updated, hy3duniverse_changes = source_update(
+            failed_sources, (0, 0, []),
+            "update_hy3duniverse_scores",
+            update_hy3duniverse_scores,
+            doc, hy3duniverse_by_slug, fill_urls_only=args.fill_source_urls
+        )
+        changes.extend(hy3duniverse_changes)
 
     # kernelbench.com: the Mega deck on the RTX PRO 6000 as each model's mean
     # speedup over the torch baseline, and the retired Hard deck's frozen
@@ -5378,6 +5756,18 @@ def main() -> int:
         print(f"models returned by swe-sweep: {len(swe_sweep_by_slug)}")
     if not args.skip_gamedevbench:
         print(f"models returned by gamedevbench: {len(gamedevbench_by_slug)}")
+    if not args.skip_design_arena:
+        print(f"models returned by design arena: {revision_model_count(design_arena_by_key)}" + revision_breakdown(design_arena_by_key))
+    if not args.skip_minebench:
+        print(f"models returned by minebench: {len(minebench_by_slug)}")
+    if not args.skip_gameatlas:
+        print(f"models returned by gameatlas: {len(gameatlas_by_slug)}")
+    if not args.skip_blenderworld:
+        print(f"models returned by blenderworld: {len(blenderworld_by_slug)}")
+    if not args.skip_worlds_arena:
+        print(f"models returned by worlds arena: {revision_model_count(worlds_arena_by_key)}" + revision_breakdown(worlds_arena_by_key))
+    if not args.skip_hy3duniverse:
+        print(f"models returned by hy3duniverse: {len(hy3duniverse_by_slug)}")
     if not args.skip_kernelbench:
         print(f"models returned by kernelbench: {revision_model_count(kernelbench_by_key)}" + revision_breakdown(kernelbench_by_key))
     if not args.skip_real_swe:
@@ -5461,6 +5851,18 @@ def main() -> int:
         print(f"models matched on swe-sweep: {swe_sweep_matched}")
     if not args.skip_gamedevbench:
         print(f"models matched on gamedevbench: {gamedevbench_matched}")
+    if not args.skip_design_arena:
+        print(f"models matched on design arena: {design_arena_matched}")
+    if not args.skip_minebench:
+        print(f"models matched on minebench: {minebench_matched}")
+    if not args.skip_gameatlas:
+        print(f"models matched on gameatlas: {gameatlas_matched}")
+    if not args.skip_blenderworld:
+        print(f"models matched on blenderworld: {blenderworld_matched}")
+    if not args.skip_worlds_arena:
+        print(f"models matched on worlds arena: {worlds_arena_matched}")
+    if not args.skip_hy3duniverse:
+        print(f"models matched on hy3duniverse: {hy3duniverse_matched}")
     if not args.skip_kernelbench:
         print(f"models matched on kernelbench: {kernelbench_matched}")
     if not args.skip_real_swe:
@@ -5535,6 +5937,18 @@ def main() -> int:
         print(f"{action} from swe-sweep: {swe_sweep_updated}")
     if not args.skip_gamedevbench:
         print(f"{action} from gamedevbench: {gamedevbench_updated}")
+    if not args.skip_design_arena:
+        print(f"{action} from design arena: {design_arena_updated}")
+    if not args.skip_minebench:
+        print(f"{action} from minebench: {minebench_updated}")
+    if not args.skip_gameatlas:
+        print(f"{action} from gameatlas: {gameatlas_updated}")
+    if not args.skip_blenderworld:
+        print(f"{action} from blenderworld: {blenderworld_updated}")
+    if not args.skip_worlds_arena:
+        print(f"{action} from worlds arena: {worlds_arena_updated}")
+    if not args.skip_hy3duniverse:
+        print(f"{action} from hy3duniverse: {hy3duniverse_updated}")
     if not args.skip_kernelbench:
         print(f"{action} from kernelbench: {kernelbench_updated}")
     if not args.skip_real_swe:

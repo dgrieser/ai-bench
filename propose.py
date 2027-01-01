@@ -139,6 +139,21 @@ ROUTES: dict[str, dict[str, Route]] = {
     "update_gamedevbench_mapping.py": {
         "*": Route("_gamedevbench_mapping", "GAMEDEVBENCH_MAPPING", "add_gamedevbench_mapping", MODELS)
     },
+    "update_minebench_mapping.py": {
+        "*": Route("_minebench_mapping", "MINEBENCH_MAPPING", "add_minebench_mapping", MODELS)
+    },
+    "update_gameatlas_mapping.py": {
+        "*": Route("_gameatlas_mapping", "GAMEATLAS_MAPPING", "add_gameatlas_mapping", MODELS)
+    },
+    "update_blenderworld_mapping.py": {
+        "*": Route("_blenderworld_mapping", "BLENDERWORLD_MAPPING", "add_blenderworld_mapping", MODELS)
+    },
+    "update_worlds_arena_mapping.py": {
+        "*": Route("_worlds_arena_mapping", "WORLDS_ARENA_MAPPING", "add_worlds_arena_mapping", MODELS)
+    },
+    "update_hy3duniverse_mapping.py": {
+        "*": Route("_hy3duniverse_mapping", "HY3DUNIVERSE_MAPPING", "add_hy3duniverse_mapping", MODELS)
+    },
     "update_kernelbench_mapping.py": {
         "*": Route("_kernelbench_mapping", "KERNELBENCH_MAPPING", "add_kernelbench_mapping", MODELS)
     },

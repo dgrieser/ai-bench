@@ -4,8 +4,9 @@ aggregate: the Coding index from the coding benchmarks, the Tooling index from
 the agentic tool-use benchmarks, the Knowledge index from the knowledge and
 reasoning benchmarks, the Vision index from the multimodal ones, the Trust
 index from the honesty, grounding and instruction-compliance ones, the Security
-index from the offensive-security ones -- and, from four of those, the overall
-OpenBench Index (see OPENBENCH_INDEX), a fixed weighted mean rather than a fit.
+index from the offensive-security ones, the Game & 3D index from the boards for
+making games and 3D assets -- and, from four of those, the overall OpenBench
+Index (see OPENBENCH_INDEX), a fixed weighted mean rather than a fit.
 
 Unlike every other column, a derived index is not scraped: it is computed from
 scores already in llm.json, so it has to be recomputed whenever any of them
@@ -863,6 +864,68 @@ INDEXES: list[IndexDef] = [
             # to hold its answers -- see README, "Security Index".
         ],
     ),
+    IndexDef(
+        key="game_3d_index",
+        fallback_source_url="https://github.com/dgrieser/ai-bench#game--3d-index",
+        # Added 2027-01-01 (docs/game-3d-benchmarks-2027-01.md). The weights
+        # add up to 5.5, so that AA-3D, MineBench and the Design Arena pair
+        # each clear the shared 0.18 bar on their own (1.0 / 5.5 = 0.182) and
+        # no other single member does. Adding a member without taking its
+        # weight from the others unranks every model that has one of the three
+        # alone: 24 of them have only the Design Arena pair.
+        contributing=[
+            # Interactive three.js scenes built by an agent, judged blind by a
+            # recruited panel. AA's own run, 20 tracked models with the newest
+            # flagships among them, 95% intervals of ±29 to ±61 over an 860-point
+            # spread, and a failed task counts as a loss.
+            ("aa_3d", 1.0),
+            # Blind public votes on voxel builds of the same 15 prompts. 31
+            # tracked models over 1,700 points with intervals of 10-40, and
+            # 200 points from first to fifth. It lists most GPT models in pro
+            # mode only, which is where AA-3D fills in.
+            ("minebench", 1.0),
+            # The reach: 65 and 63 tracked models, twice what anything else
+            # covers. One weight of 1.0 split in two, because they are one
+            # measurement: Spearman 0.98 on 63 shared models. Read off
+            # OpenRouter's copy, so second-hand, and their comparisons count
+            # SECOND_HAND_WEIGHT. That is what should happen: they rank the
+            # models nothing else reaches and yield where the others have a say.
+            ("design_arena_gamedev", 0.5),
+            ("design_arena_3d", 0.5),
+            # The closest to the job: asset files made the way a studio's
+            # artists make them (meshes, retopology, UVs, rigs, scenes),
+            # measured by code. The least like the Design Arena pair (0.58 and
+            # 0.65) and nowhere near its ceiling (63.9). Under the anchors for
+            # its 13 tracked models.
+            ("gameatlas", 0.7),
+            # The agentic arenas: working in Blender and in Godot over many
+            # steps. Godot is the most independent of the one-answer game board
+            # (0.64). 19 and 18 models, and second-hand like the pair.
+            ("design_arena_blender", 0.4),
+            ("design_arena_godot", 0.4),
+            # Assets, scenes and interactive content in Three.js, Blender and
+            # Unreal Engine, the only member with Unreal. 8 tracked models and
+            # a language model as the judge of what the tests cannot see.
+            ("hy3duniverse", 0.3),
+            # 49 worlds exported as GLB files, blind public votes. One board
+            # split by builder (0.83 between the two on 11 models), so one
+            # weight of 0.4 split in two. 12 and 11 models, and the newest of
+            # them on 40-110 votes.
+            ("worlds_arena_blender", 0.2),
+            ("worlds_arena_threejs", 0.2),
+            # A broad Blender benchmark held down by three things: 7 tracked
+            # models, one frozen run from October 2026, and a language model as
+            # the judge, on a board whose makers also have models on it.
+            ("blenderworld", 0.2),
+            # 333 tasks tested in the Godot engine, but 6 tracked models, a
+            # harness that differs by row, and the same order as the Coding
+            # index on all six.
+            ("gamedevbench", 0.1),
+            # Deliberately not aggregated: arena_webdev (web apps, and already
+            # in llm.json for what it is). See README, "Game & 3D Index", for
+            # the boards that were looked at and not collected.
+        ],
+    ),
 ]
 
 class CompositeDef(NamedTuple):
@@ -891,9 +954,10 @@ class CompositeDef(NamedTuple):
 # open-weight model is run for here. Trust comes next -- a capable model that
 # makes things up is a liability in every one of those uses -- and Knowledge
 # last, since recall is the easiest of the four to supplement with retrieval.
-# Vision and Security are left out: both are specialist columns that rank too
-# few models (a model without images or offensive-security runs would never be
-# scored at all), and neither is what most readers pick a model on. The
+# Vision, Security and Game & 3D are left out: all three are specialist columns
+# that rank too few models (a model without images, offensive-security runs or a
+# place on the game boards would never be scored at all), and none is what most
+# readers pick a model on. The
 # weights sum to 1, so the column stays on the 0..SCALE scale of its inputs.
 OPENBENCH_INDEX = CompositeDef(
     key="openbench_index",

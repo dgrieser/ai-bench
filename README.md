@@ -37,6 +37,12 @@ A comprehensive system for collecting, normalizing, and aggregating LLM benchmar
 | **ProgramBench** | Research (benchmark's own leaderboard) | Leaderboard table in the served HTML |
 | **SWE-sweep** | Research (benchmark's own leaderboard) | Leaderboard table in the served HTML (the cell's unrounded `data-val`) |
 | **GameDevBench (CMU)** | Research (benchmark's own leaderboard) | Bar chart in the served HTML of the project page, one bar per run |
+| **Design Arena** | Human-preference votes, second-hand (read from OpenRouter; the site's terms rule out automated reading) | The `benchmarks.design_arena` block of OpenRouter's public model catalogue |
+| **MineBench** | Human-preference votes (benchmark's own leaderboard) | RSC flight payload of `/leaderboard` |
+| **GameAtlas (AllSpark Research)** | Research (benchmark's own leaderboard) | A script named by content hash, looked up in the page |
+| **LLM 3D Worlds Arena** | Human-preference votes (benchmark's own leaderboard) | The Hugging Face Space's leaderboard JSON, one entry per model and builder |
+| **Hy3DUniverse (Tencent Hunyuan)** | Research (benchmark's own leaderboard) | The `board` object in the page's script |
+| **BlenderWorld (Alibaba)** | Research (benchmark's own leaderboard) | `data/site-data.js`, one object |
 | **kernelbench.com** | Research (benchmark's own leaderboard: the Mega deck and the frozen Hard archive, both on the RTX PRO 6000) | RSC flight payload (every deck's audited cells; the homepage for Mega, `/hard` for Hard) |
 | **Vals AI** | Independent evaluator (and first-party for Vibe Code Bench and CyberBench) | Astro island props |
 | **cybergym.io (Berkeley RDI)** | Research (benchmark's own leaderboards: CyberGym, ExploitGym) | One static JSON file per board |
@@ -137,8 +143,8 @@ those **first recorded** rather than calling them additions. From that day on,
 an entry with nothing before it really is a score arriving.
 
 Top-level **`index_rankings`** is the record of places on the derived
-indexes (the OpenBench Index and its Coding, Tooling, Knowledge, Vision, Trust
-and Security indexes), which `llm.html` prints as the **Index Ranking Changes**
+indexes (the OpenBench Index and its Coding, Tooling, Knowledge, Vision, Trust,
+Security and Game & 3D indexes), which `llm.html` prints as the **Index Ranking Changes**
 section right after Recently Added (`#ranking-changes`). `scores_history` leaves those columns out because
 their values move whenever anything in the table moves; a model's *place* on
 one is what a reader wants to follow. It holds `since` (the first day
@@ -477,6 +483,12 @@ current address.
 ./fetch_agents_last_exam.py --split full/last-exam   # or another tier, on its own scale
 ./fetch_programbench.py                 # ProgramBench Almost Resolved %, from the extended board
 ./fetch_gamedevbench.py                 # GameDevBench pass@1 % over 333 Godot tasks
+./fetch_design_arena.py                 # Design Arena's game, 3D, Godot and Blender ratings, from OpenRouter's catalogue
+./fetch_minebench.py                    # MineBench ratings, entries with 500+ votes
+./fetch_gameatlas.py                    # GameAtlas Final score over 91 asset tasks
+./fetch_worlds_arena.py                 # LLM 3D Worlds Arena ratings, one column per builder (Blender, three.js)
+./fetch_hy3duniverse.py                 # Hy3DUniverse mean over its 45-task board
+./fetch_blenderworld.py                 # BlenderWorld Overall over 223 Blender tasks
 ./fetch_kernelbench.py                  # KernelBench Mega mean speedup and the frozen Hard archive's mean % of roofline
 ./fetch_vals.py                         # every Vals AI board llm.json has a column for
 ./fetch_cybergym.py                     # CyberGym Level 1 and ExploitGym (6h, on target), model-focused rows only
@@ -508,6 +520,11 @@ current address.
 ./update_agents_last_exam_mapping.py
 ./update_programbench_mapping.py
 ./update_gamedevbench_mapping.py
+./update_minebench_mapping.py
+./update_gameatlas_mapping.py
+./update_worlds_arena_mapping.py
+./update_hy3duniverse_mapping.py
+./update_blenderworld_mapping.py
 ./update_kernelbench_mapping.py
 ./update_frontiercode_mapping.py
 ./update_huggingface_mapping.py
@@ -586,7 +603,7 @@ current address.
 
 ```bash
 # Recompute the derived index columns, Coding, Tooling, Knowledge, Vision,
-# Trust and Security, and the OpenBench Index averaged from four of them
+# Trust, Security and Game & 3D, and the OpenBench Index averaged from four of them
 # (dry-run; -w to persist)
 ./derive_indexes.py llm.json
 ./derive_indexes.py llm.json -w
@@ -859,11 +876,11 @@ already gives row collisions inside a single source.
 | --- | --- | --- |
 | 0 | **Artificial Analysis** (API, model pages, official social posts) | AA replaces every other source and refreshes its own scores. An equal AA score also takes source attribution, protecting it from later non-AA writes. |
 | 1 | **Artificial Analysis Coding Agent Index** | AA's own runs with each model under its vendor's coding agent (Claude Code, Codex, …). It shares FrontierCode 2.0 with the model pages, which run AA's single harness, so the two disagree by design (and Terminal-Bench 4.1, which the pages also run since Intelligence Index v5.0.2). Since 2026-10-03 the model pages rank above it, so AA's single-harness run lands wherever both report, whichever ingest ran last: a column that compares models should hold the harness fixed, and the vendor agents do not. The index fills what the pages leave empty — FrontierCode 2.0 and Terminal-Bench 4.1 for a model AA has not run itself, its SWE-Atlas-QnA-AA column (`swe_atlas_qna_aa`, which no other source writes), and the index itself (`aa_coding_agent_index_2_1`) — and outranks every benchmark site there, tbench.ai's 4.1 board included. |
-| 2 | **The benchmark's own leaderboard** — Toolathlon, Scale (MCP-Atlas, SWE-Atlas, SWE-Bench Pro V2), Gorilla BFCL, OSWorld (Verified and 2.0), DeepSWE/Datacurve, FrontierSWE, Specific Real-SWE, Cognition FrontierCode, SWE-Marathon, Terminal-Bench, Agents' Last Exam, ProgramBench, GameDevBench, kernelbench.com, cybergym.io (CyberGym, ExploitGym), SEC-bench Pro, HLE-Diamond's announcement post, Vals AI *for Vibe Code Bench and CyberBench only* | First-party for the column it publishes. No two members publish the same column, so their relative order is unobservable and none is declared. A board publishing several revisions of itself is first-party for each of their columns. |
+| 2 | **The benchmark's own leaderboard** — Toolathlon, Scale (MCP-Atlas, SWE-Atlas, SWE-Bench Pro V2), Gorilla BFCL, OSWorld (Verified and 2.0), DeepSWE/Datacurve, FrontierSWE, Specific Real-SWE, Cognition FrontierCode, SWE-Marathon, Terminal-Bench, Agents' Last Exam, ProgramBench, GameDevBench, MineBench, GameAtlas, LLM 3D Worlds Arena, Hy3DUniverse, BlenderWorld, kernelbench.com, cybergym.io (CyberGym, ExploitGym), SEC-bench Pro, HLE-Diamond's announcement post, Vals AI *for Vibe Code Bench and CyberBench only* | First-party for the column it publishes. No two members publish the same column, so their relative order is unobservable and none is declared. A board publishing several revisions of itself is first-party for each of their columns. |
 | 3 | **Third-party runs** — Vals AI *for the boards it re-runs* | Vals runs every model itself, on its own harness, so its numbers are measurements — but of benchmarks it does not own, which is what keeps it off rank 2. Vibe Code Bench and CyberBench are Vals' own benchmarks, so those pages are first-party leaderboards and rank 2; `fetch_vals.VALS_OWN_BENCHMARKS` draws the line, per board rather than per source. |
 | 4 | **Curated third parties** — evals.report, benchlm.ai | Compilers of results someone else produced. evals.report keeps only Official and Verified rows (`TRUSTED_STATUSES`); benchlm.ai mirrors Datacurve's DeepSWE board with no status of its own. They used to share a rank with Vals, and on `mmlu_pro`, which evals.report and Vals both publish, the stored value was whichever ran last — a `--skip-vals` run left a different number than a full one. |
 | 5 | **Cross-benchmark aggregate** — llm-stats | Republished numbers nobody in the chain ran. Fill-only — it writes a null, a value from a custom source (below), a value credited to the same page it is reading, which is that page refreshing its own number, or an OpenRouter or Epoch AI value (ranks 6 and 7); never another fetcher's. |
-| 6 | **OpenRouter's endpoint runs** (`fetch_openrouter.py`, GPQA Diamond only; **retired 2026-11-27**, so only the values it already wrote hold this rank — [why](#openrouter-is-retired-as-a-gpqa-diamond-source)) | OpenRouter ran GPQA Diamond against every provider endpoint serving a model; the score is the median of those runs, with the router's own run and failed runs left out -- a 0, or anything at or under the 25% a four-option guess scores, which is a broken endpoint rather than a weak model (one such run halved Ling-3.0-flash-Fin's two-run median to 39.6). A measurement, but of whatever each provider deploys — quantized, on its own stack, sometimes broken — so it typically reads 1–7 points under the AA run of the same model. It seeds the column for models nobody else measures, and every other fetcher takes it over: the ranks above by rank, llm-stats' fill-only ingest by the one exception fill-only makes (`_precedence.yields_to_fill_only`). It is not fill-only itself, so it replaces an Epoch AI value, a model card's number and a hand entry. |
+| 6 | **OpenRouter's endpoint runs** (`fetch_openrouter.py`, GPQA Diamond only; **retired 2026-11-27**, so only the values it already wrote hold this rank — [why](#openrouter-is-retired-as-a-gpqa-diamond-source)) | OpenRouter ran GPQA Diamond against every provider endpoint serving a model; the score is the median of those runs, with the router's own run and failed runs left out -- a 0, or anything at or under the 25% a four-option guess scores, which is a broken endpoint rather than a weak model (one such run halved Ling-3.0-flash-Fin's two-run median to 39.6). A measurement, but of whatever each provider deploys — quantized, on its own stack, sometimes broken — so it typically reads 1–7 points under the AA run of the same model. It seeds the column for models nobody else measures, and every other fetcher takes it over: the ranks above by rank, llm-stats' fill-only ingest by the one exception fill-only makes (`_precedence.yields_to_fill_only`). It is not fill-only itself, so it replaces an Epoch AI value, a model card's number and a hand entry. **Design Arena's ratings** (`fetch_design_arena.py`) cite OpenRouter's model pages and hold this rank too: a copy of someone else's votes, so second-hand in [the Game & 3D index](#game--3d-index). |
 | 7 | **Epoch AI's Benchmarking Hub** (`fetch_epoch.py`) | Epoch's own GPQA Diamond and SWE-bench Verified runs, and its copies of nine other boards. A second source for every column it feeds: it fills a cell nobody better reports and yields to every rank above, llm-stats' fill-only ingest included (the `yields_to_fill_only` exception OpenRouter has). That is what makes it safe to read files whose rows are not all what the column holds — see [what it contributes](#what-epoch-ai-contributes). Not fill-only, so it replaces a model card's number and a hand entry. |
 | 8 | **Model cards** — Hugging Face | A lab's own report under its own prompts and settings. Fill-only like llm-stats, on the same terms but without the OpenRouter and Epoch exception, so it never replaces their values. It shared a rank with llm-stats until OpenRouter was read; neither ever replaces the other's value, so the split changed nothing between the two, and where they overlap llm-stats runs first and so claims the gap. |
 | 9 | **Hand entries** (`add.py`, `edit.py`) | The page the entry cited — `edit.py --score-url`, or the admin page's score card — which is required for every score written, and `test_hand_sources.py` holds llm.json to it: in a column no scraper reaches a hand entry is the column's only word, so the page is all a reader can check it by. A hand entry seeds a column until something measures it, and any scraper may overwrite it. What counts as hand-entered is decided by URL, not by who wrote it: every fetcher's pages are known (`RANKED_PREFIXES` is built from their URL constants), so a stored page outside them is a custom source (`_precedence.is_fetcher_source`). Every fetcher replaces a custom-sourced value, the fill-only aggregates included, and one reporting the same number takes over its credit without restamping its date. A hand entry that cites a fetcher's own page — a Hugging Face card, say — ranks as that fetcher instead. Citing the leaderboard a number was actually read from puts the value on that leaderboard's rank instead of this one. |
@@ -2235,10 +2252,10 @@ index = round(0.30 × coding + 0.30 × tooling + 0.25 × trust + 0.15 × knowled
   and the remaining weights are not renormalised: a model scored on three of
   the four would otherwise read as the same kind of number as one measured on
   all of them. When it was added, 75 of 166 models qualified.
-- **Vision and Security are left out.** Both are specialist columns that rank
-  few models (13 for Security), so requiring them would leave almost the whole
-  open field without an overall score, and neither is what most readers pick a
-  general model on.
+- **Vision, Security and Game & 3D are left out.** All three are specialist
+  columns that rank few models (13 for Security when this was written, 70 for
+  Game & 3D), so requiring them would leave much of the open field without an
+  overall score, and none is what most readers pick a general model on.
 - **It carries no `index_coverage` record** of its own: what it rests on is its
   four components, and each of those keeps its own record.
 
@@ -3474,14 +3491,14 @@ not mapped onto the column (`huggingface-benchmark-name-mapping.json` has
 another scale: the DeepSeek-V4.1-Flash-1214 card gives Claude Opus 5.5 10.1,
 where the board has 3.61.
 
-### GameDevBench is a column, not an index member
+### GameDevBench stays out of the Coding index
 
 `gamedevbench` (since 2026-12-26) is read from the
 [project page](https://waynechi.com/gamedevbench/) by `fetch_gamedevbench.py`.
 A coding agent gets an existing Godot project and has to change its scenes,
 shaders, sprites, animations and scripts until tests written in the engine's
 own scripting framework pass: 333 tasks, a third of them 2D graphics and
-animation, a quarter 3D. No other column here measures game development. It is
+animation, a quarter 3D. It is
 not a measure of making whole games or of generating assets from nothing.
 
 **What a score is.** The board's footnote: pass@1 on all 333 tasks, "best
@@ -3502,7 +3519,7 @@ INTELLECT-4 at 58.1, ran it in Prime Intellect's own harness, which
 benchmark's published baselines, on "text-only tasks". The number is fine for
 comparing the models in that table and wrong beside the board's.
 
-**No index weight.** Measured on 2026-12-26 in the Coding index:
+**No weight in the Coding index.** Measured on 2026-12-26:
 
 | Weight tried | Top ten | Models that lose their rank |
 | --- | --- | --- |
@@ -3513,12 +3530,13 @@ comparing the models in that table and wrong beside the board's.
 It orders the 8 models it shares with the index almost as the index already
 does (Spearman 0.95), so it has little to add, while its weight lifts the
 [evidence bar](#why-the-evidence-bar-is-18) for every model without a score.
-`test_gamedevbench.py` pins that no index holds it. Revisit when the board
-covers more than its 4 open-weight models tracked here.
+Since 2027-01-01 it is a member of the [Game & 3D index](#game--3d-index), at
+0.1, and `test_gamedevbench.py` pins that no other index holds it. Revisit when
+the board covers more than its 4 open-weight models tracked here.
 
 ### Why the evidence bar is 18%
 
-`MIN_SCORED_FRACTION` is the one number all six derived indexes share: sum the
+`MIN_SCORED_FRACTION` is the one number all seven derived indexes share: sum the
 weights of the contributing benchmarks a model actually has a score on, and if that is
 below `MIN_SCORED_FRACTION × total group weight`, the model is `null` instead of
 ranked. It is a share of *weight*, not a count of benchmarks — three cheap columns can
@@ -3586,7 +3604,7 @@ either. Whether a thinly measured model is ranked at all is therefore decided he
 and nowhere else, which is an argument for holding 18% rather than lowering it. What
 a reader gets above the bar is [the notes beside the value](#the-notes-beside-a-value).
 
-The setting is global to all six indexes today. They do not want the same thing —
+The setting is global to all seven indexes today. They do not want the same thing —
 Tooling gains 4 models between 0.20 and 0.15 where Coding gains 22, Knowledge is
 flat across almost the whole range, and Vision and Trust are flat across all of it — so
 if they ever need to diverge, the place for it is a per-index override on `IndexDef`,
@@ -3627,7 +3645,7 @@ is the honest one.
 
 A lead on some of an index's benchmarks is a claim about the rest of them, and how
 good a claim it is differs between indexes. Step 3 [above](#coding-index) has to
-turn a lead into a share of a win, and it does so with one constant for all six:
+turn a lead into a share of a win, and it does so with one constant for all seven:
 `LEAD_SLOPE = 3`. One unit being about how far a typical benchmark spreads the field
 (one standard deviation), a lead of half a unit counts as 82% of a win and a lead of
 a whole unit as 95%.
@@ -4399,7 +4417,7 @@ about the instruments rather than the models:
   maintainers' own; the other 23 are labs' numbers — 16 read off llm-stats, 7
   off cybergym.io, which ranks them but hosts the labs' own submissions.
 
-**This is the least certain of the six rankings.** Its benchmarks agree with each
+**This is the least certain of the first six rankings.** Its benchmarks agree with each
 other only loosely: with some of a model's scores hidden, the ranking names the
 right winner on them 67% of the time, where the capability indexes reach 86–89%. A
 rank range here held the real rank in 50% of the tests, against 84% on Coding,
@@ -4441,6 +4459,79 @@ goes from 17.1k to about 45k on CWE-bench and DeepSec, which it does not
 refuse. The exception runs the other way: `qwen3-8-27b` falls from 43.4k to
 about 30k, since both Qwen3.8 models refuse ~60% of CWE-bench. The pair is
 not refusal-free, only refused rarely.
+
+## Game & 3D Index
+
+The seventh derived column, **Game & 3D** (since 2027-01-01), ranks models by
+how well they make games and 3D assets: voxel builds, interactive three.js
+scenes, Blender projects, game-ready meshes and rigs, Godot games. Same script
+(`derive_indexes.py`), same math, notes and coverage rules as
+[above](#coding-index), written to each model's `scores.game_3d_index`. Ranked
+values cite this section (`https://github.com/dgrieser/ai-bench#game--3d-index`).
+The survey behind it, with every board that was looked at, is
+[`docs/game-3d-benchmarks-2027-01.md`](docs/game-3d-benchmarks-2027-01.md).
+
+| Benchmark | Weight | Why there |
+| --- | --- | --- |
+| AA-3D v2 (`aa_3d`) | 1.0 | An agent builds an interactive three.js scene in a GPU sandbox, and a recruited panel compares two scenes blind. Artificial Analysis' own run, 20 tracked models with the newest flagships among them, and a failed task counts as a loss. 860 points from first to last |
+| MineBench (`minebench`) | 1.0 | Blind public votes on voxel builds of the same 15 prompts. 31 tracked models over 1,700 points, the widest first-party board here. It lists most GPT models in pro mode only, another configuration, and AA-3D fills that gap |
+| Design Arena Game Dev (`design_arena_gamedev`) | 0.5 | The reach, with the 3D board below: 65 and 63 tracked models, twice what anything else covers. The two rank models the same way (Spearman 0.98 on 63 models), so they share one weight of 1.0. Read from OpenRouter's copy, so their comparisons count half (`SECOND_HAND_WEIGHT`) |
+| Design Arena 3D (`design_arena_3d`) | 0.5 | See above |
+| GameAtlas (`gameatlas`) | 0.7 | The closest to a studio's work: image to mesh, retopology, UVs, rigs, animation and scenes, 91 tasks measured by code with no model as judge. The least like the Design Arena pair (0.58 and 0.65). Under the anchors for its 13 tracked models |
+| Design Arena Blender (`design_arena_blender`) | 0.4 | An agent models in Blender over many steps. 19 tracked models, second-hand |
+| Design Arena Godot (`design_arena_godot`) | 0.4 | An agent builds a game in Godot. 18 tracked models, second-hand, and the most independent of the one-answer game board (0.64) |
+| Hy3DUniverse (`hy3duniverse`) | 0.3 | Single assets, scenes and interactive content in Three.js, Blender and Unreal Engine, the only member with Unreal. 8 tracked models, partly judged by a language model |
+| LLM 3D Worlds Arena Blender (`worlds_arena_blender`) | 0.2 | 49 worlds exported as GLB files, blind public votes. One board split by builder, so one weight of 0.4 split in two. 12 tracked models, the newest on about 40 to 110 votes |
+| LLM 3D Worlds Arena three.js (`worlds_arena_threejs`) | 0.2 | The same worlds written in three.js. 11 tracked models, and 0.83 with the Blender half |
+| BlenderWorld (`blenderworld`) | 0.2 | 223 Blender tasks, but 7 tracked models, one frozen run from October 2026, a language model as judge, and a board that carries its makers' own models |
+| GameDevBench (`gamedevbench`) | 0.1 | 333 tasks tested in the Godot engine, but 6 tracked models, a harness that differs by row, and the Coding index's order on all six |
+
+**None of them is saturated.** The best tracked score is 79.9 of 100 on
+Hy3DUniverse, 70.6 on GameDevBench, 67.7 on BlenderWorld and 63.9 on GameAtlas.
+The vote-based boards have no ceiling, and their first and fifth models are 140
+points (AA-3D, Design Arena 3D) to 390 points (Worlds Arena three.js) apart.
+
+**The weights add up to 5.5 on purpose.** AA-3D, MineBench and the Design Arena
+pair are each 1.0 of it, 18.2%, so each of the three ranks a model on its own
+over [the 18% bar](#why-the-evidence-bar-is-18), and no other single member
+does. 24 models are ranked by the Design Arena pair alone, `muse-ember-1-1` and
+`amazon-ergo` by AA-3D alone and `gemma-4-31b` by MineBench alone. **A new
+member has to take its weight from the others**, or all of them lose their rank;
+`test_game_3d_sources.py` pins it.
+
+**It ranks 70 models** (53 open-weight, 17 closed reference rows). When it was
+added it read, top to bottom: `gpt-6-3-astra` 98.7k, `claude-opus-5-6` 95.1k,
+`gpt-6-2-sol` 95.0k, `claude-sonnet-5-6` 92.7k, `claude-fable-5-2` 90.7k,
+`gemini-4-neon` 89.1k. The open-weight top five were `kimi-k3-1-pro` 80.0k,
+`inkling-2-small` 76.4k, `deepseek-v4-1-flash-1214` 73.7k, `mistral-5-0-flash`
+73.1k and `glm-5-4` 68.7k. Nine models have a score here and no rank, among them
+`gpt-6-2-astra` and `minimax-m4`, which are on the newest boards only.
+
+**The order hardly depends on the weights.** Eight sets were tried, equal weights
+included. With one benchmark hidden at a time (the two halves of a split board
+together), the rest name the better model of a pair 87.4% to 88.1% of the time,
+88.1% with these weights.
+
+**It follows the Coding index closely**: Spearman 0.95 on the 59 models that have
+both, where Coding and Tooling are at 0.98. Most of this work is writing code, so
+that is expected, but it means the column adds detail rather than a new axis. The
+Coding index alone orders pairs on these benchmarks 90% right. Where the two part
+most: `inkling-2-small` (15th here, 32nd on Coding among those 59),
+`step-5-preview` (22nd, 34th), `amazon-ergo` (32nd, 19th) and `hy4` (36th, 25th).
+
+**AA-3D v1 is not read.** v2 replaced it with new tasks, a GPU and losses for
+failed tasks, and AA says the two ratings are not comparable. The column is
+gated on the version the page states, like AA's other versioned evaluations.
+
+**The Worlds Arena is two columns** because the builder moves a model by up to
+about 200 points: `inkling-2-small` is at 872 in three.js and 667 in Blender. An
+entry is read once its 95% interval is at most 200 points wide.
+
+**What was left out**, and why, is in the
+[survey](docs/game-3d-benchmarks-2027-01.md): CADGenBench ranks harnesses rather
+than models, SCADBench has had no new model since February 2026, UnityBench-Mini3D
+is one frozen table in which the harness moves a model by up to 26 points, and
+VoxelBench does not allow its data to be copied without asking.
 
 ## Openness Classification
 
@@ -5139,8 +5230,8 @@ ai-bench/
 ├── prune.py                    # Remove invalid entries
 │
 ├── fetch_*.py                  # Benchmark data fetchers (26 files)
-├── update_*_mapping.py         # Mapping sync scripts (26 files)
-├── _*_mapping.py               # Mapping application modules (26 files)
+├── update_*_mapping.py         # Mapping sync scripts (39 files)
+├── _*_mapping.py               # Mapping application modules (39 files)
 │
 ├── derive_indexes.py           # Derived index columns: Elo with lead size, rank ranges, outside evidence (see above)
 │
@@ -5272,7 +5363,7 @@ rather than leaving the reader to subtract log timestamps:
 - `update.py` times each fetcher subprocess *and* each in-process phase --
   the per-source update passes, the index refresh, the history sync, the
   write -- so its parts add up to its whole.
-- `derive_indexes.py` times each of the six indexes separately, both when
+- `derive_indexes.py` times each of the seven indexes separately, both when
   run as a script and when update.py refreshes the columns in memory.
 - `_llmstats_mapping` and `_huggingface_mapping` time their scrapes, and
   `_openness` times its three sources when it rebuilds.
@@ -5372,7 +5463,7 @@ change below gives byte-identical output to the work it replaced:
 - **AA's model pages are read 6 at a time** (`AI_BENCH_AA_PAGE_WORKERS`),
   prefetched with exactly the arguments the sequential first lookup used:
   40 pages, 19.7s to 5.6s.
-- **The six indexes run in worker processes** (`AI_BENCH_INDEX_JOBS`, default
+- **The seven indexes run in worker processes** (`AI_BENCH_INDEX_JOBS`, default
   one per physical core): same function, same inputs, so bit-identical. The
   slowest is submitted first, by each index's last measured time (kept in
   `~/.cache/ai-bench/index-fit-seconds.json`). The matrices are numpy's since
