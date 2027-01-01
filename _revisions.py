@@ -54,9 +54,10 @@ _REVISION_NUM_RE = re.compile(r"\d+")
 # Adding a revision here is not enough on its own: llm.json needs the matching
 # "<base>_<major>_<minor>" benchmark entry, which is what revision_key() spells.
 KNOWN_REVISIONS: dict[str, tuple[str, ...]] = {
-    # ALE v1.1 (122 tasks) is the board the site opens on; v1.0 (152 public
-    # tasks) stays published as the legacy board, from the endpoint read first.
-    "agents_last_exam": ("1.0", "1.1"),
+    # ALE v1.5 is the board the site opens on, ranked by Pass (>=0.9); v1.1
+    # (122 tasks) and v1.0 (152 public tasks) stay published as legacy boards.
+    # v1.1 is the one aggregated (derive_indexes.HELD_BACK_REVISIONS).
+    "agents_last_exam": ("1.0", "1.1", "1.5"),
     "deepswe": ("1.0", "1.1"),
     # 2.0 (2026-10-27) rebuilt the suite as 132 tasks scored as one board, so it
     # has a Main column only.

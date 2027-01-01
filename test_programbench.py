@@ -127,6 +127,16 @@ class TestParsing(unittest.TestCase):
                     pb.parse_rows(pb.select_leaderboard_table(body))
                 self.assertIn(missing, str(caught.exception))
 
+    def test_the_root_table_is_readable_without_almost_and_errors_name_their_page(self) -> None:
+        # The root dropped its Almost column; /extended/ must still have it.
+        root = f"{pb.SITE_URL}/"
+        body = page(row(1, "A", "1%", "2%")).replace(">Almost", ">Renamed", 1)
+        table = pb.select_leaderboard_table(body, root)
+        self.assertEqual(len(pb.parse_rows(table, root, ("model", "resolved"))), 1)
+        with self.assertRaises(ValueError) as caught:
+            pb.parse_rows(table, root)
+        self.assertIn(f"{root} has no 'almost'", str(caught.exception))
+
     def test_the_mobile_label_is_not_read_as_the_column_name(self) -> None:
         rows = pb.parse_rows(pb.select_leaderboard_table(page(row(1, "A", "1%", "2%"))))
         self.assertIn("resolved", rows[0])

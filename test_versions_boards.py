@@ -439,7 +439,7 @@ class TestRealSwe(BoardTestCase):
 
 class TestAgentsLastExam(BoardTestCase):
     def test_no_release_newer_than_known(self):
-        """agents-last-exam.org's leaderboard names its release ("ALE v1.1");
+        """agents-last-exam.org's leaderboard names its release ("ALE v1.5");
         the fetcher reads whatever it names but update.py files only
         KNOWN_REVISIONS["agents_last_exam"]. Fails when the page names a newer
         release, or none at all: add the column, and KNOWN_RELEASES."""
@@ -695,7 +695,7 @@ PROGRAMBENCH_TASKS = 200  # fetch_programbench's docstring: "The 200 tasks"
 class TestProgramBench(BoardTestCase):
     def test_task_count_and_extended_is_the_full_table(self):
         """fetch_programbench reads /extended/ as the complete table of the
-        same 200-task runs the root shows the top of. Fails when either page
+        same 200-task runs the root shows without Almost. Fails when either page
         states another task count (a new task set) or the root lists a model
         /extended/ does not (it stopped being the full table): check whether
         "Extended" became a separate split, as FrontierCode's is."""
@@ -708,7 +708,12 @@ class TestProgramBench(BoardTestCase):
                     f"{url} states {fetch_programbench.task_count(html)} tasks; expected {PROGRAMBENCH_TASKS}",
                 )
             try:
-                rows = fetch_programbench.parse_rows(fetch_programbench.select_leaderboard_table(html))
+                # The root prints no Almost column; only the model list is compared.
+                columns = (fetch_programbench.REQUIRED_COLUMNS
+                           if url == fetch_programbench.LEADERBOARD_URL else ("model", "resolved"))
+                rows = fetch_programbench.parse_rows(
+                    fetch_programbench.select_leaderboard_table(html, url), url, columns
+                )
             except ValueError as exc:
                 self.fail(f"{url}: {exc}")
             models[url] = {m for m in (fetch_programbench._text(r.get("model", "")) for r in rows) if m}

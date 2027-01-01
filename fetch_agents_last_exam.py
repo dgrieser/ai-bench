@@ -25,14 +25,23 @@ the hidden reference) is carried through for transparency but is not the stored
 score. The "Best-per-task" row the site shows on top is synthesised in the
 browser from the rows below it and is not in this payload; nothing to filter.
 
-Two releases are published side by side. The board the site opens on is ALE
-v1.1 (122 tasks), served from ``/api/demo/leaderboard/v1.1`` as one view whose
-rows are split "v1.1"; the endpoint above is v1.0 (152 public tasks), the
-legacy board at ``/leaderboard/v1``, where the views listed above live. Every
-row names the ``revision`` it came from and update.py files each under its own
-column (_revisions.py). The current release is read off the leaderboard page
-("ALE v1.1"), so a v1.2 the page moves to is fetched and reported rather than
-missed -- and skipped until llm.json has a column for it.
+Three releases are published side by side, and every row names the
+``revision`` it came from, which update.py files under its own column
+(_revisions.py):
+
+  * v1.5, the board the site opens on. It has no endpoint: the rows are a JSON
+    literal inside the page's own script bundle, so the bundle is found through
+    the page and read there. Its metric is Pass (>=0.9), the share of tasks
+    scored at least 0.9 out of 1, not the full passes the older two count.
+  * v1.1 (122 tasks), the legacy board at ``/leaderboard/v1.1``, served from
+    ``/api/demo/leaderboard/v1.1`` as one view whose rows are split "v1.1".
+  * v1.0 (152 public tasks), the legacy board at ``/leaderboard/v1``, from the
+    endpoint above, where the views listed above live.
+
+The current release is read off the leaderboard page ("ALE v1.5"), so a newer
+one the page moves to is tried and reported rather than missed. One that cannot
+be read yet is a warning: it has no column, and must not cost the known
+releases their refresh. A known release that cannot be read is an error.
 """
 
 from __future__ import annotations
@@ -44,7 +53,7 @@ import sys
 import urllib.request
 
 from _fetch_checks import check_fractions, require_rows
-from _revisions import revision_label
+from _revisions import revision_label, revision_rank
 
 
 URL = "https://agents-last-exam.org/api/demo/leaderboard"
@@ -59,14 +68,30 @@ SPLIT = "full/overall"
 # own path and read whole, being one view.
 LEGACY_REVISION = "1.0"
 RELEASE_URL = URL + "/v{version}"
-KNOWN_RELEASES = ("1.1",)
+KNOWN_RELEASES = ("1.1", "1.5")
+# Releases with no endpoint, whose rows ship inside the page's script bundle.
+BUNDLED_RELEASES = ("1.5",)
 _RELEASE_LABEL_RE = re.compile(r"\bALE v(\d+(?:\.\d+)+)\b")
+SITE_URL = "https://agents-last-exam.org"
+_BUNDLE_RE = re.compile(r"/_next/static/chunks/app/leaderboard/page-[\w-]+\.js")
+_JSON_LITERAL_RE = re.compile(r"JSON\.parse\('((?:[^'\\]|\\.)*)'\)")
+_BUNDLE_SPLIT_RE = re.compile(r"""\bsplit:\s*["']v(\d+(?:\.\d+)+)["']""")
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) ai-bench-fetcher/1.0"
+
+# The page each release is credited to. The newest is the page the site opens on.
+_BOARD_PATHS = {LEGACY_REVISION: "/v1", "1.1": "/v1.1"}
 
 
 def board_url(revision: str) -> str:
-    """The page a score of ``revision`` is credited to: the legacy board's own
-    page for 1.0, the leaderboard for the releases after it."""
-    return f"{LEADERBOARD_URL}/v1" if revision == LEGACY_REVISION else LEADERBOARD_URL
+    """The page a score of ``revision`` is credited to: a legacy board's own
+    page, or the leaderboard for the release the site opens on."""
+    return LEADERBOARD_URL + _BOARD_PATHS.get(revision, "")
+
+
+def fetch_page(url: str, timeout: int = 60) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
 
 
 def current_releases(fetch_text=None) -> list[str]:
@@ -74,23 +99,56 @@ def current_releases(fetch_text=None) -> list[str]:
     the ones already known, so an unreadable page still yields them."""
     found = set(KNOWN_RELEASES)
     try:
-        fetch_text = fetch_text or (lambda url: urllib.request.urlopen(
-            urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=60
-        ).read().decode("utf-8", errors="replace"))
-        found.update(_RELEASE_LABEL_RE.findall(fetch_text(LEADERBOARD_URL)))
+        found.update(_RELEASE_LABEL_RE.findall((fetch_text or fetch_page)(LEADERBOARD_URL)))
     except (OSError, ValueError) as exc:
         print(f"  warning: could not read {LEADERBOARD_URL} ({exc}); "
               f"reading {', '.join(KNOWN_RELEASES)} only", file=sys.stderr)
     found = {revision_label(v) for v in found} - {LEGACY_REVISION}
-    return sorted(found)
-
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) ai-bench-fetcher/1.0"
+    return sorted(found, key=revision_rank)
 
 
 def fetch_json(url: str = URL, timeout: int = 60) -> object:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="replace"))
+    return json.loads(fetch_page(url, timeout))
+
+
+def bundled_rows(version: str, fetch_text=None) -> tuple[list[dict], str]:
+    """(rows, bundle URL) of a release shipped inside the page's script.
+
+    The bundle stamps its rows with the release ("v1.5") in code, not in the
+    data, so that stamp is checked: rows of a later release filed as this one
+    would be indistinguishable from every model moving at once. A row the board
+    lists as TBD carries no numbers and is dropped with the other scoreless
+    rows. Rows come back in the endpoint's own field names.
+    """
+    fetch_text = fetch_text or fetch_page
+    bundle = _BUNDLE_RE.search(fetch_text(LEADERBOARD_URL))
+    if not bundle:
+        raise ValueError(f"{LEADERBOARD_URL} loads no leaderboard script bundle any more")
+    url = SITE_URL + bundle.group(0)
+    script = fetch_text(url)
+    stamps = set(_BUNDLE_SPLIT_RE.findall(script))
+    if stamps != {version}:
+        raise ValueError(f"{url} holds release {sorted(stamps)}, expected {version!r}")
+    for literal in _JSON_LITERAL_RE.findall(script):
+        # A JS single-quoted string: undo its escapes to get the JSON text.
+        data = json.loads(re.sub(r"\\(['\\])", r"\1", literal))
+        if isinstance(data, list) and any(isinstance(r, dict) and "pass90" in r for r in data):
+            return [
+                {**row, "split": f"v{version}", "passRate": row.get("pass90"),
+                 "avgScore": row.get("score")}
+                for row in data if isinstance(row, dict)
+            ], url
+    raise ValueError(f"{url} holds no table with a 'pass90' field")
+
+
+def release_rows(version: str, fetch, fetch_text=None) -> tuple[list[dict], str]:
+    """(rows, URL read) of one release after 1.0."""
+    if version in BUNDLED_RELEASES:
+        return bundled_rows(version, fetch_text)
+    url = RELEASE_URL.format(version=version)
+    payload = fetch(url)
+    return [r for r in (payload.get("rows") if isinstance(payload, dict) else None) or []
+            if isinstance(r, dict) and r.get("split") == f"v{version}"], url
 
 
 def select_split(payload: object, split: str) -> list[dict]:
@@ -111,23 +169,28 @@ def select_split(payload: object, split: str) -> list[dict]:
     return selected
 
 
-def get_scores(split: str = SPLIT, releases: list[str] | None = None, fetch=None) -> list[dict]:
+def get_scores(split: str = SPLIT, releases: list[str] | None = None, fetch=None,
+               fetch_text=None) -> list[dict]:
     """Return a list of dicts: model, raw, harness, harness_variant, score,
     avg_score, passes, tasks, runs, revision, source, rank.
 
-    ``score`` is Pass Rate as a percentage, the metric the leaderboard sorts by.
+    ``score`` is the percentage the release's leaderboard sorts by: Pass Rate,
+    or Pass (>=0.9) for v1.5.
     One entry per (harness, model, variant) row; rank is within its release.
     The legacy endpoint gives release 1.0 at ``split``; each later release is
-    its own endpoint, read whole.
+    read whole, and one not in KNOWN_RELEASES may fail without failing the rest.
     """
     fetch = fetch or fetch_json
     results = board_scores(select_split(fetch(URL), split), URL, LEGACY_REVISION, split)
-    for version in current_releases() if releases is None else releases:
-        url = RELEASE_URL.format(version=version)
-        payload = fetch(url)
-        rows = [r for r in (payload.get("rows") if isinstance(payload, dict) else None) or []
-                if isinstance(r, dict) and r.get("split") == f"v{version}"]
-        results.extend(board_scores(rows, url, revision_label(version), f"v{version}"))
+    for version in current_releases(fetch_text) if releases is None else releases:
+        try:
+            rows, url = release_rows(version, fetch, fetch_text)
+            results.extend(board_scores(rows, url, revision_label(version), f"v{version}"))
+        except (OSError, ValueError) as exc:
+            if version in KNOWN_RELEASES:
+                raise
+            print(f"  warning: ALE v{version} is out but could not be read ({exc}); "
+                  "it has no column yet", file=sys.stderr)
     return results
 
 
@@ -237,6 +300,6 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print()
         raise SystemExit(130)
-    except (urllib.error.URLError, OSError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"error: could not fetch the Agents' Last Exam leaderboard: {exc}", file=sys.stderr)
         raise SystemExit(1)

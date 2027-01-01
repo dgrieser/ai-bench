@@ -215,6 +215,13 @@ SPLIT_FLAT_FIELDS = ("apex_agents",)
 # APEX-Agents 1.1 replaced 1.0 on Mercor's board on this date; nothing
 # announced before it can have been run on 1.1 at announcement.
 APEX_AGENTS_1_1_DATE = "2026-09-08"
+# A sampling setting ("temperature=1.0", "top_p 1.0") is a number, not a
+# revision, and is taken out of the note before the revision is looked for.
+_SAMPLING_SETTING_RE = re.compile(
+    r"\b(?:temperature|temp|top[\s_-]?[pk]|min[\s_-]?p|(?:repetition|presence|frequency)[\s_-]penalty)"
+    r"\s*(?:[=:]|of|is|at)?\s*v?\d+(?:\.\d+)?",
+    re.IGNORECASE,
+)
 _APEX_1_1_RE = re.compile(r"\b(?:v\s*)?1\.1\b", re.IGNORECASE)
 _APEX_1_0_RE = re.compile(r"\b(?:v\s*1(?:\.0)?|1\.0)\b(?!\.\d)", re.IGNORECASE)
 
@@ -227,7 +234,7 @@ def apex_revision(method: str | None, announced: str | None) -> str | None:
     and one published after it -- including "cited from Mercor's
     leaderboard" -- is the board's current 1.1.
     """
-    text = method if isinstance(method, str) else ""
+    text = _SAMPLING_SETTING_RE.sub(" ", method) if isinstance(method, str) else ""
     if _APEX_1_1_RE.search(text):
         return "1.1"
     if _APEX_1_0_RE.search(text):

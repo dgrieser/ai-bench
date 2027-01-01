@@ -16,6 +16,7 @@ import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
 
+import _new_models
 import fetch_arc_prize as ap
 
 MODELS = [
@@ -80,9 +81,9 @@ class TestParseRows(unittest.TestCase):
 
 
 class TestMapping(unittest.TestCase):
-    def test_every_mapped_slug_is_a_model_and_no_adapter_is_mapped(self) -> None:
+    def test_every_mapped_slug_is_a_known_model_and_no_adapter_is_mapped(self) -> None:
         here = Path(__file__).resolve().parent
-        slugs = {m["name"] for m in json.loads((here / "llm.json").read_text(encoding="utf-8"))["models"]}
+        slugs = _new_models.mappable_slugs(json.loads((here / "llm.json").read_text(encoding="utf-8")))
         mapping = json.loads(
             (here / "model-name-mapping-arc-prize-to-artificialanalysis.json").read_text(encoding="utf-8")
         )

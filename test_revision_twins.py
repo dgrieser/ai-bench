@@ -40,6 +40,7 @@ REVISION_PAIRS = (
     ("swe_atlas_tw_1_0", "swe_atlas_tw_1_1"),
     ("apex_agents_1_0", "apex_agents_1_1"),
     ("agents_last_exam_1_0", "agents_last_exam_1_1"),
+    ("agents_last_exam_1_1", "agents_last_exam_1_5"),
     ("real_swe_1_0", "real_swe_1_1"),
     ("osworld_verified", "osworld_2_0_vendor"),
     ("aa_omniscience_1_0", "aa_omniscience_1_1"),

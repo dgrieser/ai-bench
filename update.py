@@ -3485,7 +3485,7 @@ def build_fetch_agents_last_exam_cmd(script: Path) -> list[str]:
 def fetch_agents_last_exam_data(
     script: Path, mapping_path: Path
 ) -> dict[str, dict[str, dict[str, Any]]]:
-    """ALE's releases, one column each: v1.0 (the legacy board) and v1.1."""
+    """ALE's releases, one column each: v1.5, and the legacy v1.1 and v1.0."""
     cmd = build_fetch_agents_last_exam_cmd(script)
     proc = run_fetch(cmd)
     if proc.returncode != 0:

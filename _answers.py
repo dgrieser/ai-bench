@@ -2471,7 +2471,8 @@ def _remove_reference(answer: Answer, llm_path: Path) -> list[str]:
     exactly this list; an entry left behind would be a closed model with its
     flag cleared -- shown in the table as an open-weight one, exported as one,
     and offered as one to a reader filtering for what they can host. Its scores
-    are scraped, so a row added back later fills in again on the next refresh.
+    are scraped and its mapping entries left alone, as in _delete_model, so a
+    row added back later fills in again on the next refresh.
     """
     _reference.remove_reference_slug(answer.subject)
     log = [f"{_reference.REFERENCE_MODELS.name}: no longer carrying {answer.subject!r}"]
