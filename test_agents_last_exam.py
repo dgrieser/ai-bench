@@ -209,6 +209,12 @@ class TestBundledRelease(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pass90"):
             self.read(self.SCRIPT.replace("pass90", "renamed"))
 
+    def test_a_renamed_model_field_or_a_percentage_scale_is_refused(self) -> None:
+        with self.assertRaisesRegex(ValueError, "No scored rows for split 'v1.5'"):
+            self.read(self.SCRIPT.replace('"model"', '"name"'))
+        with self.assertRaisesRegex(ValueError, "0-1 fraction"):
+            self.read(self.SCRIPT.replace("0.321429", "32.1429"))
+
 
 if __name__ == "__main__":
     unittest.main()
