@@ -215,15 +215,25 @@ class TestLiveRegistry(unittest.TestCase):
         twice for whoever was re-run and once for everyone else. The current
         board may or may not be aggregated -- a column can be carried without
         being voted on, and frontiercode_1_1 is (see the next test) -- but an
-        archived one never is.
+        archived one never is. A new revision held back in
+        HELD_BACK_REVISIONS leaves the one before it current.
         """
         contributing = {k for index in di.INDEXES for k, _ in index.contributing}
         for base, labels in KNOWN_REVISIONS.items():
-            current = revision_key(base, max(labels, key=revision_rank))
+            live = [l for l in labels if revision_key(base, l) not in di.HELD_BACK_REVISIONS]
+            current = revision_key(base, max(live, key=revision_rank))
             for label in labels:
                 key = revision_key(base, label)
                 if key != current:
                     self.assertNotIn(key, contributing, key)
+
+    def test_a_held_back_revision_is_out_and_the_one_it_waits_behind_is_in(self) -> None:
+        contributing = {k for index in di.INDEXES for k, _ in index.contributing}
+        for held, current in di.HELD_BACK_REVISIONS.items():
+            with self.subTest(held=held):
+                self.assertIn(held, self.doc["benchmarks"])
+                self.assertNotIn(held, contributing)
+                self.assertIn(current, contributing)
 
     def test_frontiercode_is_aggregated_through_its_current_release(self) -> None:
         """One benchmark, one slot -- and for FrontierCode the slot is 2.0.

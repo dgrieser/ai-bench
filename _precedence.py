@@ -152,7 +152,7 @@ import fetch_tbench
 import fetch_toolathlon
 import fetch_vals
 import fetch_zerobench
-from _revisions import revision_key
+from _revisions import KNOWN_REVISIONS, revision_key
 from fill_source_urls import canonical
 
 RANK_AA = 0
@@ -267,11 +267,11 @@ TBENCH_KEY_URLS = {
 }
 # The leaderboard page, not the JSON endpoint it hydrates from.
 AGENTS_LAST_EXAM_SOURCE_URL = canonical(fetch_agents_last_exam.LEADERBOARD_URL)
-# One page per release: the legacy v1.0 board's own, and the leaderboard for
-# v1.1. Both sit under the leaderboard prefix, so both rank as its site.
+# One page per release: the legacy v1.0 and v1.1 boards' own, and the
+# leaderboard for v1.5. All sit under its prefix, so all rank as its site.
 AGENTS_LAST_EXAM_KEY_URLS = {
     revision_key("agents_last_exam", label): canonical(fetch_agents_last_exam.board_url(label))
-    for label in ("1.0", "1.1")
+    for label in KNOWN_REVISIONS["agents_last_exam"]
 }
 # One page per column: v1.0's legacy track boards, and the v1.1 page that
 # carries every track and Overall. Both sit under labs.scale.com/leaderboard/.

@@ -13,13 +13,14 @@ produced solutions that had found the original source.
 
 There are two pages and they are the same runs, not two boards:
 
-  * ``/``          the top ten rows, which is the page a reader lands on.
-  * ``/extended/`` every row of the same evaluation, plus cost and call counts.
+  * ``/``          the page a reader lands on: Resolved and cost, with no
+                   Almost column since the 2026-12 redesign.
+  * ``/extended/`` the same evaluation with Almost and call counts as well.
                    "Extended" here means the full table, NOT a larger task set
                    -- the header states "200 tasks" on both -- so this is not
                    the Main/Extended split FrontierCode publishes and there is
                    nothing to keep apart. This script reads /extended/ because
-                   it is the complete list.
+                   it is the only one carrying the score stored here.
 
 **The score is Almost Resolved, and that is a deliberate choice this file has to
 keep making.** The board prints three quantities and the authors rule on them in
@@ -33,15 +34,15 @@ out entirely -- it "would be extremely misleading", because every task carries
 trivial tests (does the binary exist, does ``--help`` work) that a program doing
 nothing useful still passes -- and this scraper never reports it.
 
-``score`` is Almost Resolved because Resolved is, today, almost entirely floor:
-the best published run resolves 4.5% of the 200 tasks and most rows resolve
-none, which ranks the top few models and calls everything below them equal.
-Almost separates the same field over a real range. It is the more permissive of
+``score`` is Almost Resolved because Resolved is still floor for most of the
+field: on 2027-01-01 the best run resolves 26.5% of the 200 tasks, but 17 of 45
+rows resolve none and 12 more at most 2.5%, where Almost separates the same rows
+over a real range. It is the more permissive of
 the two readings the authors publish, and it is read as what it is -- how close
 a rebuild came, not whether it was correct. Resolved rides along on every row so
 the strict number is never more than a field away, and the column it feeds says
 in its own name which of the two it stores. See README, "Why ProgramBench enters
-at 0.35".
+at 0.50".
 
 Rows name an effort where the run used one -- "Claude Opus 5 (xhigh)", "GPT 5.5
 (high)" beside a bare "GPT 5.5" -- and the label is reported as published,
@@ -71,9 +72,10 @@ from _fetch_checks import check_percentages, require_rows
 
 
 SITE_URL = "https://programbench.com"
-# The complete table. The site root shows the top ten of these same runs, so
+# The complete table. The site root shows these same runs without Almost, so
 # reading the root as well would double every row it carries.
 LEADERBOARD_URL = f"{SITE_URL}/extended/"
+REQUIRED_COLUMNS = ("model", "resolved", "almost")
 
 # The class the leaderboard table is rendered with, on both pages. Picking the
 # table by position would silently start reading something else the day a
@@ -135,7 +137,7 @@ def _text(markup: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def select_leaderboard_table(page_html: str) -> str:
+def select_leaderboard_table(page_html: str, url: str = LEADERBOARD_URL) -> str:
     """Body of the leaderboard table.
 
     Raises rather than falling back to the first table on the page: a layout
@@ -147,7 +149,7 @@ def select_leaderboard_table(page_html: str) -> str:
         if LEADERBOARD_CLASS in opening:
             return match.group(1)
     raise ValueError(
-        f"No <table class={LEADERBOARD_CLASS!r}> on {LEADERBOARD_URL} -- the page "
+        f"No <table class={LEADERBOARD_CLASS!r}> on {url} -- the page "
         "layout changed; refusing to guess which table is the leaderboard."
     )
 
@@ -163,8 +165,14 @@ def task_count(page_html: str) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def parse_rows(table_body: str) -> list[dict]:
-    """Leaderboard rows as dicts, keyed by the table's own header labels."""
+def parse_rows(
+    table_body: str, url: str = LEADERBOARD_URL, columns: tuple[str, ...] = REQUIRED_COLUMNS
+) -> list[dict]:
+    """Leaderboard rows as dicts, keyed by the table's own header labels.
+
+    `url` is the page the table came from, for the errors; `columns` are the
+    ones it must have.
+    """
     header: list[str] = []
     rows: list[dict] = []
     for tr in _TR_RE.findall(table_body):
@@ -182,11 +190,11 @@ def parse_rows(table_body: str) -> list[dict]:
             continue
         rows.append({header[i]: cells[i] for i in range(min(len(header), len(cells)))})
     if not header:
-        raise ValueError(f"The leaderboard table on {LEADERBOARD_URL} has no header row")
-    for required in ("model", "resolved", "almost"):
+        raise ValueError(f"The leaderboard table on {url} has no header row")
+    for required in columns:
         if required not in header:
             raise ValueError(
-                f"The leaderboard table on {LEADERBOARD_URL} has no {required!r} "
+                f"The leaderboard table on {url} has no {required!r} "
                 f"column; it now reads: {', '.join(header)}"
             )
     return rows

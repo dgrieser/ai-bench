@@ -38,6 +38,14 @@ class TestLlmStatsRows(unittest.TestCase):
         self.assertEqual(fetch_llmstats.apex_revision("pass@1", "2026-08-28"), "1.0")
         self.assertEqual(fetch_llmstats.apex_revision("pass@1", "2026-10-28"), "1.1")
 
+    def test_a_sampling_setting_is_not_a_revision(self):
+        revision = fetch_llmstats.apex_revision
+        for note in ("temperature=1.0", "Temp 1.0, top_p=1.0", "temperature of 1.0", "top-p: 1.0"):
+            with self.subTest(note=note):
+                self.assertEqual(revision(note, "2026-10-28"), "1.1")
+        self.assertEqual(revision("repetition penalty 1.1", "2026-07-16"), "1.0")
+        self.assertEqual(revision("APEX-Agents 1.0, temperature=1.1", "2026-10-28"), "1.0")
+
     def test_each_label_keeps_only_its_revision(self):
         row = {"analysis_method": "APEX-Agents v1.1", "announcement_date": "2026-11-16"}
         self.assertTrue(fetch_llmstats.board_row_kept("apex_agents_1_1", row["analysis_method"], row))

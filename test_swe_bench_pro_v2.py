@@ -18,6 +18,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+import _new_models
 import _precedence
 import fetch_swe_bench_pro_v2 as v2
 import fill_source_urls
@@ -127,8 +128,8 @@ class KeepsTheMapping(unittest.TestCase):
         for key in json.loads(MAPPING.read_text()):
             self.assertEqual(key, key.strip().lower(), key)
 
-    def test_every_mapped_slug_is_a_model(self):
-        models = {m["name"] for m in json.loads(LLM_JSON.read_text())["models"]}
+    def test_every_mapped_slug_is_a_known_model(self):
+        models = _new_models.mappable_slugs(json.loads(LLM_JSON.read_text()))
         for name, slug in json.loads(MAPPING.read_text()).items():
             if not slug.startswith("__"):
                 self.assertIn(slug, models, name)

@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import unittest
 
+import _new_models
 import fetch_arena as fa
 
 SOURCE = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/x.parquet"
@@ -132,11 +133,11 @@ class TestGetScores(unittest.TestCase):
 
 
 class TestMapping(unittest.TestCase):
-    def test_every_mapped_slug_is_a_model(self) -> None:
+    def test_every_mapped_slug_is_a_known_model(self) -> None:
         from pathlib import Path
 
         here = Path(__file__).resolve().parent
-        slugs = {m["name"] for m in json.loads((here / "llm.json").read_text(encoding="utf-8"))["models"]}
+        slugs = _new_models.mappable_slugs(json.loads((here / "llm.json").read_text(encoding="utf-8")))
         mapping = json.loads(
             (here / "model-name-mapping-arena-to-artificialanalysis.json").read_text(encoding="utf-8")
         )

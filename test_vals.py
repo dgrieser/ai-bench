@@ -44,6 +44,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from unittest import mock
 
+import _new_models
 import _cache
 import fetch_vals as fv
 from _openness import SENTINELS
@@ -558,20 +559,17 @@ class TestMappingFolding(unittest.TestCase):
         self.assertTrue(self.preview_cleanup_covers("y-preview", paths, {}, done))
         self.assertFalse(self.preview_cleanup_covers("z", paths, {}, done))
 
-    def test_every_mapped_slug_is_a_model_llm_json_carries(self) -> None:
-        """A mapping onto a renamed or dropped model writes nowhere, silently."""
+    def test_every_mapped_slug_is_a_known_model(self) -> None:
+        """A mistyped slug writes nowhere, silently. A removed model's may stay."""
         here = Path(__file__).resolve().parent
         mapping = json.loads(
             (here / "model-name-mapping-vals-to-artificialanalysis.json").read_text(
                 encoding="utf-8"
             )
         )
-        names = {
-            model["name"]
-            for model in json.loads((here / "llm.json").read_text(encoding="utf-8"))[
-                "models"
-            ]
-        }
+        names = _new_models.mappable_slugs(
+            json.loads((here / "llm.json").read_text(encoding="utf-8"))
+        )
         missing = sorted(
             {slug for slug in mapping.values() if slug not in SENTINELS} - names
         )

@@ -75,6 +75,25 @@ def load_dismissed(path: Path | None = None) -> set[str]:
     return set(raw) if isinstance(raw, list) else set()
 
 
+def mappable_slugs(doc: dict, aa_path: Path | None = None) -> set[str]:
+    """Every slug a mapping file may point at without it being a mistake.
+
+    The models llm.json carries, and the ones it no longer does: deleting a
+    model or taking a reference model off the list leaves its source names
+    mapped on purpose (_answers._delete_model), so they write nowhere until the
+    model comes back and pick up again then. Such a slug is still one
+    Artificial Analysis publishes or one recorded as dismissed; anything else
+    is a typo.
+    """
+    aa_path = aa_path or HERE / "_aa" / "models.json"
+    published = json.loads(aa_path.read_text(encoding="utf-8"))["models"]
+    return (
+        {m["name"] for m in doc["models"]}
+        | {m["slug"] for m in published}
+        | load_dismissed()
+    )
+
+
 def dismiss(slug: str, path: Path | None = None, *, force: bool = False) -> bool:
     """Record a slug as never-offer-again. Returns True when the file changed.
 

@@ -964,6 +964,21 @@ def composite_declared(doc: dict[str, Any], composite: CompositeDef = OPENBENCH_
 # factor that has not earned its keep is inventing a number, which is worse
 # than admitting one is missing.
 #
+# A new revision that is carried as a column but not yet aggregated, so the
+# revision before it keeps the slot. Temporary by nature: each entry says what
+# it waits for. test_index_revision_fallback.py holds every other split
+# benchmark to its newest revision.
+HELD_BACK_REVISIONS: dict[str, str] = {
+    # ALE v1.5 (2027-01-01) ranks by Pass (>=0.9) and opened with ten models,
+    # six of them between 1.8 and 4.5, two to five tasks each. v1.1 cannot be
+    # converted onto it: the four models on both keep 60%, 32%, 10% and 7% of
+    # their v1.1 score, which is no ratio. Taking it now would trade v1.1's
+    # field (and v1.0's behind it, a conversion being one step) for a board
+    # that separates its top four. Revisit when it scores about 20 tracked
+    # models, the coverage ALE was first admitted at.
+    "agents_last_exam_1_5": "agents_last_exam_1_1",
+}
+
 # current revision key -> older revision key it may fall back to
 REVISION_FALLBACKS: dict[str, str] = {
     "deepswe_1_1": "deepswe_1_0",
@@ -977,7 +992,7 @@ REVISION_FALLBACKS: dict[str, str] = {
     # FrontierCode evidence. frontiercode_1_1 (Main) needs no entry; a
     # fallback only ever fills a hole in a column the index reads.
     "frontiercode_2_0": "frontiercode_extended_1_1",
-    # ALE: v1.0, the legacy board, onto v1.1.
+    # ALE: v1.0 onto v1.1. v1.5 is out but held back, see HELD_BACK_REVISIONS.
     "agents_last_exam_1_1": "agents_last_exam_1_0",
     # Terminal-Bench: 4.0 onto 4.1, the same 66 tasks under hardened
     # verifiers (about 1.2% of rewards flipped on the maintainers' re-grade).
