@@ -53,6 +53,30 @@
       "weights_from": "source"
     },
     {
+      "candidates": [],
+      "context": {
+        "known": 42,
+        "mapped": {},
+        "siblings": [
+          {
+            "mapped_to": [
+              "__unmappable__"
+            ],
+            "name": "Grok 4.5"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map FrontierSWE model 'Grok 5' to llm.json model",
+      "route": "update_frontierswe_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://www.frontierswe.com/",
+      "subject": "Grok 5",
+      "universe": "models"
+    },
+    {
       "candidates": [
         {
           "confidence": "exact",
