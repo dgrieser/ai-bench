@@ -1,14 +1,4 @@
 {"entries": [
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 14b", "value": "qwen3-14b-instruct"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 235b a22b instruct 2507", "value": "qwen3-235b-a22b-instruct-2507"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 30b a3b instruct 2507", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 32b", "value": "qwen3-32b-instruct"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 4b instruct 2507", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 8b", "value": "qwen3-8b-instruct"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "rzn t", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "toolace 2 8b", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "xlam 2 1b fc r", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "xlam 2 32b fc r", "value": "__unmappable__"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "xlam 2 3b fc r", "value": "__unmappable__"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "xlam 2 70b fc r", "value": "__unmappable__"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "xlam 2 8b fc r", "value": "__unmappable__"},
@@ -3998,5 +3988,15 @@
 {"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_frontierswe_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "Grok 5", "value": "grok-5"},
 {"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "Muse Ember 1.1", "value": "muse-ember-1-1"},
 {"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "Muse Ember 1.1", "value": "muse-ember-1-1"},
-{"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "kimi/kimi-k3.2-flash", "value": "kimi-k3-2-flash"}
+{"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "kimi/kimi-k3.2-flash", "value": "kimi-k3-2-flash"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "Claude Opus 5.6", "value": "claude-opus-5-6"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "Claude Sonnet 5.6", "value": "claude-sonnet-5-6"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "DeepSeek V4.1 Flash (1214)", "value": "deepseek-v4-1-flash-1214"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "GLM-5.3", "value": "glm-5-3"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "GPT-6.2 Sol", "value": "gpt-6-2-sol"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "GPT-6.3 Astra", "value": "gpt-6-3-astra"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "Hy4.1 flash", "value": "hy4-1-flash"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "Kimi K3.1 Pro", "value": "kimi-k3-1-pro"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "MiniMax M4", "value": "minimax-m4"},
+{"at": "2027-01-01T15:58:02Z", "by": "hand", "commit": "2ab5744", "previous": null, "route": "update_agents_last_exam_mapping.py", "subject": "Muse Wonder Full 1.0", "value": "muse-wonder-full"}
 ]}
