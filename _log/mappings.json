@@ -1,8 +1,4 @@
 {"entries": [
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "palmyra x 004", "value": "__closed_weights__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "phi 4", "value": "phi-4"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 0.6b", "value": "__unmappable__"},
-{"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 1.7b", "value": "__unmappable__"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 14b", "value": "qwen3-14b-instruct"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 235b a22b instruct 2507", "value": "qwen3-235b-a22b-instruct-2507"},
 {"at": "2026-08-21T17:23:22Z", "by": "hand", "commit": "05525e0", "previous": null, "route": "update_bfcl_mapping.py", "subject": "qwen3 30b a3b instruct 2507", "value": "__unmappable__"},
@@ -3998,5 +3994,9 @@
 {"at": "2026-12-31T23:19:57Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53054492546", "subject": "Spreadsheet-v2", "value": "__unmappable__"},
 {"at": "2026-12-31T23:19:57Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53054492546", "subject": "WorkspaceBench-lite", "value": "__unmappable__"},
 {"at": "2026-12-31T23:19:57Z", "by": "admin", "previous": null, "route": "update_huggingface_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53054492546", "subject": "apex-agents-v1.1", "value": "apex_agents_1_1"},
-{"at": "2026-12-31T23:19:57Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53054492546", "subject": "XingChen-AGI/Xing4.1-Flash", "value": "xing4-1-flash"}
+{"at": "2026-12-31T23:19:57Z", "by": "admin", "previous": null, "route": "update_spheron_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53054492546", "subject": "XingChen-AGI/Xing4.1-Flash", "value": "xing4-1-flash"},
+{"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_frontierswe_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "Grok 5", "value": "grok-5"},
+{"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_programbench_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "Muse Ember 1.1", "value": "muse-ember-1-1"},
+{"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_swe_sweep_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "Muse Ember 1.1", "value": "muse-ember-1-1"},
+{"at": "2027-01-01T13:27:13Z", "by": "admin", "previous": null, "route": "update_vals_mapping.py", "run": "https://github.com/dgrieser/ai-bench/actions/runs/53144928167", "subject": "kimi/kimi-k3.2-flash", "value": "kimi-k3-2-flash"}
 ]}
