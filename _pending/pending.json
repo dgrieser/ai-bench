@@ -1,3 +1,73 @@
 {
-  "questions": []
+  "questions": [
+    {
+      "candidates": [
+        {
+          "confidence": "exact",
+          "option": "gemini-4-neon",
+          "reason": "exact to Gemini 4 Neon, exact match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemini-4-argon",
+          "reason": "exact to Gemini 4 Neon, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemini-4-carbon",
+          "reason": "exact to Gemini 4 Neon, most components match"
+        },
+        {
+          "confidence": "weak",
+          "option": "gemini-4-hydrogen",
+          "reason": "exact to Gemini 4 Neon, most components match"
+        }
+      ],
+      "context": {
+        "known": 59,
+        "mapped": {
+          "gemini-4-argon": [
+            "gemini-4-argon"
+          ],
+          "gemini-4-carbon": [
+            "gemini-4-carbon"
+          ],
+          "gemini-4-hydrogen": [
+            "gemini-4-hydrogen"
+          ]
+        },
+        "siblings": [
+          {
+            "mapped_to": [
+              "gemini-4-argon"
+            ],
+            "name": "gemini-4-argon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-carbon"
+            ],
+            "name": "gemini-4-carbon"
+          },
+          {
+            "mapped_to": [
+              "gemini-4-hydrogen"
+            ],
+            "name": "gemini-4-hydrogen"
+          }
+        ]
+      },
+      "default": null,
+      "if_previous": null,
+      "note": null,
+      "question": "Map Agents' Last Exam model 'Gemini 4 Neon' to llm.json model",
+      "route": "update_agents_last_exam_mapping.py",
+      "route_kind": "mapping",
+      "source_url": "https://agents-last-exam.org/leaderboard",
+      "subject": "Gemini 4 Neon",
+      "universe": "models",
+      "weights": "closed",
+      "weights_from": "sources"
+    }
+  ]
 }
