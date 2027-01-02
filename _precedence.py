@@ -207,7 +207,7 @@ SWE_SWEEP_SOURCE_URL = canonical(fetch_swe_sweep.LEADERBOARD_URL)
 # The project page on its first author's site; the host serves unrelated pages,
 # so the board's own path is the prefix, not the host.
 GAMEDEVBENCH_SOURCE_URL = canonical(fetch_gamedevbench.LEADERBOARD_URL)
-# The three boards behind the Game & 3D index that have a page of their own. The
+# The three boards behind the Gaming index that have a page of their own. The
 # fourth source, Design Arena, is read off OpenRouter and ranks with it below.
 MINEBENCH_SOURCE_URL = canonical(fetch_minebench.LEADERBOARD_URL)
 GAMEATLAS_SOURCE_URL = canonical(fetch_gameatlas.LEADERBOARD_URL)
