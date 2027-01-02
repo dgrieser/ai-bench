@@ -568,7 +568,7 @@ INDEXES: list[IndexDef] = [
             # models on both counted it twice. The two rank those 53 at 0.95.
             # 0.5 and not the 1.0 the pair held: that is what it already
             # counted for the 149 models on one version, and at 1.0 the index
-            # calls hidden benchmarks right 1.2 points less often (+-0.3).
+            # calls hidden benchmarks right 1.4 points less often (+-0.4).
             ("aa_omniscience_1_1", 0.5),
             # 0.7 since 2026-12-28, from 0.9: AA replaced it with HLE-Diamond
             # in the Intelligence Index, so 2 of December's 29 models have it.
@@ -790,10 +790,11 @@ INDEXES: list[IndexDef] = [
             # Pro and CyberGym lean on count SECOND_HAND_WEIGHT. Below the anchor only because its headline
             # pools a PoC task with a patch task that is near its ceiling for
             # everyone (82-88%), so its spread is the PoC half's.
-            # 0.7 since 2027-01-02, from 0.9. It agrees with the rest of the
-            # group least (0.06 over 29 models; -0.47 with ExploitGym, 0.14 with
-            # SEC-bench Pro), and four of the six others agree better with the
-            # index once it is taken out. Not lower: at 0.6 nine models
+            # 0.7 since 2027-01-02, from 0.9. It contradicts ExploitGym (-0.47
+            # over 10 models), and each of the two agrees about 0.35 with the
+            # rest once the other is out. This one gives way because four of the
+            # six others fit the index better without it, and hardly any do
+            # without ExploitGym. Not lower: at 0.6 nine models
             # measured on nothing else here fall under the evidence bar.
             ("cyberbench_1_1", 0.7),
             # Not cyberbench_1_0 (0.85 until 2026-12-28), the revision 1.1
