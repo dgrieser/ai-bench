@@ -144,7 +144,7 @@ an entry with nothing before it really is a score arriving.
 
 Top-level **`index_rankings`** is the record of places on the derived
 indexes (the OpenBench Index and its Coding, Tooling, Knowledge, Vision, Trust,
-Security and Game & 3D indexes), which `llm.html` prints as the **Index Ranking Changes**
+Security and Gaming indexes), which `llm.html` prints as the **Index Ranking Changes**
 section right after Recently Added (`#ranking-changes`). `scores_history` leaves those columns out because
 their values move whenever anything in the table moves; a model's *place* on
 one is what a reader wants to follow. It holds `since` (the first day
@@ -603,7 +603,7 @@ current address.
 
 ```bash
 # Recompute the derived index columns, Coding, Tooling, Knowledge, Vision,
-# Trust, Security and Game & 3D, and the OpenBench Index averaged from four of them
+# Trust, Security and Gaming, and the OpenBench Index averaged from four of them
 # (dry-run; -w to persist)
 ./derive_indexes.py llm.json
 ./derive_indexes.py llm.json -w
@@ -880,7 +880,7 @@ already gives row collisions inside a single source.
 | 3 | **Third-party runs** — Vals AI *for the boards it re-runs* | Vals runs every model itself, on its own harness, so its numbers are measurements — but of benchmarks it does not own, which is what keeps it off rank 2. Vibe Code Bench and CyberBench are Vals' own benchmarks, so those pages are first-party leaderboards and rank 2; `fetch_vals.VALS_OWN_BENCHMARKS` draws the line, per board rather than per source. |
 | 4 | **Curated third parties** — evals.report, benchlm.ai | Compilers of results someone else produced. evals.report keeps only Official and Verified rows (`TRUSTED_STATUSES`); benchlm.ai mirrors Datacurve's DeepSWE board with no status of its own. They used to share a rank with Vals, and on `mmlu_pro`, which evals.report and Vals both publish, the stored value was whichever ran last — a `--skip-vals` run left a different number than a full one. |
 | 5 | **Cross-benchmark aggregate** — llm-stats | Republished numbers nobody in the chain ran. Fill-only — it writes a null, a value from a custom source (below), a value credited to the same page it is reading, which is that page refreshing its own number, or an OpenRouter or Epoch AI value (ranks 6 and 7); never another fetcher's. |
-| 6 | **OpenRouter's endpoint runs** (`fetch_openrouter.py`, GPQA Diamond only; **retired 2026-11-27**, so only the values it already wrote hold this rank — [why](#openrouter-is-retired-as-a-gpqa-diamond-source)) | OpenRouter ran GPQA Diamond against every provider endpoint serving a model; the score is the median of those runs, with the router's own run and failed runs left out -- a 0, or anything at or under the 25% a four-option guess scores, which is a broken endpoint rather than a weak model (one such run halved Ling-3.0-flash-Fin's two-run median to 39.6). A measurement, but of whatever each provider deploys — quantized, on its own stack, sometimes broken — so it typically reads 1–7 points under the AA run of the same model. It seeds the column for models nobody else measures, and every other fetcher takes it over: the ranks above by rank, llm-stats' fill-only ingest by the one exception fill-only makes (`_precedence.yields_to_fill_only`). It is not fill-only itself, so it replaces an Epoch AI value, a model card's number and a hand entry. **Design Arena's ratings** (`fetch_design_arena.py`) cite OpenRouter's model pages and hold this rank too: a copy of someone else's votes, so second-hand in [the Game & 3D index](#game--3d-index). |
+| 6 | **OpenRouter's endpoint runs** (`fetch_openrouter.py`, GPQA Diamond only; **retired 2026-11-27**, so only the values it already wrote hold this rank — [why](#openrouter-is-retired-as-a-gpqa-diamond-source)) | OpenRouter ran GPQA Diamond against every provider endpoint serving a model; the score is the median of those runs, with the router's own run and failed runs left out -- a 0, or anything at or under the 25% a four-option guess scores, which is a broken endpoint rather than a weak model (one such run halved Ling-3.0-flash-Fin's two-run median to 39.6). A measurement, but of whatever each provider deploys — quantized, on its own stack, sometimes broken — so it typically reads 1–7 points under the AA run of the same model. It seeds the column for models nobody else measures, and every other fetcher takes it over: the ranks above by rank, llm-stats' fill-only ingest by the one exception fill-only makes (`_precedence.yields_to_fill_only`). It is not fill-only itself, so it replaces an Epoch AI value, a model card's number and a hand entry. **Design Arena's ratings** (`fetch_design_arena.py`) cite OpenRouter's model pages and hold this rank too: a copy of someone else's votes, so second-hand in [the Gaming index](#gaming-index). |
 | 7 | **Epoch AI's Benchmarking Hub** (`fetch_epoch.py`) | Epoch's own GPQA Diamond and SWE-bench Verified runs, and its copies of nine other boards. A second source for every column it feeds: it fills a cell nobody better reports and yields to every rank above, llm-stats' fill-only ingest included (the `yields_to_fill_only` exception OpenRouter has). That is what makes it safe to read files whose rows are not all what the column holds — see [what it contributes](#what-epoch-ai-contributes). Not fill-only, so it replaces a model card's number and a hand entry. |
 | 8 | **Model cards** — Hugging Face | A lab's own report under its own prompts and settings. Fill-only like llm-stats, on the same terms but without the OpenRouter and Epoch exception, so it never replaces their values. It shared a rank with llm-stats until OpenRouter was read; neither ever replaces the other's value, so the split changed nothing between the two, and where they overlap llm-stats runs first and so claims the gap. |
 | 9 | **Hand entries** (`add.py`, `edit.py`) | The page the entry cited — `edit.py --score-url`, or the admin page's score card — which is required for every score written, and `test_hand_sources.py` holds llm.json to it: in a column no scraper reaches a hand entry is the column's only word, so the page is all a reader can check it by. A hand entry seeds a column until something measures it, and any scraper may overwrite it. What counts as hand-entered is decided by URL, not by who wrote it: every fetcher's pages are known (`RANKED_PREFIXES` is built from their URL constants), so a stored page outside them is a custom source (`_precedence.is_fetcher_source`). Every fetcher replaces a custom-sourced value, the fill-only aggregates included, and one reporting the same number takes over its credit without restamping its date. A hand entry that cites a fetcher's own page — a Hugging Face card, say — ranks as that fetcher instead. Citing the leaderboard a number was actually read from puts the value on that leaderboard's rank instead of this one. |
@@ -2252,9 +2252,9 @@ index = round(0.30 × coding + 0.30 × tooling + 0.25 × trust + 0.15 × knowled
   and the remaining weights are not renormalised: a model scored on three of
   the four would otherwise read as the same kind of number as one measured on
   all of them. When it was added, 75 of 166 models qualified.
-- **Vision, Security and Game & 3D are left out.** All three are specialist
+- **Vision, Security and Gaming are left out.** All three are specialist
   columns that rank few models (13 for Security when this was written, 70 for
-  Game & 3D), so requiring them would leave much of the open field without an
+  Gaming), so requiring them would leave much of the open field without an
   overall score, and none is what most readers pick a general model on.
 - **It carries no `index_coverage` record** of its own: what it rests on is its
   four components, and each of those keeps its own record.
@@ -3530,7 +3530,7 @@ comparing the models in that table and wrong beside the board's.
 It orders the 8 models it shares with the index almost as the index already
 does (Spearman 0.95), so it has little to add, while its weight lifts the
 [evidence bar](#why-the-evidence-bar-is-18) for every model without a score.
-Since 2027-01-01 it is a member of the [Game & 3D index](#game--3d-index), at
+Since 2027-01-01 it is a member of the [Gaming index](#gaming-index), at
 0.1, and `test_gamedevbench.py` pins that no other index holds it. Revisit when
 the board covers more than its 4 open-weight models tracked here.
 
@@ -4460,14 +4460,14 @@ refuse. The exception runs the other way: `qwen3-8-27b` falls from 43.4k to
 about 30k, since both Qwen3.8 models refuse ~60% of CWE-bench. The pair is
 not refusal-free, only refused rarely.
 
-## Game & 3D Index
+## Gaming Index
 
-The seventh derived column, **Game & 3D** (since 2027-01-01), ranks models by
+The seventh derived column, **Gaming** (since 2027-01-01), ranks models by
 how well they make games and 3D assets: voxel builds, interactive three.js
 scenes, Blender projects, game-ready meshes and rigs, Godot games. Same script
 (`derive_indexes.py`), same math, notes and coverage rules as
-[above](#coding-index), written to each model's `scores.game_3d_index`. Ranked
-values cite this section (`https://github.com/dgrieser/ai-bench#game--3d-index`).
+[above](#coding-index), written to each model's `scores.gaming_index`. Ranked
+values cite this section (`https://github.com/dgrieser/ai-bench#gaming-index`).
 The survey behind it, with every board that was looked at, is
 [`docs/game-3d-benchmarks-2027-01.md`](docs/game-3d-benchmarks-2027-01.md).
 

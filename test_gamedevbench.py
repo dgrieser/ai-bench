@@ -176,7 +176,7 @@ class TestSourceIdentity(unittest.TestCase):
         import derive_indexes
 
         members = [i.key for i in derive_indexes.INDEXES if "gamedevbench" in dict(i.contributing)]
-        self.assertEqual(members, ["game_3d_index"])
+        self.assertEqual(members, ["gaming_index"])
 
     def test_model_card_self_reports_are_not_mapped_onto_the_column(self) -> None:
         # Prime Intellect's INTELLECT-4 card gives 58.1 from its own harness,

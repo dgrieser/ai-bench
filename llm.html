@@ -9343,7 +9343,7 @@
         // the NEW badge beside its name already says the whole row is new —
         // marking each cell as well would be the same news thirty times over.
         if (isRecentModel(model)) return 0;
-        // A derived column (Index, Coding, Tooling, Knowledge, Vision, Trust, Security, Game & 3D) is recomputed
+        // A derived column (Index, Coding, Tooling, Knowledge, Vision, Trust, Security, Gaming) is recomputed
         // from the others, so its date moves whenever any input moves. That
         // is arithmetic catching up, not a new measurement, and the inputs
         // that did change are marked in their own cells.
@@ -9999,7 +9999,7 @@
       // is charted as it is.
       const RADAR_MAX_AXES = 21;
       const RADAR_AXES_STORAGE_KEY = "radarAxes";
-      const RADAR_DEFAULT_AXES = ["coding_index", "tooling_index", "knowledge_index", "trust_index", "vision_index", "security_index", "game_3d_index"];
+      const RADAR_DEFAULT_AXES = ["coding_index", "tooling_index", "knowledge_index", "trust_index", "vision_index", "security_index", "gaming_index"];
 
       /* ── Axis presets ──
          "Default axes" is the seven composite indexes — the profile every page
@@ -10057,8 +10057,8 @@
             "cwe_bench_aa", "deepsec_bench_aa", "cybergym", "deepcve"]
         },
         {
-          id: "game_3d",
-          label: "Game & 3D",
+          id: "gaming",
+          label: "Gaming",
           axes: ["aa_3d", "minebench", "design_arena_gamedev", "design_arena_3d", "gameatlas", "design_arena_blender",
             "design_arena_godot", "hy3duniverse", "worlds_arena_blender", "worlds_arena_threejs", "blenderworld",
             "gamedevbench"]

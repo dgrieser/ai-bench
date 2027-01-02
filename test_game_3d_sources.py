@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the readers behind the Game & 3D index. Run with ./test_game_3d_sources.py
+"""Tests for the readers behind the Gaming index. Run with ./test_game_3d_sources.py
 
 Six boards, each with its own way of going wrong without failing:
 
@@ -276,13 +276,13 @@ class TestHy3DUniverse(unittest.TestCase):
 
 
 class TestTheIndex(unittest.TestCase):
-    """What README, "Game & 3D Index", says about who can be ranked."""
+    """What README, "Gaming Index", says about who can be ranked."""
 
     def setUp(self) -> None:
         import derive_indexes
 
         self.module = derive_indexes
-        index = next(i for i in derive_indexes.INDEXES if i.key == "game_3d_index")
+        index = next(i for i in derive_indexes.INDEXES if i.key == "gaming_index")
         self.weights = dict(index.contributing)
         self.total = sum(self.weights.values())
 

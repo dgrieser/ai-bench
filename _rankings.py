@@ -24,7 +24,7 @@ test_rankings.py:
 
 * **The indexes are the derived columns** -- every benchmark llm.json declares
   ``"derived": true`` (the OpenBench Index and its Coding, Tooling, Knowledge,
-  Vision, Trust, Security and Game & 3D indexes). Higher is better on all of them.
+  Vision, Trust, Security and Gaming indexes). Higher is better on all of them.
 * **A rank is a place in the whole ranked field**, closed reference rows
   included, because that is the field derive_indexes.py ranks over. Models
   sharing a value share a place (1, 2, 2, 4).

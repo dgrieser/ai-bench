@@ -4,7 +4,7 @@ aggregate: the Coding index from the coding benchmarks, the Tooling index from
 the agentic tool-use benchmarks, the Knowledge index from the knowledge and
 reasoning benchmarks, the Vision index from the multimodal ones, the Trust
 index from the honesty, grounding and instruction-compliance ones, the Security
-index from the offensive-security ones, the Game & 3D index from the boards for
+index from the offensive-security ones, the Gaming index from the boards for
 making games and 3D assets -- and, from four of those, the overall OpenBench
 Index (see OPENBENCH_INDEX), a fixed weighted mean rather than a fit.
 
@@ -865,8 +865,8 @@ INDEXES: list[IndexDef] = [
         ],
     ),
     IndexDef(
-        key="game_3d_index",
-        fallback_source_url="https://github.com/dgrieser/ai-bench#game--3d-index",
+        key="gaming_index",
+        fallback_source_url="https://github.com/dgrieser/ai-bench#gaming-index",
         # Added 2027-01-01 (docs/game-3d-benchmarks-2027-01.md). The weights
         # add up to 5.5, so that AA-3D, MineBench and the Design Arena pair
         # each clear the shared 0.18 bar on their own (1.0 / 5.5 = 0.182) and
@@ -922,7 +922,7 @@ INDEXES: list[IndexDef] = [
             # index on all six.
             ("gamedevbench", 0.1),
             # Deliberately not aggregated: arena_webdev (web apps, and already
-            # in llm.json for what it is). See README, "Game & 3D Index", for
+            # in llm.json for what it is). See README, "Gaming Index", for
             # the boards that were looked at and not collected.
         ],
     ),
@@ -954,7 +954,7 @@ class CompositeDef(NamedTuple):
 # open-weight model is run for here. Trust comes next -- a capable model that
 # makes things up is a liability in every one of those uses -- and Knowledge
 # last, since recall is the easiest of the four to supplement with retrieval.
-# Vision, Security and Game & 3D are left out: all three are specialist columns
+# Vision, Security and Gaming are left out: all three are specialist columns
 # that rank too few models (a model without images, offensive-security runs or a
 # place on the game boards would never be scored at all), and none is what most
 # readers pick a model on. The

@@ -7,8 +7,8 @@ against the **235 models** in `llm.json`. Snapshot 2027-01-01.
 > **Outcome.** Eleven columns were added beside `gamedevbench`, which was the only one
 > before: AA-3D v2, MineBench, four Design Arena boards, GameAtlas, Hy3DUniverse, the two
 > halves of the LLM 3D Worlds Arena, and BlenderWorld. All twelve make up a new derived
-> index, **OpenBench Game & 3D** (`game_3d_index`), which ranks 70 models. Weights and
-> reasons are in the README, "Game & 3D Index".
+> index, **OpenBench Gaming Index** (`gaming_index`), which ranks 70 models. Weights and
+> reasons are in the README, "Gaming Index".
 
 ## Collected
 
