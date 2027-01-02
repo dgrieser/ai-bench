@@ -183,6 +183,26 @@
         "https://github.com/dgrieser/ai-bench#tooling-index"
       ]
     },
+    "gaming_index": {
+      "name": "OpenBench Gaming Index",
+      "short_name": "Gaming",
+      "category": "Composite Index",
+      "derived": true,
+      "decimals": 0,
+      "range": [
+        0,
+        100000
+      ],
+      "description": "Elo with lead size: every pair of models compared on the benchmarks both ran, bigger leads counting more; index = expected win rate against ranked models × 100,000. Weights: AA-3D v2 (1), MineBench (1), Design Arena Game Dev (0.5), Design Arena 3D (0.5), GameAtlas (0.7), Design Arena Blender (0.4), Design Arena Godot (0.4), Hy3DUniverse (0.3), LLM 3D Worlds Arena Blender (0.2), LLM 3D Worlds Arena three.js (0.2), BlenderWorld (0.2), GameDevBench (0.1). For making games and 3D assets. About a third of the ranked models have Design Arena's two one-answer boards alone; the coverage note says which.",
+      "settings": [
+        "derived",
+        "index scale"
+      ],
+      "icon_svg": "icons/gaming-index.svg",
+      "urls": [
+        "https://github.com/dgrieser/ai-bench#gaming-index"
+      ]
+    },
     "knowledge_index": {
       "name": "OpenBench Knowledge Index",
       "short_name": "Knowldg",
@@ -261,26 +281,6 @@
       "icon_svg": "icons/security-index.svg",
       "urls": [
         "https://github.com/dgrieser/ai-bench#security-index"
-      ]
-    },
-    "gaming_index": {
-      "name": "OpenBench Gaming Index",
-      "short_name": "Gaming",
-      "category": "Composite Index",
-      "derived": true,
-      "decimals": 0,
-      "range": [
-        0,
-        100000
-      ],
-      "description": "Elo with lead size: every pair of models compared on the benchmarks both ran, bigger leads counting more; index = expected win rate against ranked models × 100,000. Weights: AA-3D v2 (1), MineBench (1), Design Arena Game Dev (0.5), Design Arena 3D (0.5), GameAtlas (0.7), Design Arena Blender (0.4), Design Arena Godot (0.4), Hy3DUniverse (0.3), LLM 3D Worlds Arena Blender (0.2), LLM 3D Worlds Arena three.js (0.2), BlenderWorld (0.2), GameDevBench (0.1). For making games and 3D assets. About a third of the ranked models have Design Arena's two one-answer boards alone; the coverage note says which.",
-      "settings": [
-        "derived",
-        "index scale"
-      ],
-      "icon_svg": "icons/gaming-index.svg",
-      "urls": [
-        "https://github.com/dgrieser/ai-bench#gaming-index"
       ]
     },
     "aa_intelligence_index_5_1": {
