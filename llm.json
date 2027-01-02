@@ -1622,7 +1622,7 @@
     },
     "automation_bench_aa_1_5": {
       "name": "AutomationBench-AA 1.5",
-      "short_name": "AuBen 1.5",
+      "short_name": "AuBe1.5",
       "category": "Agentic Tool Use",
       "description": "Artificial Analysis' AutomationBench-AA 1.5 (December 2026): Zapier's AutomationBench end-to-end business workflows in simulated SaaS environments (Gmail, Google Sheets, Salesforce, Slack, Xero, QuickBooks and more, reachable only through APIs the agent must discover), now a private set of 100 tasks across finance, HR, marketing, operations, sales and support, each run three times. Scored as the share of each task's objectives completed, averaged over tasks; any guardrail violation zeroes the task. A component of AA's Intelligence Index v5.1. AA calls it not directly comparable with 1.0.x (657 tasks run once), which keeps its own column; written only while AA's evaluation page states 1.5. Aggregated into the Tooling index as its anchor, in 1.0's place, with 1.0 scores carried onto this scale for models without a 1.5 run.",
       "settings": [
@@ -1645,7 +1645,7 @@
     },
     "automation_bench_aa": {
       "name": "AutomationBench-AA 1.0",
-      "short_name": "AuBen 1.0",
+      "short_name": "AuBe1.0",
       "category": "Agentic Tool Use",
       "description": "Artificial Analysis' run of Zapier's AutomationBench on a held-out set: 657 end-to-end business workflows across finance, HR, marketing, operations, sales and support, in a simulated company whose apps (CRM, Slack, Google Workspace and dozens more) are reachable only through REST endpoints the agent must discover by search. The agent must chain interdependent API calls, follow layered business-policy documents and ignore planted distractions. Scored with partial credit per completed objective; any guardrail violation zeroes the task. It replaced τ³-Bench Banking in AA's Intelligence Index v4.3 (2026-09-07). Archived: AA moved the evaluation to 1.5 in December 2026 (100 private tasks run three times, not directly comparable), and the model pages no longer carry 1.0.x; the values stay as read, and reach the Tooling index through 1.5's revision fallback.",
       "settings": [
