@@ -3480,17 +3480,17 @@ function staleQueueNote() {
    #new link lands on the Queue. */
 const tabList = (queueCount = null) => [
   ["queue", "Queue", queueCount],
-  /* Only the cases that look released: a preview with no sign of one yet, or
-     one still waiting for the repo its release rule names, is nothing to do. */
-  ["cleanup", "Cleanup", state.previews.cases?.filter((c) => c.evidence?.length).length || null],
-  ["updates", "Updates", null],
   /* The entries worth a decision: barely scored two weeks on, and not already
      being deleted. See staleModel(). */
   ["models", "Models", staleModels().length || null],
+  /* Only the cases that look released: a preview with no sign of one yet, or
+     one still waiting for the repo its release rule names, is nothing to do. */
+  ["cleanup", "Cleanup", state.previews.cases?.filter((c) => c.evidence?.length).length || null],
+  ["tests", "Tests", state.tests.report?.failures?.length || null],
   ["benchmarks", "Benchmarks", null],
   ["reference", "Reference", state.reference.slugs?.length ?? null],
+  ["updates", "Updates", null],
   ["runs", "Runs", null],
-  ["tests", "Tests", state.tests.report?.failures?.length || null],
 ];
 
 /* The tab lives in the URL, so a reload lands where it was and a phone's back

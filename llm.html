@@ -1854,12 +1854,6 @@
       padding-right: 14px;
     }
 
-    .num.na {
-      color: var(--subtle);
-      font-style: normal;
-      font-weight: 400;
-    }
-
     .p-unit {
       color: var(--muted);
       font-weight: 400;
@@ -3704,9 +3698,8 @@
       text-decoration: underline;
     }
 
-    /* The bare dash a source-less or unranked entry shows — same voice as
-       .num.na, which only dresses score cells. */
-    .bench-source .na,
+    /* The dash beside a label with no value. Table cells are left empty
+       instead: a column of dashes reads as content. */
     .bench-dialog .na {
       color: var(--subtle);
       font-weight: 400;
@@ -4326,11 +4319,6 @@
 
     .compare-cell.is-fresh {
       color: var(--fresh-ink);
-    }
-
-    .compare-cell .na {
-      color: var(--subtle);
-      font-weight: 400;
     }
 
     .compare-spec-name {
@@ -9950,7 +9938,7 @@
             body: source ? "Estimated weights-only memory. The link is where the figure was read." : "Estimated weights-only memory. No source recorded.",
             url: source
           });
-          return `<dt>VRAM ${escapeHtml(quant)}</dt><dd${tip}>${formatVram(value)}</dd>`;
+          return `<dt>VRAM ${escapeHtml(quant)}</dt><dd${tip}>${formatVram(value) || "-"}</dd>`;
         }).join("");
 
         return `
@@ -9960,13 +9948,13 @@
               <dt>Creator</dt>
               <dd>${creatorUrl ? `<a href="${escapeAttr(creatorUrl)}" target="_blank" rel="noopener noreferrer">${creatorName}</a>` : creatorName}</dd>
               <dt>Parameters</dt>
-              <dd>${formatParams(model.params)}</dd>
+              <dd>${formatParams(model.params) || "-"}</dd>
               <dt>Context</dt>
-              <dd>${formatContext(model.context)}</dd>
+              <dd>${formatContext(model.context) || "-"}</dd>
               <dt>Vision</dt>
-              <dd>${renderVision(model)}</dd>
+              <dd>${renderVision(model) || "-"}</dd>
               <dt>License</dt>
-              <dd>${renderLicense(model)}</dd>
+              <dd>${renderLicense(model) || "-"}</dd>
               ${vramRows}
               ${aaVariantRow(model)}
               <dt>Added</dt>
@@ -10691,7 +10679,7 @@
           ${benchmarkTagsMarkup(key, "bench-tags bench-dialog-tags")}
           <dl>
             <dt>Score</dt>
-            <dd${fresh ? ' class="fresh"' : ""}>${formatScore(value, key)}</dd>
+            <dd${fresh ? ' class="fresh"' : ""}>${formatScore(value, key) || '<span class="na">&mdash;</span>'}</dd>
             <dt>Percentile</dt>
             <dd>${Number.isFinite(pct) ? `p${Math.round(pct * 100)} of ${rankedCount(key)} ranked` : '<span class="na">&mdash;</span>'}</dd>
             ${refusal ? `<dt>Refused</dt>
@@ -10762,7 +10750,7 @@
         if (!name) {
           return url
             ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">License</a>`
-            : "-";
+            : "";
         }
         return url
           ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
@@ -10780,7 +10768,7 @@
 
       function renderVision(model) {
         const label = visionLabel(model);
-        if (!label) return "-";
+        if (!label) return "";
         const url = recentLinkUrl(model?.vision_source);
         return url
           ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
@@ -10851,11 +10839,11 @@
               <tr data-bench-key="${escapeAttr(key)}"${scored ? "" : ' class="bench-missing"'}>
                 <td><span class="bench-name-cell"${tipAttrs(benchmarkTipFields(key))}>${renderBenchmarkIcon(key)}<span class="bench-name-text">${escapeHtml(bench.name || getBenchmarkLabel(key))}</span></span>${flags}</td>
                 <td class="num">${formatScore(value, key)}${scored ? indexMark(model, key) : ""}</td>
-                <td class="num bench-pct">${Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : '<span class="num na">&mdash;&nbsp;</span>'}</td>
-                <td class="num${fresh ? " fresh-score" : ""}">${updated ? escapeHtml(updated) : '<span class="num na">&mdash;&nbsp;</span>'}</td>
+                <td class="num bench-pct">${Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : ""}</td>
+                <td class="num${fresh ? " fresh-score" : ""}">${escapeHtml(updated)}</td>
                 <td class="bench-source">${source
                   ? `<a href="${escapeAttr(source)}" target="_blank" rel="noopener noreferrer"${tipAttrs({ eyebrow: "Source", body: "Where this score was read.", url: source })}>${escapeHtml(sourceHost(source))}</a>`
-                  : '<span class="na">&mdash;</span>'}</td>
+                  : ""}</td>
               </tr>`;
           }).join("");
           return `<tr class="bench-cat-row"><td colspan="5">${escapeHtml(category)}</td></tr>${items}`;
@@ -10938,11 +10926,11 @@
               <tr class="${index === 0 ? "history-first" : "history-cont"}${event.kind === "removed" ? " bench-missing" : ""}">
                 <td>${name}</td>
                 <td class="num">${escapeHtml(event.date)}</td>
-                <td class="num">${event.value === null ? '<span class="num na">&mdash;&nbsp;</span>' : formatScore(event.value, key)}</td>
+                <td class="num">${event.value === null ? "" : formatScore(event.value, key)}</td>
                 <td class="history-change">${moved ? `<span class="recent-score-arrow ${scoreDelta(key, event.value, event.previous) || "is-flat"}" aria-hidden="true">${deltaArrow(key, event.value, event.previous)}</span> ` : ""}${escapeHtml(describeScoreEvent(key, event))}${age !== null && age >= 0 ? ` <span class="history-age">${escapeHtml(describeAge(age))}</span>` : ""}</td>
                 <td class="bench-source">${source
                   ? `<a href="${escapeAttr(source)}" target="_blank" rel="noopener noreferrer"${tipAttrs({ eyebrow: "Source", body: "Where this score was read on the day it was recorded.", url: source })}>${escapeHtml(sourceHost(source))}</a>`
-                  : '<span class="na">&mdash;</span>'}</td>
+                  : ""}</td>
               </tr>`;
           }).join("");
         }).join("");
@@ -11372,7 +11360,7 @@
           row("Context", models.map((model, i) => `<td class="compare-spec-value${contexts.has(i) ? " is-best" : ""}">${formatContext(model.context)}</td>`).join("")),
           row("Vision", models.map((model) => `<td class="compare-spec-value">${renderVision(model)}</td>`).join("")),
           vramRows,
-          row("Added", models.map((model) => `<td class="compare-spec-value">${model.date_added ? escapeHtml(model.date_added) : "-"}</td>`).join("")),
+          row("Added", models.map((model) => `<td class="compare-spec-value">${model.date_added ? escapeHtml(model.date_added) : ""}</td>`).join("")),
           row("Coverage", models.map((model, i) => `<td class="compare-spec-value${coverages.has(i) ? " is-best" : ""}">${modelCoverage(model)} / ${state.benchmarkKeys.length}</td>`).join("")),
           // The address itself, spelled out, is the one cell that can force a
           // model's whole column wider than the phone it is being read on --
@@ -11387,7 +11375,7 @@
               ? `<a class="compare-link" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer"` +
                 `${tipAttrs({ eyebrow: "Model page", title: name, body: "Where this model is published.", url })}` +
                 ` aria-label="${escapeAttr(`Open the ${name} model page`)}">&#8599;</a>`
-              : '<span class="na">&mdash;</span>'}</td>`;
+              : ""}</td>`;
           }).join(""))
         ].join("");
 
@@ -11449,9 +11437,9 @@
         }));
         const score = scored
           ? `<span class="compare-score">${formatScore(value, key)}${indexMark(model, key)}</span>`
-          : `<span class="na">&mdash;</span>`;
-        const rank = Number.isFinite(pct) ? `p${Math.round(pct * 100)}` : "&mdash;";
-        return `<td class="${classes}"${tip}>${score}<span class="compare-pct">${rank}</span></td>`;
+          : "";
+        const rank = Number.isFinite(pct) ? `<span class="compare-pct">p${Math.round(pct * 100)}</span>` : "";
+        return `<td class="${classes}"${tip}>${score}${rank}</td>`;
       }
 
       function renderCompareBenchTable(models) {
@@ -12605,7 +12593,7 @@
       }
 
       function formatContext(raw) {
-        if (!raw) return "-";
+        if (!raw) return "";
         const str = String(raw).trim();
         const match = str.match(/^(\d+\.?\d*)([A-Za-z]+)$/);
         if (!match) return escapeHtml(str);
@@ -12614,14 +12602,14 @@
       }
 
       function formatVram(raw) {
-        if (raw == null || raw === "") return "-";
+        if (raw == null || raw === "") return "";
         const num = typeof raw === "number" ? raw : parseFloat(raw);
         if (!Number.isFinite(num)) return escapeHtml(String(raw));
         return `${escapeHtml(String(num))}<span class="p-unit">&thinsp;</span><span class="p-letter">GB</span>`;
       }
 
       function formatParams(raw) {
-        if (!raw) return "-";
+        if (!raw) return "";
         const str = String(raw).trim();
         // Matches "123B", "117B-A5.1B", "1T-A32B", unknown-active forms like
         // "2.8T-A~B", and standalone effective forms like "E4B".
@@ -12654,7 +12642,7 @@
 
       function formatScore(value, key) {
         if (!Number.isFinite(value)) {
-          return '<span class="num na">&mdash;&nbsp;</span>';
+          return "";
         }
         return value.toFixed(scoreDecimals(key));
       }
