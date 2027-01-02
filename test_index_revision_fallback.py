@@ -23,6 +23,8 @@ import math
 import unittest
 from pathlib import Path
 
+import numpy as np
+
 import derive_indexes as di
 from _revisions import KNOWN_REVISIONS, revision_key, revision_rank
 
@@ -119,6 +121,19 @@ class TestFittedFactor(Registry):
             model("flat", b_1_0=30.0, b_1_1=30.0),
         ]
         self.assertAlmostEqual(di.revision_factors(models)["b_1_1"].factor, 1.0)
+
+    def test_a_signed_column_is_fitted_on_its_negative_scores_too(self) -> None:
+        """A score below zero has no ratio, and dropping it would fit the scale
+        on the best models alone: here they say x0.5, everybody says x1.0."""
+        models = [
+            model("top", b_1_0=10.0, b_1_1=5.0),
+            model("low", b_1_0=-60.0, b_1_1=-60.0),
+            model("lowest", b_1_0=-80.0, b_1_1=-80.0),
+        ]
+        fitted = di.revision_factors(models)["b_1_1"]
+        self.assertEqual(fitted.overlap, 3)
+        self.assertAlmostEqual(fitted.factor, 1.0, delta=0.01)
+        self.assertEqual(di.revision_factors(models[:2]), {})
 
     def test_a_zero_says_nothing_about_a_ratio(self) -> None:
         models = OVERLAP + [model("zero", b_1_0=0.0, b_1_1=5.0)]
@@ -226,6 +241,29 @@ class TestLiveRegistry(unittest.TestCase):
                 key = revision_key(base, label)
                 if key != current:
                     self.assertNotIn(key, contributing, key)
+
+    def test_new_and_old_models_meet_in_the_overall_index(self) -> None:
+        """Most pairs in an OpenBench component share a benchmark outright.
+
+        A source that moves to a new version without re-running its old models
+        splits the field in two, and the ranks across the split then rest on
+        third parties. Omniscience v1.1 did that to Trust: 17% of all pairs, and
+        58% of those between a December model and an older one, shared nothing
+        until v1 was converted onto it. A failure here asks for a
+        REVISION_FALLBACKS entry, not for a higher limit.
+        """
+        models = self.doc["models"]
+        factors = di.revision_factors(models)
+        components = {key for key, _ in di.OPENBENCH_INDEX.components}
+        for spec in di.INDEXES:
+            if spec.key not in components:
+                continue
+            fit = di.rate_index(models, self.doc, spec, factors)
+            carried = np.isfinite(fit.table.scores[fit.ranked]).astype(int)
+            shared = carried @ carried.T
+            pairs = shared[np.triu_indices(len(carried), 1)]
+            with self.subTest(index=spec.key):
+                self.assertLess(float((pairs == 0).mean()), 0.10)
 
     def test_a_held_back_revision_is_out_and_the_one_it_waits_behind_is_in(self) -> None:
         contributing = {k for index in di.INDEXES for k, _ in index.contributing}

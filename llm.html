@@ -9979,8 +9979,8 @@
 
       const RADAR_MIN_AXES = 3;
       // How many axes "+ Add axis" builds up to. Twenty-one because that is what
-      // the widest fixed preset needs (the Coding index aggregates twenty-one
-      // benchmarks), so the picker can reproduce every one of them. The
+      // the widest fixed preset has needed (the Coding index, twenty benchmarks
+      // since January 2027), so the picker can reproduce every one of them. The
       // common-benchmarks preset is the exception: it is "all of them" by
       // definition and often runs past this, so the cap only stops the picker
       // adding more -- a longer set from that preset, the address or storage
@@ -10007,7 +10007,7 @@
           label: "Coding",
           axes: ["real_swe_1_1", "deepswe_1_1", "frontierswe_2_0", "frontiercode_2_0", "swe_marathon_1_2",
             "terminal_bench_4_1", "terminal_bench_2_1", "vibe_code_bench_1_1_1", "swe_bench_pro_public",
-            "swe_bench_pro_hard_2_0", "livecodebench", "scicode", "swe_bench_multilingual", "swe_atlas_qna_1_1",
+            "livecodebench", "scicode", "swe_bench_multilingual", "swe_atlas_qna_1_1",
             "swe_atlas_rf_1_1", "swe_atlas_tw_1_1", "programbench_almost", "swe_bench_verified",
             "ale_bench", "nl2repo", "swe_sweep"]
         },
@@ -10017,18 +10017,18 @@
           axes: ["automation_bench_aa_1_5", "terminal_bench_4_1", "toolathlon", "aa_briefcase", "gdpval_aa", "mcp_atlas",
             "itbench_aa", "tau3_bench_banking", "bfcl_v4", "agents_last_exam_1_1", "terminal_bench_hard",
             "terminal_bench_2_1", "tau2_bench_telecom", "ifbench", "apex_agents_1_1", "vending_bench_2",
-            "claw_eval", "tau2_bench_retail", "tau2_bench_airline"]
+            "claw_eval"]
         },
         {
           id: "knowledge",
           label: "Knowledge",
-          axes: ["aa_omniscience_1_0", "aa_omniscience_1_1", "hle", "critpt_hard_2_0", "frontierphysics", "critpt",
+          axes: ["aa_omniscience_1_1", "hle", "critpt_hard_2_0", "frontierphysics", "critpt",
             "mmlu_pro", "aime_2025", "gpqa_diamond", "hle_diamond", "frontiermath_tier_4", "hmmt_feb_2026"]
         },
         {
           id: "trust",
           label: "Trust",
-          axes: ["aa_omniscience_hallucination_1_0", "aa_omniscience_hallucination_1_1", "aa_omniscience_accuracy_1_0",
+          axes: ["aa_omniscience_hallucination_1_1",
             "aa_omniscience_accuracy_1_1", "aa_lcr", "ifbench", "simpleqa_verified"]
         },
         {
@@ -10041,7 +10041,7 @@
         {
           id: "security",
           label: "Security",
-          axes: ["exploitgym", "cyberbench_1_1", "sec_bench_pro", "sec_bench_pro_260617",
+          axes: ["exploitgym", "cyberbench_1_1", "sec_bench_pro",
             "cwe_bench_aa", "deepsec_bench_aa", "cybergym", "deepcve"]
         },
         {

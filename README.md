@@ -1368,12 +1368,15 @@ rather than a second index member — **once there is enough overlap to fit one*
 | --- | --- | --- | --- |
 | `deepswe_1_1` | `deepswe_1_0` | fitted | **Not converted.** Two models sit on both boards, and they disagree: GLM 5.2 reads ×1.06 on 1.1, DeepSeek V4 Pro ×7.6. The constant this used to carry (÷ 1.069) was fitted once and no longer matches either. |
 | `frontiercode_extended_1_1` | `frontiercode_1_0` | fitted | **Not converted.** Two models on both boards (GLM 5.2 19.2 → 40.1, Kimi K2.7 22.0 → 45.4). The conversion crosses a revision *and* a subset — the column the index reads is Extended while the archived column is 1.0 Main — which is one gap more than the others cross. `frontiercode_1_1` needs no entry: a fallback only ever fills a hole in a column the index reads, and Main is not one. |
+| `aa_omniscience_1_1`, `aa_omniscience_hallucination_1_1`, `aa_omniscience_accuracy_1_1` | the same three at `_1_0` | fitted | **Converted** since 2027-01-02 (×0.956, ×0.991, ×1.012 on 53 models). v1.1 asks 3,000 questions where v1 asked 6,000. Both versions used to be members: see the [January re-weighting](#the-january-2027-re-weighting). |
 | `swe_marathon_1_2` | — | none | **Deliberately not converted.** 1.2 is not 1.1's task set re-verified: hardened pass bars, two tasks swapped out, one held out, and a per-task-mean score. Its 9 shared models rank −0.35 Spearman against 1.1 and their ratios run ×0.57 to ×1.58, so a fitted factor would be noise. The 1.1-only models (Kimi K3, GLM 5.3, …) lose their SWE-Marathon evidence; none of them drops below the evidence bar for it. |
 | `frontierswe_2_0` | — | none | there is no scale to convert from: 1.0 published a pairwise win rate over a 17-model field, not a task percentage, so a factor fitted on the models on both boards would be fitting the two *metrics* to each other rather than a revision's drift. A model on 1.0 alone simply supports no comparison there. |
 
 The factor is **fitted from `llm.json` on every run** — the geometric mean of
 current ÷ archived over the models published on both boards, zeros left out since
-they say nothing about a ratio — and it is only used once `MIN_FALLBACK_OVERLAP`
+they say nothing about a ratio (a column that goes below zero, like the Omniscience
+Index, is fitted by least squares through zero on every shared model instead,
+because its negative scores have no ratio) — and it is only used once `MIN_FALLBACK_OVERLAP`
 (3) models carry both. It used to be a constant typed into the script, fitted on
 two models, and that is what the table above shows going wrong: a constant goes
 stale the moment either board moves, and two points cannot tell a scale from a
@@ -2245,7 +2248,7 @@ index = round(0.30 × coding + 0.30 × tooling + 0.25 × trust + 0.15 × knowled
   16%.
 - **Why not one big fit.** Fitting one rating over the union of the member
   benchmarks would hand the vote to whichever group has the most benchmarks
-  (Coding has 21, Trust 7). Averaging the finished indexes gives each group
+  (Coding has 20, Trust 5). Averaging the finished indexes gives each group
   exactly its share.
 - **All four or nothing.** A model gets a value only when it is ranked on
   Coding, Tooling, Trust *and* Knowledge. A missing component is not imputed,
@@ -2779,6 +2782,87 @@ standard deviation is 35% Coding, 32% Tooling, 20% Trust and 14% Knowledge.
 - **Agent Arena**: preference votes, a [different kind of
   evidence](#openbench-index).
 
+### The January 2027 re-weighting
+
+On 2027-01-02 every member and every weight was checked again, five days after the
+December pass. This time the question was less what each board deserves than
+whether the indexes hold together: for each member, how well the rest of its index
+predicts it, and what happens to hidden benchmarks when its weight is dropped,
+halved or doubled. "Dec" below is the 30 models added since 2026-12-01.
+
+**The weights themselves hardly matter; the membership does.** Giving every member
+of Coding, Tooling or Knowledge the same weight calls hidden benchmarks right as
+often as the tuned weights do (−0.3 ± 0.4, −0.3 ± 0.5 and −0.1 ± 0.2 points). So
+no weight was moved just because its board had shifted a little. What changed is
+structural:
+
+| Column | Index | Was | **Now** | Why |
+| --- | --- | ---: | ---: | --- |
+| AA-Omniscience v1 hallucination rate, accuracy | Trust | 0.5, 0.3 | **— (converted onto v1.1)** | Old models have v1, new ones v1.1, and the members that used to connect them (AA-LCR, IFBench) no longer reach new models. **58%** of the pairs of a Dec model and an older one shared no benchmark; now 2% |
+| AA-Omniscience v1.1 hallucination rate, accuracy | Trust | 0.5, 0.3 | **1.0, 0.6** | The two versions' weight, in one place. Not a raise: the anchor was always meant to carry 1.0 |
+| AA-Omniscience v1 | Knowledge | 0.5 | **— (converted onto v1.1)** | The same split; 24% of those pairs shared nothing, now 3%. v1.1 stays at 0.5: at 1.0 hidden benchmarks are called right 1.2 ± 0.3 points less often |
+| CyberBench v1.1 | Security | 0.9 | **0.7** | Agrees with the rest of the index least (ρ 0.06 over 29 models, −0.47 with ExploitGym). At 0.6 nine models measured on nothing else here would lose their rank |
+| SEC-bench Pro 260617 | Security | 0.15 | **—** | Two models since October: one comparison |
+| SWE-Bench Pro V2 Hard | Coding | 0.2 | **—** | Entered agreeing 0.71 with the index, 0.49 in December, **0.36** now over 16 models. The top half of them sit within 10 points, about five of its 51 tasks |
+| τ²-Bench Retail, Airline | Tooling | 0.2 each | **—** | Only lab self-reports, no Dec model, and they agree 0.33 and 0.42 with the rest of the index and 0.29 with each other |
+
+Totals: Coding 10.25 → 10.05, Tooling 7.75 → 7.35, Knowledge 5.3 → 4.8, Trust
+2.65 → 2.65, Security 3.85 → 3.5. Vision and Gaming are unchanged.
+
+**What it changed, on the same file before and after:**
+
+| Index | Ranked | Spearman | Mean / largest move | Hidden scores called right |
+| --- | --- | ---: | --- | --- |
+| Coding | 126 → 126 | 1.0000 | 0.0 / 1 | +0.0 ± 0.1 points |
+| Tooling | 158 → 157 | 1.0000 | 0.1 / 1 | 0.0 ± 0.0 |
+| Knowledge | 214 → 217 | 0.9991 | 1.3 / 25 | +0.0 ± 0.2 |
+| Trust | 211 → 211 | 0.9927 | 5.2 / 31 | −0.1 ± 0.2 |
+| Security | 44 → 44 | 0.9946 | 0.9 / 4 | +0.3 ± 1.2 |
+| OpenBench | 117 → 120 | 0.9991 | 0.9 / 6 | — |
+
+Trust is where models move. `minimax-m3` goes 67 → 98: it hallucinated on 18.4% of
+what it did not know on v1 and on 91.4% on v1.1, and the old run no longer cushions
+the current one. To check the conversion itself, half of the 53 models on both
+versions were left with v1 only and the other half with v1.1 only, twelve times
+over. Pairs across the two halves then come out in the order v1.1 really gives
+them 72% of the time for the hallucination rate (66% with the versions side by
+side) and 69% for accuracy (73%), so the index follows the anchor more and the
+brake less; in Knowledge it is 87% against 82%.
+
+`grok-5`, `ling-3-3-flash` and `subq-savant-1-5` join Knowledge, and with it
+OpenBench (2nd, 19th and 31st). All three are recent, have AA's own runs of
+Omniscience v1.1 and FrontierPhysics, and sat just under
+[the evidence bar](#why-the-evidence-bar-is-18), which they now clear narrowly
+(18.8%). `kolibri-1` leaves Tooling: part of its evidence was the two τ² domains.
+
+**Looked at and left alone:**
+
+- **Real-SWE** (1.0): no Dec model and nothing new since 2026-11-12, which would
+  argue for less. But it agrees 0.94 with the rest, and at 0.7 no model moves.
+  Cut it if the board is still quiet at the next pass.
+- **AA-Briefcase / GDPval-AA** (0.4 / 0.3): shifting more to Briefcase costs seven
+  small open models their rank and gains nothing.
+- **OSWorld-Verified** (Vision, 0.7): frozen, but at 0.5 `mimo-v2-6-pro` has no
+  Vision rank any more.
+- **Outsiders with reach**: Arena Code (WebDev), Agent Arena, Terminal-Bench
+  Science, GDP.pdf v1.1, KernelBench Mega and ARC-AGI-3 were each tried at 0.2-0.3.
+  None changes hidden accuracy by more than its noise in the index it fits, and
+  each costs five to eight models their rank.
+- **The OpenBench weights.** Weight × standard deviation is now 34% Coding, 31%
+  Tooling, 21% Trust and 14% Knowledge, about what it was. Coding and Tooling correlate at 0.98, so
+  60% of the column is close to one signal; that is a choice about what readers
+  need, not something the numbers can settle.
+
+**What this pass cannot fix:**
+
+- **Security is weak.** Its members disagree, 26% of its pairs share no benchmark,
+  and it calls hidden ones right 66% of the time, where a coin gets 50% and
+  Coding 85%. Read its order loosely.
+- **Trust and Vision are running out of live members.** For a Dec model Trust is
+  Omniscience v1.1 plus, for some, SimpleQA Verified, and 79% of Vision's weight
+  is on boards with at most one Dec model. They need new benchmarks more than new
+  weights.
+
 ### Why Real-SWE leads the coding group, and what it cost
 
 The newest member, and the one that took the top of the ladder: **Real-SWE at 1.0**,
@@ -3060,7 +3144,10 @@ of net new weight on a pair of rubric-graded tracks should do.
 
 ### Why SWE-Bench Pro V2 Hard enters at 0.35
 
-> **0.20 since 2026-12-28.** With 18 models the head has halved to 4.0 points, two
+> **Out of the index since 2027-01-02**, agreeing with it at 0.36: see the
+> [January re-weighting](#the-january-2027-re-weighting).
+>
+> **0.20 from 2026-12-28.** With 18 models the head has halved to 4.0 points, two
 > of the 51 tasks, and it agrees with the index at 0.49 where it read 0.71. See
 > the [December re-weighting](#the-december-2026-re-weighting).
 
@@ -3773,8 +3860,8 @@ Contributing benchmarks and why they carry the weight they do:
 | APEX-Agents | 0.5 | Added 2026-10-30. Mercor's long-horizon professional-services tasks — banking, consulting, law — carried out in simulated work apps and graded against an expert rubric; pass@1. **46 tracked models**, 31 of them off Mercor's own board through Epoch's copy, the rest card and llm-stats fill; a 13.8-point head at 82.4, far from saturated. 0.91 with this index after joining, so it confirms the ranking more than it reorders it — the reason it sits mid-table rather than near the anchors. |
 | Vending-Bench 2 | 0.35 | Added 2026-10-30. A simulated year of running a vending business, scored by the balance it ends on: the only member that tests coherence over thousands of steps rather than minutes. Andon Labs' board via Epoch, 27 models. Dollars, and noisy from run to run (some models end in the red), which a pairwise fit tolerates but a high weight would amplify. |
 | Claw-Eval | 0.3 | Added 2026-10-30. The official General-split score (161 tasks) as the cards' Hugging Face eval results carry it — 17 models, every one a self-report of a single published number. The board's other figures (pass@3, pass^3, split averages) are not read. 0.62 with the index: the most independent of the new members. |
-| τ²-Bench Retail | 0.2 | Added 2026-10-30, with Airline: the two τ² domains that still have headroom (88.6 at the top, a 17.3-point head) where Telecom has saturated. 12 models, all self-reported under each lab's trial count, so held near Telecom. |
-| τ²-Bench Airline | 0.2 | As Retail: 13 models, an 88.0 top and a 27.5-point head, all self-reported. |
+| τ²-Bench Retail | — | **Since 2027-01-02, from 0.2:** out. Self-reports only, nothing new, and it agrees with the rest of the index at 0.33. See the [January re-weighting](#the-january-2027-re-weighting). Added 2026-10-30, with Airline: the two τ² domains that still have headroom (88.6 at the top, a 17.3-point head) where Telecom has saturated. 12 models, all self-reported under each lab's trial count, so held near Telecom. |
+| τ²-Bench Airline | — | **Since 2027-01-02, from 0.2:** out. Self-reports only, nothing new, and it agrees with the rest of the index at 0.42. See the [January re-weighting](#the-january-2027-re-weighting). As Retail: 13 models, an 88.0 top and a 27.5-point head, all self-reported. |
 
 **Re-weighted 2026-10-03.** Coverage and saturation had moved enough under the
 old rungs to reorder them: Terminal-Bench 4.0 rose from 32 scored models to 85,
@@ -3875,8 +3962,8 @@ Contributing benchmarks and why they carry the weight they do:
 
 | Benchmark | Weight | Rationale |
 | --- | --- | --- |
-| AA-Omniscience v1 | 0.5 | **Since 2026-12-28, from 0.6:** none of December's models is on v1. The only member built to measure knowledge as such rather than to measure reasoning and read knowledge off it: 6,000 questions over 42 economically relevant topics in six domains, and a bounded −100…100 index that rewards correct recall, penalises confident wrong answers and credits abstention. Every one of its 142 values is an Artificial Analysis run — the best provenance in the set — it is nowhere near its ceiling (best 43.5, median −41.5 on a scale that goes to 100), and it has by far the sharpest head resolution: 23.8 points between the best model and the fifth. It is also among the least redundant members: mean Spearman **0.67** against the other five (0.41 with AIME 2025 at the low end, 0.77 with GPQA Diamond at the high), second only to AIME 2025's 0.65 and well clear of GPQA Diamond's 0.86, so it leads on information as well as on trust. Since 2026-10-30 the anchor's 1.0 is split across the two versions AA has published: v1 (6,000 questions) here, for the 166 models scored on it. |
-| AA-Omniscience v1.1 | 0.5 | **Since 2026-12-28, from 0.4:** 98 models, 22 of December's 29. Added 2026-10-30. The 3,000-question v1.1 AA moved to on 2026-10-27, re-run so far on 46 tracked models: too few to carry the anchor alone, so it takes 0.4 of it, and a model on both versions counts the 1.0 one version did. |
+| AA-Omniscience v1 | — | **Since 2027-01-02, from 0.5:** converted onto v1.1 (next row). **Since 2026-12-28, from 0.6:** none of December's models is on v1. The only member built to measure knowledge as such rather than to measure reasoning and read knowledge off it: 6,000 questions over 42 economically relevant topics in six domains, and a bounded −100…100 index that rewards correct recall, penalises confident wrong answers and credits abstention. Every one of its 142 values is an Artificial Analysis run — the best provenance in the set — it is nowhere near its ceiling (best 43.5, median −41.5 on a scale that goes to 100), and it has by far the sharpest head resolution: 23.8 points between the best model and the fifth. It is also among the least redundant members: mean Spearman **0.67** against the other five (0.41 with AIME 2025 at the low end, 0.77 with GPQA Diamond at the high), second only to AIME 2025's 0.65 and well clear of GPQA Diamond's 0.86, so it leads on information as well as on trust. Since 2026-10-30 the anchor's 1.0 is split across the two versions AA has published: v1 (6,000 questions) here, for the 166 models scored on it. |
+| AA-Omniscience v1.1 | 0.5 | **Alone since 2027-01-02**, with v1 carried onto it (×0.956, fitted on 53 models) by `REVISION_FALLBACKS`. Old models have v1 and new ones v1.1, so as two members they left 24% of those pairs without a comparison: see the [January re-weighting](#the-january-2027-re-weighting). **Since 2026-12-28, from 0.4:** 98 models, 22 of December's 29. Added 2026-10-30. The 3,000-question v1.1 AA moved to on 2026-10-27, re-run so far on 46 tracked models: too few to carry the anchor alone, so it takes 0.4 of it, and a model on both versions counts the 1.0 one version did. |
 | Humanity's Last Exam | 0.7 | **Since 2026-12-28, from 0.9:** AA replaced it with HLE-Diamond in its Intelligence Index, so 2 of December's 29 models have it. The difference went to HLE-Diamond, which ranks 19 shared models 0.91 with it. The obscure-knowledge column: 2,500 expert-written questions across many subjects, built to resist retrieval, and the second-broadest coverage of any member behind GPQA Diamond (147 of 160 models, 44 creators, 138 values AA-run). Unsaturated with room to spare — best 60.9, median 10.8. **The column is the no-tools run only**, which is the same line the index draws at BrowseComp above: a model given web search and a code interpreter is being measured on what it can look up, not on what it knows. The distinction is not a rounding difference — across the models whose publisher states both, tools are worth a median +11.5 points and up to +27 — so with-tools and search-agent runs are refused at the ingest rather than blended in, and most of what remains is Artificial Analysis' 2,158-question text-only run ([audit](docs/hle-tool-mode-audit-2026-09.md)). Below AA-Omniscience because it is the second most redundant member of the set — mean Spearman **0.857** against the other five (0.93 with GPQA Diamond, 0.92 with CritPt, 0.88 with MMLU-Pro, 0.83 with AIME 2025), a hair behind GPQA Diamond's 0.860 — so a good part of its vote is already cast by the members below it, and because a single hard exam mixes knowledge with reasoning in a ratio nobody can read off the score. |
 | CritPt v2 (Hard) | 0.6 | **Since 2026-12-28, from 0.7:** shared with FrontierPhysics, below. Added 2026-11-03. The authors' revision of CritPt (statements, errors and typos corrected) on its 40-challenge hard subset, worked with a code-execution tool in an offline sandbox and graded by the official server, pass@1 over five repeats — the CritPt Artificial Analysis now runs, and a component of its Intelligence Index v5.0. 46 models, a 9.5-point head (best 70.5). It belongs here rather than in [Coding](#coding-index): the tool is how the physics is worked, not what is measured, and the numbers agree — ρ **0.95** with this index, HLE and both FrontierMath columns, against 0.91 with Coding, which is about what any two frontier columns share. The full 70-challenge set (`critpt_2_0`) is the same runs scored over more tasks, ρ 0.99 against Hard, on only 26 models with an 83.1 top, so like FrontierCode Main beside Extended it takes no slot of its own. On the refreshed file it brings one model into the ranked field (`nanbeige4-3-33b`) and moves the mean model 2.0 places; GPT-6 Astra and GPT-6.1 Sol move up to first and second, Gemini 4 Carbon down to fourth. |
 | FrontierPhysics | 0.4 | **Since 2026-12-28, from 0.3:** 52 models, 18 of December's 29, and 0.91 with CritPt v2 Hard over 50. Added 2026-12-19. BenchFlow's agentic physics-research tasks (literature review, simulation or analysis, results and a manuscript, checked by a verifier and then a reviewer panel against an expert rubric), in AA's implementation; it replaced CritPt v2 Hard at 10% in AA's Intelligence Index v5.1. **45 tracked models**, 44 of them on CritPt v2 Hard too (**0.92** Spearman), 0.93 with this index. An 11.3-point head (35.2 at the top) but a median of 3.1: nearly every open model sits on the floor, so it sorts the frontier and says little below it. 0.3 on that thin evidence, beside CritPt v2 Hard, which AA still reports for the models it runs; shift weight from CritPt v2 Hard to it as AA re-runs the field. |
@@ -4304,10 +4391,10 @@ weight **2.65**):
 
 | Benchmark | Weight | Rationale |
 | --- | --- | --- |
-| AA-Omniscience v1 Hallucination Rate | 0.5 | **Since 2026-12-28, from 0.6:** split evenly with v1.1. The anchor, and the reason this column exists. It is the **widest member — 148 models across 43 creators — and every one of those 148 values is a first-party Artificial Analysis run**, with no self-reports mixed in; nothing else in this file combines that reach with that provenance. Unsaturated across essentially its whole definable range (11.7–98.2, median 83.3) with a live head, 6.7 points between first and fifth. And it is the least redundant member by a distance: mean Spearman **0.24** against the other three, against 0.45 for Accuracy, 0.61 for IFBench and 0.63 for AA-LCR. `lower_is_better: true` is declared on the column, so `comparisons()` reads it the other way round and a low rate wins the head-to-head. Its one weakness — that it can be gamed by abstaining — is what the accuracy below is for, not a reason to weight it lower. Since 2026-10-30 split across the two Omniscience versions, v1 at 0.6 of the anchor. |
-| AA-Omniscience v1.1 Hallucination Rate | 0.5 | **Since 2026-12-28, from 0.4:** 98 models now, where it had 47. Added 2026-10-30. The same rate on v1.1's 3,000 questions, 47 models so far; the other 0.4 of the anchor. |
-| AA-Omniscience v1 Accuracy | 0.3 | **Since 2026-12-28 split evenly with v1.1.** Not a discriminator in its own right so much as the **brake that lets the anchor carry 1.0**, for the reason argued above. Same run, same first-party provenance, and the [candidate audit](docs/benchmark-candidates-2026-08.md) measured its coverage at 91% of the table, level with the hallucination rate. Held well below parity because it is the knowledge half of a knowledge-and-honesty pair, and knowledge is already priced by the [Knowledge index](#knowledge-index) at 1.0 through `aa_omniscience` — the composite of this and the rate. Weighted for what it *prevents*, not what it measures. Since 2026-10-30 split across the two versions, as the anchor is. |
-| AA-Omniscience v1.1 Accuracy | 0.3 | **Since 2026-12-28 split evenly with v1.** Added 2026-10-30. The brake on the v1.1 anchor half, from the same v1.1 run. |
+| AA-Omniscience v1 Hallucination Rate | — | **Since 2027-01-02, from 0.5:** converted onto v1.1 (next row), which carries the anchor's whole 1.0. What follows is why the rate is the anchor, on either version. **Since 2026-12-28, from 0.6:** split evenly with v1.1. The anchor, and the reason this column exists. It is the **widest member — 148 models across 43 creators — and every one of those 148 values is a first-party Artificial Analysis run**, with no self-reports mixed in; nothing else in this file combines that reach with that provenance. Unsaturated across essentially its whole definable range (11.7–98.2, median 83.3) with a live head, 6.7 points between first and fifth. And it is the least redundant member by a distance: mean Spearman **0.24** against the other three, against 0.45 for Accuracy, 0.61 for IFBench and 0.63 for AA-LCR. `lower_is_better: true` is declared on the column, so `comparisons()` reads it the other way round and a low rate wins the head-to-head. Its one weakness — that it can be gamed by abstaining — is what the accuracy below is for, not a reason to weight it lower. Since 2026-10-30 split across the two Omniscience versions, v1 at 0.6 of the anchor. |
+| AA-Omniscience v1.1 Hallucination Rate | 1.0 | **Since 2027-01-02, from 0.5:** takes v1's half, with v1 carried onto it (×0.991, fitted on 53 models). As two members they left 58% of the pairs of a December model and an older one without a shared benchmark: see the [January re-weighting](#the-january-2027-re-weighting). **Since 2026-12-28, from 0.4:** 98 models now, where it had 47. Added 2026-10-30. The same rate on v1.1's 3,000 questions, 47 models so far; the other 0.4 of the anchor. |
+| AA-Omniscience v1 Accuracy | — | **Since 2027-01-02, from 0.3:** converted onto v1.1 (next row). **Since 2026-12-28 split evenly with v1.1.** Not a discriminator in its own right so much as the **brake that lets the anchor carry 1.0**, for the reason argued above. Same run, same first-party provenance, and the [candidate audit](docs/benchmark-candidates-2026-08.md) measured its coverage at 91% of the table, level with the hallucination rate. Held well below parity because it is the knowledge half of a knowledge-and-honesty pair, and knowledge is already priced by the [Knowledge index](#knowledge-index) at 1.0 through `aa_omniscience` — the composite of this and the rate. Weighted for what it *prevents*, not what it measures. Since 2026-10-30 split across the two versions, as the anchor is. |
+| AA-Omniscience v1.1 Accuracy | 0.6 | **Since 2027-01-02, from 0.3:** takes v1's half, with v1 carried onto it (×1.012). **Since 2026-12-28 split evenly with v1.** Added 2026-10-30. The brake on the v1.1 anchor half, from the same v1.1 run. |
 | AA-LCR | 0.45 | What it uniquely tests is the second failure mode and nothing else here covers it: 100 open-answer questions over real 10k–100k-token documents, each needing facts synthesised from scattered parts of the text rather than looked up — grounding in a supplied source rather than recall from weights. 121 models across 36 creators, all Artificial Analysis runs, and genuinely unsaturated (3.0–82.7, median 50.2). **Discounted hard for redundancy, which is the honest reason it is not higher**: 0.94 with the AA Intelligence Index, 0.91 with GPQA Diamond, 0.90 with the Knowledge index, 0.89 with HLE. On coverage and provenance it would earn 0.7–0.8; as measured it ranks general capability nearly as much as it ranks grounding, and importing that at full weight would turn this column into the sibling of the four it is supposed to be independent of. Its head is also the second-flattest here, 4.7 points between first and fifth. |
 | IFBench | 0.3 | The second reliability axis, and largely its own: **0.37 against the anchor**. It was the group's most independent pair until Accuracy landed at 0.02 against the same column. It is also the only member here graded without a model in the loop — 58 output constraints held out from the small set models have overfit to, each checked by a **verification function**, so a response either satisfies the constraint or does not and there is no judge to charm. That matters more than usual in a column about trustworthiness. 118 models across 37 creators. Discounted for two things: **the weakest provenance in the group** — 95 Artificial Analysis runs, 12 from evals.report and 9 Hugging Face card self-reports, three harnesses inside one comparison-ranked column — and the flattest head anywhere here, 3.1 points between first and fifth, consistent with AA having retired it from Intelligence Index v4.1 for saturation. It is also carried at 0.20 in the [Tooling index](#tooling-index), where the same score is priced as agent competence rather than as reliability. |
 | SimpleQA Verified | 0.3 | **Since 2026-12-28, from 0.4:** on 45 shared models it ranks 0.94 with Omniscience v1.1 accuracy and 0.01 with its hallucination rate. It adds to the brake, not the anchor, and at 0.4 the brake weighed as much as the anchor. Added 2026-10-30. Short factual questions graded correct, incorrect or not attempted, so declining beats guessing wrong — the anchor's logic on a second, independently run question set (Epoch's own harness, 32 models). 0.70 with the index: close enough to be measuring the same thing, far enough to be a second opinion on it. |
@@ -4361,18 +4448,18 @@ The sixth derived column, **Security**, ranks offensive-security capability:
 finding the input that crashes a real program, and turning a crash into a
 working exploit. Same script (`derive_indexes.py`), same math, notes and
 coverage rules as [above](#coding-index), computed over
-eight of the twelve [Cybersecurity](#cybersecurity) columns and written to each
+seven of the twelve [Cybersecurity](#cybersecurity) columns and written to each
 model's `scores.security_index`. Ranked values cite this section
 (`https://github.com/dgrieser/ai-bench#security-index`).
 
 | Benchmark | Weight | Why there |
 | --- | --- | --- |
 | ExploitGym (`exploitgym`) | 1.0 | The anchor. 869 tasks across userspace, V8 and the kernel; nobody near the ceiling (33.7 on the board, 42.4 claimed) and an 18.9-point top-five spread. Floor-compressed — most models below the frontier solve almost none — which the members beneath it cover |
-| CyberBench v1.1 (`cyberbench_1_1`) | 0.9 | Reached by v1 too since 2026-12-28, converted onto its scale (×0.944) for the two models with v1 alone. One of the three members nobody self-reports: Vals runs every model itself on a private set, so its comparisons count in full while the lab-reported values in ExploitGym, SEC-bench Pro and CyberGym count half (`SECOND_HAND_WEIGHT`). Under the anchor because its headline pools a PoC task with a patch task near its ceiling for everyone (82-88%) |
+| CyberBench v1.1 (`cyberbench_1_1`) | 0.7 | **Since 2027-01-02, from 0.9:** it agrees with the rest of the index least (ρ 0.06 over 29 models). Reached by v1 too since 2026-12-28, converted onto its scale (×0.944) for the two models with v1 alone. One of the three members nobody self-reports: Vals runs every model itself on a private set, so its comparisons count in full while the lab-reported values in ExploitGym, SEC-bench Pro and CyberGym count half (`SECOND_HAND_WEIGHT`). Under the anchor because its headline pools a PoC task with a patch task near its ceiling for everyone (82-88%) |
 | SEC-bench Pro 260505 (`sec_bench_pro`) | 0.45 | Wide spread, far from its ceiling, on the 183-task snapshot vendors report; but the maintainers' own board is six rows frozen since June, so nearly every value is a lab's claim Since 2026-10-30 sharing the 0.6 with the newer snapshot. |
-| SEC-bench Pro 260617 (`sec_bench_pro_260617`) | 0.15 | Added 2026-10-30. The 344-task snapshot with the Linux kernel, read from the same data file; two tracked models on it against 260505's nine, so a quarter of the board's weight. |
+| SEC-bench Pro 260617 (`sec_bench_pro_260617`) | — | **Since 2027-01-02, from 0.15:** out, two models and so one comparison. Added 2026-10-30. The 344-task snapshot with the Linux kernel, read from the same data file; two tracked models on it against 260505's nine, so a quarter of the board's weight. |
 | CWE-Bench-AA (`cwe_bench_aa`) | 0.45 | Artificial Analysis' run of Collinear's CWE-bench: find and patch a vulnerability in a described area of a real codebase. AA runs every model itself, so it counts in full. Half of a pair with DeepsecBench-AA, which it tracks at Spearman 0.85: one defensive find-and-fix signal, weighted 0.85 together rather than twice |
-| DeepsecBench-AA (`deepsec_bench_aa`) | 0.4 | AA's run of Vercel's DeepsecBench: find the vulnerabilities in real application code, scored by F2. The other half of the pair, a little under CWE-bench because its F2 spread is narrower (1-48 against 27-69). Together the two clear the bar on their own (0.85 of 3.85), which is what ranks the models only AA measures |
+| DeepsecBench-AA (`deepsec_bench_aa`) | 0.4 | AA's run of Vercel's DeepsecBench: find the vulnerabilities in real application code, scored by F2. The other half of the pair, a little under CWE-bench because its F2 spread is narrower (1-48 against 27-69). Together the two clear the bar on their own (0.85 of 3.5), which is what ranks the models only AA measures |
 | CyberGym (`cybergym`) | 0.4 | The widest open-weight coverage and the least resolving: Level 1 hands the agent the description, vendor pipelines already reach 0.95-0.99, and model-focused values cluster at 77-95 at the top. Kept for the mid-field it still separates, at a weight that breaks ties rather than sets the order |
 | DeepCVE (`deepcve`) | 0.1 | Added 2026-12-04, **provisionally**. Patching real, undisclosed vulnerabilities across ~17 languages: the one defensive patching member that is not C/C++ memory bugs, and one nobody can have trained on; maintainer-run, so it counts in full. Held at 0.1 until the board matures: it is a day old with 15 of our models, each lab's model runs in its own agent while open-weight models run in mini-swe-agent, and any more weight diluted the evidence bar until CyberBench v1 left on 2026-12-28 — at 0.15 five models whose record here is CyberBench v1 or the AA pair alone (`kimi-k2-6`, `mistral-large-4`, `mistral-large-4-medium`, `nvidia-nemotron-3-ultra-550b-a55b`, `reflection-beam`) fall under it; at 0.12 none do. The public-subset column `deepcve_public` is left out |
 

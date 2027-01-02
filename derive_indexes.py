@@ -329,21 +329,11 @@ INDEXES: list[IndexDef] = [
             # 0.2 since 2026-12-28: still not one first-party value, and V2
             # Hard below measures the same work under Scale's own protocol.
             ("swe_bench_pro_public", 0.2),
-            # 0.35 since 2026-10-22: SWE-Bench Pro V2's 51-task Hard subset,
-            # Scale's own runs under a network-locked protocol. The Full set it
-            # is cut from is left out: saturated (99.4, 99.2, 99.1 at the top,
-            # 2.5 points to the fifth) and scored from the same runs, so it
-            # would count them twice. Hard keeps a 7.8-point head on the board
-            # (about four of its tasks) and ranks the field at 0.71 against
-            # this index, 0.89 against ProgramBench its nearest neighbour.
-            # Priced with Test Writing and SciCode for its reach -- 7 models
-            # here, 16 on the board -- and held under 0.55, the step that
-            # drops 17 models through the evidence bar at once. See README,
-            # "Why SWE-Bench Pro V2 Hard enters at 0.35".
-            # 0.2 since 2026-12-28: 18 models now, and the head it was priced
-            # on has halved (92.2 at the top, 4.0 points to the fifth -- two of
-            # its 51 tasks) while its agreement with this index fell to 0.49.
-            ("swe_bench_pro_hard_2_0", 0.2),
+            # Not swe_bench_pro_hard_2_0 (0.2 until 2027-01-02), SWE-Bench Pro
+            # V2's 51-task Hard subset. It entered agreeing 0.71 with this
+            # index; over 16 models that is now 0.36, and the top half of them
+            # sits within 10 points, about five of its tasks. What it still
+            # adds to a comparison is mostly chance. Nobody's rank rests on it.
             # 0.25 since 2026-10-03, from 0.4: saturated (92.4 at the top, 3.0
             # points to the fifth) and the group's least related member -- 0.1
             # to 0.3 Spearman against the frontier agentic boards.
@@ -560,26 +550,25 @@ INDEXES: list[IndexDef] = [
             # Claw-Eval's official General-split score, from the cards' eval
             # results: self-reports, but of one published number.
             ("claw_eval", 0.3),
-            # The two τ²-Bench domains Telecom's saturation left with headroom;
-            # self-reported with each lab's trial count, so held near Telecom.
-            ("tau2_bench_retail", 0.2),
-            ("tau2_bench_airline", 0.2),
+            # Not tau2_bench_retail and tau2_bench_airline (0.2 each until
+            # 2027-01-02). Every value is a lab's own, no model added since
+            # November has either, and over their 13 and 14 models they agree
+            # 0.33 and 0.42 with the rest of this index, 0.29 with each other.
         ],
     ),
     IndexDef(
         key="knowledge_index",
         fallback_source_url="https://github.com/dgrieser/ai-bench#knowledge-index",
         contributing=[
-            # AA-Omniscience moved to v1.1 (3,000 questions, from v1's 6,000) on
-            # 2026-10-27, and AA has re-scored 46 tracked models on it against
-            # v1's 166. Too few to carry the anchor alone, so both versions
-            # share its 1.0 -- v1 for the field, v1.1 for the current
-            # measurement -- and a model on both counts what one did before.
-            # Shift the split toward v1.1 as AA re-scores the field.
-            # Even since 2026-12-28, from 0.6 / 0.4: v1.1 has 98 models to v1's
-            # 167, and 22 of December's 29 are on it, none on v1. Keep
-            # shifting as v1 ages out.
-            ("aa_omniscience_1_0", 0.5),
+            # AA-Omniscience v1.1 (3,000 questions, from v1's 6,000) alone since
+            # 2027-01-02, with v1 carried onto it by REVISION_FALLBACKS. Until
+            # then both were members at 0.5: AA runs new models on v1.1 only and
+            # never re-ran most old ones, so a quarter of the pairs of a
+            # December model and an older one shared nothing at all, and the 53
+            # models on both counted it twice. The two rank those 53 at 0.95.
+            # 0.5 and not the 1.0 the pair held: that is what it already
+            # counted for the 149 models on one version, and at 1.0 the index
+            # calls hidden benchmarks right 1.2 points less often (+-0.3).
             ("aa_omniscience_1_1", 0.5),
             # 0.7 since 2026-12-28, from 0.9: AA replaced it with HLE-Diamond
             # in the Intelligence Index, so 2 of December's 29 models have it.
@@ -742,21 +731,21 @@ INDEXES: list[IndexDef] = [
         key="trust_index",
         fallback_source_url="https://github.com/dgrieser/ai-bench#trust-index",
         contributing=[
-            # Split across the two Omniscience versions as in the Knowledge
-            # index: v1 for the 169 models AA scored on it, v1.1 for the 47 it
-            # has re-scored, the anchor's 1.0 between them.
-            # Even since 2026-12-28, as in the Knowledge index: v1.1 has 98
-            # models, and December's are on it alone.
-            ("aa_omniscience_hallucination_1_0", 0.5),
-            ("aa_omniscience_hallucination_1_1", 0.5),
+            # The anchor, on Omniscience v1.1 since 2027-01-02 with v1 carried
+            # onto it by REVISION_FALLBACKS (factor 0.99 on 53 models). While
+            # both versions were members at 0.5, 58% of the pairs of a December
+            # model and an older one shared no benchmark here: the old ones
+            # have v1, the new ones v1.1, and AA-LCR and IFBench no longer reach
+            # new models. Merged, that is 2%. The weight is the two versions'
+            # together, so this is the anchor as it was meant, not a raise.
+            ("aa_omniscience_hallucination_1_1", 1.0),
             # The brake on the anchor, and the reason the anchor can carry 1.0.
             # A hallucination rate is incorrect / (incorrect + partial + not
             # attempted), so a model that abstains on everything scores
             # perfectly: without the accuracy of the same run beside it this
             # column would rank a 3B model that answers nothing at the top --
             # see README, "Why the anchor cannot stand alone".
-            ("aa_omniscience_accuracy_1_0", 0.3),
-            ("aa_omniscience_accuracy_1_1", 0.3),
+            ("aa_omniscience_accuracy_1_1", 0.6),
             ("aa_lcr", 0.45),
             ("ifbench", 0.3),
             # Added 2026-10-30 (docs/benchmark-candidates-2026-10.md).
@@ -801,7 +790,12 @@ INDEXES: list[IndexDef] = [
             # Pro and CyberGym lean on count SECOND_HAND_WEIGHT. Below the anchor only because its headline
             # pools a PoC task with a patch task that is near its ceiling for
             # everyone (82-88%), so its spread is the PoC half's.
-            ("cyberbench_1_1", 0.9),
+            # 0.7 since 2027-01-02, from 0.9. It agrees with the rest of the
+            # group least (0.06 over 29 models; -0.47 with ExploitGym, 0.14 with
+            # SEC-bench Pro), and four of the six others agree better with the
+            # index once it is taken out. Not lower: at 0.6 nine models
+            # measured on nothing else here fall under the evidence bar.
+            ("cyberbench_1_1", 0.7),
             # Not cyberbench_1_0 (0.85 until 2026-12-28), the revision 1.1
             # superseded. Ten models carry both, and each counted CyberBench
             # twice, 37% of the group for one benchmark. It was held that high
@@ -813,10 +807,9 @@ INDEXES: list[IndexDef] = [
             # frozen since June, so nearly every value is a lab's claim under a
             # harness it chose.
             ("sec_bench_pro", 0.45),
-            # The 260617 snapshot (344 tasks, Linux added) scores two tracked
-            # models against 260505's nine, so it takes a quarter of the
-            # board's 0.6 and the vendor-reported snapshot keeps the rest.
-            ("sec_bench_pro_260617", 0.15),
+            # Not sec_bench_pro_260617 (0.15 until 2027-01-02), the 344-task
+            # snapshot: two models of ours since October, so it makes a single
+            # comparison.
             # Artificial Analysis' runs of Collinear's CWE-bench (find and
             # patch a vulnerability in a described area of a real codebase)
             # and Vercel's DeepsecBench (find the vulnerabilities in real
@@ -826,7 +819,7 @@ INDEXES: list[IndexDef] = [
             # rows AA covers, but 0.85 with each other: one defensive
             # find-and-fix signal, weighted as a pair (0.85 together) rather
             # than twice. A model AA alone measures clears the bar on the pair
-            # (0.85 / 3.85 = 22%): five of ours had no other member. Refusals
+            # (0.85 / 3.5 = 24%): five of ours had no other member. Refusals
             # score as failures, but these two are refused rarely (both Qwen3.8
             # models refuse ~60% of CWE-bench and are the exception).
             # CyberGym-E2E-AA, the third component, is left out: refusal
@@ -935,8 +928,8 @@ class CompositeDef(NamedTuple):
     -- the expected win rate against the ranked field, x SCALE -- so a weighted
     mean of them is an expected win rate too, averaged over what the reader is
     taken to care about in that proportion. Fitting one rating over the
-    union of the member benchmarks would let the widest group (Coding, 21
-    benchmarks) outvote the narrowest (Trust, 7) by sheer count; a mean of the
+    union of the member benchmarks would let the widest group (Coding, 20
+    benchmarks) outvote the narrowest (Trust, 5) by sheer count; a mean of the
     finished indexes gives each group exactly its stated share.
 
     A model gets a value only when it is ranked on every component. A missing
@@ -1095,6 +1088,13 @@ REVISION_FALLBACKS: dict[str, str] = {
     # set. Until 2026-12-28 v1 was a member in its own right, which counted the
     # benchmark twice for the ten models on both (0.83 Spearman, factor 0.94).
     "cyberbench_1_1": "cyberbench_1_0",
+    # AA-Omniscience: v1 (6,000 questions) onto v1.1 (3,000), three columns of
+    # one run. Until 2027-01-02 both versions were members of Knowledge and
+    # Trust, which left old and new models without a comparison there. On the
+    # 53 models on both: Index 0.95 Spearman, accuracy 0.89, hallucination 0.82.
+    "aa_omniscience_1_1": "aa_omniscience_1_0",
+    "aa_omniscience_hallucination_1_1": "aa_omniscience_hallucination_1_0",
+    "aa_omniscience_accuracy_1_1": "aa_omniscience_accuracy_1_0",
     # Real-SWE needs none: 1.1 already scores three times 1.0's field.
     # FrontierSWE 2.0 deliberately has no fallback. A conversion carries a
     # score from one scale onto another, and 1.0 published no score on 2.0's
@@ -1137,16 +1137,28 @@ def revision_factors(models: list[dict[str, Any]]) -> dict[str, RevisionFactor]:
     both boards, because a revision drift is a ratio: averaging the ratios
     arithmetically would let one model that doubled outweigh one that halved.
     A zero on either board says nothing about a ratio and is left out of it.
+
+    A column that goes below zero (the Omniscience Index, -100 to 100) has no
+    ratios to average: keeping the positive scores only would fit the scale on
+    the best models and read it into the worst. There the factor is the slope of
+    the least-squares line through zero, over every model on both boards.
     """
     factors: dict[str, RevisionFactor] = {}
     for key, older in REVISION_FALLBACKS.items():
-        logs = []
+        pairs = []
         for model in models:
             scores = model.get("scores") or {}
             current = to_number(scores.get(key))
             previous = to_number(scores.get(older))
-            if current > 0 and previous > 0:
-                logs.append(math.log(current / previous))
+            if math.isfinite(current) and math.isfinite(previous):
+                pairs.append((current, previous))
+        if any(min(pair) < 0 for pair in pairs):
+            square = sum(previous * previous for _, previous in pairs)
+            if len(pairs) >= MIN_FALLBACK_OVERLAP and square > 0:
+                slope = sum(current * previous for current, previous in pairs) / square
+                factors[key] = RevisionFactor(older, slope, len(pairs))
+            continue
+        logs = [math.log(current / previous) for current, previous in pairs if min(current, previous) > 0]
         if len(logs) >= MIN_FALLBACK_OVERLAP:
             factors[key] = RevisionFactor(
                 older, math.exp(sum(logs) / len(logs)), len(logs)
