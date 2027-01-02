@@ -49,6 +49,8 @@ CYBER_INDEX_URL = "https://artificialanalysis.ai/evaluations/artificial-analysis
 # CritPt v2's evaluation page: the only place AA publishes the full-set score
 # (the model pages carry the hard subset alone).
 CRITPT_V2_URL = "https://artificialanalysis.ai/evaluations/critpt-v2"
+# AA-3D's evaluation page: its Elo is on no model page and in no API tier.
+AA_3D_URL = "https://artificialanalysis.ai/evaluations/aa-3d"
 # One update-all run reads the list three times in three processes:
 # update_artificialanalysis_mapping.py and update.py each ask for the slugs,
 # then update.py asks for the records. Paged, that is 3 x 4 requests against a
@@ -992,6 +994,20 @@ def _extract_critpt_v2_metric(m: dict, key: str):
     return (by_slug.get(m.get("slug", "")) or {}).get(key)
 
 
+# AA-3D, where each record of the page's list holds the benchmark's Elo under the
+# bare name "score" -- so the field is only ever read off AA_3D_URL.
+_AA_3D_FIELDS = [("score", "aa_3d")]
+_AA_3D_KEYS = [key for _page_key, key in _AA_3D_FIELDS]
+
+
+def _extract_aa_3d_metric(m: dict, key: str):
+    val = _extract_eval_any(m, [key])
+    if val is not None:
+        return val
+    by_slug = _fetch_eval_page_models(AA_3D_URL, _AA_3D_FIELDS) or {}
+    return (by_slug.get(m.get("slug", "")) or {}).get(key)
+
+
 def _extract_cyber_metric(m: dict, key: str):
     val = _extract_eval_any(m, [key])
     if val is not None:
@@ -1322,6 +1338,8 @@ def _enrich_structured_metrics(models):
             evals[key] = _extract_cyber_metric(m, key)
         for key in _CRITPT_V2_KEYS:
             evals[key] = _extract_critpt_v2_metric(m, key)
+        for key in _AA_3D_KEYS:
+            evals[key] = _extract_aa_3d_metric(m, key)
 
         page_metrics = _fetch_page_metrics(m.get("slug", ""))
         for key in _PAGE_EVALS:
@@ -1476,6 +1494,7 @@ def _print_table(models, output):
         ("CWE-Bench-AA", lambda m: _extract_cyber_metric(m, "cwe_bench")),
         ("DeepsecBench-AA", lambda m: _extract_cyber_metric(m, "deepsec_bench")),
         ("CyberGym-E2E-AA", lambda m: _extract_cyber_metric(m, "cybergym_e2e")),
+        ("AA-3D Elo", lambda m: _extract_aa_3d_metric(m, "aa_3d")),
         ("AA-Omniscience", lambda m: _extract_metric(m, "omniscience")),
         ("Terminal-Bench 4.0", lambda m: _extract_eval_or_page(m, ["terminalbench_4_0", "terminal_bench_4_0", "terminalbench_v4_0"], "terminalbench_4_0")),
         ("Terminal-Bench 4.1", lambda m: _extract_eval_or_page(m, ["terminalbench_4_1", "terminal_bench_4_1", "terminalbench_v4_1"], "terminalbench_4_1")),

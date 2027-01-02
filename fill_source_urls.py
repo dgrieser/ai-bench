@@ -50,6 +50,12 @@ import fetch_kernelbench
 import fetch_programbench
 import fetch_swe_sweep
 import fetch_gamedevbench
+import fetch_design_arena
+import fetch_minebench
+import fetch_gameatlas
+import fetch_blenderworld
+import fetch_worlds_arena
+import fetch_hy3duniverse
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_deepcve
@@ -108,6 +114,18 @@ COVERED_BY = [
     (
         fetch_openrouter.MODELS_API_URL,
         fetch_openrouter.MODELS_PAGE_URL,
+    ),
+    (
+        f"{fetch_gameatlas.LEADERBOARD_URL}gameatlas-<hash>.js",
+        fetch_gameatlas.LEADERBOARD_URL,
+    ),
+    (
+        fetch_blenderworld.DATA_URL,
+        fetch_blenderworld.LEADERBOARD_URL,
+    ),
+    (
+        fetch_worlds_arena.DATA_URL,
+        fetch_worlds_arena.LEADERBOARD_URL,
     ),
     (
         f"{fetch_cybergym.DATA_URL} (one file per board)",
@@ -201,6 +219,11 @@ def build_inventory() -> list[tuple[str, tuple[str, ...]]]:
         (fetch_programbench.LEADERBOARD_URL, ("programbench_almost",)),
         (fetch_swe_sweep.LEADERBOARD_URL, ("swe_sweep",)),
         (fetch_gamedevbench.LEADERBOARD_URL, ("gamedevbench",)),
+        (fetch_minebench.LEADERBOARD_URL, ("minebench",)),
+        (fetch_gameatlas.LEADERBOARD_URL, ("gameatlas",)),
+        (fetch_blenderworld.LEADERBOARD_URL, ("blenderworld",)),
+        (fetch_worlds_arena.LEADERBOARD_URL, tuple(fetch_worlds_arena.BUILDERS.values())),
+        (fetch_hy3duniverse.LEADERBOARD_URL, ("hy3duniverse",)),
         # The homepage carries the live Mega deck; Hard was retired to its own
         # frozen archive page on 2026-11-23.
         (fetch_kernelbench.source_url(fetch_kernelbench.MEGA_KEY), (fetch_kernelbench.MEGA_KEY,)),
@@ -244,8 +267,9 @@ def build_inventory() -> list[tuple[str, tuple[str, ...]]]:
         (spheron_root(), ()),
         # OpenRouter's scores live on one page per model, each credited in
         # models[].scores_source; the catalogue is what the panel links. It
-        # carries no score itself, so it stays off benchmarks.gpqa_diamond.
-        (fetch_openrouter.MODELS_PAGE_URL, ()),
+        # carries Design Arena's ratings, but no GPQA run of OpenRouter's own,
+        # so it stays off benchmarks.gpqa_diamond.
+        (fetch_openrouter.MODELS_PAGE_URL, tuple(fetch_design_arena.CATEGORIES)),
         # Epoch AI's hub: the index is what the panel links, and each page read
         # credits the scores it carries. A page with a fixed column covers it;
         # a mirror's page covers whichever revision it names on the day, which

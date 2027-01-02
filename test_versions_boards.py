@@ -42,19 +42,25 @@ import urllib.error
 import fetch_agents_last_exam
 import fetch_arc_prize
 import fetch_arena
+import fetch_blenderworld
 import fetch_cybergym
 import fetch_datacurve
 import fetch_deepswe
+import fetch_design_arena
 import fetch_frontiercode
 import fetch_frontierswe
+import fetch_gameatlas
 import fetch_gamedevbench
 import fetch_hle_diamond
+import fetch_hy3duniverse
 import fetch_kernelbench
+import fetch_minebench
 import fetch_osworld
 import fetch_programbench
 import fetch_real_swe
 import fetch_sec_bench
 import fetch_swe_marathon
+import fetch_worlds_arena
 import fetch_zerobench
 from _revisions import KNOWN_REVISIONS, revision_label, revision_rank
 from test_source_versions import LiveTestCase, Unreachable, as_tuple, fetch
@@ -747,6 +753,68 @@ class TestGameDevBench(BoardTestCase):
         url = fetch_gamedevbench.LEADERBOARD_URL
         ranks = [row["rank"] for row in fetch_gamedevbench.parse_rows(self.get(url))]
         self.assertEqual(ranks, list(range(1, len(ranks) + 1)), f"{url}: ranks read {ranks}")
+
+
+# The sizes the other Game & 3D fetchers' docstrings and llm.json's settings
+# name. None of these boards states a version, so a changed size is the sign of
+# a new one.
+MINEBENCH_PROMPTS = 15
+GAMEATLAS_TASKS = 91
+BLENDERWORLD_TASKS = 223
+WORLDS_ARENA_CASES = 49
+HY3DUNIVERSE_TASKS = 45
+
+
+class TestGame3DBoards(BoardTestCase):
+    def test_openrouter_still_carries_each_design_arena_category(self):
+        """parse_catalogue raises when a category has no rated model. Fails when
+        OpenRouter renames one or stops carrying the ratings: fix CATEGORIES in
+        fetch_design_arena.py, or freeze the column."""
+        url = fetch_design_arena.MODELS_API_URL
+        rows = fetch_design_arena.parse_catalogue(json.loads(self.get(url)))
+        self.assertEqual({row["key"] for row in rows}, set(fetch_design_arena.CATEGORIES), url)
+
+    def test_minebench_still_rates_every_model_on_the_same_prompts(self):
+        """Fails when the number of active prompts changes: every rating moves,
+        so look at whether the set was replaced (a new column) or extended."""
+        url = fetch_minebench.LEADERBOARD_URL
+        prompts = {row["prompts"] for row in fetch_minebench.parse_rows(self.get(url))}
+        self.assertEqual(prompts, {MINEBENCH_PROMPTS}, url)
+
+    def test_gameatlas_still_prints_the_number_we_store_as_final(self):
+        """Fails when the task count changes (a new task set needs a column of
+        its own), or when the page's table prints another number as Final than
+        fetch_gameatlas reads: re-read the table's code and fix _FINAL."""
+        url = fetch_gameatlas.LEADERBOARD_URL
+        page = self.get(url)
+        self.assertEqual(fetch_gameatlas.task_count(page), GAMEATLAS_TASKS, url)
+        script = fetch_gameatlas.script_url(page)
+        self.assertTrue(fetch_gameatlas.is_final_first(self.get(script)), script)
+
+    def test_blenderworld_still_has_the_same_tasks(self):
+        """Fails when the board moves to another task set, which needs a column
+        of its own."""
+        url = fetch_blenderworld.DATA_URL
+        data = fetch_blenderworld.parse_data(self.get(url))
+        self.assertEqual(data.get("tasks"), BLENDERWORLD_TASKS, url)
+
+    def test_the_worlds_arena_still_runs_every_case_with_both_builders(self):
+        """Fails when the fullest entry covers another number of cases (a new
+        set), or when a builder is gone from the board or a new one joined it
+        (BUILDERS in fetch_worlds_arena.py)."""
+        url = fetch_worlds_arena.DATA_URL
+        board = json.loads(self.get(url))
+        self.assertEqual(max(entry["coverage"] for entry in board["rows"]), WORLDS_ARENA_CASES, url)
+        builders = {entry["name"].rpartition(" + ")[2] for entry in board["rows"]}
+        self.assertEqual(builders, set(fetch_worlds_arena.BUILDERS), url)
+
+    def test_hy3duniverse_still_scores_the_same_subset(self):
+        """Fails when the board moves off its 45-task subset, to the full 328
+        tasks for instance: that is another measurement and needs its own
+        column."""
+        url = fetch_hy3duniverse.LEADERBOARD_URL
+        board = fetch_hy3duniverse.parse_board(self.get(url))
+        self.assertEqual(fetch_hy3duniverse.task_count(board), HY3DUNIVERSE_TASKS, url)
 
 
 if __name__ == "__main__":

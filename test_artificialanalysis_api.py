@@ -592,6 +592,28 @@ class TestCritPtV2HardOnTheModelPages(unittest.TestCase):
         self.assertEqual(fetch.call_args.args[0], aa.CRITPT_V2_URL)
 
 
+class TestAA3D(unittest.TestCase):
+    """AA-3D's Elo is the bare "score" of its own evaluation page's records."""
+
+    PAGE = '"initialModels":[{"slug":"kimi-k3-1-pro","score":1113.9,"lower95ci":1078.1}]'
+
+    def test_the_elo_comes_off_the_evaluation_page(self) -> None:
+        by_slug = aa._parse_eval_page_models(self.PAGE, aa._AA_3D_FIELDS)
+        self.assertEqual(by_slug, {"kimi-k3-1-pro": {"aa_3d": 1113.9}})
+        with mock.patch.object(aa, "_fetch_eval_page_models", return_value=by_slug) as fetch:
+            self.assertAlmostEqual(aa._extract_aa_3d_metric({"slug": "kimi-k3-1-pro"}, "aa_3d"), 1113.9)
+            self.assertIsNone(aa._extract_aa_3d_metric({"slug": "other"}, "aa_3d"))
+        self.assertEqual(fetch.call_args.args[0], aa.AA_3D_URL)
+
+    def test_it_is_credited_to_that_page_and_held_to_v2(self) -> None:
+        import update
+
+        self.assertEqual(update.AA_EVAL_PAGE_SOURCES["aa_3d"], update.canonical(aa.AA_3D_URL))
+        title = "AA-3D v2: Interactive 3D Experience Benchmark ... AA-3D v2 ... v1"
+        self.assertEqual(update.aa_page_version("aa_3d", lambda url: title), "2.0")
+        self.assertIn("aa_3d", update.aa_blocked_columns({"aa_3d": "3.0"}))
+
+
 class TestHleAndGpqaOnTheModelPages(unittest.TestCase):
     """The free API tier carries neither, so the page is where they come from."""
 

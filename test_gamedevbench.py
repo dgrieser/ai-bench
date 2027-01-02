@@ -171,12 +171,12 @@ class TestSourceIdentity(unittest.TestCase):
 
         self.assertNotEqual(source_rank("https://waynechi.com/blog/x"), RANK_BENCHMARK_SITE)
 
-    def test_the_column_is_in_no_index(self) -> None:
-        # README, "GameDevBench is a column, not an index member".
+    def test_the_column_is_in_the_game_index_only(self) -> None:
+        # README, "GameDevBench": too few models and mixed harnesses for Coding.
         import derive_indexes
 
         members = [i.key for i in derive_indexes.INDEXES if "gamedevbench" in dict(i.contributing)]
-        self.assertEqual(members, [])
+        self.assertEqual(members, ["game_3d_index"])
 
     def test_model_card_self_reports_are_not_mapped_onto_the_column(self) -> None:
         # Prime Intellect's INTELLECT-4 card gives 58.1 from its own harness,
