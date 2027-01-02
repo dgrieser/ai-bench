@@ -5109,7 +5109,7 @@
         "vision_index": 18468,
         "trust_index": 27775,
         "security_index": null,
-        "game_3d_index": 21438,
+        "game_3d_index": 21448,
         "swe_bench_verified": 59.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -5205,7 +5205,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-02-13",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -6299,7 +6299,7 @@
         "vision_index": null,
         "trust_index": 48025,
         "security_index": null,
-        "game_3d_index": 25495,
+        "game_3d_index": 25489,
         "swe_bench_verified": 74.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 68.3,
@@ -6404,7 +6404,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -9705,7 +9705,7 @@
         "vision_index": 60344,
         "trust_index": 53468,
         "security_index": null,
-        "game_3d_index": 28517,
+        "game_3d_index": 28453,
         "swe_bench_verified": 76.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 69.3,
@@ -9802,7 +9802,7 @@
         "terminal_bench_4_1": 0,
         "gamedevbench": 5.4,
         "design_arena_gamedev": 1076,
-        "design_arena_3d": 1119,
+        "design_arena_3d": 1118,
         "minebench": 1225
       },
       "scores_updated": {
@@ -9813,7 +9813,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-02-23",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -9908,7 +9908,7 @@
         "terminal_bench_4_1": "2026-11-27",
         "gamedevbench": "2026-12-26",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
         "minebench": "2027-01-01"
       },
       "scores_source": {
@@ -10346,6 +10346,11 @@
             "date": "2027-01-01",
             "score": 1119,
             "source": "https://openrouter.ai/qwen/qwen3.5-397b-a17b"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1118,
+            "source": "https://openrouter.ai/qwen/qwen3.5-397b-a17b"
           }
         ],
         "minebench": [
@@ -10565,8 +10570,8 @@
               "aa_briefcase",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -18136,7 +18141,7 @@
         "vision_index": null,
         "trust_index": 37228,
         "security_index": null,
-        "game_3d_index": 4546,
+        "game_3d_index": 4539,
         "swe_bench_verified": 33.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -18243,7 +18248,7 @@
         "terminal_bench_4_1": 0,
         "automation_bench_aa_1_5": 0,
         "design_arena_gamedev": 930,
-        "design_arena_3d": 815,
+        "design_arena_3d": 814,
         "minebench": 730
       },
       "scores_updated": {
@@ -18254,7 +18259,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -18359,7 +18364,7 @@
         "terminal_bench_4_1": "2026-11-27",
         "automation_bench_aa_1_5": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
         "minebench": "2027-01-01"
       },
       "scores_source": {
@@ -18874,6 +18879,11 @@
             "date": "2027-01-01",
             "score": 815,
             "source": "https://openrouter.ai/openai/gpt-oss-120b"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 814,
+            "source": "https://openrouter.ai/openai/gpt-oss-120b"
           }
         ],
         "minebench": [
@@ -19029,8 +19039,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -19066,8 +19076,8 @@
             "from": [
               "minebench",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -20847,7 +20857,7 @@
         "vision_index": null,
         "trust_index": 73790,
         "security_index": null,
-        "game_3d_index": 31531,
+        "game_3d_index": 31526,
         "swe_bench_verified": 73.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 76.5,
@@ -20952,7 +20962,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -21621,8 +21631,8 @@
               "aa_briefcase",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -23379,7 +23389,7 @@
         "vision_index": 47288,
         "trust_index": 44465,
         "security_index": null,
-        "game_3d_index": 30204,
+        "game_3d_index": 30186,
         "swe_bench_verified": 80.9,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -23495,7 +23505,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-07-28",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -28596,7 +28606,7 @@
         "vision_index": null,
         "trust_index": 56675,
         "security_index": 51463,
-        "game_3d_index": 39493,
+        "game_3d_index": 39488,
         "swe_bench_verified": 88.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -28705,7 +28715,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -29545,8 +29555,8 @@
               "aa_briefcase",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -33723,7 +33733,7 @@
         "vision_index": 14469,
         "trust_index": 17674,
         "security_index": null,
-        "game_3d_index": 8536,
+        "game_3d_index": 8554,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -33819,7 +33829,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -36568,7 +36578,7 @@
         "vision_index": 54106,
         "trust_index": 48697,
         "security_index": null,
-        "game_3d_index": 22733,
+        "game_3d_index": 22744,
         "swe_bench_verified": 76.5,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -36665,7 +36675,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-06-01",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -38862,7 +38872,7 @@
         "vision_index": null,
         "trust_index": 75226,
         "security_index": 46308,
-        "game_3d_index": 47736,
+        "game_3d_index": 47748,
         "swe_bench_verified": 82.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 69.7,
@@ -38975,7 +38985,7 @@
         "gamedevbench": 38.4,
         "design_arena_gamedev": 1207,
         "design_arena_3d": 1223,
-        "design_arena_godot": 1018,
+        "design_arena_godot": 1020,
         "design_arena_blender": 983,
         "minebench": 1495
       },
@@ -38987,7 +38997,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -39098,7 +39108,7 @@
         "gamedevbench": "2026-12-26",
         "design_arena_gamedev": "2027-01-01",
         "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
+        "design_arena_godot": "2027-01-02",
         "design_arena_blender": "2027-01-01",
         "minebench": "2027-01-01"
       },
@@ -39883,6 +39893,11 @@
             "date": "2027-01-01",
             "score": 1018,
             "source": "https://openrouter.ai/z-ai/glm-5.2"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1020,
+            "source": "https://openrouter.ai/z-ai/glm-5.2"
           }
         ],
         "gamedevbench": [
@@ -40099,8 +40114,8 @@
               "aa_briefcase",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -40256,7 +40271,7 @@
             40
           ],
           "outside": {
-            "rank": 40,
+            "rank": 39,
             "from": [
               "arc_agi_1",
               "scicode",
@@ -40296,7 +40311,7 @@
         "vision_index": 68804,
         "trust_index": 68750,
         "security_index": 16274,
-        "game_3d_index": 34364,
+        "game_3d_index": 34249,
         "swe_bench_verified": 75,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -40411,9 +40426,9 @@
         "apex_agents_1_1": 37.7,
         "swe_bench_pro_public": 59,
         "design_arena_gamedev": 1147,
-        "design_arena_3d": 1145,
+        "design_arena_3d": 1144,
         "design_arena_godot": 1062,
-        "design_arena_blender": 1077,
+        "design_arena_blender": 1070,
         "blenderworld": 31.8,
         "aa_3d": 685
       },
@@ -40425,7 +40440,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -40538,9 +40553,9 @@
         "apex_agents_1_1": "2026-11-27",
         "swe_bench_pro_public": "2026-11-27",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
         "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_blender": "2027-01-02",
         "blenderworld": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -41394,6 +41409,11 @@
             "date": "2027-01-01",
             "score": 1145,
             "source": "https://openrouter.ai/minimax/minimax-m3"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1144,
+            "source": "https://openrouter.ai/minimax/minimax-m3"
           }
         ],
         "aa_3d": [
@@ -41407,6 +41427,11 @@
           {
             "date": "2027-01-01",
             "score": 1077,
+            "source": "https://openrouter.ai/minimax/minimax-m3"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1070,
             "source": "https://openrouter.ai/minimax/minimax-m3"
           }
         ],
@@ -41625,8 +41650,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -41666,8 +41691,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -43588,7 +43613,7 @@
         "vision_index": 24867,
         "trust_index": 32982,
         "security_index": null,
-        "game_3d_index": 1890,
+        "game_3d_index": 1893,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -43688,7 +43713,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -44259,8 +44284,8 @@
               "aa_briefcase",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -50693,7 +50718,7 @@
         "vision_index": null,
         "trust_index": 28688,
         "security_index": null,
-        "game_3d_index": 23886,
+        "game_3d_index": 23892,
         "swe_bench_verified": 67.8,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 59,
@@ -50789,7 +50814,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-10-08",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -51379,7 +51404,7 @@
         "vision_index": null,
         "trust_index": 39145,
         "security_index": null,
-        "game_3d_index": 17213,
+        "game_3d_index": 17155,
         "swe_bench_verified": 44.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 30.5,
@@ -51465,7 +51490,7 @@
         "aa_intelligence_index_4_1": 20.4,
         "aa_intelligence_index_4_2": 13.9,
         "aa_intelligence_index_4_3": 13.1,
-        "design_arena_gamedev": 1034,
+        "design_arena_gamedev": 1033,
         "design_arena_3d": 1045
       },
       "scores_updated": {
@@ -51476,7 +51501,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-06-25",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-10-08",
@@ -51560,7 +51585,7 @@
         "aa_intelligence_index_4_1": "2026-08-07",
         "aa_intelligence_index_4_2": "2026-09-04",
         "aa_intelligence_index_4_3": "2026-09-08",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01"
       },
       "scores_source": {
@@ -51776,6 +51801,11 @@
           {
             "date": "2027-01-01",
             "score": 1034,
+            "source": "https://openrouter.ai/deepseek/deepseek-r1-0528"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1033,
             "source": "https://openrouter.ai/deepseek/deepseek-r1-0528"
           }
         ],
@@ -52474,7 +52504,7 @@
         "vision_index": null,
         "trust_index": 24177,
         "security_index": null,
-        "game_3d_index": 18131,
+        "game_3d_index": 18141,
         "swe_bench_verified": 57.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -52568,7 +52598,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-06-25",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -53003,7 +53033,7 @@
           "rank": 60,
           "rank_range": [
             59,
-            63
+            62
           ],
           "outside": {
             "rank": 64,
@@ -53041,7 +53071,7 @@
         "vision_index": null,
         "trust_index": 30797,
         "security_index": null,
-        "game_3d_index": 26267,
+        "game_3d_index": 26316,
         "swe_bench_verified": 68,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -53139,7 +53169,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-06-25",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -53902,7 +53932,7 @@
         "vision_index": null,
         "trust_index": 44181,
         "security_index": null,
-        "game_3d_index": 27756,
+        "game_3d_index": 27734,
         "swe_bench_verified": 69.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 66.7,
@@ -54004,7 +54034,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -62055,7 +62085,7 @@
         "vision_index": null,
         "trust_index": 32618,
         "security_index": null,
-        "game_3d_index": 5440,
+        "game_3d_index": 5451,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -62153,7 +62183,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -66454,7 +66484,7 @@
         "vision_index": 20064,
         "trust_index": 29720,
         "security_index": null,
-        "game_3d_index": 15580,
+        "game_3d_index": 15594,
         "swe_bench_verified": 41.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -66553,7 +66583,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -67172,8 +67202,8 @@
               "arena_webdev",
               "aa_briefcase",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -67341,7 +67371,7 @@
         "vision_index": 10991,
         "trust_index": 15460,
         "security_index": null,
-        "game_3d_index": 8221,
+        "game_3d_index": 8172,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -67424,8 +67454,8 @@
         "aa_intelligence_index_4_3": 5.5,
         "aa_coding_index_4_1": 9.7,
         "terminal_bench_4_1": 0,
-        "design_arena_gamedev": 927,
-        "design_arena_3d": 961
+        "design_arena_gamedev": 926,
+        "design_arena_3d": 960
       },
       "scores_updated": {
         "openbench_index": null,
@@ -67435,7 +67465,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -67516,8 +67546,8 @@
         "aa_intelligence_index_4_3": "2026-09-08",
         "aa_coding_index_4_1": "2026-06-29",
         "terminal_bench_4_1": "2026-11-27",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": null,
@@ -67799,12 +67829,22 @@
             "date": "2027-01-01",
             "score": 927,
             "source": "https://openrouter.ai/mistralai/ministral-8b-2512"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 926,
+            "source": "https://openrouter.ai/mistralai/ministral-8b-2512"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 961,
+            "source": "https://openrouter.ai/mistralai/ministral-8b-2512"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 960,
             "source": "https://openrouter.ai/mistralai/ministral-8b-2512"
           }
         ],
@@ -68055,7 +68095,7 @@
         "vision_index": 5274,
         "trust_index": 16908,
         "security_index": null,
-        "game_3d_index": 5201,
+        "game_3d_index": 5212,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -68149,7 +68189,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -74261,7 +74301,7 @@
         "vision_index": null,
         "trust_index": 76743,
         "security_index": 1718,
-        "game_3d_index": 20192,
+        "game_3d_index": 20197,
         "swe_bench_verified": 69,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 67.7,
@@ -74381,7 +74421,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -75386,8 +75426,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -75421,8 +75461,8 @@
             "rank": 82,
             "from": [
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -76143,7 +76183,7 @@
         "vision_index": 46249,
         "trust_index": 68003,
         "security_index": 34003,
-        "game_3d_index": 27112,
+        "game_3d_index": 27117,
         "swe_bench_verified": 77.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -76267,7 +76307,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-07-16",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -77369,8 +77409,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -77404,8 +77444,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -77584,7 +77624,7 @@
         "vision_index": null,
         "trust_index": 53110,
         "security_index": 58195,
-        "game_3d_index": 41525,
+        "game_3d_index": 41392,
         "swe_bench_verified": 96.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 76.2,
@@ -77697,7 +77737,7 @@
         "swe_bench_pro_public": 55.4,
         "vibe_code_bench_1_1_1": 64.6,
         "automation_bench_aa_1_5": 52.7,
-        "design_arena_gamedev": 1173,
+        "design_arena_gamedev": 1172,
         "design_arena_3d": 1189,
         "design_arena_godot": 1059
       },
@@ -77709,7 +77749,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -77820,7 +77860,7 @@
         "swe_bench_pro_public": "2026-11-27",
         "vibe_code_bench_1_1_1": "2026-11-27",
         "automation_bench_aa_1_5": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01",
         "design_arena_godot": "2027-01-01"
       },
@@ -78545,6 +78585,11 @@
             "date": "2027-01-01",
             "score": 1173,
             "source": "https://openrouter.ai/deepseek/deepseek-v4-pro"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1172,
+            "source": "https://openrouter.ai/deepseek/deepseek-v4-pro"
           }
         ],
         "design_arena_3d": [
@@ -78773,8 +78818,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -78817,8 +78862,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -80123,7 +80168,7 @@
         "vision_index": 53600,
         "trust_index": 65123,
         "security_index": 18049,
-        "game_3d_index": 34367,
+        "game_3d_index": 34392,
         "swe_bench_verified": 70,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 67.3,
@@ -80232,7 +80277,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -81239,7 +81284,7 @@
         "vision_index": 68117,
         "trust_index": 75495,
         "security_index": 46919,
-        "game_3d_index": 43241,
+        "game_3d_index": 43159,
         "swe_bench_verified": 76.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 76.7,
@@ -81337,8 +81382,8 @@
         "swe_bench_pro_public": 58.6,
         "terminal_bench_4_1": 1,
         "design_arena_gamedev": 1190,
-        "design_arena_3d": 1205,
-        "design_arena_godot": 1032,
+        "design_arena_3d": 1204,
+        "design_arena_godot": 1033,
         "minebench": 1375
       },
       "scores_updated": {
@@ -81349,7 +81394,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-23",
@@ -81445,8 +81490,8 @@
         "swe_bench_pro_public": "2026-11-27",
         "terminal_bench_4_1": "2026-11-27",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
         "minebench": "2027-01-01"
       },
       "scores_source": {
@@ -81943,6 +81988,11 @@
             "date": "2027-01-01",
             "score": 1205,
             "source": "https://openrouter.ai/moonshotai/kimi-k2.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1204,
+            "source": "https://openrouter.ai/moonshotai/kimi-k2.6"
           }
         ],
         "minebench": [
@@ -81956,6 +82006,11 @@
           {
             "date": "2027-01-01",
             "score": 1032,
+            "source": "https://openrouter.ai/moonshotai/kimi-k2.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1033,
             "source": "https://openrouter.ai/moonshotai/kimi-k2.6"
           }
         ],
@@ -82161,8 +82216,8 @@
               "aa_briefcase",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -82397,7 +82452,7 @@
         "vision_index": null,
         "trust_index": 58320,
         "security_index": null,
-        "game_3d_index": 39413,
+        "game_3d_index": 39315,
         "swe_bench_verified": 78.2,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -82488,8 +82543,8 @@
         "aa_coding_index_4_1": 60.8,
         "terminal_bench_4_1": 1,
         "design_arena_gamedev": 1164,
-        "design_arena_3d": 1176,
-        "design_arena_godot": 1057
+        "design_arena_3d": 1175,
+        "design_arena_godot": 1058
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -82499,7 +82554,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -82588,8 +82643,8 @@
         "aa_coding_index_4_1": "2026-07-20",
         "terminal_bench_4_1": "2026-11-27",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01"
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -82997,12 +83052,22 @@
             "date": "2027-01-01",
             "score": 1176,
             "source": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1175,
+            "source": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1057,
+            "source": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1058,
             "source": "https://openrouter.ai/moonshotai/kimi-k2.7-code"
           }
         ],
@@ -83115,8 +83180,8 @@
               "arena_webdev",
               "aa_briefcase",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -83210,7 +83275,7 @@
             112
           ],
           "outside": {
-            "rank": 63,
+            "rank": 64,
             "from": [
               "terminal_bench_hard",
               "gdpval_aa",
@@ -83239,7 +83304,7 @@
             45
           ],
           "outside": {
-            "rank": 47,
+            "rank": 46,
             "from": [
               "scicode",
               "hle",
@@ -83288,7 +83353,7 @@
         "vision_index": 78254,
         "trust_index": 83470,
         "security_index": 51890,
-        "game_3d_index": 63386,
+        "game_3d_index": 63338,
         "swe_bench_verified": 93.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -83401,10 +83466,10 @@
         "vibe_code_bench_1_1_1": 68.5,
         "swe_sweep": 0.57,
         "gamedevbench": 58,
-        "design_arena_gamedev": 1311,
-        "design_arena_3d": 1324,
-        "design_arena_godot": 1145,
-        "design_arena_blender": 1119,
+        "design_arena_gamedev": 1312,
+        "design_arena_3d": 1323,
+        "design_arena_godot": 1146,
+        "design_arena_blender": 1113,
         "minebench": 1646,
         "gameatlas": 31.2,
         "blenderworld": 46.5,
@@ -83419,7 +83484,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-07-20",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -83530,10 +83595,10 @@
         "vibe_code_bench_1_1_1": "2026-11-27",
         "swe_sweep": "2026-12-14",
         "gamedevbench": "2026-12-26",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01",
         "blenderworld": "2027-01-01",
@@ -84371,12 +84436,22 @@
             "date": "2027-01-01",
             "score": 1311,
             "source": "https://openrouter.ai/moonshotai/kimi-k3"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1312,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1324,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1323,
             "source": "https://openrouter.ai/moonshotai/kimi-k3"
           }
         ],
@@ -84392,12 +84467,22 @@
             "date": "2027-01-01",
             "score": 1119,
             "source": "https://openrouter.ai/moonshotai/kimi-k3"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1113,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1145,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1146,
             "source": "https://openrouter.ai/moonshotai/kimi-k3"
           }
         ],
@@ -84693,8 +84778,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -84730,13 +84815,13 @@
             58
           ],
           "outside": {
-            "rank": 29,
+            "rank": 30,
             "from": [
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -88879,7 +88964,7 @@
         "vision_index": 84770,
         "trust_index": 77670,
         "security_index": 3858,
-        "game_3d_index": 36255,
+        "game_3d_index": 36237,
         "swe_bench_verified": 85.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -88998,7 +89083,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -90044,7 +90129,7 @@
           "rank": 45,
           "rank_range": [
             35,
-            48
+            49
           ],
           "outside": {
             "rank": 32,
@@ -91972,7 +92057,7 @@
         "vision_index": 49194,
         "trust_index": 54444,
         "security_index": null,
-        "game_3d_index": 16578,
+        "game_3d_index": 16534,
         "swe_bench_verified": 76,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -92078,7 +92163,7 @@
         "gdp_pdf_1_1": 18.8,
         "aa_intelligence_index_5_1": 6,
         "design_arena_gamedev": 1054,
-        "design_arena_3d": 1013
+        "design_arena_3d": 1012
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -92088,7 +92173,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-08-11",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -92192,7 +92277,7 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -92774,6 +92859,11 @@
             "date": "2027-01-01",
             "score": 1013,
             "source": "https://openrouter.ai/meta/muse-glimmer-30b"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1012,
+            "source": "https://openrouter.ai/meta/muse-glimmer-30b"
           }
         ],
         "aa_omniscience_1_1": [
@@ -92940,8 +93030,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           },
@@ -92976,8 +93066,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -94076,7 +94166,7 @@
         "vision_index": null,
         "trust_index": 78756,
         "security_index": 52673,
-        "game_3d_index": 58426,
+        "game_3d_index": 58394,
         "swe_bench_verified": 95.4,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -94213,7 +94303,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -95644,8 +95734,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -95686,8 +95776,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -100546,7 +100636,7 @@
         "vision_index": 61380,
         "trust_index": 76794,
         "security_index": 37901,
-        "game_3d_index": 57655,
+        "game_3d_index": 57682,
         "swe_bench_verified": 92,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -100665,7 +100755,7 @@
         "frontierphysics": 1.5,
         "gdp_pdf_1_1": 30.8,
         "aa_intelligence_index_5_1": 26,
-        "design_arena_gamedev": 1228,
+        "design_arena_gamedev": 1229,
         "design_arena_3d": 1253,
         "minebench": 1708,
         "gameatlas": 32.9,
@@ -100679,7 +100769,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-09-10",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -100796,7 +100886,7 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01",
@@ -101685,6 +101775,11 @@
             "date": "2027-01-01",
             "score": 1228,
             "source": "https://openrouter.ai/z-ai/glm-5.3-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1229,
+            "source": "https://openrouter.ai/z-ai/glm-5.3-flash"
           }
         ],
         "design_arena_3d": [
@@ -101962,8 +102057,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -101997,8 +102092,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -105994,7 +106089,7 @@
         "vision_index": 25037,
         "trust_index": 56693,
         "security_index": 49978,
-        "game_3d_index": 52876,
+        "game_3d_index": 52856,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 82.9,
@@ -106117,7 +106212,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-08-29",
@@ -107099,8 +107194,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -107136,8 +107231,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -108893,7 +108988,7 @@
         "vision_index": 63681,
         "trust_index": 52008,
         "security_index": 66618,
-        "game_3d_index": 66972,
+        "game_3d_index": 66935,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -109023,7 +109118,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -118816,7 +118911,7 @@
         "vision_index": 73625,
         "trust_index": 74980,
         "security_index": 65707,
-        "game_3d_index": 61685,
+        "game_3d_index": 61531,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -118928,7 +119023,7 @@
         "gdp_pdf_1_1": 35.6,
         "aa_intelligence_index_5_1": 27,
         "design_arena_gamedev": 1265,
-        "design_arena_3d": 1277
+        "design_arena_3d": 1276
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -118938,7 +119033,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -119048,7 +119143,7 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -119793,6 +119888,11 @@
             "date": "2027-01-01",
             "score": 1277,
             "source": "https://openrouter.ai/xiaomi/mimo-v2.6-pro"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1276,
+            "source": "https://openrouter.ai/xiaomi/mimo-v2.6-pro"
           }
         ],
         "cwe_bench_aa": [
@@ -120039,8 +120139,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -120076,8 +120176,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -120195,7 +120295,7 @@
             "design_arena_gamedev",
             "design_arena_3d"
           ],
-          "rank": 26,
+          "rank": 27,
           "rank_range": [
             25,
             27
@@ -121585,7 +121685,7 @@
         "vision_index": 95995,
         "trust_index": 87282,
         "security_index": 33514,
-        "game_3d_index": 84856,
+        "game_3d_index": 84799,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 61.4,
         "swe_bench_multilingual": 93.9,
@@ -121710,8 +121810,8 @@
         "aa_intelligence_index_5_1": 55,
         "gamedevbench": 70.6,
         "design_arena_gamedev": 1407,
-        "design_arena_3d": 1421,
-        "design_arena_blender": 1209,
+        "design_arena_3d": 1420,
+        "design_arena_blender": 1204,
         "minebench": 2034,
         "gameatlas": 60.4,
         "worlds_arena_blender": 951,
@@ -121727,7 +121827,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-10-08",
         "swe_bench_multilingual": "2026-10-08",
@@ -121851,8 +121951,8 @@
         "aa_intelligence_index_5_1": "2026-12-19",
         "gamedevbench": "2026-12-26",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01",
         "worlds_arena_blender": "2027-01-01",
@@ -122839,6 +122939,11 @@
             "date": "2027-01-01",
             "score": 1421,
             "source": "https://openrouter.ai/anthropic/claude-opus-5.5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1420,
+            "source": "https://openrouter.ai/anthropic/claude-opus-5.5"
           }
         ],
         "minebench": [
@@ -122859,6 +122964,11 @@
           {
             "date": "2027-01-01",
             "score": 1209,
+            "source": "https://openrouter.ai/anthropic/claude-opus-5.5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1204,
             "source": "https://openrouter.ai/anthropic/claude-opus-5.5"
           }
         ],
@@ -123202,8 +123312,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -123240,8 +123350,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -125747,7 +125857,7 @@
         "vision_index": null,
         "trust_index": 83608,
         "security_index": 28054,
-        "game_3d_index": 80558,
+        "game_3d_index": 80520,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 54.3,
         "swe_bench_multilingual": 90.3,
@@ -125868,7 +125978,7 @@
         "aa_intelligence_index_5_1": 52,
         "design_arena_gamedev": 1397,
         "design_arena_3d": 1382,
-        "design_arena_blender": 1198,
+        "design_arena_blender": 1193,
         "minebench": 1909,
         "gameatlas": 49.8,
         "aa_3d": 1110
@@ -125881,7 +125991,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-10-08",
         "swe_bench_multilingual": "2026-10-08",
@@ -126000,7 +126110,7 @@
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
         "design_arena_3d": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01",
         "aa_3d": "2027-01-01"
@@ -126965,6 +127075,11 @@
             "date": "2027-01-01",
             "score": 1198,
             "source": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1193,
+            "source": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
           }
         ],
         "gameatlas": [
@@ -127222,8 +127337,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -127257,8 +127372,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -127768,7 +127883,7 @@
         "vision_index": null,
         "trust_index": 95480,
         "security_index": 83198,
-        "game_3d_index": 80945,
+        "game_3d_index": 80832,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -127885,9 +128000,9 @@
         "automation_bench_aa_1_5": 76.6,
         "swe_sweep": 6.17,
         "design_arena_gamedev": 1316,
-        "design_arena_3d": 1313,
+        "design_arena_3d": 1312,
         "design_arena_godot": 1155,
-        "design_arena_blender": 1358,
+        "design_arena_blender": 1351,
         "minebench": 2071,
         "gameatlas": 63.9
       },
@@ -127899,7 +128014,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -128014,9 +128129,9 @@
         "automation_bench_aa_1_5": "2026-12-19",
         "swe_sweep": "2026-12-30",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
         "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01"
       },
@@ -128878,6 +128993,11 @@
             "date": "2027-01-01",
             "score": 1313,
             "source": "https://openrouter.ai/google/gemini-4-argon"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1312,
+            "source": "https://openrouter.ai/google/gemini-4-argon"
           }
         ],
         "minebench": [
@@ -128891,6 +129011,11 @@
           {
             "date": "2027-01-01",
             "score": 1358,
+            "source": "https://openrouter.ai/google/gemini-4-argon"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1351,
             "source": "https://openrouter.ai/google/gemini-4-argon"
           }
         ],
@@ -129102,8 +129227,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -129137,8 +129262,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -130249,7 +130374,7 @@
         "vision_index": 58849,
         "trust_index": 83255,
         "security_index": 35640,
-        "game_3d_index": 66727,
+        "game_3d_index": 66878,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -130359,8 +130484,8 @@
         "frontierphysics": 0.9,
         "gdp_pdf_1_1": 33.2,
         "aa_intelligence_index_5_1": 37,
-        "design_arena_gamedev": 1292,
-        "design_arena_3d": 1297
+        "design_arena_gamedev": 1293,
+        "design_arena_3d": 1298
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -130370,7 +130495,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -130478,8 +130603,8 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-24",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -131308,12 +131433,22 @@
             "date": "2027-01-01",
             "score": 1292,
             "source": "https://openrouter.ai/stepfun/step-5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1293,
+            "source": "https://openrouter.ai/stepfun/step-5"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1297,
+            "source": "https://openrouter.ai/stepfun/step-5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1298,
             "source": "https://openrouter.ai/stepfun/step-5"
           }
         ],
@@ -131497,8 +131632,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -131531,8 +131666,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -132216,7 +132351,7 @@
         "vision_index": 58849,
         "trust_index": 73551,
         "security_index": 36790,
-        "game_3d_index": 54020,
+        "game_3d_index": 54074,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -132331,7 +132466,7 @@
         "frontierphysics": 2,
         "gdp_pdf_1_1": 32.2,
         "aa_intelligence_index_5_1": 24,
-        "design_arena_gamedev": 1250,
+        "design_arena_gamedev": 1251,
         "design_arena_3d": 1233,
         "aa_3d": 885
       },
@@ -132343,7 +132478,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -132456,7 +132591,7 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -133396,6 +133531,11 @@
             "date": "2027-01-01",
             "score": 1250,
             "source": "https://openrouter.ai/mistralai/mistral-large-4-0"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1251,
+            "source": "https://openrouter.ai/mistralai/mistral-large-4-0"
           }
         ],
         "design_arena_3d": [
@@ -133644,8 +133784,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           },
@@ -133674,8 +133814,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -133847,7 +133987,7 @@
         "vision_index": null,
         "trust_index": 78204,
         "security_index": 63678,
-        "game_3d_index": 54505,
+        "game_3d_index": 54442,
         "swe_bench_verified": null,
         "swe_bench_multimodal": 30.7,
         "swe_bench_multilingual": 83.7,
@@ -133967,7 +134107,7 @@
         "design_arena_gamedev": 1281,
         "design_arena_3d": 1274,
         "design_arena_godot": 1047,
-        "design_arena_blender": 887,
+        "design_arena_blender": 882,
         "minebench": 1501,
         "aa_3d": 890
       },
@@ -133979,7 +134119,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": "2026-10-08",
         "swe_bench_multilingual": "2026-10-08",
@@ -134097,7 +134237,7 @@
         "design_arena_gamedev": "2027-01-01",
         "design_arena_3d": "2027-01-01",
         "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -134996,6 +135136,11 @@
             "date": "2027-01-01",
             "score": 887,
             "source": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 882,
+            "source": "https://openrouter.ai/anthropic/claude-haiku-5.5"
           }
         ],
         "design_arena_godot": [
@@ -135241,8 +135386,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -135273,8 +135418,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -135383,7 +135528,7 @@
           "rank": 34,
           "rank_range": [
             28,
-            37
+            38
           ],
           "outside": {
             "rank": 36,
@@ -135427,7 +135572,7 @@
         "vision_index": null,
         "trust_index": 86801,
         "security_index": 89729,
-        "game_3d_index": 76021,
+        "game_3d_index": 75934,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -135540,9 +135685,9 @@
         "frontierphysics": 10.3,
         "gdp_pdf_1_1": 46.2,
         "aa_intelligence_index_5_1": 40,
-        "design_arena_gamedev": 1363,
+        "design_arena_gamedev": 1362,
         "design_arena_3d": 1388,
-        "design_arena_blender": 1130,
+        "design_arena_blender": 1125,
         "minebench": 1792
       },
       "scores_updated": {
@@ -135553,7 +135698,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -135665,9 +135810,9 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01"
       },
       "scores_source": {
@@ -136514,6 +136659,11 @@
             "date": "2027-01-01",
             "score": 1363,
             "source": "https://openrouter.ai/meta/muse-wonder"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1362,
+            "source": "https://openrouter.ai/meta/muse-wonder"
           }
         ],
         "design_arena_3d": [
@@ -136534,6 +136684,11 @@
           {
             "date": "2027-01-01",
             "score": 1130,
+            "source": "https://openrouter.ai/meta/muse-wonder"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1125,
             "source": "https://openrouter.ai/meta/muse-wonder"
           }
         ],
@@ -136703,8 +136858,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -136736,8 +136891,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "aa_lcr"
             ]
@@ -136831,7 +136986,7 @@
           ],
           "rank": 16,
           "rank_range": [
-            12,
+            13,
             17
           ],
           "outside": {
@@ -137923,7 +138078,7 @@
         "vision_index": null,
         "trust_index": 87432,
         "security_index": 53659,
-        "game_3d_index": 56669,
+        "game_3d_index": 56635,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -138044,7 +138199,7 @@
         "gdp_pdf_1_1": 45.2,
         "aa_intelligence_index_5_1": 34,
         "design_arena_gamedev": 1258,
-        "design_arena_3d": 1213,
+        "design_arena_3d": 1212,
         "design_arena_blender": 1163,
         "minebench": 1756,
         "gameatlas": 22.7,
@@ -138058,7 +138213,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -138178,7 +138333,7 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
         "design_arena_blender": "2027-01-01",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01",
@@ -139081,6 +139236,11 @@
             "date": "2027-01-01",
             "score": 1213,
             "source": "https://openrouter.ai/x-ai/grok-4.7"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1212,
+            "source": "https://openrouter.ai/x-ai/grok-4.7"
           }
         ],
         "minebench": [
@@ -139350,8 +139510,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -139384,8 +139544,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -139910,7 +140070,7 @@
         "vision_index": 43798,
         "trust_index": 69754,
         "security_index": null,
-        "game_3d_index": 17592,
+        "game_3d_index": 17606,
         "swe_bench_verified": 71.1,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 67.7,
@@ -140031,7 +140191,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-10-19",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-10-19",
@@ -141070,8 +141230,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -141107,8 +141267,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -141277,7 +141437,7 @@
         "vision_index": 78094,
         "trust_index": 85578,
         "security_index": null,
-        "game_3d_index": 48398,
+        "game_3d_index": 48598,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -141384,8 +141544,8 @@
         "terminal_bench_4_1": 8.1,
         "automation_bench_aa_1_5": 41.3,
         "gdp_pdf_1_1": 29.2,
-        "design_arena_gamedev": 1213,
-        "design_arena_3d": 1206
+        "design_arena_gamedev": 1214,
+        "design_arena_3d": 1207
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -141395,7 +141555,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -141500,8 +141660,8 @@
         "terminal_bench_4_1": "2026-11-27",
         "automation_bench_aa_1_5": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -142022,12 +142182,22 @@
             "date": "2027-01-01",
             "score": 1213,
             "source": "https://openrouter.ai/meta/muse-spark-open"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1214,
+            "source": "https://openrouter.ai/meta/muse-spark-open"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1206,
+            "source": "https://openrouter.ai/meta/muse-spark-open"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1207,
             "source": "https://openrouter.ai/meta/muse-spark-open"
           }
         ],
@@ -142230,8 +142400,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -142262,8 +142432,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -142435,7 +142605,7 @@
         "vision_index": null,
         "trust_index": 73474,
         "security_index": 16813,
-        "game_3d_index": 30373,
+        "game_3d_index": 30748,
         "swe_bench_verified": 81.6,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": 78,
@@ -142550,8 +142720,8 @@
         "frontierphysics": 0.4,
         "gdp_pdf_1_1": 23.4,
         "aa_intelligence_index_5_1": 15,
-        "design_arena_gamedev": 1134,
-        "design_arena_3d": 1102
+        "design_arena_gamedev": 1135,
+        "design_arena_3d": 1105
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -142561,7 +142731,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": "2026-10-16",
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": "2026-11-16",
@@ -142674,8 +142844,8 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -143464,12 +143634,22 @@
             "date": "2027-01-01",
             "score": 1134,
             "source": "https://openrouter.ai/reflection/beam-1.0-501b-a23b"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1135,
+            "source": "https://openrouter.ai/reflection/beam-1.0-501b-a23b"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1102,
+            "source": "https://openrouter.ai/reflection/beam-1.0-501b-a23b"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1105,
             "source": "https://openrouter.ai/reflection/beam-1.0-501b-a23b"
           }
         ],
@@ -143667,8 +143847,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -143700,8 +143880,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -143849,7 +144029,7 @@
         "vision_index": 74817,
         "trust_index": 70389,
         "security_index": 67320,
-        "game_3d_index": 62520,
+        "game_3d_index": 62465,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -143968,8 +144148,8 @@
         "frontierphysics": 1.1,
         "gdp_pdf_1_1": 34.6,
         "aa_intelligence_index_5_1": 31,
-        "design_arena_gamedev": 1228,
-        "design_arena_3d": 1302,
+        "design_arena_gamedev": 1229,
+        "design_arena_3d": 1301,
         "gameatlas": 49,
         "hy3duniverse": 27.6
       },
@@ -143981,7 +144161,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -144099,8 +144279,8 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
         "gameatlas": "2027-01-01",
         "hy3duniverse": "2027-01-01"
       },
@@ -144780,12 +144960,22 @@
             "date": "2027-01-01",
             "score": 1228,
             "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1229,
+            "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1302,
+            "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1301,
             "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
           }
         ],
@@ -145109,8 +145299,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -145139,8 +145329,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -145273,7 +145463,7 @@
           ],
           "rank": 25,
           "rank_range": [
-            20,
+            21,
             31
           ],
           "outside": {
@@ -147702,7 +147892,7 @@
         "vision_index": 90888,
         "trust_index": 85956,
         "security_index": 61829,
-        "game_3d_index": 79975,
+        "game_3d_index": 79930,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -147824,9 +148014,9 @@
         "gdp_pdf_1_1": 50.6,
         "aa_intelligence_index_5_1": 43,
         "agents_last_exam_1_5": 4.5,
-        "design_arena_gamedev": 1349,
-        "design_arena_3d": 1379,
-        "design_arena_blender": 1209,
+        "design_arena_gamedev": 1348,
+        "design_arena_3d": 1380,
+        "design_arena_blender": 1204,
         "minebench": 1906,
         "gameatlas": 55.9,
         "worlds_arena_blender": 1054,
@@ -147842,7 +148032,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -147964,9 +148154,9 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "agents_last_exam_1_5": "2027-01-01",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "gameatlas": "2027-01-01",
         "worlds_arena_blender": "2027-01-01",
@@ -148852,12 +149042,22 @@
             "date": "2027-01-01",
             "score": 1349,
             "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1348,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1379,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1380,
             "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
           }
         ],
@@ -148879,6 +149079,11 @@
           {
             "date": "2027-01-01",
             "score": 1209,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1204,
             "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
           }
         ],
@@ -149186,8 +149391,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -149217,8 +149422,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -150135,7 +150340,7 @@
         "vision_index": null,
         "trust_index": 91588,
         "security_index": 91189,
-        "game_3d_index": 87725,
+        "game_3d_index": 87694,
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -150257,7 +150462,7 @@
         "aa_intelligence_index_5_1": 55,
         "design_arena_gamedev": 1365,
         "design_arena_3d": 1426,
-        "design_arena_blender": 1356,
+        "design_arena_blender": 1351,
         "minebench": 2072,
         "aa_3d": 1175
       },
@@ -150269,7 +150474,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "swe_bench_verified": null,
         "swe_bench_multimodal": null,
         "swe_bench_multilingual": null,
@@ -150390,7 +150595,7 @@
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
         "design_arena_3d": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -151235,6 +151440,11 @@
             "date": "2027-01-01",
             "score": 1356,
             "source": "https://openrouter.ai/google/gemini-4-carbon"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1351,
+            "source": "https://openrouter.ai/google/gemini-4-carbon"
           }
         ],
         "exploitgym": [
@@ -151424,8 +151634,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -151457,8 +151667,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -154974,7 +155184,7 @@
         "vision_index": 83421,
         "trust_index": 81196,
         "security_index": 58150,
-        "game_3d_index": 76419,
+        "game_3d_index": 76331,
         "aa_intelligence_index_5_0": 31,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -155111,7 +155321,7 @@
         "gdp_pdf_1_1": 35,
         "aa_intelligence_index_5_1": 28,
         "design_arena_gamedev": 1378,
-        "design_arena_3d": 1406,
+        "design_arena_3d": 1405,
         "worlds_arena_blender": 667,
         "worlds_arena_threejs": 872,
         "aa_3d": 1000
@@ -155124,7 +155334,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -155261,7 +155471,7 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
         "worlds_arena_blender": "2027-01-01",
         "worlds_arena_threejs": "2027-01-01",
         "aa_3d": "2027-01-01"
@@ -155990,6 +156200,11 @@
             "date": "2027-01-01",
             "score": 1406,
             "source": "https://openrouter.ai/thinkingmachines/inkling-2-small"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1405,
+            "source": "https://openrouter.ai/thinkingmachines/inkling-2-small"
           }
         ],
         "aa_3d": [
@@ -156196,8 +156411,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -156228,8 +156443,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -156352,10 +156567,10 @@
           "rank": 15,
           "rank_range": [
             11,
-            18
+            19
           ],
           "outside": {
-            "rank": 29,
+            "rank": 28,
             "from": [
               "arc_agi_1",
               "scicode",
@@ -156401,7 +156616,7 @@
         "vision_index": null,
         "trust_index": 89668,
         "security_index": null,
-        "game_3d_index": 90654,
+        "game_3d_index": 90663,
         "aa_intelligence_index_5_0": 65,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -156542,8 +156757,8 @@
         "gdp_pdf_1_1": 43.6,
         "aa_intelligence_index_5_1": 62,
         "design_arena_gamedev": 1479,
-        "design_arena_3d": 1468,
-        "design_arena_blender": 1326,
+        "design_arena_3d": 1469,
+        "design_arena_blender": 1323,
         "minebench": 2019,
         "worlds_arena_blender": 1136,
         "worlds_arena_threejs": 1179,
@@ -156557,7 +156772,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -156696,8 +156911,8 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "worlds_arena_blender": "2027-01-01",
         "worlds_arena_threejs": "2027-01-01",
@@ -157530,6 +157745,11 @@
             "date": "2027-01-01",
             "score": 1468,
             "source": "https://openrouter.ai/anthropic/claude-fable-5.2"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1469,
+            "source": "https://openrouter.ai/anthropic/claude-fable-5.2"
           }
         ],
         "minebench": [
@@ -157550,6 +157770,11 @@
           {
             "date": "2027-01-01",
             "score": 1326,
+            "source": "https://openrouter.ai/anthropic/claude-fable-5.2"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1323,
             "source": "https://openrouter.ai/anthropic/claude-fable-5.2"
           }
         ],
@@ -157751,8 +157976,8 @@
               "critpt_hard_2_0",
               "minebench",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -157784,8 +158009,8 @@
               "minebench",
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond",
               "aa_lcr"
@@ -157923,7 +158148,7 @@
         "vision_index": null,
         "trust_index": 73149,
         "security_index": null,
-        "game_3d_index": 54756,
+        "game_3d_index": 54601,
         "aa_intelligence_index_5_0": 31,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -158059,8 +158284,8 @@
         "frontierphysics": 0.5,
         "gdp_pdf_1_1": 24.4,
         "aa_intelligence_index_5_1": 29,
-        "design_arena_gamedev": 1194,
-        "design_arena_3d": 1286
+        "design_arena_gamedev": 1192,
+        "design_arena_3d": 1287
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -158070,7 +158295,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -158203,8 +158428,8 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -158642,12 +158867,22 @@
             "date": "2027-01-01",
             "score": 1194,
             "source": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1192,
+            "source": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1286,
+            "source": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1287,
             "source": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
           }
         ],
@@ -158745,8 +158980,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "gdpval_aa",
-              "automation_bench_aa",
               "design_arena_3d",
+              "automation_bench_aa",
               "hle"
             ]
           }
@@ -158777,8 +159012,8 @@
             "from": [
               "arena_webdev",
               "hle",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "aa_lcr"
             ]
@@ -159539,7 +159774,7 @@
         "vision_index": null,
         "trust_index": 95346,
         "security_index": null,
-        "game_3d_index": 79534,
+        "game_3d_index": 79528,
         "aa_intelligence_index_5_0": 54,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -159678,10 +159913,10 @@
         "frontierphysics": 14.8,
         "gdp_pdf_1_1": 38,
         "aa_intelligence_index_5_1": 51,
-        "design_arena_gamedev": 1296,
+        "design_arena_gamedev": 1297,
         "design_arena_3d": 1363,
-        "design_arena_godot": 1207,
-        "design_arena_blender": 1297,
+        "design_arena_godot": 1206,
+        "design_arena_blender": 1292,
         "minebench": 1961,
         "aa_3d": 1120
       },
@@ -159693,7 +159928,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -159831,10 +160066,10 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-24",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -160548,6 +160783,11 @@
             "date": "2027-01-01",
             "score": 1296,
             "source": "https://openrouter.ai/google/gemini-4-hydrogen"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1297,
+            "source": "https://openrouter.ai/google/gemini-4-hydrogen"
           }
         ],
         "design_arena_3d": [
@@ -160576,12 +160816,22 @@
             "date": "2027-01-01",
             "score": 1297,
             "source": "https://openrouter.ai/google/gemini-4-hydrogen"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1292,
+            "source": "https://openrouter.ai/google/gemini-4-hydrogen"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1207,
+            "source": "https://openrouter.ai/google/gemini-4-hydrogen"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1206,
             "source": "https://openrouter.ai/google/gemini-4-hydrogen"
           }
         ],
@@ -160727,8 +160977,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "minebench",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -160757,8 +161007,8 @@
             "from": [
               "minebench",
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -160841,7 +161091,7 @@
           "rank": 13,
           "rank_range": [
             11,
-            16
+            15
           ],
           "outside": {
             "rank": 6,
@@ -160882,7 +161132,7 @@
         "vision_index": null,
         "trust_index": 85560,
         "security_index": null,
-        "game_3d_index": 63194,
+        "game_3d_index": 63142,
         "aa_intelligence_index_5_0": 43,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -161031,7 +161281,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -161984,7 +162234,7 @@
         "vision_index": 55953,
         "trust_index": 39658,
         "security_index": null,
-        "game_3d_index": 40113,
+        "game_3d_index": 40114,
         "aa_intelligence_index_5_0": 24,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -162121,8 +162371,8 @@
         "frontierphysics": 1.1,
         "gdp_pdf_1_1": 37.8,
         "aa_intelligence_index_5_1": 22,
-        "design_arena_gamedev": 1163,
-        "design_arena_3d": 1175
+        "design_arena_gamedev": 1164,
+        "design_arena_3d": 1174
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -162132,7 +162382,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-03",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -162267,8 +162517,8 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -162661,12 +162911,22 @@
             "date": "2027-01-01",
             "score": 1163,
             "source": "https://openrouter.ai/tencent/hy4-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1164,
+            "source": "https://openrouter.ai/tencent/hy4-flash"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1175,
+            "source": "https://openrouter.ai/tencent/hy4-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1174,
             "source": "https://openrouter.ai/tencent/hy4-flash"
           }
         ],
@@ -162760,8 +163020,8 @@
               "arena_webdev",
               "aa_briefcase",
               "critpt_hard_2_0",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -162786,8 +163046,8 @@
             "rank": 58,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0"
             ]
           }
@@ -162851,7 +163111,7 @@
             156
           ],
           "outside": {
-            "rank": 73,
+            "rank": 71,
             "from": [
               "mmmu_pro",
               "design_arena_gamedev"
@@ -164241,7 +164501,7 @@
         "vision_index": null,
         "trust_index": 83931,
         "security_index": 83211,
-        "game_3d_index": 94971,
+        "game_3d_index": 94964,
         "aa_intelligence_index_5_0": 57,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -164394,7 +164654,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -165561,7 +165821,7 @@
         "vision_index": null,
         "trust_index": 95252,
         "security_index": null,
-        "game_3d_index": 89055,
+        "game_3d_index": 89008,
         "aa_intelligence_index_5_0": 62,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -165703,8 +165963,8 @@
         "aa_intelligence_index_5_1": 59,
         "design_arena_gamedev": 1374,
         "design_arena_3d": 1439,
-        "design_arena_godot": 1286,
-        "design_arena_blender": 1370,
+        "design_arena_godot": 1283,
+        "design_arena_blender": 1363,
         "minebench": 2049,
         "hy3duniverse": 50.2,
         "aa_3d": 1220
@@ -165717,7 +165977,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -165858,8 +166118,8 @@
         "aa_intelligence_index_5_1": "2026-12-19",
         "design_arena_gamedev": "2027-01-01",
         "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "hy3duniverse": "2027-01-01",
         "aa_3d": "2027-01-01"
@@ -166632,12 +166892,22 @@
             "date": "2027-01-01",
             "score": 1370,
             "source": "https://openrouter.ai/google/gemini-4-neon"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1363,
+            "source": "https://openrouter.ai/google/gemini-4-neon"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1286,
+            "source": "https://openrouter.ai/google/gemini-4-neon"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1283,
             "source": "https://openrouter.ai/google/gemini-4-neon"
           }
         ],
@@ -166790,8 +167060,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "minebench",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -166819,8 +167089,8 @@
             "from": [
               "minebench",
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -170320,7 +170590,7 @@
         "vision_index": null,
         "trust_index": 83053,
         "security_index": null,
-        "game_3d_index": 56270,
+        "game_3d_index": 56238,
         "aa_intelligence_index_5_0": 38,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -170471,7 +170741,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-02",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -171420,7 +171690,7 @@
         "vision_index": 72671,
         "trust_index": 85508,
         "security_index": null,
-        "game_3d_index": 68688,
+        "game_3d_index": 68711,
         "aa_intelligence_index_5_0": 42,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -171561,10 +171831,10 @@
         "frontierphysics": 2.2,
         "gdp_pdf_1_1": 42.8,
         "aa_intelligence_index_5_1": 37,
-        "design_arena_gamedev": 1266,
-        "design_arena_3d": 1307,
-        "design_arena_godot": 1267,
-        "design_arena_blender": 1127,
+        "design_arena_gamedev": 1268,
+        "design_arena_3d": 1306,
+        "design_arena_godot": 1265,
+        "design_arena_blender": 1123,
         "aa_3d": 1045
       },
       "scores_updated": {
@@ -171575,7 +171845,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-04",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -171714,10 +171984,10 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "aa_3d": "2027-01-01"
       },
       "scores_source": {
@@ -172169,12 +172439,22 @@
             "date": "2027-01-01",
             "score": 1266,
             "source": "https://openrouter.ai/z-ai/glm-5.4"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1268,
+            "source": "https://openrouter.ai/z-ai/glm-5.4"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1307,
+            "source": "https://openrouter.ai/z-ai/glm-5.4"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1306,
             "source": "https://openrouter.ai/z-ai/glm-5.4"
           }
         ],
@@ -172190,12 +172470,22 @@
             "date": "2027-01-01",
             "score": 1127,
             "source": "https://openrouter.ai/z-ai/glm-5.4"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1123,
+            "source": "https://openrouter.ai/z-ai/glm-5.4"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1267,
+            "source": "https://openrouter.ai/z-ai/glm-5.4"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1265,
             "source": "https://openrouter.ai/z-ai/glm-5.4"
           }
         ],
@@ -172301,8 +172591,8 @@
               "arena_webdev",
               "aa_briefcase",
               "critpt_hard_2_0",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -172327,8 +172617,8 @@
             "rank": 30,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -172422,10 +172712,10 @@
             "design_arena_blender",
             "design_arena_godot"
           ],
-          "rank": 19,
+          "rank": 20,
           "rank_range": [
             17,
-            23
+            22
           ],
           "outside": {
             "rank": 22,
@@ -175619,7 +175909,7 @@
         "vision_index": null,
         "trust_index": 76935,
         "security_index": null,
-        "game_3d_index": 79154,
+        "game_3d_index": 79119,
         "aa_intelligence_index_5_0": 41,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -175771,7 +176061,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-09",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -178574,7 +178864,7 @@
         "vision_index": 97290,
         "trust_index": 82840,
         "security_index": null,
-        "game_3d_index": 98695,
+        "game_3d_index": 98691,
         "aa_intelligence_index_5_0": 64,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -178716,10 +179006,10 @@
         "gdp_pdf_1_1": 47.6,
         "aa_intelligence_index_5_1": 61,
         "agents_last_exam_1_5": 30.4,
-        "design_arena_gamedev": 1614,
-        "design_arena_3d": 1578,
-        "design_arena_godot": 1527,
-        "design_arena_blender": 1575,
+        "design_arena_gamedev": 1613,
+        "design_arena_3d": 1579,
+        "design_arena_godot": 1518,
+        "design_arena_blender": 1572,
         "minebench": 2271,
         "worlds_arena_blender": 1301,
         "hy3duniverse": 79.9,
@@ -178733,7 +179023,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-12",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -178875,10 +179165,10 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
         "agents_last_exam_1_5": "2027-01-01",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "worlds_arena_blender": "2027-01-01",
         "hy3duniverse": "2027-01-01",
@@ -179399,12 +179689,22 @@
             "date": "2027-01-01",
             "score": 1614,
             "source": "https://openrouter.ai/openai/gpt-6.3-astra"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1613,
+            "source": "https://openrouter.ai/openai/gpt-6.3-astra"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1578,
+            "source": "https://openrouter.ai/openai/gpt-6.3-astra"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1579,
             "source": "https://openrouter.ai/openai/gpt-6.3-astra"
           }
         ],
@@ -179427,12 +179727,22 @@
             "date": "2027-01-01",
             "score": 1575,
             "source": "https://openrouter.ai/openai/gpt-6.3-astra"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1572,
+            "source": "https://openrouter.ai/openai/gpt-6.3-astra"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1527,
+            "source": "https://openrouter.ai/openai/gpt-6.3-astra"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1518,
             "source": "https://openrouter.ai/openai/gpt-6.3-astra"
           }
         ],
@@ -179594,8 +179904,8 @@
               "aa_briefcase",
               "critpt_hard_2_0",
               "minebench",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -179622,8 +179932,8 @@
             "from": [
               "minebench",
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -181797,7 +182107,7 @@
         "vision_index": null,
         "trust_index": 64436,
         "security_index": null,
-        "game_3d_index": 73692,
+        "game_3d_index": 73548,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -181939,7 +182249,7 @@
         "gdp_pdf_1_1": 38.8,
         "aa_intelligence_index_5_1": 40,
         "agents_last_exam_1_5": 3.6,
-        "design_arena_gamedev": 1300,
+        "design_arena_gamedev": 1299,
         "design_arena_3d": 1339,
         "gameatlas": 56.5
       },
@@ -181951,7 +182261,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -182093,7 +182403,7 @@
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-24",
         "agents_last_exam_1_5": "2027-01-01",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01",
         "gameatlas": "2027-01-01"
       },
@@ -182511,6 +182821,11 @@
             "date": "2027-01-01",
             "score": 1300,
             "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1299,
+            "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
           }
         ],
         "design_arena_3d": [
@@ -182652,8 +182967,8 @@
             "rank": 24,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0"
             ]
           },
@@ -182757,7 +183072,7 @@
         "vision_index": 82480,
         "trust_index": 72747,
         "security_index": 82626,
-        "game_3d_index": 73086,
+        "game_3d_index": 73032,
         "aa_intelligence_index_5_0": 40,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -182910,7 +183225,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-17",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -183625,8 +183940,8 @@
               "arena_webdev",
               "aa_briefcase",
               "critpt_hard_2_0",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -183647,8 +183962,8 @@
             "rank": 27,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -183758,7 +184073,7 @@
           "rank": 18,
           "rank_range": [
             15,
-            19
+            20
           ],
           "outside": {
             "rank": 18,
@@ -183807,7 +184122,7 @@
         "vision_index": 68043,
         "trust_index": 75405,
         "security_index": 81176,
-        "game_3d_index": 61543,
+        "game_3d_index": 61613,
         "aa_intelligence_index_5_0": 36,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -183949,7 +184264,7 @@
         "frontierphysics": 2.9,
         "gdp_pdf_1_1": 45.6,
         "aa_intelligence_index_5_1": 34,
-        "design_arena_gamedev": 1286,
+        "design_arena_gamedev": 1287,
         "design_arena_3d": 1254
       },
       "scores_updated": {
@@ -183960,7 +184275,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": "2026-12-31",
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": "2026-12-17",
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -184102,7 +184417,7 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-24",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01"
       },
       "scores_source": {
@@ -184526,6 +184841,11 @@
             "date": "2027-01-01",
             "score": 1286,
             "source": "https://openrouter.ai/mistralai/mistral-5-nano"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1287,
+            "source": "https://openrouter.ai/mistralai/mistral-5-nano"
           }
         ],
         "design_arena_3d": [
@@ -184658,8 +184978,8 @@
               "arena_webdev",
               "aa_briefcase",
               "critpt_hard_2_0",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -184680,8 +185000,8 @@
             "rank": 37,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -184753,7 +185073,7 @@
             96
           ],
           "outside": {
-            "rank": 46,
+            "rank": 44,
             "from": [
               "mmmu_pro",
               "design_arena_gamedev",
@@ -184789,7 +185109,7 @@
             "design_arena_gamedev",
             "design_arena_3d"
           ],
-          "rank": 27,
+          "rank": 26,
           "rank_range": [
             23,
             31
@@ -184837,7 +185157,7 @@
         "vision_index": null,
         "trust_index": 93440,
         "security_index": null,
-        "game_3d_index": 87096,
+        "game_3d_index": 87285,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -184979,10 +185299,10 @@
         "frontierphysics": 20.1,
         "gdp_pdf_1_1": 37.4,
         "aa_intelligence_index_5_1": 55,
-        "design_arena_gamedev": 1375,
-        "design_arena_3d": 1424,
-        "design_arena_godot": 1272,
-        "design_arena_blender": 1300,
+        "design_arena_gamedev": 1378,
+        "design_arena_3d": 1427,
+        "design_arena_godot": 1271,
+        "design_arena_blender": 1297,
         "minebench": 2068
       },
       "scores_updated": {
@@ -184993,7 +185313,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -185135,10 +185455,10 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01"
       },
       "scores_source": {
@@ -185517,12 +185837,22 @@
             "date": "2027-01-01",
             "score": 1375,
             "source": "https://openrouter.ai/google/gemini-helium"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1378,
+            "source": "https://openrouter.ai/google/gemini-helium"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1424,
+            "source": "https://openrouter.ai/google/gemini-helium"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1427,
             "source": "https://openrouter.ai/google/gemini-helium"
           }
         ],
@@ -185538,12 +185868,22 @@
             "date": "2027-01-01",
             "score": 1300,
             "source": "https://openrouter.ai/google/gemini-helium"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1297,
+            "source": "https://openrouter.ai/google/gemini-helium"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1272,
+            "source": "https://openrouter.ai/google/gemini-helium"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1271,
             "source": "https://openrouter.ai/google/gemini-helium"
           }
         ],
@@ -185656,12 +185996,12 @@
             8
           ],
           "outside": {
-            "rank": 13,
+            "rank": 12,
             "from": [
               "minebench",
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -185784,7 +186124,7 @@
         "vision_index": 75778,
         "trust_index": 66232,
         "security_index": null,
-        "game_3d_index": 58213,
+        "game_3d_index": 58066,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -185926,7 +186266,7 @@
         "frontierphysics": 1.5,
         "gdp_pdf_1_1": 44.4,
         "aa_intelligence_index_5_1": 31,
-        "design_arena_gamedev": 1257,
+        "design_arena_gamedev": 1256,
         "design_arena_3d": 1253
       },
       "scores_updated": {
@@ -185937,7 +186277,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
         "aa_intelligence_index_4_2": null,
@@ -186079,7 +186419,7 @@
         "frontierphysics": "2026-12-19",
         "gdp_pdf_1_1": "2026-12-19",
         "aa_intelligence_index_5_1": "2026-12-19",
-        "design_arena_gamedev": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
         "design_arena_3d": "2027-01-01"
       },
       "scores_source": {
@@ -186402,6 +186742,11 @@
             "date": "2027-01-01",
             "score": 1257,
             "source": "https://openrouter.ai/meta/muse-glimmer-1.5"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1256,
+            "source": "https://openrouter.ai/meta/muse-glimmer-1.5"
           }
         ],
         "design_arena_3d": [
@@ -186531,8 +186876,8 @@
               "arena_webdev",
               "aa_briefcase",
               "critpt_hard_2_0",
-              "automation_bench_aa",
-              "design_arena_3d"
+              "design_arena_3d",
+              "automation_bench_aa"
             ]
           }
         },
@@ -186557,8 +186902,8 @@
             "rank": 46,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -186664,7 +187009,7 @@
             33
           ],
           "outside": {
-            "rank": 33,
+            "rank": 32,
             "from": [
               "arena_webdev",
               "terminal_bench_4_1",
@@ -186706,7 +187051,7 @@
         "vision_index": null,
         "trust_index": 95695,
         "security_index": null,
-        "game_3d_index": 95073,
+        "game_3d_index": 95087,
         "aa_intelligence_index_5_1": 65,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -186849,10 +187194,10 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "agents_last_exam_1_5": 32.1,
-        "design_arena_gamedev": 1530,
-        "design_arena_3d": 1522,
-        "design_arena_godot": 1355,
-        "design_arena_blender": 1419,
+        "design_arena_gamedev": 1531,
+        "design_arena_3d": 1523,
+        "design_arena_godot": 1352,
+        "design_arena_blender": 1415,
         "minebench": 2182,
         "aa_3d": 1245
       },
@@ -186864,7 +187209,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_1": "2026-12-22",
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -187007,10 +187352,10 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "agents_last_exam_1_5": "2027-01-01",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -187398,12 +187743,22 @@
             "date": "2027-01-01",
             "score": 1530,
             "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1531,
+            "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1522,
+            "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1523,
             "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
           }
         ],
@@ -187426,12 +187781,22 @@
             "date": "2027-01-01",
             "score": 1419,
             "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1415,
+            "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1355,
+            "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1352,
             "source": "https://openrouter.ai/anthropic/claude-opus-5.6"
           }
         ],
@@ -187564,8 +187929,8 @@
             "from": [
               "minebench",
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0"
             ]
           }
@@ -187680,7 +188045,7 @@
         "vision_index": null,
         "trust_index": 92702,
         "security_index": null,
-        "game_3d_index": 92744,
+        "game_3d_index": 92738,
         "aa_intelligence_index_5_1": 59,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -187823,10 +188188,10 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "agents_last_exam_1_5": 19.6,
-        "design_arena_gamedev": 1424,
-        "design_arena_3d": 1480,
-        "design_arena_godot": 1315,
-        "design_arena_blender": 1357,
+        "design_arena_gamedev": 1423,
+        "design_arena_3d": 1481,
+        "design_arena_godot": 1311,
+        "design_arena_blender": 1355,
         "minebench": 2152,
         "aa_3d": 1260
       },
@@ -187838,7 +188203,7 @@
         "vision_index": null,
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_1": "2026-12-22",
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -187981,10 +188346,10 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "agents_last_exam_1_5": "2027-01-01",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01",
-        "design_arena_godot": "2027-01-01",
-        "design_arena_blender": "2027-01-01",
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02",
+        "design_arena_godot": "2027-01-02",
+        "design_arena_blender": "2027-01-02",
         "minebench": "2027-01-01",
         "aa_3d": "2027-01-01"
       },
@@ -188362,12 +188727,22 @@
             "date": "2027-01-01",
             "score": 1424,
             "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1423,
+            "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1480,
+            "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1481,
             "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
           }
         ],
@@ -188390,12 +188765,22 @@
             "date": "2027-01-01",
             "score": 1357,
             "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1355,
+            "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
           }
         ],
         "design_arena_godot": [
           {
             "date": "2027-01-01",
             "score": 1315,
+            "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1311,
             "source": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
           }
         ],
@@ -188528,8 +188913,8 @@
             "rank": 4,
             "from": [
               "minebench",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0"
             ]
           }
@@ -188640,7 +189025,7 @@
         "vision_index": 86405,
         "trust_index": 79482,
         "security_index": null,
-        "game_3d_index": 67941,
+        "game_3d_index": 69080,
         "aa_intelligence_index_5_1": 44,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -188782,8 +189167,8 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "design_arena_gamedev": 1288,
-        "design_arena_3d": 1313
+        "design_arena_gamedev": 1287,
+        "design_arena_3d": 1326
       },
       "scores_updated": {
         "openbench_index": "2027-01-01",
@@ -188793,7 +189178,7 @@
         "vision_index": "2026-12-30",
         "trust_index": "2027-01-01",
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_1": "2026-12-24",
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -188935,8 +189320,8 @@
         "screenspot_pro": null,
         "omnidocbench_1_5": null,
         "simplevqa": null,
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": "https://github.com/dgrieser/ai-bench#openbench-index",
@@ -189295,12 +189680,22 @@
             "date": "2027-01-01",
             "score": 1288,
             "source": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1287,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1313,
+            "source": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1326,
             "source": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
           }
         ],
@@ -189407,11 +189802,11 @@
             15
           ],
           "outside": {
-            "rank": 25,
+            "rank": 24,
             "from": [
               "arena_webdev",
-              "frontiercode_2_0",
               "design_arena_3d",
+              "frontiercode_2_0",
               "critpt_hard_2_0",
               "gpqa_diamond"
             ]
@@ -189479,7 +189874,7 @@
             49
           ],
           "outside": {
-            "rank": 22,
+            "rank": 24,
             "from": [
               "mmmu_pro",
               "design_arena_gamedev",
@@ -189498,9 +189893,9 @@
             "design_arena_gamedev",
             "design_arena_3d"
           ],
-          "rank": 20,
+          "rank": 19,
           "rank_range": [
-            19,
+            18,
             21
           ],
           "outside": {
@@ -191389,7 +191784,7 @@
         "vision_index": null,
         "trust_index": null,
         "security_index": null,
-        "game_3d_index": 54365,
+        "game_3d_index": 54227,
         "aa_intelligence_index_5_1": null,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -191532,8 +191927,8 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "agents_last_exam_1_5": 2.7,
-        "design_arena_gamedev": 1204,
-        "design_arena_3d": 1272
+        "design_arena_gamedev": 1205,
+        "design_arena_3d": 1270
       },
       "scores_updated": {
         "openbench_index": null,
@@ -191543,7 +191938,7 @@
         "vision_index": null,
         "trust_index": null,
         "security_index": null,
-        "game_3d_index": "2027-01-01",
+        "game_3d_index": "2027-01-02",
         "aa_intelligence_index_5_1": null,
         "aa_intelligence_index_5_0": null,
         "aa_intelligence_index_4_3": null,
@@ -191686,8 +192081,8 @@
         "omnidocbench_1_5": null,
         "simplevqa": null,
         "agents_last_exam_1_5": "2027-01-01",
-        "design_arena_gamedev": "2027-01-01",
-        "design_arena_3d": "2027-01-01"
+        "design_arena_gamedev": "2027-01-02",
+        "design_arena_3d": "2027-01-02"
       },
       "scores_source": {
         "openbench_index": null,
@@ -191863,12 +192258,22 @@
             "date": "2027-01-01",
             "score": 1204,
             "source": "https://openrouter.ai/tencent/hy4.1-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1205,
+            "source": "https://openrouter.ai/tencent/hy4.1-flash"
           }
         ],
         "design_arena_3d": [
           {
             "date": "2027-01-01",
             "score": 1272,
+            "source": "https://openrouter.ai/tencent/hy4.1-flash"
+          },
+          {
+            "date": "2027-01-02",
+            "score": 1270,
             "source": "https://openrouter.ai/tencent/hy4.1-flash"
           }
         ]
@@ -191887,7 +192292,7 @@
           ],
           "rank": 35,
           "rank_range": [
-            28,
+            29,
             37
           ]
         }
@@ -195665,15 +196070,15 @@
         "muse-wonder": 16,
         "deepseek-v4-1-flash-1214": 17,
         "mistral-5-0-flash": 18,
-        "glm-5-4": 19,
-        "kimi-k3-2-flash": 20,
+        "kimi-k3-2-flash": 19,
+        "glm-5-4": 20,
         "deepseek-v4-1-flash": 21,
         "step-5-preview": 22,
         "kimi-k3": 23,
         "qwen4-max": 24,
         "deepseek-v4-1-flash-1017": 25,
-        "mimo-v2-6-pro": 26,
-        "mistral-5-0-nano": 27,
+        "mistral-5-0-nano": 26,
+        "mimo-v2-6-pro": 27,
         "glm-5-3": 28,
         "muse-glimmer-1-5": 29,
         "glm-5-3-flash": 30,
@@ -195720,6 +196125,58 @@
       }
     },
     "changes": [
+      {
+        "date": "2027-01-02",
+        "index": "game_3d_index",
+        "model": "kimi-k3-2-flash",
+        "from": 20,
+        "to": 19,
+        "of": 70,
+        "open": {
+          "from": 6,
+          "to": 5,
+          "of": 53
+        }
+      },
+      {
+        "date": "2027-01-02",
+        "index": "game_3d_index",
+        "model": "glm-5-4",
+        "from": 19,
+        "to": 20,
+        "of": 70,
+        "open": {
+          "from": 5,
+          "to": 6,
+          "of": 53
+        }
+      },
+      {
+        "date": "2027-01-02",
+        "index": "game_3d_index",
+        "model": "mistral-5-0-nano",
+        "from": 27,
+        "to": 26,
+        "of": 70,
+        "open": {
+          "from": 12,
+          "to": 11,
+          "of": 53
+        }
+      },
+      {
+        "date": "2027-01-02",
+        "index": "game_3d_index",
+        "model": "mimo-v2-6-pro",
+        "from": 26,
+        "to": 27,
+        "of": 70,
+        "open": {
+          "from": 11,
+          "to": 12,
+          "of": 53
+        }
+      },
       {
         "date": "2027-01-01",
         "index": "openbench_index",
@@ -273299,664 +273756,6 @@
         "open": {
           "from": 117,
           "to": 116,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "muse-wonder",
-        "from": 10,
-        "to": 9,
-        "of": 73
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "kimi-k3-1-pro",
-        "from": 9,
-        "to": 10,
-        "of": 73,
-        "open": {
-          "from": 1,
-          "to": 1,
-          "of": 56,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "kimi-k3",
-        "from": 15,
-        "to": 14,
-        "of": 73,
-        "open": {
-          "from": 3,
-          "to": 2,
-          "of": 56
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "gpt-5-6-sol",
-        "from": 16,
-        "to": 15,
-        "of": 73
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "glm-5-3",
-        "from": 17,
-        "to": 16,
-        "of": 73,
-        "open": {
-          "from": 4,
-          "to": 3,
-          "of": 56
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "deepseek-v4-1-flash-1017",
-        "from": 14,
-        "to": 17,
-        "of": 73,
-        "open": {
-          "from": 2,
-          "to": 4,
-          "of": 56
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "glm-5-3-flash",
-        "from": 25,
-        "to": 24,
-        "of": 73,
-        "open": {
-          "from": 10,
-          "to": 9,
-          "of": 56
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "glm-5-2",
-        "from": 32,
-        "to": 31,
-        "of": 73,
-        "open": {
-          "from": 16,
-          "to": 15,
-          "of": 56
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "openbench_index",
-        "model": "qwen3-8-flash-next",
-        "from": 31,
-        "to": 32,
-        "of": 73,
-        "open": {
-          "from": 15,
-          "to": 16,
-          "of": 56
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "grok-4-7",
-        "from": 12,
-        "to": 11,
-        "of": 79
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "claude-haiku-5-5",
-        "from": 13,
-        "to": 12,
-        "of": 79
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "deepseek-v4-1-flash-1017",
-        "from": 11,
-        "to": 13,
-        "of": 79,
-        "open": {
-          "from": 1,
-          "to": 1,
-          "of": 62,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "mistral-large-4",
-        "from": 26,
-        "to": 25,
-        "of": 79,
-        "open": {
-          "from": 10,
-          "to": 9,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "deepseek-v4-pro",
-        "from": 25,
-        "to": 26,
-        "of": 79,
-        "open": {
-          "from": 9,
-          "to": 10,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "nanbeige4-3-33b",
-        "from": 35,
-        "to": 33,
-        "of": 79,
-        "open": {
-          "from": 18,
-          "to": 16,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "minimax-m3-1-flash",
-        "from": 33,
-        "to": 34,
-        "of": 79,
-        "open": {
-          "from": 16,
-          "to": 17,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "qwen3-8-flash-next",
-        "from": 34,
-        "to": 35,
-        "of": 79,
-        "open": {
-          "from": 17,
-          "to": 18,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "mistral-small-4",
-        "from": 73,
-        "to": 71,
-        "of": 79,
-        "open": {
-          "from": 56,
-          "to": 54,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "nvidia-nemotron-3-super-120b-a12b",
-        "from": 71,
-        "to": 72,
-        "of": 79,
-        "open": {
-          "from": 54,
-          "to": 55,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "coding_index",
-        "model": "ornith-1-0-9b",
-        "from": 72,
-        "to": 73,
-        "of": 79,
-        "open": {
-          "from": 55,
-          "to": 56,
-          "of": 62
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "gpt-5-6-terra",
-        "from": 19,
-        "to": 18,
-        "of": 134
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "nanbeige4-3-33b",
-        "from": 37,
-        "to": 30,
-        "of": 134,
-        "open": {
-          "from": 21,
-          "to": 15,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "deepseek-v4-flash-vision",
-        "from": 30,
-        "to": 31,
-        "of": 134,
-        "open": {
-          "from": 15,
-          "to": 16,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "mistral-large-4",
-        "from": 31,
-        "to": 32,
-        "of": 134,
-        "open": {
-          "from": 16,
-          "to": 17,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "deepseek-v4-pro",
-        "from": 32,
-        "to": 33,
-        "of": 134,
-        "open": {
-          "from": 17,
-          "to": 18,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "hy4",
-        "from": 33,
-        "to": 34,
-        "of": 134,
-        "open": {
-          "from": 18,
-          "to": 19,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "muse-spark-open",
-        "from": 34,
-        "to": 35,
-        "of": 134,
-        "open": {
-          "from": 19,
-          "to": 20,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "gpt-6-luna",
-        "from": 35,
-        "to": 36,
-        "of": 134
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "deepseek-v4-flash",
-        "from": 36,
-        "to": 37,
-        "of": 134,
-        "open": {
-          "from": 20,
-          "to": 21,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "qwen3-5-122b-a10b",
-        "from": 73,
-        "to": 74,
-        "of": 134,
-        "open": {
-          "from": 56,
-          "to": 57,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "minimax-m2-7",
-        "from": 79,
-        "to": 78,
-        "of": 134,
-        "open": {
-          "from": 62,
-          "to": 61,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "mistral-medium-3-5",
-        "from": 78,
-        "to": 79,
-        "of": 134,
-        "open": {
-          "from": 61,
-          "to": 62,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "nemotron-3-5-lightning",
-        "from": 89,
-        "to": 88,
-        "of": 134,
-        "open": {
-          "from": 72,
-          "to": 71,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "tooling_index",
-        "model": "minicpm5-2b",
-        "from": 88,
-        "to": 89,
-        "of": 134,
-        "open": {
-          "from": 71,
-          "to": 72,
-          "of": 117
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "gpt-5-6-luna",
-        "from": 26,
-        "to": 25,
-        "of": 182
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "minimax-m3-1-flash",
-        "from": 25,
-        "to": 26,
-        "of": 182,
-        "open": {
-          "from": 10,
-          "to": 10,
-          "of": 165,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "qwen3-coder-next",
-        "from": 131,
-        "to": 129,
-        "of": 182,
-        "open": {
-          "from": 114,
-          "to": 112,
-          "of": 165
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "qwen3-5-4b",
-        "from": 129,
-        "to": 130,
-        "of": 182,
-        "open": {
-          "from": 112,
-          "to": 113,
-          "of": 165
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "g9v3-3b",
-        "from": 130,
-        "to": 131,
-        "of": 182,
-        "open": {
-          "from": 113,
-          "to": 114,
-          "of": 165
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "mistral-large-3",
-        "from": 139,
-        "to": 138,
-        "of": 182,
-        "open": {
-          "from": 122,
-          "to": 121,
-          "of": 165
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "knowledge_index",
-        "model": "olmo-3-32b-think",
-        "from": 138,
-        "to": 139,
-        "of": 182,
-        "open": {
-          "from": 121,
-          "to": 122,
-          "of": 165
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "nanbeige4-3-33b",
-        "from": null,
-        "to": 24,
-        "of": 176,
-        "open": {
-          "from": null,
-          "to": 12,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "mimo-v2-5-pro",
-        "from": 28,
-        "to": 30,
-        "of": 176,
-        "open": {
-          "from": 14,
-          "to": 16,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "solar-open2-250b",
-        "from": 36,
-        "to": 38,
-        "of": 176,
-        "open": {
-          "from": 21,
-          "to": 22,
-          "of": 159,
-          "quiet": true
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "k2-horizon-mova-36b-a4b",
-        "from": 41,
-        "to": 43,
-        "of": 176,
-        "open": {
-          "from": 25,
-          "to": 27,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "deepseek-v4-1-flash",
-        "from": 48,
-        "to": 50,
-        "of": 176,
-        "open": {
-          "from": 32,
-          "to": 34,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "g9v3-39a5b",
-        "from": 50,
-        "to": 52,
-        "of": 176,
-        "open": {
-          "from": 34,
-          "to": 36,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "granite-4-2-30b",
-        "from": 53,
-        "to": 55,
-        "of": 176,
-        "open": {
-          "from": 37,
-          "to": 39,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "granite-4-2-8b",
-        "from": 68,
-        "to": 70,
-        "of": 176,
-        "open": {
-          "from": 51,
-          "to": 53,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "dbrx",
-        "from": 121,
-        "to": 120,
-        "of": 176,
-        "open": {
-          "from": 104,
-          "to": 103,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "grok-2-1212",
-        "from": 121,
-        "to": 120,
-        "of": 176,
-        "open": {
-          "from": 104,
-          "to": 103,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "llama-4-scout",
-        "from": 120,
-        "to": 122,
-        "of": 176,
-        "open": {
-          "from": 103,
-          "to": 105,
-          "of": 159
-        }
-      },
-      {
-        "date": "2026-11-02",
-        "index": "trust_index",
-        "model": "qwq-32b",
-        "from": 132,
-        "to": 134,
-        "of": 176,
-        "open": {
-          "from": 115,
-          "to": 117,
           "of": 159
         }
       }

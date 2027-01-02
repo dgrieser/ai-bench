@@ -82,6 +82,7 @@
     "frontierphysics",
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
+    "aa_3d",
     "license"
    ],
    "update_epoch_mapping.py *": [
@@ -222,7 +223,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "ale_bench",
@@ -250,6 +252,14 @@
     "swe_bench_multilingual",
     "osworld_2_0_vendor"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
+   ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
    ],
@@ -268,6 +278,10 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "claude-haiku-5-5": {
@@ -323,7 +337,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "gpqa_diamond",
@@ -349,6 +364,15 @@
     "swe_bench_multilingual",
     "swe_bench_pro",
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -436,7 +460,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_cybergym_mapping.py *": [
     "exploitgym"
@@ -460,11 +485,17 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_gamedevbench_mapping.py *": [
     "gamedevbench"
    ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
+   ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
    ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
@@ -479,6 +510,14 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -504,6 +543,10 @@
     "terminal_bench_2_1",
     "cyberbench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ],
    "update_zerobench_mapping.py *": [
     "zerobench",
@@ -548,7 +591,8 @@
     "aa_omniscience_hallucination_1_1",
     "aa_omniscience_accuracy_1_1",
     "frontierphysics",
-    "critpt_hard_2_0"
+    "critpt_hard_2_0",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "simpleqa_verified"
@@ -561,6 +605,15 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -623,7 +676,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "frontierswe_2_0",
@@ -639,6 +693,9 @@
    "update_frontiercode_mapping.py *": [
     "frontiercode_extended_1_1"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
@@ -652,6 +709,14 @@
     "deepswe_1_1",
     "toolathlon",
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -720,7 +785,8 @@
     "aa_omniscience_hallucination_1_1",
     "aa_omniscience_accuracy_1_1",
     "frontierphysics",
-    "critpt_hard_2_0"
+    "critpt_hard_2_0",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "ale_bench",
@@ -731,6 +797,15 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -861,6 +936,10 @@
     "swe_bench_multilingual",
     "browsecomp"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -901,6 +980,10 @@
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_verified",
     "browsecomp"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -957,6 +1040,9 @@
     "aa_intelligence_index_5_0",
     "license"
    ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
+   ],
    "update_deepcve_mapping.py *": [
     "deepcve"
    ],
@@ -981,6 +1067,9 @@
     "sec_bench_pro",
     "gpqa_diamond",
     "nl2repo"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -1092,8 +1181,18 @@
     "arc_agi_2",
     "ale_bench"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_hard"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -1154,8 +1253,15 @@
     "ale_bench",
     "apex_agents_1_1"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -1228,6 +1334,13 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "nl2repo"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -1375,6 +1488,11 @@
     "browsecomp",
     "nl2repo",
     "hmmt_feb_2026"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -1617,6 +1735,10 @@
     "browsecomp",
     "hle"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -1839,6 +1961,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
@@ -1848,6 +1973,15 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -1926,7 +2060,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_deepcve_mapping.py *": [
     "deepcve"
@@ -1953,6 +2088,14 @@
     "exploitgym",
     "sec_bench_pro",
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -2019,7 +2162,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_deepcve_mapping.py *": [
     "deepcve"
@@ -2041,6 +2185,15 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -2101,7 +2254,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_deepcve_mapping.py *": [
     "deepcve"
@@ -2121,11 +2275,23 @@
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "sec_bench_pro"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -2186,6 +2352,15 @@
    ],
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_swe_sweep_mapping.py *": [
     "swe_sweep"
@@ -2545,6 +2720,9 @@
     "swe_bench_pro",
     "mmmlu"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ],
@@ -2674,6 +2852,10 @@
     "scicode",
     "browsecomp"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -2719,6 +2901,11 @@
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_verified",
     "browsecomp"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -2779,6 +2966,14 @@
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ],
@@ -2822,6 +3017,10 @@
     "swe_bench_pro",
     "browsecomp",
     "aime_2025"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -2949,6 +3148,15 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -3081,6 +3289,13 @@
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_0",
     "real_swe_1_1"
@@ -3116,6 +3331,10 @@
     "cyberbench_1_1",
     "mmlu_pro",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "glm-5-3-flash": {
@@ -3180,6 +3399,9 @@
     "aa_intelligence_index_5_1",
     "license"
    ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
+   ],
    "update_deepswe_mapping.py *": [
     "deepswe_1_1"
    ],
@@ -3196,6 +3418,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_hard"
    ],
@@ -3204,6 +3429,13 @@
     "charxiv_reasoning_tools",
     "babyvision",
     "nl2repo"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -3259,6 +3491,7 @@
     "frontierphysics",
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
+    "aa_3d",
     "license"
    ],
    "update_epoch_mapping.py *": [
@@ -3267,6 +3500,12 @@
     "frontiermath_tier_4",
     "frontiermath_tiers_1_3",
     "gpqa_diamond"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1_1",
@@ -3412,6 +3651,9 @@
     "terminal_bench_science_0_1",
     "critpt_hard_2_0",
     "terminal_bench_4_1"
+   ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
    ],
    "update_cybergym_mapping.py *": [
     "exploitgym"
@@ -3682,6 +3924,10 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "gpt-6-2-sol": {
@@ -3732,7 +3978,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_deepcve_mapping.py *": [
     "deepcve"
@@ -3746,6 +3993,9 @@
    ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
+   ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "exploitbench",
@@ -3770,6 +4020,10 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "gpt-6-3-astra": {
@@ -3813,7 +4067,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "ale_bench",
@@ -3825,6 +4080,9 @@
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
    ],
@@ -3832,6 +4090,15 @@
     "exploitbench",
     "sec_bench_pro",
     "gpqa_diamond"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -3842,6 +4109,9 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1_1",
     "terminal_bench_4_0"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender"
    ]
   },
   "gpt-6-3-astra-persistent": {
@@ -3930,6 +4200,13 @@
     "swe_bench_pro",
     "browsecomp",
     "mmmlu"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -4319,7 +4596,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_deepcve_mapping.py *": [
     "deepcve"
@@ -4338,12 +4616,23 @@
    "update_frontiercode_mapping.py *": [
     "frontiercode_extended_1_1"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "deepswe_1_1",
     "cybergym"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -4545,6 +4834,9 @@
     "simpleqa_verified",
     "frontiermath_tiers_1_3"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_llmstats_mapping.py llmstats-model": [
     "gdpval_aa",
     "cybergym",
@@ -4552,6 +4844,10 @@
     "gpqa_diamond",
     "apex_agents_1_0",
     "nl2repo"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -4577,6 +4873,10 @@
    ],
    "update_arena_mapping.py *": [
     "arena_webdev"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ]
   },
   "hy4-flash": {
@@ -4617,6 +4917,10 @@
     "mmmu_pro",
     "zerobench_tools",
     "osworld_2_0_vendor"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -4728,6 +5032,10 @@
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
    ],
@@ -4816,6 +5124,10 @@
     "programbench_almost",
     "cyberbench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "inkling-2-small": {
@@ -4872,6 +5184,7 @@
     "frontierphysics",
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
+    "aa_3d",
     "license"
    ],
    "update_deepcve_mapping.py *": [
@@ -4892,6 +5205,10 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -4917,6 +5234,10 @@
     "vibe_code_bench_1_1",
     "cyberbench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "inkling-small": {
@@ -5365,6 +5686,14 @@
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot"
+   ],
    "update_osworld_mapping.py *": [
     "osworld_verified"
    ],
@@ -5467,6 +5796,14 @@
     "apex_agents_1_0",
     "hmmt_feb_2026"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot"
+   ],
    "update_osworld_mapping.py *": [
     "osworld_verified",
     "osworld_2_0_2026_06_24"
@@ -5534,6 +5871,11 @@
     "frontiercode_1_1",
     "frontiercode_extended_1_1",
     "frontiercode_1_0"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -5648,6 +5990,9 @@
     "terminal_bench_4_1",
     "license"
    ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
+   ],
    "update_deepswe_mapping.py *": [
     "deepswe_1_1"
    ],
@@ -5667,6 +6012,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_gamedevbench_mapping.py *": [
     "gamedevbench"
    ],
@@ -5684,6 +6032,15 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_0",
@@ -5718,6 +6075,10 @@
     "mmlu_pro",
     "cyberbench_1_0",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ],
    "update_zerobench_mapping.py *": [
     "zerobench_tools"
@@ -5791,6 +6152,7 @@
     "frontierphysics",
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
+    "aa_3d",
     "license"
    ],
    "update_deepcve_mapping.py *": [
@@ -5802,8 +6164,14 @@
     "frontiermath_tiers_1_3",
     "simpleqa_verified"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_hle_diamond_mapping.py *": [
     "hle_diamond"
+   ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "browsecomp",
@@ -5811,6 +6179,14 @@
     "exploitbench",
     "gpqa_diamond",
     "apex_agents_1_1"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -5833,6 +6209,10 @@
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1",
     "vibe_code_bench_1_1_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ],
    "update_zerobench_mapping.py *": [
     "zerobench_tools"
@@ -5872,6 +6252,10 @@
    "update_llmstats_mapping.py llmstats-model": [
     "apex_agents_1_1",
     "gpqa_diamond"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_vals_mapping.py *": [
     "vibe_code_bench_1_1_1"
@@ -6463,6 +6847,13 @@
     "bfcl_v4",
     "mathvista_mini"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ],
@@ -6519,6 +6910,9 @@
    ],
    "update_evals_report_mapping.py *": [
     "mathvista_mini"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -6941,7 +7335,9 @@
     "sec_bench_pro"
    ],
    "update_openrouter_mapping.py *": [
-    "gpqa_diamond"
+    "gpqa_diamond",
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -7172,6 +7568,13 @@
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_pro"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_sec_bench_mapping.py *": [
     "sec_bench_pro",
     "sec_bench_pro_260617"
@@ -7248,6 +7651,13 @@
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_pro",
     "nl2repo"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -7326,7 +7736,11 @@
     "frontiercode_2_0",
     "critpt_hard_2_0",
     "terminal_bench_4_1",
+    "aa_3d",
     "license"
+   ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
    ],
    "update_deepswe_mapping.py *": [
     "deepswe_1_0"
@@ -7346,6 +7760,12 @@
     "omnidocbench_1_5",
     "apex_agents_1_0",
     "nl2repo"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_godot",
+    "design_arena_blender"
    ],
    "update_osworld_mapping.py *": [
     "osworld_verified",
@@ -7476,6 +7896,9 @@
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1"
    ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
    ],
@@ -7521,6 +7944,10 @@
     "terminal_bench_4_1",
     "license"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -7555,6 +7982,10 @@
     "terminal_bench_4_1",
     "license"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -7588,6 +8019,10 @@
     "aa_coding_index_4_1",
     "terminal_bench_4_1",
     "license"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -7639,6 +8074,10 @@
     "frontiermath_tier_4",
     "frontiermath_tiers_1_3",
     "gpqa_diamond"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -7693,6 +8132,10 @@
     "frontiermath_tiers_1_3",
     "gpqa_diamond"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ],
@@ -7740,6 +8183,10 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "mmmlu"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -7797,6 +8244,7 @@
     "frontierphysics",
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
+    "aa_3d",
     "license"
    ],
    "update_epoch_mapping.py *": [
@@ -7812,6 +8260,10 @@
     "swe_atlas_qna_1_0",
     "deepswe_1_1",
     "browsecomp"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -8037,7 +8489,8 @@
     "automation_bench_aa_1_5",
     "frontierphysics",
     "gdp_pdf_1_1",
-    "aa_intelligence_index_5_1"
+    "aa_intelligence_index_5_1",
+    "aa_3d"
    ],
    "update_epoch_mapping.py *": [
     "simpleqa_verified",
@@ -8120,6 +8573,10 @@
     "tau2_bench_retail",
     "tau2_bench_airline"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -8170,6 +8627,10 @@
     "frontiermath_tier_4",
     "frontiermath_tiers_1_3",
     "gpqa_diamond"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -8242,6 +8703,10 @@
     "toolathlon",
     "osworld_verified",
     "babyvision_tools"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -8331,6 +8796,14 @@
    "update_llmstats_mapping.py llmstats-model": [
     "deepswe_1_1",
     "osworld_2_0_vendor"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d",
+    "design_arena_blender"
    ],
    "update_programbench_mapping.py *": [
     "programbench_almost"
@@ -8677,6 +9150,10 @@
     "browsecomp",
     "gpqa_diamond",
     "osworld_verified"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -9043,6 +9520,7 @@
     "terminal_bench_4_1",
     "automation_bench_aa_1_5",
     "gdp_pdf_1_1",
+    "aa_3d",
     "license"
    ],
    "update_epoch_mapping.py *": [
@@ -9056,6 +9534,10 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_real_swe_mapping.py *": [
     "real_swe_1_1"
@@ -9410,6 +9892,10 @@
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "tau2_bench_airline"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -9882,6 +10368,13 @@
     "swe_bench_pro",
     "mmmlu"
    ],
+   "update_minebench_mapping.py *": [
+    "minebench"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ],
@@ -10141,6 +10634,9 @@
     "terminal_bench_4_1",
     "license"
    ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
+   ],
    "update_deepswe_mapping.py *": [
     "deepswe_1_1"
    ],
@@ -10157,6 +10653,9 @@
    "update_frontierswe_mapping.py *": [
     "frontierswe_2_0"
    ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_hard"
    ],
@@ -10169,6 +10668,9 @@
    ],
    "update_mcp_atlas_mapping.py *": [
     "mcp_atlas"
+   ],
+   "update_minebench_mapping.py *": [
+    "minebench"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -10187,6 +10689,10 @@
     "cyberbench_1_1",
     "mmlu_pro",
     "terminal_bench_science_0_1"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ],
    "update_zerobench_mapping.py *": [
     "zerobench_tools"
@@ -10259,6 +10765,9 @@
     "critpt_hard_2_0",
     "terminal_bench_4_1",
     "license"
+   ],
+   "update_blenderworld_mapping.py *": [
+    "blenderworld"
    ],
    "update_epoch_mapping.py *": [
     "apex_agents_1_1",
@@ -10334,6 +10843,9 @@
     "terminal_bench_4_1",
     "automation_bench_aa_1_5",
     "license"
+   ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
    ],
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_pro",
@@ -10441,6 +10953,9 @@
    "update_llmstats_mapping.py llmstats-model": [
     "swe_bench_verified",
     "swe_bench_multilingual"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -10576,6 +11091,10 @@
    ],
    "update_spheron_mapping.py *": [
     "vram"
+   ],
+   "update_worlds_arena_mapping.py *": [
+    "worlds_arena_blender",
+    "worlds_arena_threejs"
    ]
   },
   "qwen4-max": {
@@ -10618,6 +11137,12 @@
     "frontiermath_tier_4",
     "frontiermath_tiers_1_3",
     "gpqa_diamond"
+   ],
+   "update_gameatlas_mapping.py *": [
+    "gameatlas"
+   ],
+   "update_hy3duniverse_mapping.py *": [
+    "hy3duniverse"
    ],
    "update_kernelbench_mapping.py *": [
     "kernelbench_mega"
@@ -10731,6 +11256,10 @@
     "deepswe_1_1",
     "browsecomp",
     "gpqa_diamond"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -11099,6 +11628,10 @@
     "browsecomp",
     "swe_bench_pro"
    ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
+   ],
    "update_spheron_mapping.py *": [
     "vram"
    ]
@@ -11166,6 +11699,10 @@
     "gdp_pdf_1_1",
     "aa_intelligence_index_5_1",
     "license"
+   ],
+   "update_openrouter_mapping.py *": [
+    "design_arena_gamedev",
+    "design_arena_3d"
    ],
    "update_spheron_mapping.py *": [
     "vram"
@@ -12182,6 +12719,21 @@
    "xlam 2 70b fc r": "__unmappable__",
    "xlam 2 8b fc r": "__unmappable__"
   },
+  "update_blenderworld_mapping.py *": {
+   "DeepSeek-V4.1-Flash": "deepseek-v4-1-flash",
+   "GLM-5.3-Flash": "glm-5-3-flash",
+   "GPT-5.6-Sol": "gpt-5-6-sol",
+   "GPT-6-Astra": "__closed_weights__",
+   "Gemini-3.8-Flash": "__closed_weights__",
+   "Grok-4.6": "__closed_weights__",
+   "Kimi-K3": "kimi-k3",
+   "MiniMax-M3": "minimax-m3",
+   "Opus-4.8": "__closed_weights__",
+   "Opus-5": "__closed_weights__",
+   "Qwen3.8-27B": "qwen3-8-27b",
+   "Qwen3.8-Max": "qwen3-8-2-4t-a95b",
+   "Seed2.1pro-0915": "__closed_weights__"
+  },
   "update_cybergym_mapping.py *": {
    "ASL-Cyber-Flash": "__unmappable__",
    "Basin": "__unmappable__",
@@ -12934,6 +13486,26 @@
    "Qwen3.6-Plus": "__unmappable__",
    "Qwen3.8-Max": "qwen3-8-2-4t-a95b",
    "Qwen3.8-Max-0902": "__unmappable__"
+  },
+  "update_gameatlas_mapping.py *": {
+   "Claude-Opus-5.5": "claude-opus-5-5",
+   "Claude-Sonnet-5.5": "claude-sonnet-5-5",
+   "DeepSeek-V4.1-Flash-1017": "deepseek-v4-1-flash-1017",
+   "DeepSeek-V4.1-Flash-1214": "deepseek-v4-1-flash-1214",
+   "GLM-5.3-Flash": "glm-5-3-flash",
+   "GPT-6-Astra": "__closed_weights__",
+   "GPT-6.1-Sol": "__closed_weights__",
+   "GPT-6.1-Terra": "__closed_weights__",
+   "Gemini-3.8-Flash": "__closed_weights__",
+   "Gemini-4-Argon": "gemini-4-argon",
+   "Grok-4.7": "grok-4-7",
+   "HY4": "hy4",
+   "Kimi-K3": "kimi-k3",
+   "Kimi-K3.1-Pro": "kimi-k3-1-pro",
+   "Qwen3.8-Flash-Next": "qwen3-8-flash-next",
+   "Qwen3.8-Max": "qwen3-8-2-4t-a95b",
+   "Qwen4-Max": "qwen4-max",
+   "Seed-2.1-Pro-0628": "__closed_weights__"
   },
   "update_gamedevbench_mapping.py *": {
    "claude-fable-5": "__closed_weights__",
@@ -14932,6 +15504,17 @@
    "𝛕3-Banking": "tau3_bench_banking",
    "𝜏²-Bench Telecom": "tau2_bench_telecom"
   },
+  "update_hy3duniverse_mapping.py *": {
+   "Claude Opus 5.5": "claude-opus-5-5",
+   "DeepSeek V4.1 Flash (1017)": "deepseek-v4-1-flash-1017",
+   "GPT-6.2 Sol": "gpt-6-2-sol",
+   "GPT-6.3 Astra": "gpt-6-3-astra",
+   "Gemini 3.8 Flash": "__closed_weights__",
+   "Gemini 4 Neon": "gemini-4-neon",
+   "Kimi K3.1 Pro": "kimi-k3-1-pro",
+   "MiniMax M4": "minimax-m4",
+   "Qwen4 Max": "qwen4-max"
+  },
   "update_kernelbench_mapping.py *": {
    "Carbon": "gemini-4-carbon",
    "Claude Fable 5": "__closed_weights__",
@@ -15504,6 +16087,95 @@
    "opus 5.5": "claude-opus-5-5",
    "qwen3.8 2.4t a95b": "qwen3-8-2-4t-a95b",
    "qwen3.8 2.4t a95b mcp atlas": "qwen3-8-2-4t-a95b"
+  },
+  "update_minebench_mapping.py *": {
+   "Claude 4.5 Opus": "__closed_weights__",
+   "Claude 4.5 Sonnet": "__closed_weights__",
+   "Claude 4.6 Opus": "__closed_weights__",
+   "Claude 4.6 Sonnet": "__closed_weights__",
+   "Claude 4.7 Opus": "__closed_weights__",
+   "Claude 4.8 Opus": "__closed_weights__",
+   "Claude Fable 5": "__closed_weights__",
+   "Claude Fable 5.1": "__closed_weights__",
+   "Claude Fable 5.2": "claude-fable-5-2",
+   "Claude Haiku 5.5": "claude-haiku-5-5",
+   "Claude Opus 5": "__closed_weights__",
+   "Claude Opus 5.5": "claude-opus-5-5",
+   "Claude Opus 5.6": "claude-opus-5-6",
+   "Claude Sonnet 5": "__closed_weights__",
+   "Claude Sonnet 5.5": "claude-sonnet-5-5",
+   "Claude Sonnet 5.6": "claude-sonnet-5-6",
+   "DeepSeek V3.2": "__unmappable__",
+   "DeepSeek V4 Flash 0731": "deepseek-v4-flash",
+   "DeepSeek V4 Pro Preview": "__unmappable__",
+   "DeepSeek V4.1 Flash": "deepseek-v4-1-flash",
+   "GPT 4.1": "__closed_weights__",
+   "GPT 4.5 (web harness)": "__closed_weights__",
+   "GPT 4o": "__closed_weights__",
+   "GPT 5 Mini": "__closed_weights__",
+   "GPT 5 Nano": "__closed_weights__",
+   "GPT 5.2": "__closed_weights__",
+   "GPT 5.2 Codex": "__closed_weights__",
+   "GPT 5.2 Pro": "__closed_weights__",
+   "GPT 5.3 Codex": "__closed_weights__",
+   "GPT 5.4": "__closed_weights__",
+   "GPT 5.4 Mini": "__closed_weights__",
+   "GPT 5.4 Nano": "__closed_weights__",
+   "GPT 5.4 Pro": "__closed_weights__",
+   "GPT 5.5": "__closed_weights__",
+   "GPT 5.5 Pro": "__closed_weights__",
+   "GPT 5.6 Luna Pro": "__unmappable__",
+   "GPT 5.6 Sol Pro": "__unmappable__",
+   "GPT 6 Astra Pro": "__unmappable__",
+   "GPT 6 Luna Pro": "__unmappable__",
+   "GPT 6 Sol Pro": "__unmappable__",
+   "GPT 6.1 Sol Pro": "__unmappable__",
+   "GPT 6.2 Astra Pro": "__unmappable__",
+   "GPT 6.2 Sol Pro": "__unmappable__",
+   "GPT 6.3 Astra": "gpt-6-3-astra",
+   "GPT OSS 120B": "gpt-oss-120b",
+   "Gemini 2.5 Pro": "__closed_weights__",
+   "Gemini 3.0 Flash": "__closed_weights__",
+   "Gemini 3.0 Pro": "__closed_weights__",
+   "Gemini 3.1 Flash-Lite": "__closed_weights__",
+   "Gemini 3.1 Pro": "__closed_weights__",
+   "Gemini 3.5 Flash": "__closed_weights__",
+   "Gemini 3.5 Flash-Lite": "__closed_weights__",
+   "Gemini 3.6 Flash": "__closed_weights__",
+   "Gemini 3.7 Flash": "__closed_weights__",
+   "Gemini 3.8 Flash": "__closed_weights__",
+   "Gemini 4 Argon": "gemini-4-argon",
+   "Gemini 4 Carbon": "gemini-4-carbon",
+   "Gemini 4 Hydrogen": "gemini-4-hydrogen",
+   "Gemini 4 Neon": "gemini-4-neon",
+   "Gemini Helium": "gemini-helium",
+   "Gemma 4 31B": "gemma-4-31b",
+   "Grok 4.1 Fast": "__closed_weights__",
+   "Grok 4.20": "__closed_weights__",
+   "Grok 4.3": "__closed_weights__",
+   "Grok 4.5": "__closed_weights__",
+   "Grok 4.6": "__closed_weights__",
+   "Grok 4.7": "grok-4-7",
+   "Kimi K2": "__unmappable__",
+   "Kimi K2.5": "kimi-k2-5",
+   "Kimi K2.6": "kimi-k2-6",
+   "Kimi K3": "kimi-k3",
+   "Kimi K3.1 Pro": "kimi-k3-1-pro",
+   "Llama 4 Maverick": "llama-4-maverick",
+   "MiniMax M2.5": "minimax-m2-5",
+   "MiniMax M2.7": "minimax-m2-7",
+   "Muse Spark 1.2": "__closed_weights__",
+   "Muse Spark 1.3": "__closed_weights__",
+   "Muse Wonder": "muse-wonder",
+   "Qwen 3.5 397B A17B": "qwen3-5-397b-a17b",
+   "Qwen 3.8 Max": "qwen3-8-2-4t-a95b",
+   "Qwen3 Max Thinking": "__closed_weights__",
+   "Z.AI GLM 4.7": "glm-4-7",
+   "Z.AI GLM 5": "__unmappable__",
+   "Z.AI GLM 5.1": "__unmappable__",
+   "Z.AI GLM 5.2": "glm-5-2",
+   "Z.AI GLM 5.3": "glm-5-3",
+   "Z.AI GLM 5.3 Flash": "glm-5-3-flash"
   },
   "update_openrouter_mapping.py *": {
    "aion-labs/aion-2.0": "__unmappable__",
@@ -17007,6 +17679,23 @@
    "zai/glm-5.3-flash": "glm-5-3-flash",
    "zai/glm-5.4": "glm-5-4"
   },
+  "update_worlds_arena_mapping.py *": {
+   "Claude Fable 5.1": "__closed_weights__",
+   "Claude Fable 5.2": "claude-fable-5-2",
+   "Claude Opus 5.5": "claude-opus-5-5",
+   "GLM-5.3": "glm-5-3",
+   "GPT-6 Astra": "__closed_weights__",
+   "GPT-6.1 Sol": "__closed_weights__",
+   "GPT-6.2 Astra": "gpt-6-2-astra",
+   "GPT-6.2 Sol": "gpt-6-2-sol",
+   "GPT-6.3 Astra": "gpt-6-3-astra",
+   "Inkling 2 Mini": "inkling-2-mini",
+   "Inkling 2 Small": "inkling-2-small",
+   "Kimi K3": "kimi-k3",
+   "Kimi K3.1 Pro": "kimi-k3-1-pro",
+   "Qwen3.8 2.4T-A95B": "qwen3-8-2-4t-a95b",
+   "Qwen4 35B-A3B": "qwen4-35b-a3b"
+  },
   "update_zerobench_mapping.py *": {
    "claude 3.5 sonnet v2": "__unmappable__",
    "claude fable 5": "__unmappable__",
@@ -17055,7 +17744,7 @@
    "reka edge": "__unmappable__"
   }
  },
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "parked": {
   "claude-opus-5-5": [
    [
@@ -17179,6 +17868,10 @@
     "DeepSeek-V4-Pro Preview"
    ],
    [
+    "update_minebench_mapping.py *",
+    "DeepSeek V4 Pro Preview"
+   ],
+   [
     "update_vals_mapping.py *",
     "deepseek/deepseek-v4-pro"
    ]
@@ -17255,6 +17948,10 @@
     "gpt-5.6 luna (xhigh, codex harness)"
    ],
    [
+    "update_minebench_mapping.py *",
+    "GPT 5.6 Luna Pro"
+   ],
+   [
     "update_openrouter_mapping.py *",
     "openai/gpt-5.6-luna-pro"
    ]
@@ -17263,6 +17960,10 @@
    [
     "update_arena_mapping.py *",
     "gpt-5.6 sol (xhigh, codex harness)"
+   ],
+   [
+    "update_minebench_mapping.py *",
+    "GPT 5.6 Sol Pro"
    ],
    [
     "update_openrouter_mapping.py *",
@@ -17281,11 +17982,19 @@
   ],
   "gpt-6-2-astra": [
    [
+    "update_minebench_mapping.py *",
+    "GPT 6.2 Astra Pro"
+   ],
+   [
     "update_openrouter_mapping.py *",
     "openai/gpt-6.2-astra-pro"
    ]
   ],
   "gpt-6-2-sol": [
+   [
+    "update_minebench_mapping.py *",
+    "GPT 6.2 Sol Pro"
+   ],
    [
     "update_openrouter_mapping.py *",
     "openai/gpt-6.2-sol-pro"
@@ -23147,15 +23856,175 @@
    ],
    "osworld_2_0": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
    "osworld_2_1_partial": [
     [
-     "muse-ember-1-1",
-     75.7,
+     "claude-fable-5-2",
+     89.3,
+     2
+    ],
+    [
+     "claude-haiku-5-5",
+     72.4,
+     2
+    ],
+    [
+     "claude-opus-5-5",
+     81.8,
+     2
+    ],
+    [
+     "claude-opus-5-6",
+     89.9,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     80.1,
+     2
+    ],
+    [
+     "claude-sonnet-5-6",
+     89.1,
+     2
+    ],
+    [
+     "gemini-4-argon",
+     69.2,
+     2
+    ],
+    [
+     "gemini-4-carbon",
+     81.5,
+     2
+    ],
+    [
+     "gemini-4-hydrogen",
+     77.6,
+     2
+    ],
+    [
+     "gpt-5-6-luna",
+     45.6,
+     2
+    ],
+    [
+     "gpt-5-6-sol",
+     62.6,
+     2
+    ],
+    [
+     "gpt-5-6-terra",
+     50.2,
+     2
+    ],
+    [
+     "hy4-flash",
+     68.1,
+     2
+    ],
+    [
+     "minimax-m3-1-flash",
+     61.7,
+     2
+    ],
+    [
+     "muse-wonder",
+     72.6,
+     2
+    ],
+    [
+     "muse-wonder-full",
+     78.4,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     19.4,
      2
     ]
    ],
@@ -23767,6 +24636,90 @@
      "qwen3-next-80b-a3b-reasoning",
      67.8,
      0
+    ]
+   ],
+   "toolathlon": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
+    ]
+   ],
+   "toolathlon_verified": [
+    [
+     "claude-opus-5-5",
+     77.8,
+     2
+    ],
+    [
+     "claude-sonnet-5-5",
+     77.8,
+     2
+    ],
+    [
+     "glm-5-3",
+     73,
+     2
+    ],
+    [
+     "glm-5-3-flash",
+     78.4,
+     2
+    ],
+    [
+     "muse-spark-open",
+     72.8,
+     2
+    ],
+    [
+     "qwen3-6-35b-a3b",
+     26.9,
+     2
+    ],
+    [
+     "qwen3-8-2-4t-a95b",
+     72.5,
+     2
+    ],
+    [
+     "qwen3-8-flash-next",
+     73.5,
+     2
     ]
    ],
    "zerobench_tools": [
@@ -35408,6 +36361,41 @@
    "file": "model-name-mapping-gamedevbench-to-artificialanalysis.json",
    "id": "update_gamedevbench_mapping.py *",
    "route": "update_gamedevbench_mapping.py",
+   "route_kind": "*",
+   "universe": "models"
+  },
+  {
+   "file": "model-name-mapping-minebench-to-artificialanalysis.json",
+   "id": "update_minebench_mapping.py *",
+   "route": "update_minebench_mapping.py",
+   "route_kind": "*",
+   "universe": "models"
+  },
+  {
+   "file": "model-name-mapping-gameatlas-to-artificialanalysis.json",
+   "id": "update_gameatlas_mapping.py *",
+   "route": "update_gameatlas_mapping.py",
+   "route_kind": "*",
+   "universe": "models"
+  },
+  {
+   "file": "model-name-mapping-blenderworld-to-artificialanalysis.json",
+   "id": "update_blenderworld_mapping.py *",
+   "route": "update_blenderworld_mapping.py",
+   "route_kind": "*",
+   "universe": "models"
+  },
+  {
+   "file": "model-name-mapping-worlds-arena-to-artificialanalysis.json",
+   "id": "update_worlds_arena_mapping.py *",
+   "route": "update_worlds_arena_mapping.py",
+   "route_kind": "*",
+   "universe": "models"
+  },
+  {
+   "file": "model-name-mapping-hy3duniverse-to-artificialanalysis.json",
+   "id": "update_hy3duniverse_mapping.py *",
+   "route": "update_hy3duniverse_mapping.py",
    "route_kind": "*",
    "universe": "models"
   },
